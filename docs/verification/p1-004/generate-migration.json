@@ -1,0 +1,27 @@
+{
+  "started_utc": "2026-11-22T10:22:55.096723+00:00",
+  "finished_utc": "2026-11-22T10:23:05.315308+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "run",
+    "--rm",
+    "--volume",
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\\apps\\public_auth\\migrations:/app/apps/public_auth/migrations",
+    "test_runner",
+    "python",
+    "manage.py",
+    "makemigrations",
+    "public_auth"
+  ],
+  "exit_code": 0,
+  "stdout": "Migrations for 'public_auth':\n  apps/public_auth/migrations/0001_initial.py\n    + Create model OTPChallenge\n",
+  "stderr": "Container fcp-p1002-tests-mailpit_test-1  Running\nContainer fcp-p1002-tests-redis_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\n"
+}

@@ -1,0 +1,25 @@
+{
+  "started_utc": "2026-11-21T23:04:58.713327+00:00",
+  "finished_utc": "2026-11-21T23:05:02.726038+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/admin_security/tests/test_gate.py",
+    "-v",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/green-gate.xml"
+  ],
+  "exit_code": 18,
+  "stdout": "",
+  "stderr": "redis_test Pulling \nredis_test Error \nError response from daemon: manifest for redis:8.10.3-bookworm not found: manifest unknown: manifest unknown\n"
+}

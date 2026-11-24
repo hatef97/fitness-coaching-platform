@@ -1,0 +1,7 @@
+﻿{
+    "fixture_requests":  36,
+    "synthetic_identity_contexts":  18,
+    "database":  "fcp_gateway_tests",
+    "target":  "dedicated gateway-test stack",
+    "recorded_utc":  "2026-11-22T10:57:40.0058228Z"
+}

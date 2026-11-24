@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-24T08:57:15.200659+00:00",
+  "finished_utc": "2026-11-24T08:57:16.440105+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "scripts/verify-phase1-release.py"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"technical_scenarios_passed\": 42, \"technical_scenarios_academically_qualified\": 2, \"stable_pairs\": 44, \"delivery_obligations_verified\": 8, \"hashed_delivery_files\": 575, \"human018approval_preserved\": true, \"approved_report_style_and_18assets_unchanged\": true, \"external_dependencies_unresolved\": [\"EXT-01\", \"EXT-02\"], \"unqualified_academic_or_professor_acceptance\": false, \"phase2_started\": false}\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "bc8bb9ed57581ccc6ffeb52e3e9400c159b2fca6957acaa1f0706ccdc1e1d6c6",
+      "manifest": "docs/verification/source-identities/bc8bb9ed57581ccc6ffeb52e3e9400c159b2fca6957acaa1f0706ccdc1e1d6c6.json",
+      "files": 461
+    },
+    "after": {
+      "sha256": "bc8bb9ed57581ccc6ffeb52e3e9400c159b2fca6957acaa1f0706ccdc1e1d6c6",
+      "manifest": "docs/verification/source-identities/bc8bb9ed57581ccc6ffeb52e3e9400c159b2fca6957acaa1f0706ccdc1e1d6c6.json",
+      "files": 461
+    },
+    "changed_during_command": false
+  }
+}

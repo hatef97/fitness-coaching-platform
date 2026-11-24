@@ -1,0 +1,36 @@
+{
+  "started_utc": "2026-11-23T17:50:26.119211+00:00",
+  "finished_utc": "2026-11-23T17:50:33.171300+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phone-demo/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.phone-demo.yaml",
+    "-f",
+    "infra/compose.migrate.yaml",
+    "run",
+    "--rm",
+    "backend"
+  ],
+  "exit_code": 0,
+  "stdout": "Operations to perform:\n  Apply all migrations: accounts, admin, admin_security, auth, contenttypes, public_auth, security_audit, sessions\nRunning migrations:\n  Applying contenttypes.0001_initial... OK\n  Applying contenttypes.0002_remove_content_type_name... OK\n  Applying auth.0001_initial... OK\n  Applying auth.0002_alter_permission_name_max_length... OK\n  Applying auth.0003_alter_user_email_max_length... OK\n  Applying auth.0004_alter_user_username_opts... OK\n  Applying auth.0005_alter_user_last_login_null... OK\n  Applying auth.0006_require_contenttypes_0002... OK\n  Applying auth.0007_alter_validators_add_error_messages... OK\n  Applying auth.0008_alter_user_username_max_length... OK\n  Applying auth.0009_alter_user_last_name_max_length... OK\n  Applying auth.0010_alter_group_name_max_length... OK\n  Applying auth.0011_update_proxy_permissions... OK\n  Applying auth.0012_alter_user_first_name_max_length... OK\n  Applying accounts.0001_initial... OK\n  Applying accounts.0002_user_user_email_lowercase_and_more... OK\n  Applying accounts.0003_user_user_category_valid_user_user_category_flags_and_more... OK\n  Applying accounts.0004_athleteprofile_coachprofile... OK\n  Applying accounts.0005_expand_phone_identity... OK\n  Applying admin.0001_initial... OK\n  Applying admin.0002_logentry_remove_auto_add... OK\n  Applying admin.0003_logentry_add_action_flag_choices... OK\n  Applying admin_security.0001_initial... OK\n  Applying admin_security.0002_recoverycode_enrollmentgrant... OK\n  Applying public_auth.0001_initial... OK\n  Applying public_auth.0002_publicsession... OK\n  Applying public_auth.0003_expand_phone_challenge... OK\n  Applying security_audit.0001_initial... OK\n  Applying security_audit.0002_runtime_append_only... OK\n  Applying sessions.0001_initial... OK\n",
+  "stderr": "Container fcp-p1001-phone-demo-postgres-1  Running\nContainer fcp-p1001-phone-demo-redis-1  Running\n",
+  "source_identity": {
+    "before": {
+      "sha256": "79810a2313c832d570c7217bfb7ed3480eb086f22140e7fd9a9ed79e1d38cb61",
+      "manifest": "docs/verification/source-identities/79810a2313c832d570c7217bfb7ed3480eb086f22140e7fd9a9ed79e1d38cb61.json",
+      "files": 436
+    },
+    "after": {
+      "sha256": "79810a2313c832d570c7217bfb7ed3480eb086f22140e7fd9a9ed79e1d38cb61",
+      "manifest": "docs/verification/source-identities/79810a2313c832d570c7217bfb7ed3480eb086f22140e7fd9a9ed79e1d38cb61.json",
+      "files": 436
+    },
+    "changed_during_command": false
+  }
+}

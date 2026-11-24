@@ -1,0 +1,31 @@
+{
+  "utc": "2026-11-22T21:25:56.553066+00:00",
+  "checks": [
+    {
+      "origin": "http://localhost:8080",
+      "status": 200,
+      "cache_control": "no-store, private"
+    },
+    {
+      "origin": "http://localhost:8081",
+      "status": 200,
+      "cache_control": "no-store, private"
+    },
+    {
+      "origin": "http://localhost:8082",
+      "status": 200,
+      "cache_control": "no-store, private"
+    },
+    {
+      "origin": "http://localhost:8083",
+      "status": 200,
+      "cache_control": "no-store, private"
+    },
+    {
+      "origin": "http://localhost:8084",
+      "status": 200,
+      "cache_control": "no-store, private"
+    }
+  ],
+  "frontend_image": "sha256:b9a9ffcc0f594fdb1c149b56b07c3128be99f866797cc5c09d677a9e67237237"
+}

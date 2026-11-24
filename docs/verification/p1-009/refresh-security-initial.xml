@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="13" time="18.299" timestamp="2026-11-22T21:45:06.405632+00:00" hostname="5e69d765ad84"><testcase classname="apps.public_auth.tests.test_refresh" name="test_cookie_restores_same_account_without_rotation_or_expiry_extension[ATHLETE]" time="9.834" /><testcase classname="apps.public_auth.tests.test_refresh" name="test_cookie_restores_same_account_without_rotation_or_expiry_extension[COACH]" time="0.610" /><testcase classname="apps.public_auth.tests.test_refresh" name="test_invalid_cookie_or_current_identity_never_restores[missing]" time="0.391" /><testcase classname="apps.public_auth.tests.test_refresh" name="test_invalid_cookie_or_current_identity_never_restores[malformed]" time="0.255" /><testcase classname="apps.public_auth.tests.test_refresh" name="test_invalid_cookie_or_current_identity_never_restores[unknown]" time="0.301" /><testcase classname="apps.public_auth.tests.test_refresh" name="test_invalid_cookie_or_current_identity_never_restores[expired]" time="0.237" /><testcase classname="apps.public_auth.tests.test_refresh" name="test_invalid_cookie_or_current_identity_never_restores[revoked]" time="0.303" /><testcase classname="apps.public_auth.tests.test_refresh" name="test_invalid_cookie_or_current_identity_never_restores[inactive]" time="0.333" /><testcase classname="apps.public_auth.tests.test_refresh" name="test_invalid_cookie_or_current_identity_never_restores[missing-profile]" time="0.326" /><testcase classname="apps.public_auth.tests.test_refresh" name="test_invalid_cookie_or_current_identity_never_restores[admin]" time="0.307"><failure message="django.db.utils.IntegrityError: new row for relation &quot;accounts_user&quot; violates check constraint &quot;user_category_flags&quot;&#10;DETAIL:  Failing row contains (null, f, 0a539ee0-ed16-4934-adce-d7d58fcd8567, verify-c3bf17a31fa94a9e8259c6f5d993c2fc@example.test, ADMINISTRATOR, , !4ZGTlDp8yYNyxTY5FLBGMR1H3MOaan70HWZlC7gd, t, f, 2026-11-22 21:45:20.75807+00, 0, 0, 2026-11-22 21:45:20.758958+00, 2026-11-22 21:45:20.758973+00).">/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:105: in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/psycopg/cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.CheckViolation: new row for relation "accounts_user" violates check constraint "user_category_flags"
+E   DETAIL:  Failing row contains (null, f, 0a539ee0-ed16-4934-adce-d7d58fcd8567, verify-c3bf17a31fa94a9e8259c6f5d993c2fc@example.test, ADMINISTRATOR, , !4ZGTlDp8yYNyxTY5FLBGMR1H3MOaan70HWZlC7gd, t, f, 2026-11-22 21:45:20.75807+00, 0, 0, 2026-11-22 21:45:20.758958+00, 2026-11-22 21:45:20.758973+00).
+
+The above exception was the direct cause of the following exception:
+apps/public_auth/tests/test_refresh.py:63: in test_invalid_cookie_or_current_identity_never_restores
+    elif state == "admin": User.objects.filter(pk=user.pk).update(account_category="ADMINISTRATOR")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/query.py:1263: in update
+    rows = query.get_compiler(self.db).execute_sql(ROW_COUNT)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/sql/compiler.py:2060: in execute_sql
+    row_count = super().execute_sql(result_type)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/sql/compiler.py:1623: in execute_sql
+    cursor.execute(sql, params)
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:79: in execute
+    return self._execute_with_wrappers(
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:92: in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:100: in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/utils.py:91: in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:105: in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/psycopg/cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   django.db.utils.IntegrityError: new row for relation "accounts_user" violates check constraint "user_category_flags"
+E   DETAIL:  Failing row contains (null, f, 0a539ee0-ed16-4934-adce-d7d58fcd8567, verify-c3bf17a31fa94a9e8259c6f5d993c2fc@example.test, ADMINISTRATOR, , !4ZGTlDp8yYNyxTY5FLBGMR1H3MOaan70HWZlC7gd, t, f, 2026-11-22 21:45:20.75807+00, 0, 0, 2026-11-22 21:45:20.758958+00, 2026-11-22 21:45:20.758973+00).</failure></testcase><testcase classname="apps.public_auth.tests.test_refresh" name="test_refresh_caps_jwt_at_absolute_expiry_without_sliding_or_rotation" time="1.592" /><testcase classname="apps.public_auth.tests.test_refresh" name="test_refresh_requires_csrf_cookie_proof_and_rejects_client_token_fields" time="0.880" /><testcase classname="apps.public_auth.tests.test_refresh" name="test_refresh_storage_and_key_failure_fail_closed" time="0.380" /></testsuite></testsuites>

@@ -1,0 +1,13 @@
+{
+  "started_utc": "2026-11-23T10:22:35.695765+00:00",
+  "finished_utc": "2026-11-23T10:22:35.766530+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "node",
+    "scripts/prepare-local.mjs",
+    "gateway-tests"
+  ],
+  "exit_code": 0,
+  "stdout": "Existing local configuration preserved: C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\.local\\gateway-tests\\compose.env\n",
+  "stderr": ""
+}

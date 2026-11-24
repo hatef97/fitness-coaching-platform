@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-11-23T14:18:59.853176+00:00",
+  "finished_utc": "2026-11-23T14:19:00.015521+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "scripts/verify-phase1-documentation.py"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"delivery_artifacts\": 9, \"approved_mappings\": 44, \"physical_tables\": 18, \"openapi_operations\": 11, \"offline_svg_diagrams\": 6, \"status\": \"Structural consistency passed; semantic/manual review and cumulative acceptance remain separate\"}\n",
+  "stderr": ""
+}

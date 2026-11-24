@@ -1,0 +1,127 @@
+{
+  "candidate_application_containers_stopped": true,
+  "network_disabled": true,
+  "page_scripts_disabled": true,
+  "required_network_requests": 0,
+  "assets": {
+    "images": [
+      {
+        "loaded": true,
+        "embedded": true,
+        "alt": true
+      },
+      {
+        "loaded": true,
+        "embedded": true,
+        "alt": true
+      },
+      {
+        "loaded": true,
+        "embedded": true,
+        "alt": true
+      },
+      {
+        "loaded": true,
+        "embedded": true,
+        "alt": true
+      },
+      {
+        "loaded": true,
+        "embedded": true,
+        "alt": true
+      },
+      {
+        "loaded": true,
+        "embedded": true,
+        "alt": true
+      },
+      {
+        "loaded": true,
+        "embedded": true,
+        "alt": true
+      },
+      {
+        "loaded": true,
+        "embedded": true,
+        "alt": true
+      },
+      {
+        "loaded": true,
+        "embedded": true,
+        "alt": true
+      },
+      {
+        "loaded": true,
+        "embedded": true,
+        "alt": true
+      },
+      {
+        "loaded": true,
+        "embedded": true,
+        "alt": true
+      },
+      {
+        "loaded": true,
+        "embedded": true,
+        "alt": true
+      },
+      {
+        "loaded": true,
+        "embedded": true,
+        "alt": true
+      },
+      {
+        "loaded": true,
+        "embedded": true,
+        "alt": true
+      },
+      {
+        "loaded": true,
+        "embedded": true,
+        "alt": true
+      },
+      {
+        "loaded": true,
+        "embedded": true,
+        "alt": true
+      },
+      {
+        "loaded": true,
+        "embedded": true,
+        "alt": true
+      },
+      {
+        "loaded": true,
+        "embedded": true,
+        "alt": true
+      }
+    ],
+    "font": true,
+    "fontFaces": [
+      "loaded"
+    ],
+    "scripts": 0
+  },
+  "layouts": [
+    {
+      "viewport": 360,
+      "documentWidth": 360,
+      "headings": 12,
+      "images": 18
+    },
+    {
+      "viewport": 768,
+      "documentWidth": 768,
+      "headings": 12,
+      "images": 18
+    },
+    {
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": 12,
+      "images": 18
+    }
+  ],
+  "printed_pdf_bytes": 1848660,
+  "observed_utc": "2026-11-24T08:49:27.925Z"
+}

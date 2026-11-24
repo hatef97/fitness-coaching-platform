@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-22T23:18:45.743673+00:00",
+  "finished_utc": "2026-11-22T23:19:08.594689+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "public-session-coordination.spec.ts",
+    "--grep",
+    "verification releases",
+    "--workers=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test public-session-coordination.spec.ts --grep verification releases --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:27:1 › an unresponsive OTP verification releases its pending form without retrying the mutation (20.6s)\n\n\n  1) [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:27:1 › an unresponsive OTP verification releases its pending form without retrying the mutation \n\n    Error: expect(locator).not.toBeEmpty() failed\n\n    Locator:  locator('#verify-error')\n    Expected: not empty\n    Received: empty\n    Timeout:  20000ms\n\n    Call log:\n      - Expect \"not toBeEmpty\" locator('#verify-error') with timeout 20000ms\n      - waiting for locator('#verify-error')\n        44 × locator resolved to <p role=\"alert\" id=\"verify-error\"></p>\n           - unexpected value \"empty\"\n\n\n      45 |     await page.getByLabel(\"کد تأیید\", { exact: true }).fill(\"00000000\");\n      46 |     await page.getByRole(\"button\", { name: \"تأیید و ساخت حساب\", exact: true }).click();\n    > 47 |     await expect(page.locator(\"#verify-error\")).not.toBeEmpty({ timeout: 20_000 });\n         |                                                     ^\n      48 |     await expect(page.getByRole(\"button\", { name: \"تأیید و ساخت حساب\", exact: true })).toBeEnabled();\n      49 |     expect(verifications).toBe(1);\n      50 |     await expect(page.getByTestId(\"own-email\")).toHaveCount(0);\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\public-session-coordination.spec.ts:47:53\n\n    Error Context: test-results\\public-session-coordinatio-f8de2-thout-retrying-the-mutation-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:27:1 › an unresponsive OTP verification releases its pending form without retrying the mutation \n",
+  "stderr": "(node:23784) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

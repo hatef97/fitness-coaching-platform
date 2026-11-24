@@ -1,0 +1,19 @@
+{
+  "started_utc": "2026-11-22T11:56:18.619631+00:00",
+  "finished_utc": "2026-11-22T11:56:18.640320+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "npm",
+    "--prefix",
+    "frontend",
+    "run",
+    "e2e",
+    "--",
+    "registration-verification.spec.ts",
+    "--workers=1",
+    "--timeout=15000"
+  ],
+  "exit_code": null,
+  "execution_status": "not-started",
+  "runner_error": "FileNotFoundError"
+}

@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-23T20:24:19.715282+00:00",
+  "finished_utc": "2026-11-23T20:24:22.852949+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "scripts/inspect-phone-demo.py"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"physical_tables\": 18, \"read_only\": true, \"runtime_ddl_audit_mutation_denied\": true, \"category_counts\": {\"ADMINISTRATOR\": 1, \"ATHLETE\": 21, \"COACH\": 10}}\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "9a842cbb4df7d458b30daeb8bfa4f286593fe1011ac3987c8b20022c89ed56a2",
+      "manifest": "docs/verification/source-identities/9a842cbb4df7d458b30daeb8bfa4f286593fe1011ac3987c8b20022c89ed56a2.json",
+      "files": 446
+    },
+    "after": {
+      "sha256": "9a842cbb4df7d458b30daeb8bfa4f286593fe1011ac3987c8b20022c89ed56a2",
+      "manifest": "docs/verification/source-identities/9a842cbb4df7d458b30daeb8bfa4f286593fe1011ac3987c8b20022c89ed56a2.json",
+      "files": 446
+    },
+    "changed_during_command": false
+  }
+}

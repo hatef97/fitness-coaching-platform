@@ -1,0 +1,26 @@
+services:
+  schema_migrate:
+    volumes:
+      - ../docs/verification/p1-003:/evidence
+  redis_test:
+    image: redis:8.10.3-alpine
+    command: [redis-server, --appendonly, "yes", --maxmemory, 128mb, --maxmemory-policy, noeviction]
+    networks: [isolated_test]
+    volumes:
+      - p1003_redis_test_data:/data
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+    security_opt: ["no-new-privileges:true"]
+  test_runner:
+    environment:
+      REDIS_URL: redis://redis_test:6379/0
+    volumes:
+      - ../docs/verification/p1-003:/evidence
+    depends_on:
+      redis_test:
+        condition: service_healthy
+volumes:
+  p1003_redis_test_data: {}

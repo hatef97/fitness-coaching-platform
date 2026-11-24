@@ -1,0 +1,20 @@
+{
+  "started_utc": "2026-11-22T20:05:17.003857+00:00",
+  "finished_utc": "2026-11-22T20:05:27.314693+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pytest",
+    "backend/tests/test_security.py::test_administration_wrapper_preserves_production_docs_and_cookie_boundary",
+    "backend/tests/test_operations_configuration.py",
+    "-q",
+    "--tb=short"
+  ],
+  "exit_code": 0,
+  "stdout": "..                                                                       [100%]\n2 passed in 5.24s\n",
+  "stderr": ""
+}

@@ -1,0 +1,234 @@
+{
+  "config": {
+    "argv": [
+      "C:\\nvm4w\\nodejs\\node.exe",
+      "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "returning-login.spec.ts",
+      "--workers=1",
+      "--max-failures=1"
+    ],
+    "configFile": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\playwright.config.ts",
+    "rootDir": "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 1,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e",
+        "snapshotDir": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:8080",
+          "trace": "off",
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../docs/verification/p1-008/red-browser-login-runner.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "returning-login.spec.ts",
+      "file": "returning-login.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "athlete returns from a fresh browser with complete profile intact",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 30036,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\returning-login.spec.ts",
+                        "column": 51,
+                        "line": 19
+                      },
+                      "message": "Error: locator.fill: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('ایمیل', { exact: true })\u001b[22m\n\n\n  17 |   const email = `return-${crypto.randomUUID()}@example.test`;\n  18 |   await page.goto(\"/register\");\n> 19 |   await page.getByLabel(\"ایمیل\", { exact: true }).fill(email);\n     |                                                   ^\n  20 |   if (role === \"coach\") await page.getByRole(\"radio\", { name: \"مربی\", exact: true }).check();\n  21 |   await page.getByRole(\"button\", { name: \"دریافت کد ثبت‌نام\" }).click();\n  22 |   const registration = await mailboxCode(request, email);\n    at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\returning-login.spec.ts:19:51"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T20:44:45.613Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\test-results\\returning-login-athlete-re-57586-ith-complete-profile-intact-chromium\\error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f7c2073a9b656fd81ede-9a3b01c09b57d54d0f1e",
+          "file": "returning-login.spec.ts",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "athlete returns from a fresh browser with incomplete profile intact",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "f7c2073a9b656fd81ede-5b2d18824b7ed5b13f4f",
+          "file": "returning-login.spec.ts",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "coach returns from a fresh browser with complete profile intact",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "f7c2073a9b656fd81ede-3ad95579139922b72317",
+          "file": "returning-login.spec.ts",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "coach returns from a fresh browser with incomplete profile intact",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "f7c2073a9b656fd81ede-bf20a5871465fc0f0e6d",
+          "file": "returning-login.spec.ts",
+          "line": 16,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "message": "\u001b[31mTesting stopped early after 1 maximum allowed failures.\u001b[39m"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-11-22T20:44:43.967Z",
+    "duration": 32095.922,
+    "expected": 0,
+    "skipped": 3,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

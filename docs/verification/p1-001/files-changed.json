@@ -1,0 +1,342 @@
+{
+  "scope": "P1-001 only; original repository has no HEAD, so existing untracked project records are excluded explicitly.",
+  "files": [
+    {
+      "path": ".gitignore",
+      "change": "created"
+    },
+    {
+      "path": ".scratch/phase-1/issues/P1-001-build-verified-shared-origin-application.md",
+      "change": "modified"
+    },
+    {
+      "path": "README.md",
+      "change": "created"
+    },
+    {
+      "path": "backend/.dockerignore",
+      "change": "created"
+    },
+    {
+      "path": "backend/.python-version",
+      "change": "created"
+    },
+    {
+      "path": "backend/Dockerfile",
+      "change": "created"
+    },
+    {
+      "path": "backend/apps/__init__.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/apps/accounts/__init__.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/apps/accounts/apps.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/apps/accounts/management/__init__.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/apps/accounts/management/commands/__init__.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/apps/accounts/management/commands/makemigrations.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/apps/accounts/management/commands/migrate.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/apps/admin_security/__init__.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/apps/admin_security/apps.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/apps/admin_security/views.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/apps/public_auth/__init__.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/apps/public_auth/api.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/apps/public_auth/apps.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/apps/security_audit/__init__.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/apps/security_audit/apps.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/config/__init__.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/config/asgi.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/config/settings/__init__.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/config/settings/assets.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/config/settings/base.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/config/settings/environment.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/config/settings/local.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/config/settings/production.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/config/settings/test.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/config/urls.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/manage.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/pyproject.toml",
+      "change": "created"
+    },
+    {
+      "path": "backend/shared/__init__.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/shared/middleware.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/tests/test_bootstrap.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/tests/test_infrastructure.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/tests/test_security.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/uv.lock",
+      "change": "created"
+    },
+    {
+      "path": "docs/architecture/p1-001-foundation.md",
+      "change": "created"
+    },
+    {
+      "path": "docs/setup/p1-001.md",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-001/README.md",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-001/backend-audit.json",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-001/backend-tests.xml",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-001/commands.json",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-001/demo-e2e.json",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-001/development-e2e.json",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-001/environment.json",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-001/files-changed.json",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-001/frontend-audit.json",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-001/frontend-unit.json",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-001/protected-input-check.json",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-001/screenshots/foundation-1440.png",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-001/screenshots/foundation-360.png",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-001/screenshots/foundation-768.png",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-001/source-hashes.json",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-001/test-e2e.json",
+      "change": "created"
+    },
+    {
+      "path": "frontend/.dockerignore",
+      "change": "created"
+    },
+    {
+      "path": "frontend/Dockerfile",
+      "change": "created"
+    },
+    {
+      "path": "frontend/next-env.d.ts",
+      "change": "created"
+    },
+    {
+      "path": "frontend/next.config.ts",
+      "change": "created"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "change": "created"
+    },
+    {
+      "path": "frontend/package.json",
+      "change": "created"
+    },
+    {
+      "path": "frontend/playwright.config.ts",
+      "change": "created"
+    },
+    {
+      "path": "frontend/public/fonts/OFL.txt",
+      "change": "created"
+    },
+    {
+      "path": "frontend/public/fonts/Vazirmatn.woff2",
+      "change": "created"
+    },
+    {
+      "path": "frontend/src/app/layout.tsx",
+      "change": "created"
+    },
+    {
+      "path": "frontend/src/app/not-found.tsx",
+      "change": "created"
+    },
+    {
+      "path": "frontend/src/app/page.module.css",
+      "change": "created"
+    },
+    {
+      "path": "frontend/src/app/page.tsx",
+      "change": "created"
+    },
+    {
+      "path": "frontend/src/features/foundation/BrowserPreparation.module.css",
+      "change": "created"
+    },
+    {
+      "path": "frontend/src/features/foundation/BrowserPreparation.tsx",
+      "change": "created"
+    },
+    {
+      "path": "frontend/src/shared/api/csrf.ts",
+      "change": "created"
+    },
+    {
+      "path": "frontend/src/styles/global.css",
+      "change": "created"
+    },
+    {
+      "path": "frontend/tests/csrf.test.ts",
+      "change": "created"
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "change": "created"
+    },
+    {
+      "path": "frontend/vitest.config.mts",
+      "change": "created"
+    },
+    {
+      "path": "infra/Caddyfile",
+      "change": "created"
+    },
+    {
+      "path": "infra/compose.dev.yaml",
+      "change": "created"
+    },
+    {
+      "path": "infra/compose.yaml",
+      "change": "created"
+    },
+    {
+      "path": "infra/postgres-init.sql",
+      "change": "created"
+    },
+    {
+      "path": "scripts/check-foundation-services.py",
+      "change": "created"
+    },
+    {
+      "path": "scripts/prepare-local.mjs",
+      "change": "created"
+    },
+    {
+      "path": "tests/e2e/foundation.spec.ts",
+      "change": "created"
+    }
+  ],
+  "excluded": "Ignored local configuration/secrets, installed dependencies, managed tools and generated build/test caches."
+}

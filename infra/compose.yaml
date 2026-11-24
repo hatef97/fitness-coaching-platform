@@ -1,0 +1,182 @@
+name: ${COMPOSE_PROJECT_NAME:?Run the local preparation script first}
+services:
+  gateway:
+    image: caddy:2.11.9-alpine
+    ports:
+      - "127.0.0.1:${FCP_PORT:?}:8080"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - django_static:/srv/django-static:ro
+    networks:
+      edge: {}
+      private:
+        ipv4_address: ${FCP_GATEWAY_IP:?}
+    depends_on:
+      backend:
+        condition: service_healthy
+      frontend:
+        condition: service_healthy
+      mailpit:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    security_opt: ["no-new-privileges:true"]
+  backend:
+    build:
+      context: ../backend
+      target: runtime
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.local
+      FCP_ENVIRONMENT: ${FCP_ENVIRONMENT:?}
+      DJANGO_SECRET_KEY_FILE: /run/secrets/django_secret
+      DATABASE_HOST: postgres
+      DATABASE_PORT: "5432"
+      DATABASE_NAME: ${FCP_DATABASE_NAME:?}
+      DATABASE_USER: fcp_app
+      DATABASE_PASSWORD_FILE: /run/secrets/database_password
+      REDIS_URL: redis://redis:6379/0
+      EMAIL_HOST: mailpit
+      EMAIL_PORT: "1025"
+      OTP_PEPPER_FILE: /run/secrets/otp_pepper
+      PUBLIC_JWT_KEY_FILE: /run/secrets/public_jwt_key
+      LIMITER_PEPPER_FILE: /run/secrets/limiter_pepper
+      OTP_MAIL_KEY_FILE: /run/secrets/otp_mail_key
+      FCP_LIMITER_PREFIX: fcp:${FCP_ENVIRONMENT}:limits
+      OTP_CHALLENGE_RETENTION_SECONDS: ${OTP_CHALLENGE_RETENTION_SECONDS:-86400}
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+      DJANGO_CSRF_TRUSTED_ORIGINS: http://localhost:${FCP_PORT},http://127.0.0.1:${FCP_PORT}
+      FCP_TRUSTED_PROXY_IPS: ${FCP_GATEWAY_IP:?}
+    secrets: [django_secret, database_password, otp_pepper, limiter_pepper, otp_mail_key, public_jwt_key]
+    volumes:
+      - django_static:/app/static-collected:ro
+    networks: [private]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1',8000),3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    security_opt: ["no-new-privileges:true"]
+  frontend:
+    build:
+      context: ../frontend
+      target: runtime
+    environment:
+      NODE_ENV: production
+      NEXT_TELEMETRY_DISABLED: "1"
+    networks: [private]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    security_opt: ["no-new-privileges:true"]
+  mail-worker:
+    build:
+      context: ../backend
+      target: runtime
+    command: ["python", "manage.py", "deliver_auth_mail"]
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.local
+      FCP_ENVIRONMENT: ${FCP_ENVIRONMENT:?}
+      DJANGO_SECRET_KEY_FILE: /run/secrets/django_secret
+      DATABASE_HOST: postgres
+      DATABASE_PORT: "5432"
+      DATABASE_NAME: ${FCP_DATABASE_NAME:?}
+      DATABASE_USER: fcp_app
+      DATABASE_PASSWORD_FILE: /run/secrets/database_password
+      OTP_MAIL_KEY_FILE: /run/secrets/otp_mail_key
+      EMAIL_HOST: mailpit
+      OTP_CHALLENGE_RETENTION_SECONDS: ${OTP_CHALLENGE_RETENTION_SECONDS:-86400}
+      EMAIL_PORT: "1025"
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+      DJANGO_CSRF_TRUSTED_ORIGINS: http://localhost:${FCP_PORT},http://127.0.0.1:${FCP_PORT}
+      FCP_TRUSTED_PROXY_IPS: ${FCP_GATEWAY_IP:?}
+    secrets: [django_secret, database_password, otp_mail_key]
+    networks: [private]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mailpit:
+        condition: service_healthy
+    security_opt: ["no-new-privileges:true"]
+  postgres:
+    image: postgres:17.12-bookworm
+    environment:
+      POSTGRES_DB: ${FCP_DATABASE_NAME:?}
+      POSTGRES_USER: fcp_bootstrap
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets: [postgres_password, database_password, migration_password]
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./postgres-init.sql:/docker-entrypoint-initdb.d/01-application-role.sql:ro
+    networks: [private]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fcp_bootstrap -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    security_opt: ["no-new-privileges:true"]
+  redis:
+    image: redis:8.10.3-alpine
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec", "--maxmemory", "128mb", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - redis_data:/data
+    networks: [private]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    security_opt: ["no-new-privileges:true"]
+  mailpit:
+    image: axllent/mailpit:v1.34.0
+    environment:
+      MP_WEBROOT: /_dev/mail/
+      MP_DATABASE: /data/mailpit.db
+    volumes:
+      - mailpit_data:/data
+    networks: [private]
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    security_opt: ["no-new-privileges:true"]
+networks:
+  edge: {}
+  private:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${FCP_SUBNET:?}
+          ip_range: ${FCP_IP_RANGE:?Run prepare-local.mjs to reserve the gateway address}
+volumes:
+  postgres_data: {}
+  redis_data: {}
+  mailpit_data: {}
+  django_static: {}
+secrets:
+  public_jwt_key:
+    file: ${FCP_STATE_DIR:?}/secrets/public_jwt_key
+  django_secret:
+    file: ${FCP_STATE_DIR:?}/secrets/django_secret
+  postgres_password:
+    file: ${FCP_STATE_DIR:?}/secrets/postgres_password
+  database_password:
+    file: ${FCP_STATE_DIR:?}/secrets/database_password
+  migration_password:
+    file: ${FCP_STATE_DIR:?}/secrets/migration_password
+  otp_pepper:
+    file: ${FCP_STATE_DIR:?}/secrets/otp_pepper
+  limiter_pepper:
+    file: ${FCP_STATE_DIR:?}/secrets/limiter_pepper
+  otp_mail_key:
+    file: ${FCP_STATE_DIR:?}/secrets/otp_mail_key

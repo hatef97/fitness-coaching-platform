@@ -1,0 +1,211 @@
+{
+  "config": {
+    "argv": [
+      "C:\\nvm4w\\nodejs\\node.exe",
+      "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "session-restoration.spec.ts",
+      "--workers=1"
+    ],
+    "configFile": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\playwright.config.ts",
+    "rootDir": "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e",
+        "snapshotDir": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:8080",
+          "trace": "off",
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../docs/verification/p1-009/green-expired-access-browser-runner.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "session-restoration.spec.ts",
+      "file": "session-restoration.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "reload restores the edited owned dashboard through CSRF, refresh and me",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4213,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m0\u001b[39m\nReceived:   \u001b[31m3\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m0\u001b[39m\nReceived:   \u001b[31m3\u001b[39m\n    at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\session-restoration.spec.ts:35:36",
+                    "location": {
+                      "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\session-restoration.spec.ts",
+                      "column": 36,
+                      "line": 35
+                    },
+                    "snippet": " \u001b[90m 33 |\u001b[39m   expect(calls\u001b[33m.\u001b[39mfilter(x \u001b[33m=>\u001b[39m x \u001b[33m===\u001b[39m \u001b[32m\"refresh\"\u001b[39m))\u001b[33m.\u001b[39mtoHaveLength(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 34 |\u001b[39m   expect(calls\u001b[33m.\u001b[39mindexOf(\u001b[32m\"csrf\"\u001b[39m))\u001b[33m.\u001b[39mtoBeLessThan(calls\u001b[33m.\u001b[39mindexOf(\u001b[32m\"refresh\"\u001b[39m))\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 35 |\u001b[39m   expect(calls\u001b[33m.\u001b[39mindexOf(\u001b[32m\"refresh\"\u001b[39m))\u001b[33m.\u001b[39mtoBeLessThan(calls\u001b[33m.\u001b[39mindexOf(\u001b[32m\"me\"\u001b[39m))\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 36 |\u001b[39m   \u001b[36mconst\u001b[39m after \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mcontext()\u001b[33m.\u001b[39mcookies())\u001b[33m.\u001b[39mfind(c \u001b[33m=>\u001b[39m c\u001b[33m.\u001b[39mname \u001b[33m===\u001b[39m \u001b[32m\"fcp_refresh\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 37 |\u001b[39m   \u001b[90m// Compare privately without printing either credential on failure.\u001b[39m\n \u001b[90m 38 |\u001b[39m   expect(\u001b[33mBoolean\u001b[39m(before \u001b[33m&&\u001b[39m after \u001b[33m&&\u001b[39m before\u001b[33m.\u001b[39mvalue \u001b[33m===\u001b[39m after\u001b[33m.\u001b[39mvalue \u001b[33m&&\u001b[39m before\u001b[33m.\u001b[39mexpires \u001b[33m===\u001b[39m after\u001b[33m.\u001b[39mexpires))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\session-restoration.spec.ts",
+                        "column": 36,
+                        "line": 35
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m0\u001b[39m\nReceived:   \u001b[31m3\u001b[39m\n\n  33 |   expect(calls.filter(x => x === \"refresh\")).toHaveLength(1);\n  34 |   expect(calls.indexOf(\"csrf\")).toBeLessThan(calls.indexOf(\"refresh\"));\n> 35 |   expect(calls.indexOf(\"refresh\")).toBeLessThan(calls.indexOf(\"me\"));\n     |                                    ^\n  36 |   const after = (await page.context().cookies()).find(c => c.name === \"fcp_refresh\");\n  37 |   // Compare privately without printing either credential on failure.\n  38 |   expect(Boolean(before && after && before.value === after.value && before.expires === after.expires)).toBe(true);\n    at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\session-restoration.spec.ts:35:36"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T21:43:04.003Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\test-results\\session-restoration-reload-e85ac-through-CSRF-refresh-and-me-chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\session-restoration.spec.ts",
+                    "column": 36,
+                    "line": 35
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "462b2e5dd5248d1a7a41-6d360b36db4df31ff2ce",
+          "file": "session-restoration.spec.ts",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "missing refresh returns an anonymous protected visit to sign-in",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1337,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T21:43:09.505Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "462b2e5dd5248d1a7a41-f21b050a6806b346cca3",
+          "file": "session-restoration.spec.ts",
+          "line": 65,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-22T21:43:03.280Z",
+    "duration": 7927.674000000001,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

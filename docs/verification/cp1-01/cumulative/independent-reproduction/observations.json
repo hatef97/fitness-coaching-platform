@@ -1,0 +1,63 @@
+{
+  "observed_utc": "2026-11-24T00:22:57.151488+00:00",
+  "independent_agent": "/root/p1023_independent_reproduction",
+  "new_synthetic_fixture_id": "117b086b2c3548ba89e9b842f04edbe9",
+  "runs": [
+    {
+      "record": "prepare-new-admin-fixture.json",
+      "exit_code": 0,
+      "started_utc": "2026-11-24T00:20:38.446607+00:00",
+      "finished_utc": "2026-11-24T00:20:40.676876+00:00",
+      "source_before": "2a728dd9c13b9cb8d9bf13d89be67a9893055c5c92803a0d2a24c13fa29d6c09",
+      "source_after": "2a728dd9c13b9cb8d9bf13d89be67a9893055c5c92803a0d2a24c13fa29d6c09",
+      "source_changed_during_command": false
+    },
+    {
+      "record": "provision-new-admin.json",
+      "exit_code": 0,
+      "started_utc": "2026-11-24T00:20:47.264664+00:00",
+      "finished_utc": "2026-11-24T00:20:55.904011+00:00",
+      "source_before": "2a728dd9c13b9cb8d9bf13d89be67a9893055c5c92803a0d2a24c13fa29d6c09",
+      "source_after": "2a728dd9c13b9cb8d9bf13d89be67a9893055c5c92803a0d2a24c13fa29d6c09",
+      "source_changed_during_command": false
+    },
+    {
+      "record": "operator-recovery.json",
+      "exit_code": 0,
+      "started_utc": "2026-11-24T00:21:04.418361+00:00",
+      "finished_utc": "2026-11-24T00:21:25.326282+00:00",
+      "source_before": "2a728dd9c13b9cb8d9bf13d89be67a9893055c5c92803a0d2a24c13fa29d6c09",
+      "source_after": "2a728dd9c13b9cb8d9bf13d89be67a9893055c5c92803a0d2a24c13fa29d6c09",
+      "source_changed_during_command": false
+    },
+    {
+      "record": "admin-returning.json",
+      "exit_code": 0,
+      "started_utc": "2026-11-24T00:21:36.151621+00:00",
+      "finished_utc": "2026-11-24T00:22:02.979718+00:00",
+      "source_before": "2a728dd9c13b9cb8d9bf13d89be67a9893055c5c92803a0d2a24c13fa29d6c09",
+      "source_after": "879d0763b28806c3b4276bf8cae1a25c8dea476ee6b382b6dc23bb5e12b0fe9b",
+      "source_changed_during_command": true
+    },
+    {
+      "record": "public-demonstration.json",
+      "exit_code": 1,
+      "started_utc": "2026-11-24T00:22:11.375438+00:00",
+      "finished_utc": "2026-11-24T00:22:21.027167+00:00",
+      "source_before": "879d0763b28806c3b4276bf8cae1a25c8dea476ee6b382b6dc23bb5e12b0fe9b",
+      "source_after": "223502e1dcd9084549cdf07bbb25ab28d847a8947be561c6fd84070cac477b90",
+      "source_changed_during_command": true
+    }
+  ],
+  "known_private_values_checked": 18,
+  "textual_evidence_files_checked": 14,
+  "matched_files": [],
+  "screenshots_ocr_not_performed": true,
+  "public_results": {
+    "passed": 1,
+    "failed": 1,
+    "failure": "Coach final returning phone-login request returned429; no retry or limiter mutation"
+  },
+  "clean_host_install_build_or_migration_reproduction": false,
+  "human_or_academic_acceptance": false
+}

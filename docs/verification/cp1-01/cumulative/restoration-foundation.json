@@ -1,0 +1,33 @@
+{
+  "started_utc": "2026-11-24T00:13:03.590805+00:00",
+  "finished_utc": "2026-11-24T00:13:35.716616+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "[\\\\/]session-restoration\\.spec\\.ts$",
+    "restoration-identity\\.spec\\.ts$",
+    "foundation\\.spec\\.ts$",
+    "--project",
+    "chromium",
+    "--workers=1",
+    "--max-failures=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\nRunning 14 tests using 1 worker\n\n  x   1 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:3:1 › Persian browser shell calls real same-origin Django CSRF (30.0s)\nTesting stopped early after 1 maximum allowed failures.\n\n\n  1) [chromium] › ..\\tests\\e2e\\foundation.spec.ts:3:1 › Persian browser shell calls real same-origin Django CSRF \n\n    Test timeout of 30000ms exceeded.\n\n    Error: page.waitForResponse: Test timeout of 30000ms exceeded.\n\n      2 |\n      3 | test(\"Persian browser shell calls real same-origin Django CSRF\", async ({ page }) => {\n    > 4 |   const bootstrap = page.waitForResponse((response) =>\n        |                          ^\n      5 |     response.url().endsWith(\"/api/v1/auth/csrf/\") && response.request().method() === \"GET\"\n      6 |   );\n      7 |   await page.goto(\"/register\");\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\foundation.spec.ts:4:26\n\n    Error Context: test-results\\foundation-Persian-browser-9e63f-eal-same-origin-Django-CSRF-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\foundation.spec.ts:3:1 › Persian browser shell calls real same-origin Django CSRF \n  13 did not run\n  1 error was not a part of any test, see above for details\n",
+  "stderr": "(node:11932) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "source_identity": {
+    "before": {
+      "sha256": "0ec715c71881ebd1e459a708065ab009daba40eb47ff1017377a85b802916031",
+      "manifest": "docs/verification/source-identities/0ec715c71881ebd1e459a708065ab009daba40eb47ff1017377a85b802916031.json",
+      "files": 453
+    },
+    "after": {
+      "sha256": "0ec715c71881ebd1e459a708065ab009daba40eb47ff1017377a85b802916031",
+      "manifest": "docs/verification/source-identities/0ec715c71881ebd1e459a708065ab009daba40eb47ff1017377a85b802916031.json",
+      "files": 453
+    },
+    "changed_during_command": false
+  }
+}

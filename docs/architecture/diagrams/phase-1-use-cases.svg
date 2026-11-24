@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 820" role="img" aria-labelledby="title" direction="ltr">
+<title id="title">Phase 1 Use Cases: actors and delivered operations</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#476378"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="30" y="32" font-family="sans-serif" font-size="20" fill="#172e40">Phase 1 Use Cases: actors and delivered operations</text>
+<path data-from="guest" data-to="reg" d="M150,80 V56 H500 V80" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path data-from="guest" data-to="login" d="M150,80 V56 H830 V80" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path data-from="public" data-to="profile" d="M150,230 V206 H500 V230" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path data-from="public" data-to="dash" d="M150,230 V206 H830 V230" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path data-from="public" data-to="refresh" d="M150,295 V327.5 H500 V360" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path data-from="public" data-to="logout" d="M150,295 V327.5 H830 V360" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path data-from="admin" data-to="factor" d="M150,520 V496 H500 V520" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path data-from="admin" data-to="view" d="M150,520 V496 H830 V520" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path data-from="operator" data-to="provision" d="M150,700 V676 H500 V700" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path data-from="operator" data-to="reset" d="M150,700 V676 H830 V700" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<rect data-node="guest" x="20" y="80" width="260" height="65" rx="9" fill="#edf5fa" stroke="#476378"/>
+<text x="150" y="106" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">Guest</text>
+<ellipse data-node="reg" cx="500" cy="112" rx="130" ry="32" fill="#edf5fa" stroke="#476378"/>
+<text x="500" y="106" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">Register Athlete or Coach</text>
+<ellipse data-node="login" cx="830" cy="112" rx="130" ry="32" fill="#edf5fa" stroke="#476378"/>
+<text x="830" y="106" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">Local synthetic phone OTP login</text>
+<rect data-node="public" x="20" y="230" width="260" height="65" rx="9" fill="#edf5fa" stroke="#476378"/>
+<text x="150" y="256" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">Authenticated Athlete / Coach</text>
+<ellipse data-node="profile" cx="500" cy="262" rx="130" ry="32" fill="#edf5fa" stroke="#476378"/>
+<text x="500" y="256" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">Read/update own basic profile</text>
+<ellipse data-node="dash" cx="830" cy="262" rx="130" ry="32" fill="#edf5fa" stroke="#476378"/>
+<text x="830" y="256" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">Enter matching complete dashboard</text>
+<ellipse data-node="refresh" cx="500" cy="392" rx="130" ry="32" fill="#edf5fa" stroke="#476378"/>
+<text x="500" y="386" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">Restore current session</text>
+<ellipse data-node="logout" cx="830" cy="392" rx="130" ry="32" fill="#edf5fa" stroke="#476378"/>
+<text x="830" y="386" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">Revoke current session and logout</text>
+<rect data-node="admin" x="20" y="520" width="260" height="65" rx="9" fill="#edf5fa" stroke="#476378"/>
+<text x="150" y="546" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">Dedicated Administrator</text>
+<ellipse data-node="factor" cx="500" cy="552" rx="130" ry="32" fill="#edf5fa" stroke="#476378"/>
+<text x="500" y="546" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">Password + TOTP / unused code</text>
+<ellipse data-node="view" cx="830" cy="552" rx="130" ry="32" fill="#edf5fa" stroke="#476378"/>
+<text x="830" y="546" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">Read permitted account status</text>
+<rect data-node="operator" x="20" y="700" width="260" height="65" rx="9" fill="#edf5fa" stroke="#476378"/>
+<text x="150" y="726" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">Authorized Deployment Operator</text>
+<ellipse data-node="provision" cx="500" cy="732" rx="130" ry="32" fill="#edf5fa" stroke="#476378"/>
+<text x="500" y="726" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">Provision with controlled</text>
+<text x="500" y="744" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">enrollment</text>
+<ellipse data-node="reset" cx="830" cy="732" rx="130" ry="32" fill="#edf5fa" stroke="#476378"/>
+<text x="830" y="726" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">Audited password / MFA reset</text>
+</svg>

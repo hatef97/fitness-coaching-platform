@@ -1,0 +1,33 @@
+{
+  "started_utc": "2026-11-24T08:00:51.583798+00:00",
+  "finished_utc": "2026-11-24T08:00:52.820857+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "authenticated-surface-observations\\.spec\\.ts$",
+    "--grep",
+    "^athlete authenticated",
+    "--project",
+    "chromium",
+    "--workers=1",
+    "--max-failures=1"
+  ],
+  "exit_code": 1,
+  "stdout": "Error: No tests found.\nMake sure that arguments are regular expressions matching test files.\nYou may need to escape symbols like \"$\" or \"*\" and quote the arguments.\n\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "0de758ee69ade5cadbf7c2959c31add5729b53a9a0115bd3abcda2d059ff034f",
+      "manifest": "docs/verification/source-identities/0de758ee69ade5cadbf7c2959c31add5729b53a9a0115bd3abcda2d059ff034f.json",
+      "files": 457
+    },
+    "after": {
+      "sha256": "0de758ee69ade5cadbf7c2959c31add5729b53a9a0115bd3abcda2d059ff034f",
+      "manifest": "docs/verification/source-identities/0de758ee69ade5cadbf7c2959c31add5729b53a9a0115bd3abcda2d059ff034f.json",
+      "files": 457
+    },
+    "changed_during_command": false
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "utc": "2026-11-23T09:00:21.894196+00:00",
+  "documents_checked": 9,
+  "missing_local_targets": [],
+  "scope": "Existing local target paths only; anchors and semantic diagram correctness inspected separately"
+}

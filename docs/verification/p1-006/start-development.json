@@ -1,0 +1,23 @@
+{
+  "started_utc": "2026-11-22T12:04:23.406689+00:00",
+  "finished_utc": "2026-11-22T12:04:35.227298+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/development/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.dev.yaml",
+    "up",
+    "-d",
+    "--no-deps",
+    "backend",
+    "mail-worker"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Container fcp-p1001-development-mail-worker-1  Recreate\nContainer fcp-p1001-development-backend-1  Recreate\nContainer fcp-p1001-development-backend-1  Recreated\nContainer fcp-p1001-development-mail-worker-1  Recreated\nno such service: postgres\n"
+}

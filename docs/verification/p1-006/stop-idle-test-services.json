@@ -1,0 +1,19 @@
+{
+  "started_utc": "2026-11-22T17:55:16.934096+00:00",
+  "finished_utc": "2026-11-22T17:55:56.404777+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "stop",
+    "fcp-p1001-development-frontend-1",
+    "fcp-p1001-gateway-tests-frontend-1",
+    "fcp-p1001-gateway-tests-backend-1",
+    "fcp-p1001-gateway-tests-mail-worker-1",
+    "fcp-p1001-gateway-tests-probe_a-1",
+    "fcp-p1001-gateway-tests-probe_b-1",
+    "fcp-p1001-gateway-tests-probe_c-1"
+  ],
+  "exit_code": 1,
+  "stdout": "fcp-p1001-gateway-tests-backend-1\nfcp-p1001-gateway-tests-probe_b-1\nfcp-p1001-gateway-tests-probe_c-1\n",
+  "stderr": "Error response from daemon: i/o timeout\nError response from daemon: i/o timeout\nError response from daemon: i/o timeout\nError response from daemon: i/o timeout\n"
+}

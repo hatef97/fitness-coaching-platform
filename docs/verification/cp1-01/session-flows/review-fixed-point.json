@@ -1,0 +1,30 @@
+{
+  "observed_utc": "2026-11-23T19:58:02.608568+00:00",
+  "baseline_archive": "C:\\Users\\Asus\\fitness-coaching-checkpoints\\fitness-phase1-p1021-complete-uncommitted-20261123T190949Z.zip",
+  "baseline_sha256": "df159bf96cd094abff8064016bc76dc967f3f1ee8f3903f38f3526d762dbf9c1",
+  "changed_source_files": [
+    "backend/apps/admin_security/read_only.py",
+    "backend/apps/admin_security/tests/test_returning_administration.py",
+    "backend/apps/public_auth/tests/legacy_mail_helpers.py",
+    "backend/apps/public_auth/tests/phone_helpers.py",
+    "backend/apps/public_auth/tests/test_delivery_faults.py",
+    "backend/apps/public_auth/tests/test_login_requests.py",
+    "backend/apps/public_auth/tests/test_login_verification.py",
+    "backend/apps/public_auth/tests/test_logout.py",
+    "backend/apps/public_auth/tests/test_refresh.py",
+    "backend/apps/public_auth/tests/test_registration_verification.py",
+    "backend/apps/public_auth/tests/test_requests.py",
+    "backend/apps/public_auth/tests/test_session_dependencies.py",
+    "backend/tests/test_security.py",
+    "backend/tests/test_verification_record.py",
+    "scripts/record-verification.py",
+    "tests/e2e/phone-fixture.ts",
+    "tests/e2e/public-account.ts",
+    "tests/e2e/public-logout.spec.ts",
+    "tests/e2e/public-session-coordination.spec.ts",
+    "tests/e2e/registration-session-replacement.spec.ts",
+    "tests/e2e/restoration-identity.spec.ts"
+  ],
+  "diff_sha256": "1133ccfe637ceef9e2c8f5437c413dd12e3efd9c63d1a2b3c6c78358d90b36a7",
+  "no_git_operations": true
+}

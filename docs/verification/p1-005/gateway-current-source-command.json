@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-11-22T11:45:56.652008+00:00",
+  "finished_utc": "2026-11-22T11:46:40.790776+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "scripts/verify-gateway.py"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"evidence\": \"C:\\\\Users\\\\Asus\\\\Desktop\\\\my projects\\\\fitness-coaching-platform\\\\docs\\\\verification\\\\p1-005\\\\gateway\\\\8b204eed050b4014819be2733fa2be8f\", \"matrix_requests\": 36, \"concurrency\": \"20 accepted, 10 throttled\", \"forged_followups\": \"6 throttled\", \"independent_peer\": \"accepted; direct backend isolated\"}\n",
+  "stderr": ""
+}

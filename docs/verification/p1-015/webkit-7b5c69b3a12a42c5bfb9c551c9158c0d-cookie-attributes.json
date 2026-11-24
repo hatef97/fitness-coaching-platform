@@ -1,0 +1,29 @@
+{
+  "browser": "webkit",
+  "cookies": [
+    {
+      "name": "fcp_admin_session",
+      "path": "/admin/",
+      "domain": "localhost",
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "None"
+    },
+    {
+      "name": "fcp_csrf",
+      "path": "/",
+      "domain": "localhost",
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "None"
+    }
+  ],
+  "cookieHeader": {
+    "present": false,
+    "httpOnly": false,
+    "strict": false,
+    "narrowPath": false,
+    "hostOnly": true
+  },
+  "scriptCanSeeAdminCookie": false
+}

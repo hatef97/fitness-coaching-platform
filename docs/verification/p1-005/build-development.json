@@ -1,0 +1,22 @@
+{
+  "started_utc": "2026-11-22T11:07:06.026846+00:00",
+  "finished_utc": "2026-11-22T11:07:20.941158+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/development/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.dev.yaml",
+    "build",
+    "backend",
+    "frontend",
+    "mail-worker"
+  ],
+  "exit_code": 0,
+  "stdout": "#1 [fcp-p1001-development_mail-worker internal] load build definition from Dockerfile\n#1 transferring dockerfile: 699B done\n#1 DONE 0.1s\n\n#2 [fcp-p1001-development_frontend internal] load build definition from Dockerfile\n#2 transferring dockerfile: 807B done\n#2 DONE 0.1s\n\n#3 [fcp-p1001-development_backend internal] load build definition from Dockerfile\n#3 transferring dockerfile: 699B done\n#3 DONE 0.1s\n\n#4 [fcp-p1001-development_frontend internal] load .dockerignore\n#4 transferring context: 111B done\n#4 DONE 0.1s\n\n#5 [fcp-p1001-development_mail-worker internal] load .dockerignore\n#5 transferring context: 115B done\n#5 DONE 0.1s\n\n#6 [fcp-p1001-development_backend internal] load .dockerignore\n#6 transferring context: 115B done\n#6 DONE 0.1s\n\n#7 [fcp-p1001-development_frontend dependencies 1/4] FROM docker.io/library/node:24.22.3-bookworm-slim\n#7 DONE 0.0s\n\n#8 [fcp-p1001-development_frontend internal] load metadata for docker.io/library/node:24.22.3-bookworm-slim\n#8 DONE 0.0s\n\n#9 [fcp-p1001-development_backend base 1/7] FROM docker.io/library/python:3.14.10-slim-bookworm\n#9 DONE 0.0s\n\n#10 [fcp-p1001-development_backend internal] load metadata for docker.io/library/python:3.14.10-slim-bookworm\n#10 DONE 0.0s\n\n#11 [fcp-p1001-development_frontend internal] load build context\n#11 transferring context: 219.38kB 0.0s done\n#11 DONE 0.2s\n\n#12 [fcp-p1001-development_backend internal] load build context\n#12 transferring context: 294.74kB 0.1s done\n#12 DONE 0.3s\n\n#13 [fcp-p1001-development_mail-worker internal] load build context\n#13 transferring context: 294.74kB 0.1s done\n#13 DONE 0.4s\n\n#14 [fcp-p1001-development_frontend dependencies 4/4] RUN --mount=type=cache,id=fcp-p1001-npm,target=/root/.npm npm ci --fetch-retries=3 --fetch-timeout=600000 --loglevel=info\n#14 CACHED\n\n#15 [fcp-p1001-development_frontend dependencies 2/4] WORKDIR /app\n#15 CACHED\n\n#16 [fcp-p1001-development_frontend dependencies 3/4] COPY package.json package-lock.json ./\n#16 CACHED\n\n#17 [fcp-p1001-development_frontend development 1/1] COPY . .\n#17 CACHED\n\n#18 [fcp-p1001-development_frontend] exporting to image\n#18 exporting layers\n#18 exporting layers 0.2s done\n#18 writing image sha256:e5f31c03dcd557e9ae690600ed06f8969880f14846c2a0037f96acf5b88f5ca1\n#18 writing image sha256:e5f31c03dcd557e9ae690600ed06f8969880f14846c2a0037f96acf5b88f5ca1 0.0s done\n#18 naming to docker.io/library/fcp-p1001-development_frontend done\n#18 DONE 0.3s\n\n#18 [fcp-p1001-development_backend] exporting to image\n#18 exporting layers\n#18 exporting layers 0.6s done\n#18 writing image sha256:2918052e1d9244a29921dad120cb3b6897e8f6e04754865fd8dfa781ec13803b 0.0s done\n#18 naming to docker.io/library/fcp-p1001-development_backend done\n#18 writing image sha256:2918052e1d9244a29921dad120cb3b6897e8f6e04754865fd8dfa781ec13803b done\n#18 naming to docker.io/library/fcp-p1001-development_mail-worker done\n#18 DONE 1.2s\n",
+  "stderr": "\nUse 'docker scan' to run Snyk tests against images to find vulnerabilities and learn how to fix them\n"
+}

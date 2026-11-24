@@ -1,0 +1,424 @@
+{
+  "executed_utc": "2026-11-23T09:24:02.697280+00:00",
+  "mode": "concurrent-forgery",
+  "records": [
+    {
+      "status": 429,
+      "elapsed_ms": 790.2958000049694,
+      "fields": [
+        "code",
+        "message",
+        "request_id"
+      ],
+      "message": "تعداد درخواست‌ها بیش از حد مجاز است. کمی بعد دوباره تلاش کنید.",
+      "code": "RATE_LIMITED"
+    },
+    {
+      "status": 202,
+      "elapsed_ms": 853.4928000008222,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "status": 202,
+      "elapsed_ms": 842.8148999955738,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "status": 202,
+      "elapsed_ms": 670.9108999930322,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "status": 202,
+      "elapsed_ms": 814.6312000026228,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "status": 202,
+      "elapsed_ms": 793.8816000096267,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "status": 429,
+      "elapsed_ms": 744.3677000119351,
+      "fields": [
+        "code",
+        "message",
+        "request_id"
+      ],
+      "message": "تعداد درخواست‌ها بیش از حد مجاز است. کمی بعد دوباره تلاش کنید.",
+      "code": "RATE_LIMITED"
+    },
+    {
+      "status": 202,
+      "elapsed_ms": 546.4378000033321,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "status": 202,
+      "elapsed_ms": 579.3647999962559,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "status": 202,
+      "elapsed_ms": 815.5521000007866,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "status": 202,
+      "elapsed_ms": 811.0471999971196,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "status": 202,
+      "elapsed_ms": 811.485400001402,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "status": 202,
+      "elapsed_ms": 816.091000000597,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "status": 202,
+      "elapsed_ms": 804.1309000109322,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "status": 202,
+      "elapsed_ms": 827.479300001869,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "status": 202,
+      "elapsed_ms": 838.6205999995582,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "status": 202,
+      "elapsed_ms": 819.4420000072569,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "status": 202,
+      "elapsed_ms": 788.5749999986729,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "status": 202,
+      "elapsed_ms": 835.1850000035483,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "status": 202,
+      "elapsed_ms": 825.5573000060394,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "status": 429,
+      "elapsed_ms": 735.2785999974003,
+      "fields": [
+        "code",
+        "message",
+        "request_id"
+      ],
+      "message": "تعداد درخواست‌ها بیش از حد مجاز است. کمی بعد دوباره تلاش کنید.",
+      "code": "RATE_LIMITED"
+    },
+    {
+      "status": 429,
+      "elapsed_ms": 754.0595999889774,
+      "fields": [
+        "code",
+        "message",
+        "request_id"
+      ],
+      "message": "تعداد درخواست‌ها بیش از حد مجاز است. کمی بعد دوباره تلاش کنید.",
+      "code": "RATE_LIMITED"
+    },
+    {
+      "status": 202,
+      "elapsed_ms": 824.4965000048978,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "status": 202,
+      "elapsed_ms": 810.1189000008162,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "status": 429,
+      "elapsed_ms": 609.4870999950217,
+      "fields": [
+        "code",
+        "message",
+        "request_id"
+      ],
+      "message": "تعداد درخواست‌ها بیش از حد مجاز است. کمی بعد دوباره تلاش کنید.",
+      "code": "RATE_LIMITED"
+    },
+    {
+      "status": 429,
+      "elapsed_ms": 631.6492000041762,
+      "fields": [
+        "code",
+        "message",
+        "request_id"
+      ],
+      "message": "تعداد درخواست‌ها بیش از حد مجاز است. کمی بعد دوباره تلاش کنید.",
+      "code": "RATE_LIMITED"
+    },
+    {
+      "status": 429,
+      "elapsed_ms": 620.8893000002718,
+      "fields": [
+        "code",
+        "message",
+        "request_id"
+      ],
+      "message": "تعداد درخواست‌ها بیش از حد مجاز است. کمی بعد دوباره تلاش کنید.",
+      "code": "RATE_LIMITED"
+    },
+    {
+      "status": 429,
+      "elapsed_ms": 640.9694000030868,
+      "fields": [
+        "code",
+        "message",
+        "request_id"
+      ],
+      "message": "تعداد درخواست‌ها بیش از حد مجاز است. کمی بعد دوباره تلاش کنید.",
+      "code": "RATE_LIMITED"
+    },
+    {
+      "status": 429,
+      "elapsed_ms": 642.7672999998322,
+      "fields": [
+        "code",
+        "message",
+        "request_id"
+      ],
+      "message": "تعداد درخواست‌ها بیش از حد مجاز است. کمی بعد دوباره تلاش کنید.",
+      "code": "RATE_LIMITED"
+    },
+    {
+      "status": 429,
+      "elapsed_ms": 562.2432999953162,
+      "fields": [
+        "code",
+        "message",
+        "request_id"
+      ],
+      "message": "تعداد درخواست‌ها بیش از حد مجاز است. کمی بعد دوباره تلاش کنید.",
+      "code": "RATE_LIMITED"
+    },
+    {
+      "forged_header_names": [
+        "Forwarded"
+      ],
+      "status": 429,
+      "elapsed_ms": 15.230800010613166,
+      "fields": [
+        "code",
+        "message",
+        "request_id"
+      ],
+      "message": "تعداد درخواست‌ها بیش از حد مجاز است. کمی بعد دوباره تلاش کنید.",
+      "code": "RATE_LIMITED"
+    },
+    {
+      "forged_header_names": [
+        "X-Real-IP"
+      ],
+      "status": 429,
+      "elapsed_ms": 13.603300001705065,
+      "fields": [
+        "code",
+        "message",
+        "request_id"
+      ],
+      "message": "تعداد درخواست‌ها بیش از حد مجاز است. کمی بعد دوباره تلاش کنید.",
+      "code": "RATE_LIMITED"
+    },
+    {
+      "forged_header_names": [
+        "X-Forwarded-For",
+        "X-Forwarded-For"
+      ],
+      "status": 429,
+      "elapsed_ms": 14.290799997979775,
+      "fields": [
+        "code",
+        "message",
+        "request_id"
+      ],
+      "message": "تعداد درخواست‌ها بیش از حد مجاز است. کمی بعد دوباره تلاش کنید.",
+      "code": "RATE_LIMITED"
+    },
+    {
+      "forged_header_names": [
+        "X-FCP-Client-IP",
+        "X-FCP-Client-IP"
+      ],
+      "status": 429,
+      "elapsed_ms": 14.394400001037866,
+      "fields": [
+        "code",
+        "message",
+        "request_id"
+      ],
+      "message": "تعداد درخواست‌ها بیش از حد مجاز است. کمی بعد دوباره تلاش کنید.",
+      "code": "RATE_LIMITED"
+    },
+    {
+      "forged_header_names": [
+        "Forwarded",
+        "X-Forwarded-For"
+      ],
+      "status": 429,
+      "elapsed_ms": 15.231799989123829,
+      "fields": [
+        "code",
+        "message",
+        "request_id"
+      ],
+      "message": "تعداد درخواست‌ها بیش از حد مجاز است. کمی بعد دوباره تلاش کنید.",
+      "code": "RATE_LIMITED"
+    },
+    {
+      "forged_header_names": [
+        "X-Forwarded-Proto",
+        "X-Real-IP"
+      ],
+      "status": 429,
+      "elapsed_ms": 17.35500000359025,
+      "fields": [
+        "code",
+        "message",
+        "request_id"
+      ],
+      "message": "تعداد درخواست‌ها بیش از حد مجاز است. کمی بعد دوباره تلاش کنید.",
+      "code": "RATE_LIMITED"
+    }
+  ]
+}

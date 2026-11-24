@@ -1,0 +1,16 @@
+{
+  "started_utc": "2026-11-22T22:17:01.521263+00:00",
+  "finished_utc": "2026-11-22T22:17:29.949065+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "public-logout.spec.ts",
+    "--workers=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test public-logout.spec.ts --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [chromium] › ..\\tests\\e2e\\public-logout.spec.ts:4:1 › public logout revokes unexpired credentials and clears the scoped browser cookie (23.3s)\n\n\n  1) [chromium] › ..\\tests\\e2e\\public-logout.spec.ts:4:1 › public logout revokes unexpired credentials and clears the scoped browser cookie \n\n    Error: expect(received).toBe(expected) // Object.is equality\n\n    Expected: true\n    Received: false\n\n    Call Log:\n    - Timeout 20000ms exceeded while waiting on the predicate\n\n       at public-account.ts:16\n\n      14 |     messageId = (await mail.json()).messages?.[0]?.ID || \"\";\n      15 |     return Boolean(messageId);\n    > 16 |   }, { timeout: 20_000 }).toBe(true);\n         |                           ^\n      17 |   const mail = await (await request.get(`/_dev/mail/api/v1/message/${messageId}`)).json();\n      18 |   await page.getByLabel(\"کد تأیید\", { exact: true }).fill(mail.Text.match(/(?<![0-9])[0-9]{8}(?![0-9])/)[0]);\n      19 |   await page.getByRole(\"button\", { name: \"تأیید و ساخت حساب\" }).click();\n        at registerPublic (C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\public-account.ts:16:27)\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\public-logout.spec.ts:14:24\n\n    Error Context: test-results\\public-logout-public-logou-951a9-s-the-scoped-browser-cookie-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\public-logout.spec.ts:4:1 › public logout revokes unexpired credentials and clears the scoped browser cookie \n",
+  "stderr": "(node:12356) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

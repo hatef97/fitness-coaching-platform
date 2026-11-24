@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-22T20:16:15.866756+00:00",
+  "finished_utc": "2026-11-22T20:16:52.367755+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1013-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/admin_security/tests/test_returning_administration.py",
+    "-q",
+    "--tb=short",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/red-returning-read-only.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n____ test_returning_enrolled_administrator_can_only_read_approved_accounts _____\napps/admin_security/tests/test_returning_administration.py:20: in test_returning_enrolled_administrator_can_only_read_approved_accounts\n    assert post_form(client, \"/admin/logout/\", {}).status_code == 302\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\napps/admin_security/tests/test_gate.py:50: in post_form\n    assert match is not None\nE   assert None is not None\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Method Not Allowed (GET): /admin/logout/\n=========================== short test summary info ============================\nFAILED apps/admin_security/tests/test_returning_administration.py::test_returning_enrolled_administrator_can_only_read_approved_accounts\n1 failed in 7.67s\n",
+  "stderr": "Container fcp-p1002-tests-mailpit_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\nContainer fcp-p1002-tests-redis_test-1  Running\n"
+}

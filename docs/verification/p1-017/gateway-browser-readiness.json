@@ -1,0 +1,14 @@
+{
+  "utc": "2026-11-23T10:16:02.010348+00:00",
+  "origin": "http://localhost:8083",
+  "checks": [
+    {
+      "path": "/register",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/csrf/",
+      "status": 200
+    }
+  ]
+}

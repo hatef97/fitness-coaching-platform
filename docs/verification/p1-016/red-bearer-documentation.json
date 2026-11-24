@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-11-23T08:54:55.192560+00:00",
+  "finished_utc": "2026-11-23T08:54:55.435824+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "scripts/verify-phase1-documentation.py"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\scripts\\verify-phase1-documentation.py\", line 64, in <module>\n    check()\n    ~~~~~^^\n  File \"C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\scripts\\verify-phase1-documentation.py\", line 53, in check\n    assert (\"Bearer access; current PostgreSQL session/User\" in rows[(method, path)]) == bearer_required, \"Bearer requirement mismatch: \" + path\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Bearer requirement mismatch: /api/v1/auth/session/logout/\n"
+}

@@ -1,0 +1,38 @@
+{
+  "generated_utc": "2026-11-24T00:07:59.879437+00:00",
+  "environment": "isolated phone-demo synthetic-only",
+  "origin": "http://localhost:8087",
+  "scope_amendment": "CP1-01v1.0",
+  "public_accounts": [
+    {
+      "id": "87e154ea-323a-409d-b742-05f3adf8c9c6",
+      "role": "ATHLETE",
+      "phone": "+989000000005",
+      "email": null,
+      "display_name": "سارا ورزشکار نمایشی ویرایش‌شده",
+      "identity_kind": "PHONE_DEMO",
+      "phone_ownership_verified": false,
+      "demo_confirmed": true
+    },
+    {
+      "id": "403cefee-b2bb-4225-871a-ba49c079090e",
+      "role": "COACH",
+      "phone": "+989000000020",
+      "email": null,
+      "display_name": "مربی نمونهٔ نمایشی ویرایش‌شده",
+      "identity_kind": "PHONE_DEMO",
+      "phone_ownership_verified": false,
+      "demo_confirmed": true
+    }
+  ],
+  "administrator": {
+    "id": "cc3eb5f2-5c7a-4848-a29d-2490661669c6",
+    "email": "admin-bb54d6dad2264bbdbf0c87741506bb64@example.test",
+    "role": "ADMINISTRATOR",
+    "active": true,
+    "staff": true,
+    "private_access_file": ".local/phone-demo/admin-output/bb54d6dad2264bbdbf0c87741506bb64-demo-access.json",
+    "authentication": "Independent current synthetic password plus TOTP or unused recovery code; values never embedded"
+  },
+  "warning": "Demo OTP is not phone ownership; no SMS; no arbitrary real phone access; production phone authentication unavailable. Private files never belong in reports or release evidence. Legacy manifest is preserved separately."
+}

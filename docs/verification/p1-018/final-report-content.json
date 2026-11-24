@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-11-23T14:18:59.252759+00:00",
+  "finished_utc": "2026-11-23T14:18:59.452656+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "scripts/verify-phase1-report.py"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"required_sections\": 12, \"embedded_images_diagrams\": 18, \"acceptance_traces\": 44, \"external_required_assets\": 0, \"scripts\": 0, \"verified_input_files\": 60, \"status\": \"Structural/input checks passed; actual offline browser/print/manual review remain separate\"}\n",
+  "stderr": ""
+}

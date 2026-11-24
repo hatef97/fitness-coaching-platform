@@ -1,0 +1,22 @@
+{
+  "started_utc": "2026-11-23T14:12:44.352307+00:00",
+  "finished_utc": "2026-11-23T14:12:44.902648+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1017-test.yaml",
+    "config",
+    "--quiet"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}

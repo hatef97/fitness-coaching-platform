@@ -1,0 +1,62 @@
+{
+  "observed_utc": "2026-11-23T19:10:58.697429+00:00",
+  "probes": [
+    {
+      "command": [
+        "docker",
+        "ps",
+        "--format",
+        "{{.Names}} {{.Status}}"
+      ],
+      "elapsed_seconds": 6.24,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Error response from daemon: i/o timeout\n"
+    },
+    {
+      "command": [
+        "docker",
+        "version",
+        "--format",
+        "{{.Server.Version}}"
+      ],
+      "elapsed_seconds": 6.28,
+      "exit_code": 1,
+      "stdout": "\n",
+      "stderr": "Error response from daemon: i/o timeout\n"
+    }
+  ],
+  "containerd.log": {
+    "last_modified_utc": "2026-11-23T19:08:54.002171+00:00",
+    "tail_lines_scanned": 150,
+    "keyword_counts": {
+      "oom": 0,
+      "out of memory": 0,
+      "deadline exceeded": 10,
+      "timeout": 0,
+      "error": 13
+    }
+  },
+  "kmsg.log": {
+    "last_modified_utc": "2026-11-23T19:06:40.522018+00:00",
+    "tail_lines_scanned": 150,
+    "keyword_counts": {
+      "oom": 0,
+      "out of memory": 0,
+      "deadline exceeded": 0,
+      "timeout": 0,
+      "error": 0
+    }
+  },
+  "dockerd.log": {
+    "last_modified_utc": "2026-11-23T19:08:57.068316+00:00",
+    "tail_lines_scanned": 150,
+    "keyword_counts": {
+      "oom": 0,
+      "out of memory": 0,
+      "deadline exceeded": 64,
+      "timeout": 0,
+      "error": 150
+    }
+  }
+}

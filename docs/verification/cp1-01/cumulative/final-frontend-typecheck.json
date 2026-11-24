@@ -1,0 +1,26 @@
+{
+  "started_utc": "2026-11-24T00:22:26.960603+00:00",
+  "finished_utc": "2026-11-24T00:22:38.114428+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "typecheck"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 typecheck\n> next typegen && tsc --noEmit\n\nGenerating route types...\n✓ Types generated successfully\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "223502e1dcd9084549cdf07bbb25ab28d847a8947be561c6fd84070cac477b90",
+      "manifest": "docs/verification/source-identities/223502e1dcd9084549cdf07bbb25ab28d847a8947be561c6fd84070cac477b90.json",
+      "files": 454
+    },
+    "after": {
+      "sha256": "223502e1dcd9084549cdf07bbb25ab28d847a8947be561c6fd84070cac477b90",
+      "manifest": "docs/verification/source-identities/223502e1dcd9084549cdf07bbb25ab28d847a8947be561c6fd84070cac477b90.json",
+      "files": 454
+    },
+    "changed_during_command": false
+  }
+}

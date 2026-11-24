@@ -1,0 +1,12 @@
+{
+  "utc": "2026-11-24T00:42:53.003339+00:00",
+  "archive": "C:\\Users\\Asus\\fitness-coaching-checkpoints\\fitness-phase1-p1023-final-delivery-uncommitted-20261124T004247Z.zip",
+  "sha256": "d92071fdde960692401a4673bb2e6a143a5304dd3383b024b5a17ca38f1db4f7",
+  "entries": 3059,
+  "all_entries_byte_verified_against_workspace": true,
+  "crc_all_entries_passed": true,
+  "private_local_excluded": true,
+  "hidden_permanent_tickets_and_untracked_work_included": true,
+  "includes_previous_checkpoint_metadata_and_final018header": true,
+  "scope": "Localuncommitted scoped023technicaldelivery; human018/final019pending. This final metadata is written after creation and is the sole postarchive-added evidence file; no self-referential archive claim."
+}

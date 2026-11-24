@@ -1,0 +1,16 @@
+{
+  "started_utc": "2026-11-22T21:36:55.674592+00:00",
+  "finished_utc": "2026-11-22T21:37:08.065623+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "session-restoration.spec.ts",
+    "--workers=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test session-restoration.spec.ts --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:3:1 › reload restores the edited owned dashboard through CSRF, refresh and me (8.6s)\n\n\n  1) [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:3:1 › reload restores the edited owned dashboard through CSRF, refresh and me \n\n    Error: expect(locator).toBeVisible() failed\n\n    Locator: getByRole('button', { name: 'تلاش دوباره' })\n    Expected: visible\n    Timeout: 5000ms\n    Error: element(s) not found\n\n    Call log:\n      - Expect \"toBeVisible\" getByRole('button', { name: 'تلاش دوباره' }) with timeout 5000ms\n      - waiting for getByRole('button', { name: 'تلاش دوباره' })\n\n\n      46 |   await expect(page.getByRole(\"main\").getByRole(\"alert\")).toContainText(\"در دسترس نیست\");\n      47 |   await expect(page.getByTestId(\"own-email\")).toHaveCount(0);\n    > 48 |   await expect(page.getByRole(\"button\", { name: \"تلاش دوباره\" })).toBeVisible();\n         |                                                                   ^\n      49 |   await page.unroute(\"**/api/v1/auth/session/refresh/\");\n      50 |   await page.getByRole(\"button\", { name: \"تلاش دوباره\" }).click();\n      51 |   await expect(page.getByTestId(\"own-name\")).toHaveText(\"سارا پایدار\");\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\session-restoration.spec.ts:48:67\n\n    Error Context: test-results\\session-restoration-reload-e85ac-through-CSRF-refresh-and-me-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:3:1 › reload restores the edited owned dashboard through CSRF, refresh and me \n",
+  "stderr": "(node:24648) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

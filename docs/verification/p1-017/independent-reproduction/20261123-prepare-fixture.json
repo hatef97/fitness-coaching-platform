@@ -1,0 +1,20 @@
+{
+  "started_utc": "2026-11-23T09:34:55.295045+00:00",
+  "finished_utc": "2026-11-23T09:34:57.252253+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "tests/e2e/prepare-admin-fixture.py",
+    "--environment",
+    "professor-demo",
+    "--with-recovery"
+  ],
+  "exit_code": 0,
+  "stdout": "Existing operator store preserved; no credential or permission change performed.\nAdministrator keys/output directory prepared; existing values preserved; no secrets printed.\nNew private operator store created with only the explicitly selected permissions; no secrets printed.\nSynthetic fixture prepared: 5bc96b07603c4263842812d3f77105f3 (no secrets printed)\n",
+  "stderr": ""
+}

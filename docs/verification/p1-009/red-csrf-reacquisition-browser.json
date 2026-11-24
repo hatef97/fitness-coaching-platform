@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-22T21:45:42.592574+00:00",
+  "finished_utc": "2026-11-22T21:45:52.010519+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "session-restoration.spec.ts",
+    "--grep",
+    "reacquires",
+    "--workers=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test session-restoration.spec.ts --grep reacquires --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:79:1 › refresh reacquires rotated CSRF proof once before reporting anonymous (5.9s)\n\n\n  1) [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:79:1 › refresh reacquires rotated CSRF proof once before reporting anonymous \n\n    Error: expect(page).toHaveURL(expected) failed\n\n    Expected pattern: /\\/sign-in$/\n    Received string:  \"http://localhost:8080/account/profile\"\n    Timeout: 5000ms\n\n    Call log:\n      - Expect \"toHaveURL\" with timeout 5000ms\n        14 × locator resolved to <html lang=\"fa\" dir=\"rtl\" class=\"vazirmatn_a477ad87-module__C2S6iq__variable\">…</html>\n           - unexpected value \"http://localhost:8080/account/profile\"\n\n\n      87 |   });\n      88 |   await page.goto(\"/account/profile\");\n    > 89 |   await expect(page).toHaveURL(/\\/sign-in$/);\n         |                      ^\n      90 |   expect(refreshes).toBe(2);\n      91 |   expect(bootstraps).toBe(2);\n      92 | });\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\session-restoration.spec.ts:89:22\n\n    Error Context: test-results\\session-restoration-refres-775f1--before-reporting-anonymous-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:79:1 › refresh reacquires rotated CSRF proof once before reporting anonymous \n",
+  "stderr": "(node:40444) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

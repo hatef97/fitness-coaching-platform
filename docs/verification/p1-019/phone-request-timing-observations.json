@@ -1,0 +1,190 @@
+{
+  "cases": 12,
+  "samples": 36,
+  "min_seconds": 0.007445,
+  "max_seconds": 0.021759,
+  "same_generic_shape_across_all_states_and_purposes": true,
+  "observations": [
+    {
+      "purpose": "registration",
+      "state": "missing",
+      "samples_seconds": [
+        0.01334,
+        0.008742,
+        0.008775
+      ],
+      "budget_seconds": 15,
+      "code_shape_only": true,
+      "generic_shape_sha256": "76702ab0b2d53cace5618b2cd0d8f1a6650df55a46588201fc0e51a2b609708d",
+      "real_postgresql_redis_api": true,
+      "ownership_verified": false,
+      "limits": "Three samples; no statistical constant-time/production/network-gateway latency guarantee"
+    },
+    {
+      "purpose": "login",
+      "state": "missing",
+      "samples_seconds": [
+        0.008722,
+        0.008563,
+        0.008915
+      ],
+      "budget_seconds": 15,
+      "code_shape_only": true,
+      "generic_shape_sha256": "76702ab0b2d53cace5618b2cd0d8f1a6650df55a46588201fc0e51a2b609708d",
+      "real_postgresql_redis_api": true,
+      "ownership_verified": false,
+      "limits": "Three samples; no statistical constant-time/production/network-gateway latency guarantee"
+    },
+    {
+      "purpose": "registration",
+      "state": "athlete",
+      "samples_seconds": [
+        0.007445,
+        0.007984,
+        0.007993
+      ],
+      "budget_seconds": 15,
+      "code_shape_only": true,
+      "generic_shape_sha256": "76702ab0b2d53cace5618b2cd0d8f1a6650df55a46588201fc0e51a2b609708d",
+      "real_postgresql_redis_api": true,
+      "ownership_verified": false,
+      "limits": "Three samples; no statistical constant-time/production/network-gateway latency guarantee"
+    },
+    {
+      "purpose": "login",
+      "state": "athlete",
+      "samples_seconds": [
+        0.011384,
+        0.01281,
+        0.010473
+      ],
+      "budget_seconds": 15,
+      "code_shape_only": true,
+      "generic_shape_sha256": "76702ab0b2d53cace5618b2cd0d8f1a6650df55a46588201fc0e51a2b609708d",
+      "real_postgresql_redis_api": true,
+      "ownership_verified": false,
+      "limits": "Three samples; no statistical constant-time/production/network-gateway latency guarantee"
+    },
+    {
+      "purpose": "registration",
+      "state": "coach",
+      "samples_seconds": [
+        0.009465,
+        0.01308,
+        0.009605
+      ],
+      "budget_seconds": 15,
+      "code_shape_only": true,
+      "generic_shape_sha256": "76702ab0b2d53cace5618b2cd0d8f1a6650df55a46588201fc0e51a2b609708d",
+      "real_postgresql_redis_api": true,
+      "ownership_verified": false,
+      "limits": "Three samples; no statistical constant-time/production/network-gateway latency guarantee"
+    },
+    {
+      "purpose": "login",
+      "state": "coach",
+      "samples_seconds": [
+        0.00924,
+        0.010374,
+        0.0109
+      ],
+      "budget_seconds": 15,
+      "code_shape_only": true,
+      "generic_shape_sha256": "76702ab0b2d53cace5618b2cd0d8f1a6650df55a46588201fc0e51a2b609708d",
+      "real_postgresql_redis_api": true,
+      "ownership_verified": false,
+      "limits": "Three samples; no statistical constant-time/production/network-gateway latency guarantee"
+    },
+    {
+      "purpose": "registration",
+      "state": "inactive_athlete",
+      "samples_seconds": [
+        0.007757,
+        0.007972,
+        0.007533
+      ],
+      "budget_seconds": 15,
+      "code_shape_only": true,
+      "generic_shape_sha256": "76702ab0b2d53cace5618b2cd0d8f1a6650df55a46588201fc0e51a2b609708d",
+      "real_postgresql_redis_api": true,
+      "ownership_verified": false,
+      "limits": "Three samples; no statistical constant-time/production/network-gateway latency guarantee"
+    },
+    {
+      "purpose": "login",
+      "state": "inactive_athlete",
+      "samples_seconds": [
+        0.008257,
+        0.008447,
+        0.008453
+      ],
+      "budget_seconds": 15,
+      "code_shape_only": true,
+      "generic_shape_sha256": "76702ab0b2d53cace5618b2cd0d8f1a6650df55a46588201fc0e51a2b609708d",
+      "real_postgresql_redis_api": true,
+      "ownership_verified": false,
+      "limits": "Three samples; no statistical constant-time/production/network-gateway latency guarantee"
+    },
+    {
+      "purpose": "registration",
+      "state": "inactive_coach",
+      "samples_seconds": [
+        0.008925,
+        0.008573,
+        0.008206
+      ],
+      "budget_seconds": 15,
+      "code_shape_only": true,
+      "generic_shape_sha256": "76702ab0b2d53cace5618b2cd0d8f1a6650df55a46588201fc0e51a2b609708d",
+      "real_postgresql_redis_api": true,
+      "ownership_verified": false,
+      "limits": "Three samples; no statistical constant-time/production/network-gateway latency guarantee"
+    },
+    {
+      "purpose": "login",
+      "state": "inactive_coach",
+      "samples_seconds": [
+        0.008597,
+        0.008784,
+        0.008399
+      ],
+      "budget_seconds": 15,
+      "code_shape_only": true,
+      "generic_shape_sha256": "76702ab0b2d53cace5618b2cd0d8f1a6650df55a46588201fc0e51a2b609708d",
+      "real_postgresql_redis_api": true,
+      "ownership_verified": false,
+      "limits": "Three samples; no statistical constant-time/production/network-gateway latency guarantee"
+    },
+    {
+      "purpose": "registration",
+      "state": "administrator",
+      "samples_seconds": [
+        0.008559,
+        0.008265,
+        0.009347
+      ],
+      "budget_seconds": 15,
+      "code_shape_only": true,
+      "generic_shape_sha256": "76702ab0b2d53cace5618b2cd0d8f1a6650df55a46588201fc0e51a2b609708d",
+      "real_postgresql_redis_api": true,
+      "ownership_verified": false,
+      "limits": "Three samples; no statistical constant-time/production/network-gateway latency guarantee"
+    },
+    {
+      "purpose": "login",
+      "state": "administrator",
+      "samples_seconds": [
+        0.008464,
+        0.021759,
+        0.008406
+      ],
+      "budget_seconds": 15,
+      "code_shape_only": true,
+      "generic_shape_sha256": "76702ab0b2d53cace5618b2cd0d8f1a6650df55a46588201fc0e51a2b609708d",
+      "real_postgresql_redis_api": true,
+      "ownership_verified": false,
+      "limits": "Three samples; no statistical constant-time/production/network-gateway latency guarantee"
+    }
+  ],
+  "limits": "Real Django HTTP middleware/CSRF plusPostgreSQL/Redis, three samples/state/purpose; not network-gateway timing, statistical constant-time or production latency certification.15s is existing frontend availability budget."
+}

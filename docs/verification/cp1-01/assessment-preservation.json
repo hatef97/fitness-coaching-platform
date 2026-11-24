@@ -1,0 +1,39 @@
+{
+  "observed_utc": "2026-11-23T16:40:55.849083+00:00",
+  "assessment_only": true,
+  "baseline_source_files": 712,
+  "changed_existing_files": [
+    ".scratch/phase-1/issues/P1-001-build-verified-shared-origin-application.md",
+    ".scratch/phase-1/issues/P1-002-isolated-postgresql-and-identity-schema.md",
+    ".scratch/phase-1/issues/P1-004-registration-otp-requests-and-email-delivery.md",
+    ".scratch/phase-1/issues/P1-005-login-otp-requests-and-abuse-safeguards.md",
+    ".scratch/phase-1/issues/P1-006-atomic-registration-and-restricted-account.md",
+    ".scratch/phase-1/issues/P1-007-profile-completion-and-role-dashboards.md",
+    ".scratch/phase-1/issues/P1-008-returning-user-otp-login.md",
+    ".scratch/phase-1/issues/P1-009-memory-only-session-restoration.md",
+    ".scratch/phase-1/issues/P1-010-logout-and-immediate-session-revocation.md",
+    ".scratch/phase-1/issues/P1-011-cross-tab-session-races-and-failure-handling.md",
+    ".scratch/phase-1/issues/P1-016-academic-database-and-api-documentation.md",
+    ".scratch/phase-1/issues/P1-017-cumulative-verification-and-professor-demo.md",
+    ".scratch/phase-1/issues/P1-018-self-contained-persian-professor-report.md",
+    ".scratch/phase-1/issues/P1-019-acceptance-reconciliation-and-release-checkpoint.md",
+    "docs/implementation/phase-1-progress.md",
+    "docs/PROJECT_RULES.md",
+    "docs/specifications/phase-1-acceptance-checklist.md",
+    "docs/specifications/phase-1-specification.md",
+    "docs/specifications/phase-1-srs-v1.0.md",
+    "docs/specifications/phase-1-technical-plan.md",
+    "README.md"
+  ],
+  "application_locks_migrations_runtime_configuration_installed_skills_unchanged": true,
+  "original_mapping_count": 44,
+  "proposal_mapping_count": 44,
+  "mappings_unchanged": true,
+  "original_ticket_count": 19,
+  "new_tickets_published": 0,
+  "amended_application_tests_executed": false,
+  "old_report_input_now_stale": [
+    "docs/specifications/phase-1-srs-v1.0.md"
+  ],
+  "status": "Product direction approved; detailed CP1-01v0.1 proposal awaiting owner review; Phase1incomplete"
+}

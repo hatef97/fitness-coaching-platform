@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="25" time="5.134" timestamp="2026-11-22T10:28:48.632078+00:00" hostname="8f6cf949779e"><testcase classname="apps.public_auth.tests.test_requests" name="test_registration_request_returns_generic_acceptance_without_creating_a_user" time="2.567" /><testcase classname="apps.public_auth.tests.test_requests" name="test_worker_delivers_real_email_for_both_roles_and_erases_ciphertext[ATHLETE]" time="0.180" /><testcase classname="apps.public_auth.tests.test_requests" name="test_worker_delivers_real_email_for_both_roles_and_erases_ciphertext[COACH]" time="0.107" /><testcase classname="apps.public_auth.tests.test_requests" name="test_account_state_changes_only_internal_eligibility_and_never_public_response[missing]" time="0.070" /><testcase classname="apps.public_auth.tests.test_requests" name="test_account_state_changes_only_internal_eligibility_and_never_public_response[athlete]" time="0.050" /><testcase classname="apps.public_auth.tests.test_requests" name="test_account_state_changes_only_internal_eligibility_and_never_public_response[coach]" time="0.035" /><testcase classname="apps.public_auth.tests.test_requests" name="test_account_state_changes_only_internal_eligibility_and_never_public_response[administrator]" time="0.281" /><testcase classname="apps.public_auth.tests.test_requests" name="test_account_state_changes_only_internal_eligibility_and_never_public_response[inactive]" time="0.027" /><testcase classname="apps.public_auth.tests.test_requests" name="test_invalid_registration_inputs_leave_no_pending_or_persistent_identity[values0]" time="0.009" /><testcase classname="apps.public_auth.tests.test_requests" name="test_invalid_registration_inputs_leave_no_pending_or_persistent_identity[values1]" time="0.008" /><testcase classname="apps.public_auth.tests.test_requests" name="test_invalid_registration_inputs_leave_no_pending_or_persistent_identity[values2]" time="0.015" /><testcase classname="apps.public_auth.tests.test_requests" name="test_invalid_registration_inputs_leave_no_pending_or_persistent_identity[values3]" time="0.009" /><testcase classname="apps.public_auth.tests.test_requests" name="test_invalid_registration_inputs_leave_no_pending_or_persistent_identity[values4]" time="0.008" /><testcase classname="apps.public_auth.tests.test_requests" name="test_invalid_registration_inputs_leave_no_pending_or_persistent_identity[values5]" time="0.013" /><testcase classname="apps.public_auth.tests.test_requests" name="test_invalid_registration_inputs_leave_no_pending_or_persistent_identity[values6]" time="0.115"><failure message="ValueError: dictionary update sequence element #0 has length 34; 2 is required">apps/public_auth/tests/test_requests.py:106: in test_invalid_registration_inputs_leave_no_pending_or_persistent_identity
+    response = request_code(**values)
+               ^^^^^^^^^^^^^^^^^^^^^^
+apps/public_auth/tests/test_requests.py:70: in request_code
+    return client.post("/api/v1/auth/registration/request/", data, content_type="application/json", HTTP_X_CSRFTOKEN=token)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/test/client.py:1156: in post
+    response = super().post(
+/opt/venv/lib/python3.14/site-packages/django/test/client.py:499: in post
+    return self.generic(
+/opt/venv/lib/python3.14/site-packages/django/test/client.py:671: in generic
+    return self.request(**r)
+           ^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/test/client.py:1090: in request
+    self.check_exception(response)
+/opt/venv/lib/python3.14/site-packages/django/test/client.py:805: in check_exception
+    raise exc_value
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/base.py:197: in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/views/decorators/csrf.py:65: in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/views/generic/base.py:105: in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/decorators.py:48: in _wrapper
+    return bound_method(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/decorators.py:192: in _view_wrapper
+    result = _process_exception(request, e)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/decorators.py:190: in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/decorators.py:48: in _wrapper
+    return bound_method(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/views/decorators/debug.py:143: in sensitive_post_parameters_wrapper
+    return view(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/rest_framework/views.py:526: in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/rest_framework/views.py:474: in handle_exception
+    self.raise_uncaught_exception(exc)
+/opt/venv/lib/python3.14/site-packages/rest_framework/views.py:485: in raise_uncaught_exception
+    raise exc
+/opt/venv/lib/python3.14/site-packages/rest_framework/views.py:523: in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/views/decorators/debug.py:75: in sensitive_variables_wrapper
+    return func(*func_args, **func_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/public_auth/api.py:55: in post
+    serializer.is_valid(raise_exception=True)
+/opt/venv/lib/python3.14/site-packages/rest_framework/serializers.py:233: in is_valid
+    raise ValidationError(self.errors)
+                          ^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/rest_framework/serializers.py:596: in errors
+    return ReturnDict(ret, serializer=self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/rest_framework/utils/serializer_helpers.py:18: in __init__
+    super().__init__(*args, **kwargs)
+E   ValueError: dictionary update sequence element #0 has length 34; 2 is required</failure></testcase><testcase classname="apps.public_auth.tests.test_requests" name="test_request_canonicalizes_email_and_rejects_resend_inside_real_redis_cooldown" time="0.035" /><testcase classname="apps.public_auth.tests.test_requests" name="test_registration_requires_csrf_and_enforces_small_json_body" time="0.008" /><testcase classname="apps.public_auth.tests.test_requests" name="test_required_dependency_failure_denies_request_uniformly[redis]" time="0.008" /><testcase classname="apps.public_auth.tests.test_requests" name="test_required_dependency_failure_denies_request_uniformly[pepper]" time="0.017" /><testcase classname="apps.public_auth.tests.test_requests" name="test_required_dependency_failure_denies_request_uniformly[mail_key]" time="0.012" /><testcase classname="apps.public_auth.tests.test_requests" name="test_required_dependency_failure_denies_request_uniformly[database]" time="0.018" /><testcase classname="apps.public_auth.tests.test_requests" name="test_expired_outbox_erases_payload_and_never_delivers" time="0.337" /><testcase classname="apps.public_auth.tests.test_requests" name="test_worker_failure_is_bounded_and_request_never_waits_for_smtp" time="0.067" /><testcase classname="apps.public_auth.tests.test_requests" name="test_leading_zero_code_is_only_in_real_mail_and_not_persisted_plaintext" time="0.063" /><testcase classname="apps.public_auth.tests.test_requests" name="test_concurrent_workers_do_not_claim_one_message_twice" time="0.246" /></testsuite></testsuites>

@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-22T22:59:32.354956+00:00",
+  "finished_utc": "2026-11-22T22:59:37.910300+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "public-logout.spec.ts",
+    "--grep",
+    "same account",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test public-logout.spec.ts --grep same account --workers=1\n\n\nRunning 1 test using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\public-logout.spec.ts:221:1 › expired logout and its retry preserve an independent session for the same account (3.1s)\n\n  1 passed (4.2s)\n",
+  "stderr": "(node:16312) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

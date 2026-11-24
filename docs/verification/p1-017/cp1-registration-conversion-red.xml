@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="4.008" timestamp="2026-11-23T19:36:27.403831+00:00" hostname="f4de712cabed"><testcase classname="apps.public_auth.tests.test_registration_verification" name="test_verification_atomically_creates_one_restricted_account_and_session[ATHLETE]" time="3.688"><failure message="assert 400 == 202&#10; +  where 400 = &lt;Response status_code=400, &quot;application/json&quot;&gt;.status_code">apps/public_auth/tests/test_registration_verification.py:51: in test_verification_atomically_creates_one_restricted_account_and_session
+    client, token, payload = issue_registration(role)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^
+apps/public_auth/tests/test_registration_verification.py:37: in issue_registration
+    assert accepted.status_code == 202
+E   assert 400 == 202
+E    +  where 400 = &lt;Response status_code=400, "application/json"&gt;.status_code</failure></testcase></testsuite></testsuites>

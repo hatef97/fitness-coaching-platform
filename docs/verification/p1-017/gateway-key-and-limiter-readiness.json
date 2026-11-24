@@ -1,0 +1,6 @@
+{
+  "jwt_key_regular_file": true,
+  "limiter_prefix": "p1005-gateway:a3234d0d21584c6e943131c55bd625bb",
+  "utc": "2026-11-23T10:24:21.400691+00:00",
+  "limiter_namespace_preserved": true
+}

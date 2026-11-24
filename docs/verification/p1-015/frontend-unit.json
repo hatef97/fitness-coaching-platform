@@ -1,0 +1,12 @@
+{
+  "started_utc": "2026-11-23T04:20:06.910194+00:00",
+  "finished_utc": "2026-11-23T04:20:08.727253+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "test"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 test\n> vitest run\n\n\n RUN  v5.1.1 C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/frontend\n\n\n Test Files  2 passed (2)\n      Tests  46 passed (46)\n   Start at  07:50:08\n   Duration  401ms (import 46%, tests 23%, worker 16%, transform 15%, environment 1%)\n\n",
+  "stderr": ""
+}

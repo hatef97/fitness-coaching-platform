@@ -1,0 +1,11 @@
+{
+  "utc": "2026-11-23T05:23:09.463799+00:00",
+  "container": "fcp-p1015-linux-webkit-62b3bb83",
+  "private_directory": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\.local\\browser-tests\\p1015-tcp-62b3bb83504b4b608bcd383e36a74b5a",
+  "endpoint_file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\.local\\browser-tests\\p1015-tcp-62b3bb83504b4b608bcd383e36a74b5a\\endpoint.json",
+  "published_bind": "127.0.0.1:9345",
+  "sdk_version": "1.65.1",
+  "image": "mcr.microsoft.com/playwright:v1.65.1-noble",
+  "resolved_digest": "sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579",
+  "scope": "Local-only TCP forwards8084/8085 preserve browser URLs; no app/credential configuration change"
+}

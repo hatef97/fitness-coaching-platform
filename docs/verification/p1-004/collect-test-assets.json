@@ -1,0 +1,29 @@
+{
+  "started_utc": "2026-11-22T10:34:07.128300+00:00",
+  "finished_utc": "2026-11-22T10:34:15.545893+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/test/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "--user",
+    "0",
+    "--volume",
+    "fcp-p1001-test_django_static:/app/static-collected",
+    "backend",
+    "python",
+    "manage.py",
+    "collectstatic",
+    "--noinput",
+    "--settings=config.settings.assets"
+  ],
+  "exit_code": 0,
+  "stdout": "\n170 static files copied to '/app/static-collected'.\n",
+  "stderr": ""
+}

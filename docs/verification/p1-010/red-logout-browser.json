@@ -1,0 +1,16 @@
+{
+  "started_utc": "2026-11-22T22:14:42.592094+00:00",
+  "finished_utc": "2026-11-22T22:15:47.264351+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "public-logout.spec.ts",
+    "--workers=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test public-logout.spec.ts --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [chromium] › ..\\tests\\e2e\\public-logout.spec.ts:4:1 › public logout revokes unexpired credentials and clears the scoped browser cookie (1.0m)\n\n\n  1) [chromium] › ..\\tests\\e2e\\public-logout.spec.ts:4:1 › public logout revokes unexpired credentials and clears the scoped browser cookie \n\n    Test timeout of 60000ms exceeded.\n\n    Error: locator.click: Test timeout of 60000ms exceeded.\n    Call log:\n      - waiting for getByRole('button', { name: 'خروج', exact: true })\n\n\n      13 |   try {\n      14 |     const otherEmail = await registerPublic(peer, request, \"coach\");\n    > 15 |     await page.getByRole(\"button\", { name: \"خروج\", exact: true }).click();\n         |                                                                   ^\n      16 |     await expect(page).toHaveURL(/\\/sign-in$/);\n      17 |     expect((await page.context().cookies()).some(c => c.name === \"fcp_refresh\")).toBe(false);\n      18 |     await expect(page.getByTestId(\"own-email\")).toHaveCount(0);\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\public-logout.spec.ts:15:67\n\n    Error Context: test-results\\public-logout-public-logou-951a9-s-the-scoped-browser-cookie-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\public-logout.spec.ts:4:1 › public logout revokes unexpired credentials and clears the scoped browser cookie \n",
+  "stderr": "(node:20328) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

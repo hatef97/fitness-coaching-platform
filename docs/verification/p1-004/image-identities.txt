@@ -1,0 +1,4 @@
+﻿[fcp-p1001-demo_backend:latest fcp-p1001-demo_mail-worker:latest fcp-p1001-development_backend:latest fcp-p1001-development_mail-worker:latest fcp-p1001-test_backend:latest fcp-p1001-test_mail-worker:latest] sha256:2cd03d3614159502801668335eead68dfe3c0c4badc3c7b5b3382cbb946dabb7
+[fcp-p1001-demo_frontend:latest fcp-p1001-test_frontend:latest] sha256:2bbf2f63c9a4d8d3d17a17642d5519f72e5857b68535529af9f3318f023c88ab
+[fcp-p1001-development_frontend:latest] sha256:51e1ef4b08186a57349416aeb06c29b70ce853e0720e958fb1bc974f2a69d254
+[fcp-p1002-tests_schema_migrate:latest fcp-p1002-tests_test_runner:latest] sha256:513b80c6664547733e2c87f1389d04e49acf473f4726724039275b333432c65e

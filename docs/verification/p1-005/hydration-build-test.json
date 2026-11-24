@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-22T11:28:59.212283+00:00",
+  "finished_utc": "2026-11-22T11:29:03.222440+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/test/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "build",
+    "frontend"
+  ],
+  "exit_code": 0,
+  "stdout": "#1 [internal] load build definition from Dockerfile\n#1 transferring dockerfile:\n#1 transferring dockerfile: 32B 0.0s done\n#1 DONE 0.1s\n\n#2 [internal] load .dockerignore\n#2 transferring context: 34B done\n#2 DONE 0.0s\n\n#3 [dependencies 1/4] FROM docker.io/library/node:24.22.3-bookworm-slim\n#3 DONE 0.0s\n\n#4 [internal] load build context\n#4 transferring context: 1.48kB 0.0s done\n#4 DONE 0.1s\n\n#5 [runtime 4/5] COPY --from=build --chown=node:node /app/.next/standalone ./\n#5 CACHED\n\n#6 [dependencies 2/4] WORKDIR /app\n#6 CACHED\n\n#7 [dependencies 4/4] RUN --mount=type=cache,id=fcp-p1001-npm,target=/root/.npm npm ci --fetch-retries=3 --fetch-timeout=600000 --loglevel=info\n#7 CACHED\n\n#8 [build 1/2] COPY . .\n#8 CACHED\n\n#9 [build 2/2] RUN npm run typecheck && npm run build\n#9 CACHED\n\n#10 [dependencies 3/4] COPY package.json package-lock.json ./\n#10 CACHED\n\n#11 [runtime 3/5] COPY --from=build --chown=node:node /app/public ./public\n#11 CACHED\n\n#12 [runtime 5/5] COPY --from=build --chown=node:node /app/.next/static ./.next/static\n#12 CACHED\n\n#13 [internal] load metadata for docker.io/library/node:24.22.3-bookworm-slim\n#13 ...\n\n#14 exporting to image\n#14 exporting layers done\n#14 writing image sha256:0129e20178994a30350523a074864a2d4d576f806cfca78e9f97295a4df635c8 done\n#14 naming to docker.io/library/fcp-p1001-test_frontend done\n#14 DONE 0.1s\n",
+  "stderr": "\nUse 'docker scan' to run Snyk tests against images to find vulnerabilities and learn how to fix them\n"
+}

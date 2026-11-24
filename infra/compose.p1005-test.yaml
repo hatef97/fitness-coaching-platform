@@ -1,0 +1,7 @@
+services:
+  schema_migrate:
+    volumes:
+      - ../docs/verification/p1-005:/evidence
+  test_runner:
+    volumes:
+      - ../docs/verification/p1-005:/evidence

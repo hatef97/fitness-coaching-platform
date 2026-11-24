@@ -1,0 +1,34 @@
+{
+  "started_utc": "2026-11-24T00:22:01.067456+00:00",
+  "finished_utc": "2026-11-24T00:22:01.874230+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "scripts/inspect-admin-runtime.py",
+    "--environment",
+    "phone-demo",
+    "--record",
+    "docs/verification/cp1-01/cumulative/final-runtime-and-source.json"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\scripts\\inspect-admin-runtime.py\", line 27, in <module>\n    assert environment[\"FCP_LOCAL_PROFILE\"] == \"phone-demo\" and environment[\"FCP_PHONE_DEMO_ENABLED\"] == \"1\"\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nKeyError: 'FCP_LOCAL_PROFILE'\n",
+  "source_identity": {
+    "before": {
+      "sha256": "879d0763b28806c3b4276bf8cae1a25c8dea476ee6b382b6dc23bb5e12b0fe9b",
+      "manifest": "docs/verification/source-identities/879d0763b28806c3b4276bf8cae1a25c8dea476ee6b382b6dc23bb5e12b0fe9b.json",
+      "files": 454
+    },
+    "after": {
+      "sha256": "879d0763b28806c3b4276bf8cae1a25c8dea476ee6b382b6dc23bb5e12b0fe9b",
+      "manifest": "docs/verification/source-identities/879d0763b28806c3b4276bf8cae1a25c8dea476ee6b382b6dc23bb5e12b0fe9b.json",
+      "files": 454
+    },
+    "changed_during_command": false
+  }
+}

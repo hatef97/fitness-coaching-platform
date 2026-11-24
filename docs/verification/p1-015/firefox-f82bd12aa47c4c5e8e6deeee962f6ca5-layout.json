@@ -1,0 +1,371 @@
+[
+  {
+    "viewport": 360,
+    "documentWidth": 360,
+    "boxes": [
+      {
+        "selector": "body",
+        "left": 0,
+        "right": 360,
+        "width": 360,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "overflowX": "visible"
+      },
+      {
+        "selector": "#container",
+        "left": 0,
+        "right": 360,
+        "width": 360,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "overflowX": "visible"
+      },
+      {
+        "selector": "#main",
+        "left": 0,
+        "right": 360,
+        "width": 360,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "overflowX": "visible"
+      },
+      {
+        "selector": "#content",
+        "left": 0,
+        "right": 360,
+        "width": 360,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "overflowX": "visible"
+      },
+      {
+        "selector": "#content-main",
+        "left": 15,
+        "right": 345,
+        "width": 330,
+        "scrollWidth": 330,
+        "clientWidth": 330,
+        "overflowX": "visible"
+      },
+      {
+        "selector": "#changelist",
+        "left": 15,
+        "right": 345,
+        "width": 330,
+        "scrollWidth": 330,
+        "clientWidth": 330,
+        "overflowX": "visible"
+      },
+      {
+        "selector": "#changelist-form",
+        "left": 15,
+        "right": 345,
+        "width": 330,
+        "scrollWidth": 330,
+        "clientWidth": 330,
+        "overflowX": "visible"
+      },
+      {
+        "selector": "#result_list",
+        "left": -311.1166687011719,
+        "right": 345.0000305175781,
+        "width": 656.11669921875,
+        "scrollWidth": 656,
+        "clientWidth": 656,
+        "overflowX": "visible"
+      },
+      {
+        "selector": ".results",
+        "left": 15,
+        "right": 345,
+        "width": 330,
+        "scrollWidth": 656,
+        "clientWidth": 330,
+        "overflowX": "auto"
+      },
+      {
+        "selector": ".paginator",
+        "left": 15,
+        "right": 345,
+        "width": 330,
+        "scrollWidth": 330,
+        "clientWidth": 330,
+        "overflowX": "hidden"
+      },
+      {
+        "selector": "#header",
+        "left": 0,
+        "right": 360,
+        "width": 360,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "overflowX": "visible"
+      },
+      {
+        "selector": "#nav-sidebar",
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "scrollWidth": 0,
+        "clientWidth": 0,
+        "overflowX": "auto"
+      },
+      {
+        "selector": "#changelist-filter",
+        "left": 15,
+        "right": 345,
+        "width": 330,
+        "scrollWidth": 330,
+        "clientWidth": 330,
+        "overflowX": "visible"
+      }
+    ]
+  },
+  {
+    "viewport": 768,
+    "documentWidth": 768,
+    "boxes": [
+      {
+        "selector": "body",
+        "left": 0,
+        "right": 768,
+        "width": 768,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "overflowX": "visible"
+      },
+      {
+        "selector": "#container",
+        "left": 0,
+        "right": 768,
+        "width": 768,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "overflowX": "visible"
+      },
+      {
+        "selector": "#main",
+        "left": 0,
+        "right": 768,
+        "width": 768,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "overflowX": "visible"
+      },
+      {
+        "selector": "#content",
+        "left": 0,
+        "right": 469,
+        "width": 469,
+        "scrollWidth": 469,
+        "clientWidth": 469,
+        "overflowX": "visible"
+      },
+      {
+        "selector": "#content-main",
+        "left": 20,
+        "right": 449,
+        "width": 429,
+        "scrollWidth": 429,
+        "clientWidth": 429,
+        "overflowX": "visible"
+      },
+      {
+        "selector": "#changelist",
+        "left": 20,
+        "right": 449,
+        "width": 429,
+        "scrollWidth": 429,
+        "clientWidth": 429,
+        "overflowX": "visible"
+      },
+      {
+        "selector": "#changelist-form",
+        "left": 250,
+        "right": 449,
+        "width": 199,
+        "scrollWidth": 199,
+        "clientWidth": 199,
+        "overflowX": "visible"
+      },
+      {
+        "selector": "#result_list",
+        "left": -207.11666870117188,
+        "right": 449.0000305175781,
+        "width": 656.11669921875,
+        "scrollWidth": 656,
+        "clientWidth": 656,
+        "overflowX": "visible"
+      },
+      {
+        "selector": ".results",
+        "left": 250,
+        "right": 449,
+        "width": 199,
+        "scrollWidth": 656,
+        "clientWidth": 199,
+        "overflowX": "auto"
+      },
+      {
+        "selector": ".paginator",
+        "left": 250,
+        "right": 449,
+        "width": 199,
+        "scrollWidth": 199,
+        "clientWidth": 199,
+        "overflowX": "hidden"
+      },
+      {
+        "selector": "#header",
+        "left": 0,
+        "right": 768,
+        "width": 768,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "overflowX": "visible"
+      },
+      {
+        "selector": "#nav-sidebar",
+        "left": 469,
+        "right": 745,
+        "width": 276,
+        "scrollWidth": 275,
+        "clientWidth": 275,
+        "overflowX": "auto"
+      },
+      {
+        "selector": "#changelist-filter",
+        "left": 20,
+        "right": 220,
+        "width": 200,
+        "scrollWidth": 200,
+        "clientWidth": 200,
+        "overflowX": "visible"
+      }
+    ]
+  },
+  {
+    "viewport": 1440,
+    "documentWidth": 1440,
+    "boxes": [
+      {
+        "selector": "body",
+        "left": 0,
+        "right": 1440,
+        "width": 1440,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowX": "visible"
+      },
+      {
+        "selector": "#container",
+        "left": 0,
+        "right": 1440,
+        "width": 1440,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowX": "visible"
+      },
+      {
+        "selector": "#main",
+        "left": 0,
+        "right": 1440,
+        "width": 1440,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowX": "visible"
+      },
+      {
+        "selector": "#content",
+        "left": 0,
+        "right": 1141,
+        "width": 1141,
+        "scrollWidth": 1141,
+        "clientWidth": 1141,
+        "overflowX": "visible"
+      },
+      {
+        "selector": "#content-main",
+        "left": 40,
+        "right": 1101,
+        "width": 1061,
+        "scrollWidth": 1061,
+        "clientWidth": 1061,
+        "overflowX": "visible"
+      },
+      {
+        "selector": "#changelist",
+        "left": 40,
+        "right": 1101,
+        "width": 1061,
+        "scrollWidth": 1061,
+        "clientWidth": 1061,
+        "overflowX": "visible"
+      },
+      {
+        "selector": "#changelist-form",
+        "left": 310,
+        "right": 1101,
+        "width": 791,
+        "scrollWidth": 791,
+        "clientWidth": 791,
+        "overflowX": "visible"
+      },
+      {
+        "selector": "#result_list",
+        "left": 310,
+        "right": 1101,
+        "width": 791,
+        "scrollWidth": 791,
+        "clientWidth": 791,
+        "overflowX": "visible"
+      },
+      {
+        "selector": ".results",
+        "left": 310,
+        "right": 1101,
+        "width": 791,
+        "scrollWidth": 791,
+        "clientWidth": 791,
+        "overflowX": "auto"
+      },
+      {
+        "selector": ".paginator",
+        "left": 310,
+        "right": 1101,
+        "width": 791,
+        "scrollWidth": 791,
+        "clientWidth": 791,
+        "overflowX": "hidden"
+      },
+      {
+        "selector": "#header",
+        "left": 0,
+        "right": 1440,
+        "width": 1440,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowX": "visible"
+      },
+      {
+        "selector": "#nav-sidebar",
+        "left": 1141,
+        "right": 1417,
+        "width": 276,
+        "scrollWidth": 275,
+        "clientWidth": 275,
+        "overflowX": "auto"
+      },
+      {
+        "selector": "#changelist-filter",
+        "left": 40,
+        "right": 280,
+        "width": 240,
+        "scrollWidth": 240,
+        "clientWidth": 240,
+        "overflowX": "visible"
+      }
+    ]
+  }
+]

@@ -1,0 +1,561 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="6.256" timestamp="2026-11-22T20:19:00.941404+00:00" hostname="e07bc6ce3db9"><testcase classname="apps.admin_security.tests.test_returning_administration" name="test_authenticator_login_is_audited_and_audit_failure_does_not_consume_code" time="3.721"><failure message="AttributeError: 'URLResolver' object has no attribute 'name'">/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/base.py:181: in _get_response
+    callback, callback_args, callback_kwargs = self.resolve_request(request)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/base.py:313: in resolve_request
+    resolver_match = resolver.resolve(request.path_info)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:666: in resolve
+    for pattern in self.url_patterns:
+                   ^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:718: in url_patterns
+    patterns = getattr(self.urlconf_module, "urlpatterns", self.urlconf_module)
+                       ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:711: in urlconf_module
+    return import_module(self.urlconf_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/admin_security/urls.py:11: in &lt;module&gt;
+    path("admin/", secure_admin_site.urls),
+                   ^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/contrib/admin/sites.py:324: in urls
+    return self.get_urls(), "admin", self.name
+           ^^^^^^^^^^^^^^^
+apps/admin_security/admin_site.py:18: in get_urls
+    if pattern.name not in {"password_change", "password_change_done"}]
+       ^^^^^^^^^^^^
+E   AttributeError: 'URLResolver' object has no attribute 'name'
+
+During handling of the above exception, another exception occurred:
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/deprecation.py:120: in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:57: in inner
+    response = response_for_exception(request, exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:141: in response_for_exception
+    response = handle_uncaught_exception(
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:185: in handle_uncaught_exception
+    callback = resolver.resolve_error_handler(500)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:732: in resolve_error_handler
+    callback = getattr(self.urlconf_module, "handler%s" % view_type, None)
+                       ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:711: in urlconf_module
+    return import_module(self.urlconf_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/admin_security/urls.py:11: in &lt;module&gt;
+    path("admin/", secure_admin_site.urls),
+                   ^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/contrib/admin/sites.py:324: in urls
+    return self.get_urls(), "admin", self.name
+           ^^^^^^^^^^^^^^^
+apps/admin_security/admin_site.py:18: in get_urls
+    if pattern.name not in {"password_change", "password_change_done"}]
+       ^^^^^^^^^^^^
+E   AttributeError: 'URLResolver' object has no attribute 'name'
+
+During handling of the above exception, another exception occurred:
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+apps/admin_security/middleware.py:21: in __call__
+    return self.get_response(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:57: in inner
+    response = response_for_exception(request, exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:141: in response_for_exception
+    response = handle_uncaught_exception(
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:185: in handle_uncaught_exception
+    callback = resolver.resolve_error_handler(500)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:732: in resolve_error_handler
+    callback = getattr(self.urlconf_module, "handler%s" % view_type, None)
+                       ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:711: in urlconf_module
+    return import_module(self.urlconf_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/admin_security/urls.py:11: in &lt;module&gt;
+    path("admin/", secure_admin_site.urls),
+                   ^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/contrib/admin/sites.py:324: in urls
+    return self.get_urls(), "admin", self.name
+           ^^^^^^^^^^^^^^^
+apps/admin_security/admin_site.py:18: in get_urls
+    if pattern.name not in {"password_change", "password_change_done"}]
+       ^^^^^^^^^^^^
+E   AttributeError: 'URLResolver' object has no attribute 'name'
+
+During handling of the above exception, another exception occurred:
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/deprecation.py:120: in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:57: in inner
+    response = response_for_exception(request, exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:141: in response_for_exception
+    response = handle_uncaught_exception(
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:185: in handle_uncaught_exception
+    callback = resolver.resolve_error_handler(500)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:732: in resolve_error_handler
+    callback = getattr(self.urlconf_module, "handler%s" % view_type, None)
+                       ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:711: in urlconf_module
+    return import_module(self.urlconf_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/admin_security/urls.py:11: in &lt;module&gt;
+    path("admin/", secure_admin_site.urls),
+                   ^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/contrib/admin/sites.py:324: in urls
+    return self.get_urls(), "admin", self.name
+           ^^^^^^^^^^^^^^^
+apps/admin_security/admin_site.py:18: in get_urls
+    if pattern.name not in {"password_change", "password_change_done"}]
+       ^^^^^^^^^^^^
+E   AttributeError: 'URLResolver' object has no attribute 'name'
+
+During handling of the above exception, another exception occurred:
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django_otp/middleware.py:44: in __call__
+    return self.get_response(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:57: in inner
+    response = response_for_exception(request, exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:141: in response_for_exception
+    response = handle_uncaught_exception(
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:185: in handle_uncaught_exception
+    callback = resolver.resolve_error_handler(500)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:732: in resolve_error_handler
+    callback = getattr(self.urlconf_module, "handler%s" % view_type, None)
+                       ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:711: in urlconf_module
+    return import_module(self.urlconf_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/admin_security/urls.py:11: in &lt;module&gt;
+    path("admin/", secure_admin_site.urls),
+                   ^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/contrib/admin/sites.py:324: in urls
+    return self.get_urls(), "admin", self.name
+           ^^^^^^^^^^^^^^^
+apps/admin_security/admin_site.py:18: in get_urls
+    if pattern.name not in {"password_change", "password_change_done"}]
+       ^^^^^^^^^^^^
+E   AttributeError: 'URLResolver' object has no attribute 'name'
+
+During handling of the above exception, another exception occurred:
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/deprecation.py:120: in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:57: in inner
+    response = response_for_exception(request, exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:141: in response_for_exception
+    response = handle_uncaught_exception(
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:185: in handle_uncaught_exception
+    callback = resolver.resolve_error_handler(500)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:732: in resolve_error_handler
+    callback = getattr(self.urlconf_module, "handler%s" % view_type, None)
+                       ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:711: in urlconf_module
+    return import_module(self.urlconf_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/admin_security/urls.py:11: in &lt;module&gt;
+    path("admin/", secure_admin_site.urls),
+                   ^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/contrib/admin/sites.py:324: in urls
+    return self.get_urls(), "admin", self.name
+           ^^^^^^^^^^^^^^^
+apps/admin_security/admin_site.py:18: in get_urls
+    if pattern.name not in {"password_change", "password_change_done"}]
+       ^^^^^^^^^^^^
+E   AttributeError: 'URLResolver' object has no attribute 'name'
+
+During handling of the above exception, another exception occurred:
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/deprecation.py:120: in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:57: in inner
+    response = response_for_exception(request, exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:141: in response_for_exception
+    response = handle_uncaught_exception(
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:185: in handle_uncaught_exception
+    callback = resolver.resolve_error_handler(500)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:732: in resolve_error_handler
+    callback = getattr(self.urlconf_module, "handler%s" % view_type, None)
+                       ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:711: in urlconf_module
+    return import_module(self.urlconf_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/admin_security/urls.py:11: in &lt;module&gt;
+    path("admin/", secure_admin_site.urls),
+                   ^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/contrib/admin/sites.py:324: in urls
+    return self.get_urls(), "admin", self.name
+           ^^^^^^^^^^^^^^^
+apps/admin_security/admin_site.py:18: in get_urls
+    if pattern.name not in {"password_change", "password_change_done"}]
+       ^^^^^^^^^^^^
+E   AttributeError: 'URLResolver' object has no attribute 'name'
+
+During handling of the above exception, another exception occurred:
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/deprecation.py:120: in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:57: in inner
+    response = response_for_exception(request, exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:141: in response_for_exception
+    response = handle_uncaught_exception(
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:185: in handle_uncaught_exception
+    callback = resolver.resolve_error_handler(500)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:732: in resolve_error_handler
+    callback = getattr(self.urlconf_module, "handler%s" % view_type, None)
+                       ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:711: in urlconf_module
+    return import_module(self.urlconf_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/admin_security/urls.py:11: in &lt;module&gt;
+    path("admin/", secure_admin_site.urls),
+                   ^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/contrib/admin/sites.py:324: in urls
+    return self.get_urls(), "admin", self.name
+           ^^^^^^^^^^^^^^^
+apps/admin_security/admin_site.py:18: in get_urls
+    if pattern.name not in {"password_change", "password_change_done"}]
+       ^^^^^^^^^^^^
+E   AttributeError: 'URLResolver' object has no attribute 'name'
+
+During handling of the above exception, another exception occurred:
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/deprecation.py:120: in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:57: in inner
+    response = response_for_exception(request, exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:141: in response_for_exception
+    response = handle_uncaught_exception(
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:185: in handle_uncaught_exception
+    callback = resolver.resolve_error_handler(500)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:732: in resolve_error_handler
+    callback = getattr(self.urlconf_module, "handler%s" % view_type, None)
+                       ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:711: in urlconf_module
+    return import_module(self.urlconf_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/admin_security/urls.py:11: in &lt;module&gt;
+    path("admin/", secure_admin_site.urls),
+                   ^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/contrib/admin/sites.py:324: in urls
+    return self.get_urls(), "admin", self.name
+           ^^^^^^^^^^^^^^^
+apps/admin_security/admin_site.py:18: in get_urls
+    if pattern.name not in {"password_change", "password_change_done"}]
+       ^^^^^^^^^^^^
+E   AttributeError: 'URLResolver' object has no attribute 'name'
+
+During handling of the above exception, another exception occurred:
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/deprecation.py:120: in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:57: in inner
+    response = response_for_exception(request, exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:141: in response_for_exception
+    response = handle_uncaught_exception(
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:185: in handle_uncaught_exception
+    callback = resolver.resolve_error_handler(500)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:732: in resolve_error_handler
+    callback = getattr(self.urlconf_module, "handler%s" % view_type, None)
+                       ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:711: in urlconf_module
+    return import_module(self.urlconf_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/admin_security/urls.py:11: in &lt;module&gt;
+    path("admin/", secure_admin_site.urls),
+                   ^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/contrib/admin/sites.py:324: in urls
+    return self.get_urls(), "admin", self.name
+           ^^^^^^^^^^^^^^^
+apps/admin_security/admin_site.py:18: in get_urls
+    if pattern.name not in {"password_change", "password_change_done"}]
+       ^^^^^^^^^^^^
+E   AttributeError: 'URLResolver' object has no attribute 'name'
+
+During handling of the above exception, another exception occurred:
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+shared/middleware.py:22: in __call__
+    response = self.get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:57: in inner
+    response = response_for_exception(request, exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:141: in response_for_exception
+    response = handle_uncaught_exception(
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:185: in handle_uncaught_exception
+    callback = resolver.resolve_error_handler(500)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:732: in resolve_error_handler
+    callback = getattr(self.urlconf_module, "handler%s" % view_type, None)
+                       ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:711: in urlconf_module
+    return import_module(self.urlconf_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/admin_security/urls.py:11: in &lt;module&gt;
+    path("admin/", secure_admin_site.urls),
+                   ^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/contrib/admin/sites.py:324: in urls
+    return self.get_urls(), "admin", self.name
+           ^^^^^^^^^^^^^^^
+apps/admin_security/admin_site.py:18: in get_urls
+    if pattern.name not in {"password_change", "password_change_done"}]
+       ^^^^^^^^^^^^
+E   AttributeError: 'URLResolver' object has no attribute 'name'
+
+During handling of the above exception, another exception occurred:
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+shared/middleware.py:44: in __call__
+    return self.get_response(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:57: in inner
+    response = response_for_exception(request, exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:141: in response_for_exception
+    response = handle_uncaught_exception(
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:185: in handle_uncaught_exception
+    callback = resolver.resolve_error_handler(500)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:732: in resolve_error_handler
+    callback = getattr(self.urlconf_module, "handler%s" % view_type, None)
+                       ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:711: in urlconf_module
+    return import_module(self.urlconf_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/admin_security/urls.py:11: in &lt;module&gt;
+    path("admin/", secure_admin_site.urls),
+                   ^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/contrib/admin/sites.py:324: in urls
+    return self.get_urls(), "admin", self.name
+           ^^^^^^^^^^^^^^^
+apps/admin_security/admin_site.py:18: in get_urls
+    if pattern.name not in {"password_change", "password_change_done"}]
+       ^^^^^^^^^^^^
+E   AttributeError: 'URLResolver' object has no attribute 'name'
+
+During handling of the above exception, another exception occurred:
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+shared/middleware.py:52: in __call__
+    response = self.get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:57: in inner
+    response = response_for_exception(request, exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:141: in response_for_exception
+    response = handle_uncaught_exception(
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:185: in handle_uncaught_exception
+    callback = resolver.resolve_error_handler(500)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:732: in resolve_error_handler
+    callback = getattr(self.urlconf_module, "handler%s" % view_type, None)
+                       ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:711: in urlconf_module
+    return import_module(self.urlconf_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/admin_security/urls.py:11: in &lt;module&gt;
+    path("admin/", secure_admin_site.urls),
+                   ^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/contrib/admin/sites.py:324: in urls
+    return self.get_urls(), "admin", self.name
+           ^^^^^^^^^^^^^^^
+apps/admin_security/admin_site.py:18: in get_urls
+    if pattern.name not in {"password_change", "password_change_done"}]
+       ^^^^^^^^^^^^
+E   AttributeError: 'URLResolver' object has no attribute 'name'
+
+During handling of the above exception, another exception occurred:
+apps/admin_security/tests/test_returning_administration.py:51: in test_authenticator_login_is_audited_and_audit_failure_does_not_consume_code
+    password_login(client, admin_context)
+apps/admin_security/tests/test_gate.py:56: in password_login
+    response = post_form(client, "/admin/login/", {"username": user.email, "password": password})
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/admin_security/tests/test_gate.py:48: in post_form
+    page = client.get(path)
+           ^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/test/client.py:1127: in get
+    response = super().get(
+/opt/venv/lib/python3.14/site-packages/django/test/client.py:475: in get
+    return self.generic(
+/opt/venv/lib/python3.14/site-packages/django/test/client.py:671: in generic
+    return self.request(**r)
+           ^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/test/client.py:1085: in request
+    response = self.handler(environ)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/test/client.py:186: in __call__
+    response = self.get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/base.py:140: in get_response
+    response = self._middleware_chain(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:57: in inner
+    response = response_for_exception(request, exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:141: in response_for_exception
+    response = handle_uncaught_exception(
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:185: in handle_uncaught_exception
+    callback = resolver.resolve_error_handler(500)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:732: in resolve_error_handler
+    callback = getattr(self.urlconf_module, "handler%s" % view_type, None)
+                       ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:711: in urlconf_module
+    return import_module(self.urlconf_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1406: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1371: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1342: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:938: in _load_unlocked
+    ???
+&lt;frozen importlib._bootstrap_external&gt;:763: in exec_module
+    ???
+&lt;frozen importlib._bootstrap&gt;:491: in _call_with_frames_removed
+    ???
+apps/admin_security/urls.py:11: in &lt;module&gt;
+    path("admin/", secure_admin_site.urls),
+                   ^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/contrib/admin/sites.py:324: in urls
+    return self.get_urls(), "admin", self.name
+           ^^^^^^^^^^^^^^^
+apps/admin_security/admin_site.py:18: in get_urls
+    if pattern.name not in {"password_change", "password_change_done"}]
+       ^^^^^^^^^^^^
+E   AttributeError: 'URLResolver' object has no attribute 'name'</failure></testcase></testsuite></testsuites>

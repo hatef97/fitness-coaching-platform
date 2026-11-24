@@ -1,0 +1,14 @@
+{
+  "utc": "2026-11-23T08:58:35.819083+00:00",
+  "method": "Shared T3 browser preview, isolated agent-owned DOM containing generated SVG, no application mutation; saved rendered diagram screenshot",
+  "diagram": "docs/architecture/diagrams/phase-1-public-activity.svg",
+  "artifact": "docs/verification/p1-016/public-activity-render.png",
+  "observations": {
+    "svg_accessible_title_present": true,
+    "complete_branch_crosses_incomplete_box": false,
+    "sampled_path_points": 101,
+    "external_active_elements": 0,
+    "ltr_direction_explicit": true
+  },
+  "manual": "Rendered public activity visually inspected; complete branch visibly bypasses incomplete name node. This is a diagram rendering, not an application screenshot."
+}

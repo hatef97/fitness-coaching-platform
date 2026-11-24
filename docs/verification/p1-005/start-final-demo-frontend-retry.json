@@ -1,0 +1,20 @@
+{
+  "started_utc": "2026-11-22T11:31:39.072898+00:00",
+  "finished_utc": "2026-11-22T11:31:40.940155+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/demo/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "up",
+    "-d",
+    "--no-deps",
+    "frontend"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "Container fcp-p1001-demo-frontend-1  Starting\nContainer fcp-p1001-demo-frontend-1  Started\n"
+}

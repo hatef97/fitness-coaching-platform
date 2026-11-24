@@ -1,0 +1,3567 @@
+{
+  "observed_utc": "2026-11-23T19:34:12.933949+00:00",
+  "commands": [
+    {
+      "command": [
+        "docker",
+        "ps",
+        "-a",
+        "--format",
+        "{{json .}}"
+      ],
+      "elapsed_seconds": 2.01,
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "docker",
+        "inspect",
+        "fcp-p1001-phone-demo-mail-worker-1",
+        "fcp-p1001-phone-demo-backend-1",
+        "fcp-p1001-phone-demo-gateway-1",
+        "fcp-p1001-phone-demo-frontend-1",
+        "fcp-p1001-phone-demo-postgres-1",
+        "fcp-p1001-phone-demo-mailpit-1",
+        "fcp-p1001-phone-demo-redis-1",
+        "fcp-p1001-professor-demo-gateway-1",
+        "fcp-p1001-professor-demo-backend-1",
+        "fcp-p1001-professor-demo-mail-worker-1",
+        "fcp-p1001-gateway-tests-backend-1",
+        "fcp-p1001-gateway-tests-probe_c-1",
+        "fcp-p1001-gateway-tests-probe_b-1",
+        "fcp-p1001-gateway-tests-probe_a-1",
+        "fcp-p1001-gateway-tests-gateway-1",
+        "fcp-p1001-gateway-tests-mail-worker-1",
+        "fcp-p1001-gateway-tests-frontend-1",
+        "fcp-p1001-tls-tests-gateway-1",
+        "fcp-p1001-tls-tests-mail-worker-1",
+        "fcp-p1001-tls-tests-backend-1",
+        "fcp-p1001-professor-demo-frontend-1",
+        "fcp-p1001-professor-demo-postgres-1",
+        "fcp-p1001-professor-demo-redis-1",
+        "fcp-p1001-professor-demo-mailpit-1",
+        "fcp-p1001-admin-tests-mail-worker-1",
+        "fcp-p1001-admin-tests-backend-1",
+        "fcp-p1001-tls-tests-frontend-1",
+        "fcp-p1001-admin-tests-frontend-1",
+        "fcp-p1001-tls-tests-postgres-1",
+        "fcp-p1001-tls-tests-mailpit-1",
+        "fcp-p1001-tls-tests-redis-1",
+        "fcp-p1001-admin-tests-gateway-1",
+        "fcp-p1001-admin-tests-postgres-1",
+        "fcp-p1001-admin-tests-mailpit-1",
+        "fcp-p1001-admin-tests-redis-1",
+        "fcp-p1001-development-mail-worker-1",
+        "fcp-p1001-development-backend-1",
+        "fcp-p1001-test-mail-worker-1",
+        "fcp-p1001-test-backend-1",
+        "fcp-p1001-demo-mail-worker-1",
+        "fcp-p1001-demo-backend-1",
+        "fcp-p1001-demo-frontend-1",
+        "fcp-p1001-test-frontend-1",
+        "fcp-p1001-development-frontend-1",
+        "fcp-p1001-gateway-tests-postgres-1",
+        "fcp-p1001-gateway-tests-redis-1",
+        "fcp-p1001-gateway-tests-mailpit-1",
+        "fcp-p1001-demo-postgres-1",
+        "fcp-p1001-development-postgres-1",
+        "fcp-p1001-test-postgres-1",
+        "fcp-p1002-tests-mailpit_test-1",
+        "fcp-p1002-tests-redis_test-1",
+        "fcp-p1002-tests-postgres_test-1",
+        "fcp-p1001-test-gateway-1",
+        "fcp-p1001-test-redis-1",
+        "fcp-p1001-test-mailpit-1",
+        "fcp-p1001-demo-gateway-1",
+        "fcp-p1001-demo-redis-1",
+        "fcp-p1001-demo-mailpit-1",
+        "fcp-p1001-development-gateway-1",
+        "fcp-p1001-development-mailpit-1",
+        "fcp-p1001-development-redis-1",
+        "job-board-website_db_1"
+      ],
+      "elapsed_seconds": 4.16,
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "docker",
+        "info",
+        "--format",
+        "{\"memory_total\":{{.MemTotal}},\"cpus\":{{.NCPU}},\"running\":{{.ContainersRunning}},\"stopped\":{{.ContainersStopped}}}"
+      ],
+      "elapsed_seconds": 0.6,
+      "exit_code": 0
+    }
+  ],
+  "containers": [
+    {
+      "name": "fcp-p1001-phone-demo-mail-worker-1",
+      "id": "ff9f458392d0d480118e3c2d9c20cdfc41c25a41765048e5bdb9d9d2e6b43cff",
+      "image": "sha256:bbae70bda284b86f95923a56ec1aa4391f6ec4d1c194934b047c79596eb99310",
+      "running": false,
+      "status": "exited",
+      "started_at": "2026-11-23T19:05:24.6533592Z",
+      "finished_at": "2026-11-23T19:12:50.4743288Z",
+      "exit_code": 137,
+      "oom_killed": false,
+      "health": null,
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-phone-demo",
+      "compose_service": "mail-worker",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/django_secret",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/database_password",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/otp_mail_key",
+          "rw": false
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-phone-demo_private": {
+          "ip": "",
+          "gateway": ""
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": "demo",
+        "DJANGO_SETTINGS_MODULE": "config.settings.local",
+        "DATABASE_HOST": "postgres",
+        "DATABASE_NAME": "fcp_phone_demo",
+        "DATABASE_USER": "fcp_app",
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": "172.29.194.2"
+      }
+    },
+    {
+      "name": "fcp-p1001-phone-demo-backend-1",
+      "id": "b089085019a09034b0da12b219b9d2631ebc24dea45f08f327832199e26bc372",
+      "image": "sha256:bbae70bda284b86f95923a56ec1aa4391f6ec4d1c194934b047c79596eb99310",
+      "running": false,
+      "status": "exited",
+      "started_at": "2026-11-23T19:05:24.8293698Z",
+      "finished_at": "2026-11-23T19:12:47.5034424Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "unhealthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-phone-demo",
+      "compose_service": "backend",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/django_secret",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/limiter_pepper",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/otp_mail_key",
+          "rw": false
+        },
+        {
+          "type": "volume",
+          "name": "fcp-p1001-phone-demo_django_static",
+          "destination": "/app/static-collected",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/otp_pepper",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/phone_demo_numbers",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/public_jwt_key",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/database_password",
+          "rw": false
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-phone-demo_private": {
+          "ip": "",
+          "gateway": ""
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": "demo",
+        "DJANGO_SETTINGS_MODULE": "config.settings.local",
+        "DATABASE_HOST": "postgres",
+        "DATABASE_NAME": "fcp_phone_demo",
+        "DATABASE_USER": "fcp_app",
+        "FCP_LOCAL_PROFILE": "phone-demo",
+        "FCP_PHONE_DEMO_ENABLED": "1",
+        "FCP_TRUSTED_PROXY_IPS": "172.29.194.2"
+      }
+    },
+    {
+      "name": "fcp-p1001-phone-demo-gateway-1",
+      "id": "a06b6516f5bac8fc30a9d6c1ed90e27b7c0bc7ffaf0279466d5a79db8d780e09",
+      "image": "sha256:5813f7eb9b94fac4970f9f576695fe1ed1d53d41586fd3eaa350caf7c4627d9c",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T18:48:17.1965667Z",
+      "finished_at": "0001-01-01T00:00:00Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "unhealthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-phone-demo",
+      "compose_service": "gateway",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/etc/caddy/Caddyfile",
+          "rw": false
+        },
+        {
+          "type": "volume",
+          "name": "fcp-p1001-phone-demo_django_static",
+          "destination": "/srv/django-static",
+          "rw": false
+        }
+      ],
+      "ports": {
+        "2019/tcp": null,
+        "443/tcp": null,
+        "443/udp": null,
+        "80/tcp": null,
+        "8080/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8087"
+          }
+        ]
+      },
+      "networks": {
+        "fcp-p1001-phone-demo_edge": {
+          "ip": "172.29.195.2",
+          "gateway": "172.29.195.1"
+        },
+        "fcp-p1001-phone-demo_private": {
+          "ip": "172.29.194.2",
+          "gateway": "172.29.194.128"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-phone-demo-frontend-1",
+      "id": "7376ee6d947c45f40b7879e9a423ce34f8700e63c633f34d5d728abef3b582a3",
+      "image": "sha256:ae53287fa8cb6efbf4c98fd43ff9a0a42b1811610a2083fde12447d649710c26",
+      "running": false,
+      "status": "exited",
+      "started_at": "2026-11-23T18:48:03.9500009Z",
+      "finished_at": "2026-11-23T19:12:40.7613692Z",
+      "exit_code": 143,
+      "oom_killed": false,
+      "health": "unhealthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-phone-demo",
+      "compose_service": "frontend",
+      "mounts": [],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-phone-demo_private": {
+          "ip": "",
+          "gateway": ""
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-phone-demo-postgres-1",
+      "id": "47ec11117e6e1f3583d7bca03df7dadf0e4f587f4e8f0e57c6527db679772bb6",
+      "image": "sha256:39d36505873241b90584a61078c0a3af0a226a363854fcc2d722a72ce7a00500",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T17:35:00.2352853Z",
+      "finished_at": "0001-01-01T00:00:00Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "healthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-phone-demo",
+      "compose_service": "postgres",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/database_password",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/migration_password",
+          "rw": false
+        },
+        {
+          "type": "volume",
+          "name": "fcp-p1001-phone-demo_postgres_data",
+          "destination": "/var/lib/postgresql/data",
+          "rw": true
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/docker-entrypoint-initdb.d/01-application-role.sql",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/postgres_password",
+          "rw": false
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-phone-demo_private": {
+          "ip": "172.29.194.131",
+          "gateway": "172.29.194.128"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-phone-demo-mailpit-1",
+      "id": "4e6f31130f2857564a97ac05175a0344bf93fbe160dcab82214fb840e7503818",
+      "image": "sha256:6bee76be921b372f8b452c11321831372a65cab168b57773ee60ca70dc0f3b0e",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T17:35:00.2382371Z",
+      "finished_at": "0001-01-01T00:00:00Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "healthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-phone-demo",
+      "compose_service": "mailpit",
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "fcp-p1001-phone-demo_mailpit_data",
+          "destination": "/data",
+          "rw": true
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-phone-demo_private": {
+          "ip": "172.29.194.129",
+          "gateway": "172.29.194.128"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-phone-demo-redis-1",
+      "id": "373bf6777a098203aed7d046eda2b8b641e11b37ee36e986b3cb5139bd51077d",
+      "image": "sha256:d8642290c6a46f22d8ba0de16c5006b66a63b13412e5b8624912aaeecbc7f525",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T17:35:00.22789Z",
+      "finished_at": "0001-01-01T00:00:00Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "healthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-phone-demo",
+      "compose_service": "redis",
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "fcp-p1001-phone-demo_redis_data",
+          "destination": "/data",
+          "rw": true
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-phone-demo_private": {
+          "ip": "172.29.194.130",
+          "gateway": "172.29.194.128"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-professor-demo-gateway-1",
+      "id": "754f5e7cfb9e425b31085ea15db1947d7d13bdd1a67051c099dba8c16b15bd9c",
+      "image": "sha256:5813f7eb9b94fac4970f9f576695fe1ed1d53d41586fd3eaa350caf7c4627d9c",
+      "running": false,
+      "status": "exited",
+      "started_at": "2026-11-23T10:28:40.029064Z",
+      "finished_at": "2026-11-23T10:33:18.3144003Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "unhealthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-professor-demo",
+      "compose_service": "gateway",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/etc/caddy/Caddyfile",
+          "rw": false
+        },
+        {
+          "type": "volume",
+          "name": "fcp-p1001-professor-demo_django_static",
+          "destination": "/srv/django-static",
+          "rw": false
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-professor-demo_edge": {
+          "ip": "",
+          "gateway": ""
+        },
+        "fcp-p1001-professor-demo_private": {
+          "ip": "",
+          "gateway": ""
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-professor-demo-backend-1",
+      "id": "80431da29acd8beaec747cdc77c4df3eb44cdabf9faf5fe55648c4e831a3a6df",
+      "image": "sha256:6050d4fba622b823475d70294b216b2e8aeadcd7ec4464a249bfbb940aadebe3",
+      "running": false,
+      "status": "exited",
+      "started_at": "2026-11-23T10:28:29.1118865Z",
+      "finished_at": "2026-11-23T10:33:18.7468636Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "unhealthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-professor-demo",
+      "compose_service": "backend",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/admin_recovery_pepper",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/otp_mail_key",
+          "rw": false
+        },
+        {
+          "type": "volume",
+          "name": "fcp-p1001-professor-demo_django_static",
+          "destination": "/app/static-collected",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/admin_enrollment_pepper",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/admin_mfa_key",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/database_password",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/django_secret",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/limiter_pepper",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/otp_pepper",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/public_jwt_key",
+          "rw": false
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-professor-demo_private": {
+          "ip": "",
+          "gateway": ""
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": "demo",
+        "DJANGO_SETTINGS_MODULE": "config.settings.administration",
+        "DATABASE_HOST": "postgres",
+        "DATABASE_NAME": "fcp_professor_demo",
+        "DATABASE_USER": "fcp_app",
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": "172.29.193.2"
+      }
+    },
+    {
+      "name": "fcp-p1001-professor-demo-mail-worker-1",
+      "id": "4e515fa4aa8f11111954c90894bde77a59bc6e2c486df244fecb48899f5e8be9",
+      "image": "sha256:6050d4fba622b823475d70294b216b2e8aeadcd7ec4464a249bfbb940aadebe3",
+      "running": false,
+      "status": "exited",
+      "started_at": "2026-11-23T10:28:29.0724977Z",
+      "finished_at": "2026-11-23T10:33:28.3453805Z",
+      "exit_code": 137,
+      "oom_killed": false,
+      "health": null,
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-professor-demo",
+      "compose_service": "mail-worker",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/otp_mail_key",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/database_password",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/django_secret",
+          "rw": false
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-professor-demo_private": {
+          "ip": "",
+          "gateway": ""
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": "demo",
+        "DJANGO_SETTINGS_MODULE": "config.settings.local",
+        "DATABASE_HOST": "postgres",
+        "DATABASE_NAME": "fcp_professor_demo",
+        "DATABASE_USER": "fcp_app",
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": "172.29.193.2"
+      }
+    },
+    {
+      "name": "fcp-p1001-gateway-tests-backend-1",
+      "id": "13671dbcb095ab5b5b9c9c1c0e93d9fb19c5fe6b3f7c546284f0413383535680",
+      "image": "sha256:ee6ca8b220a8bb16d19d2d175fb1447c3e6583072505c2db8d4d966d82f44b3e",
+      "running": false,
+      "status": "exited",
+      "started_at": "2026-11-23T19:06:26.5447517Z",
+      "finished_at": "2026-11-23T19:12:42.694395Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "unhealthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-gateway-tests",
+      "compose_service": "backend",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/public_jwt_key",
+          "rw": false
+        },
+        {
+          "type": "volume",
+          "name": "fcp-p1001-gateway-tests_django_static",
+          "destination": "/app/static-collected",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/database_password",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/django_secret",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/limiter_pepper",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/otp_mail_key",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/otp_pepper",
+          "rw": false
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-gateway-tests_private": {
+          "ip": "",
+          "gateway": ""
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": "test",
+        "DJANGO_SETTINGS_MODULE": "config.settings.local",
+        "DATABASE_HOST": "postgres",
+        "DATABASE_NAME": "fcp_gateway_tests",
+        "DATABASE_USER": "fcp_app",
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": "172.29.190.2"
+      }
+    },
+    {
+      "name": "fcp-p1001-gateway-tests-probe_c-1",
+      "id": "eebd2acb238c5aadb1901b825ba0d890464765748c20e47c4fb727a45e3d3156",
+      "image": "sha256:cbf5dca8bec69a91156f1c7f6a2ebb250816049b2dbee82184ac1f9bd55631ba",
+      "running": false,
+      "status": "exited",
+      "started_at": "2026-11-23T19:06:38.6549681Z",
+      "finished_at": "2026-11-23T19:12:50.404941Z",
+      "exit_code": 137,
+      "oom_killed": false,
+      "health": null,
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-gateway-tests",
+      "compose_service": "probe_c",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/evidence",
+          "rw": true
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/fixtures/identities.json",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/support",
+          "rw": false
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-gateway-tests_edge": {
+          "ip": "",
+          "gateway": ""
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-gateway-tests-probe_b-1",
+      "id": "b3e82a813f1cc78dc29564f5bf4e9528f98ba21042e3a8b020886e692e912b03",
+      "image": "sha256:cbf5dca8bec69a91156f1c7f6a2ebb250816049b2dbee82184ac1f9bd55631ba",
+      "running": false,
+      "status": "exited",
+      "started_at": "2026-11-23T19:06:37.5103934Z",
+      "finished_at": "2026-11-23T19:12:50.4412794Z",
+      "exit_code": 137,
+      "oom_killed": false,
+      "health": null,
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-gateway-tests",
+      "compose_service": "probe_b",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/evidence",
+          "rw": true
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/fixtures/identities.json",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/support",
+          "rw": false
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-gateway-tests_edge": {
+          "ip": "",
+          "gateway": ""
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-gateway-tests-probe_a-1",
+      "id": "198ca96956358c23b3cfc42b1e688e15a0b27c9a65cb4c4d336b37614cefb391",
+      "image": "sha256:cbf5dca8bec69a91156f1c7f6a2ebb250816049b2dbee82184ac1f9bd55631ba",
+      "running": false,
+      "status": "exited",
+      "started_at": "2026-11-23T19:06:36.4009662Z",
+      "finished_at": "2026-11-23T19:12:50.4447603Z",
+      "exit_code": 137,
+      "oom_killed": false,
+      "health": null,
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-gateway-tests",
+      "compose_service": "probe_a",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/evidence",
+          "rw": true
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/fixtures/identities.json",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/support",
+          "rw": false
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-gateway-tests_edge": {
+          "ip": "",
+          "gateway": ""
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-gateway-tests-gateway-1",
+      "id": "b085b059765301a51b638d4aeac8e6b58e231faebc480d46fc745be617c3cf31",
+      "image": "sha256:5813f7eb9b94fac4970f9f576695fe1ed1d53d41586fd3eaa350caf7c4627d9c",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T13:46:59.9772723Z",
+      "finished_at": "2026-11-23T13:41:46.0320939Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "unhealthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-gateway-tests",
+      "compose_service": "gateway",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/etc/caddy/Caddyfile",
+          "rw": false
+        },
+        {
+          "type": "volume",
+          "name": "fcp-p1001-gateway-tests_django_static",
+          "destination": "/srv/django-static",
+          "rw": false
+        }
+      ],
+      "ports": {
+        "2019/tcp": null,
+        "443/tcp": null,
+        "443/udp": null,
+        "80/tcp": null,
+        "8080/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8083"
+          }
+        ]
+      },
+      "networks": {
+        "fcp-p1001-gateway-tests_edge": {
+          "ip": "192.168.32.5",
+          "gateway": "192.168.32.1"
+        },
+        "fcp-p1001-gateway-tests_private": {
+          "ip": "172.29.190.2",
+          "gateway": "172.29.190.128"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-gateway-tests-mail-worker-1",
+      "id": "dc48b7e4f7d504ead2a255ceb2280cf480fb4777ad9ec3319df8beee637e872e",
+      "image": "sha256:ee6ca8b220a8bb16d19d2d175fb1447c3e6583072505c2db8d4d966d82f44b3e",
+      "running": false,
+      "status": "exited",
+      "started_at": "2026-11-23T19:06:30.1319601Z",
+      "finished_at": "2026-11-23T19:12:50.4660839Z",
+      "exit_code": 137,
+      "oom_killed": false,
+      "health": null,
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-gateway-tests",
+      "compose_service": "mail-worker",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/database_password",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/django_secret",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/otp_mail_key",
+          "rw": false
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-gateway-tests_private": {
+          "ip": "",
+          "gateway": ""
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": "test",
+        "DJANGO_SETTINGS_MODULE": "config.settings.local",
+        "DATABASE_HOST": "postgres",
+        "DATABASE_NAME": "fcp_gateway_tests",
+        "DATABASE_USER": "fcp_app",
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": "172.29.190.2"
+      }
+    },
+    {
+      "name": "fcp-p1001-gateway-tests-frontend-1",
+      "id": "dd66982732c21d78b5e46cd93114b74a6064d01372812b7404f0c5533717ef98",
+      "image": "sha256:6288984e196336634a047149d7f13f8dc6dd585cf574822710323358177fc59d",
+      "running": false,
+      "status": "exited",
+      "started_at": "2026-11-23T19:06:27.1759135Z",
+      "finished_at": "2026-11-23T19:12:40.4642923Z",
+      "exit_code": 143,
+      "oom_killed": false,
+      "health": "unhealthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-gateway-tests",
+      "compose_service": "frontend",
+      "mounts": [],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-gateway-tests_private": {
+          "ip": "",
+          "gateway": ""
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-tls-tests-gateway-1",
+      "id": "fea9fad9c1146fa03d0372b205641d48257bccb37615603b9aefce97e7a8a5b7",
+      "image": "sha256:5813f7eb9b94fac4970f9f576695fe1ed1d53d41586fd3eaa350caf7c4627d9c",
+      "running": false,
+      "status": "exited",
+      "started_at": "2026-11-23T09:20:30.9756415Z",
+      "finished_at": "2026-11-23T09:22:25.0941949Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "unhealthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-tls-tests",
+      "compose_service": "gateway",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/etc/caddy/Caddyfile",
+          "rw": false
+        },
+        {
+          "type": "volume",
+          "name": "fcp-p1001-tls-tests_django_static",
+          "destination": "/srv/django-static",
+          "rw": false
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-tls-tests_edge": {
+          "ip": "",
+          "gateway": ""
+        },
+        "fcp-p1001-tls-tests_private": {
+          "ip": "",
+          "gateway": ""
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-tls-tests-mail-worker-1",
+      "id": "77ea9ac8c024b3fb1a0d3d11c72552fd28036375ae3eb41d82dc09c021327112",
+      "image": "sha256:ee6ca8b220a8bb16d19d2d175fb1447c3e6583072505c2db8d4d966d82f44b3e",
+      "running": false,
+      "status": "exited",
+      "started_at": "2026-11-23T09:20:19.705537Z",
+      "finished_at": "2026-11-23T09:22:35.1100424Z",
+      "exit_code": 137,
+      "oom_killed": false,
+      "health": null,
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-tls-tests",
+      "compose_service": "mail-worker",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/django_secret",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/otp_mail_key",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/database_password",
+          "rw": false
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-tls-tests_private": {
+          "ip": "",
+          "gateway": ""
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": "test",
+        "DJANGO_SETTINGS_MODULE": "config.settings.tls_test",
+        "DATABASE_HOST": "postgres",
+        "DATABASE_NAME": "fcp_tls_tests",
+        "DATABASE_USER": "fcp_app",
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": "172.29.192.2"
+      }
+    },
+    {
+      "name": "fcp-p1001-tls-tests-backend-1",
+      "id": "192b12c65417e772b9d79f84c72ce8517aeb44635160b685c33122632430de28",
+      "image": "sha256:ee6ca8b220a8bb16d19d2d175fb1447c3e6583072505c2db8d4d966d82f44b3e",
+      "running": false,
+      "status": "exited",
+      "started_at": "2026-11-23T09:20:20.0122209Z",
+      "finished_at": "2026-11-23T09:22:25.5010542Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "unhealthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-tls-tests",
+      "compose_service": "backend",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/django_secret",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/limiter_pepper",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/otp_mail_key",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/otp_pepper",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/public_jwt_key",
+          "rw": false
+        },
+        {
+          "type": "volume",
+          "name": "fcp-p1001-tls-tests_django_static",
+          "destination": "/app/static-collected",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/database_password",
+          "rw": false
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-tls-tests_private": {
+          "ip": "",
+          "gateway": ""
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": "test",
+        "DJANGO_SETTINGS_MODULE": "config.settings.tls_test",
+        "DATABASE_HOST": "postgres",
+        "DATABASE_NAME": "fcp_tls_tests",
+        "DATABASE_USER": "fcp_app",
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": "172.29.192.2"
+      }
+    },
+    {
+      "name": "fcp-p1001-professor-demo-frontend-1",
+      "id": "dc791b68c1f501abc91b6b8decf9930362d215b547f0337d439a520132e0e197",
+      "image": "sha256:6288984e196336634a047149d7f13f8dc6dd585cf574822710323358177fc59d",
+      "running": false,
+      "status": "exited",
+      "started_at": "2026-11-23T10:28:27.8145564Z",
+      "finished_at": "2026-11-23T10:33:18.3158971Z",
+      "exit_code": 143,
+      "oom_killed": false,
+      "health": "unhealthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-professor-demo",
+      "compose_service": "frontend",
+      "mounts": [],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-professor-demo_private": {
+          "ip": "",
+          "gateway": ""
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-professor-demo-postgres-1",
+      "id": "428d163a3f1502eebb8cadb0824faf61093fcbce7760009b514f1e13d3b1e55a",
+      "image": "sha256:39d36505873241b90584a61078c0a3af0a226a363854fcc2d722a72ce7a00500",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T13:46:18.9266666Z",
+      "finished_at": "2026-11-23T13:41:46.0308303Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "healthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-professor-demo",
+      "compose_service": "postgres",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/migration_password",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/postgres_password",
+          "rw": false
+        },
+        {
+          "type": "volume",
+          "name": "fcp-p1001-professor-demo_postgres_data",
+          "destination": "/var/lib/postgresql/data",
+          "rw": true
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/docker-entrypoint-initdb.d/01-application-role.sql",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/database_password",
+          "rw": false
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-professor-demo_private": {
+          "ip": "172.29.193.129",
+          "gateway": "172.29.193.128"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-professor-demo-redis-1",
+      "id": "5a83cdd3b5ec6a5c61664e96610c6742e07c8f9ff80753671f3fdd8f64d82565",
+      "image": "sha256:d8642290c6a46f22d8ba0de16c5006b66a63b13412e5b8624912aaeecbc7f525",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T13:46:19.6048483Z",
+      "finished_at": "2026-11-23T13:41:46.0321968Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "healthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-professor-demo",
+      "compose_service": "redis",
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "fcp-p1001-professor-demo_redis_data",
+          "destination": "/data",
+          "rw": true
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-professor-demo_private": {
+          "ip": "172.29.193.130",
+          "gateway": "172.29.193.128"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-professor-demo-mailpit-1",
+      "id": "27dca96668cee6c9f318d0bd513529ae5a237af623973c765ff67ab86bddad05",
+      "image": "sha256:6bee76be921b372f8b452c11321831372a65cab168b57773ee60ca70dc0f3b0e",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T13:46:20.099505Z",
+      "finished_at": "2026-11-23T13:41:46.0325472Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "healthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-professor-demo",
+      "compose_service": "mailpit",
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "fcp-p1001-professor-demo_mailpit_data",
+          "destination": "/data",
+          "rw": true
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-professor-demo_private": {
+          "ip": "172.29.193.131",
+          "gateway": "172.29.193.128"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-admin-tests-mail-worker-1",
+      "id": "cce38a0e787730700079f668c7ec33f98e49ef0e177fddc086e44d84a76f82a4",
+      "image": "sha256:91d841bf7f5f6d736d626fc5350adbf8d3e29edf52d80239cb5cd9561ad87a11",
+      "running": false,
+      "status": "exited",
+      "started_at": "2026-11-23T19:06:35.2025371Z",
+      "finished_at": "2026-11-23T19:12:50.4120702Z",
+      "exit_code": 137,
+      "oom_killed": false,
+      "health": null,
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-admin-tests",
+      "compose_service": "mail-worker",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/otp_mail_key",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/database_password",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/django_secret",
+          "rw": false
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-admin-tests_private": {
+          "ip": "",
+          "gateway": ""
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": "test",
+        "DJANGO_SETTINGS_MODULE": "config.settings.local",
+        "DATABASE_HOST": "postgres",
+        "DATABASE_NAME": "fcp_admin_tests",
+        "DATABASE_USER": "fcp_app",
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": "172.29.191.2"
+      }
+    },
+    {
+      "name": "fcp-p1001-admin-tests-backend-1",
+      "id": "fe38e47302c30e886b2488e82d022924f0acb6423146322f7f702569e49fa9a2",
+      "image": "sha256:91d841bf7f5f6d736d626fc5350adbf8d3e29edf52d80239cb5cd9561ad87a11",
+      "running": false,
+      "status": "exited",
+      "started_at": "2026-11-23T19:06:32.3415335Z",
+      "finished_at": "2026-11-23T19:12:42.3588582Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "unhealthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-admin-tests",
+      "compose_service": "backend",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/admin_recovery_pepper",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/database_password",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/django_secret",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/limiter_pepper",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/public_jwt_key",
+          "rw": false
+        },
+        {
+          "type": "volume",
+          "name": "fcp-p1001-admin-tests_django_static",
+          "destination": "/app/static-collected",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/admin_enrollment_pepper",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/admin_mfa_key",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/otp_mail_key",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/otp_pepper",
+          "rw": false
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-admin-tests_private": {
+          "ip": "",
+          "gateway": ""
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": "test",
+        "DJANGO_SETTINGS_MODULE": "config.settings.administration",
+        "DATABASE_HOST": "postgres",
+        "DATABASE_NAME": "fcp_admin_tests",
+        "DATABASE_USER": "fcp_app",
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": "172.29.191.2"
+      }
+    },
+    {
+      "name": "fcp-p1001-tls-tests-frontend-1",
+      "id": "2da1298537ab0c497a7af83130c701b404f6fc8a41e926d30c7208ffceb3d0ec",
+      "image": "sha256:6288984e196336634a047149d7f13f8dc6dd585cf574822710323358177fc59d",
+      "running": false,
+      "status": "exited",
+      "started_at": "2026-11-23T09:20:19.087404Z",
+      "finished_at": "2026-11-23T09:22:25.1000615Z",
+      "exit_code": 143,
+      "oom_killed": false,
+      "health": "unhealthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-tls-tests",
+      "compose_service": "frontend",
+      "mounts": [],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-tls-tests_private": {
+          "ip": "",
+          "gateway": ""
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-admin-tests-frontend-1",
+      "id": "6c5c83fbb7689f742b14880226bed5d363131b4b242bca979da113b680dd25ad",
+      "image": "sha256:6288984e196336634a047149d7f13f8dc6dd585cf574822710323358177fc59d",
+      "running": false,
+      "status": "exited",
+      "started_at": "2026-11-23T19:06:33.6833029Z",
+      "finished_at": "2026-11-23T19:12:40.269374Z",
+      "exit_code": 143,
+      "oom_killed": false,
+      "health": "unhealthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-admin-tests",
+      "compose_service": "frontend",
+      "mounts": [],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-admin-tests_private": {
+          "ip": "",
+          "gateway": ""
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-tls-tests-postgres-1",
+      "id": "683c6c02ba865f559f8c5d29ccca84c47eb53ae549d7feda79ee6222a4dbc1d4",
+      "image": "sha256:39d36505873241b90584a61078c0a3af0a226a363854fcc2d722a72ce7a00500",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T13:46:16.8676876Z",
+      "finished_at": "2026-11-23T13:41:46.0472041Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "healthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-tls-tests",
+      "compose_service": "postgres",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/docker-entrypoint-initdb.d/01-application-role.sql",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/database_password",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/migration_password",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/postgres_password",
+          "rw": false
+        },
+        {
+          "type": "volume",
+          "name": "fcp-p1001-tls-tests_postgres_data",
+          "destination": "/var/lib/postgresql/data",
+          "rw": true
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-tls-tests_private": {
+          "ip": "172.29.192.129",
+          "gateway": "172.29.192.128"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-tls-tests-mailpit-1",
+      "id": "363a3257a0a5819ec2fa8fc306b33ae7fb74961112f43f72e89be80b62f28d4b",
+      "image": "sha256:6bee76be921b372f8b452c11321831372a65cab168b57773ee60ca70dc0f3b0e",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T13:46:18.1464294Z",
+      "finished_at": "2026-11-23T13:41:46.023366Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "healthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-tls-tests",
+      "compose_service": "mailpit",
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "fcp-p1001-tls-tests_mailpit_data",
+          "destination": "/data",
+          "rw": true
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-tls-tests_private": {
+          "ip": "172.29.192.131",
+          "gateway": "172.29.192.128"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-tls-tests-redis-1",
+      "id": "9f1b7307a474d564fdcad7c0eedf29391ca716b0d33dd961a00dac7ab2bcdd9c",
+      "image": "sha256:d8642290c6a46f22d8ba0de16c5006b66a63b13412e5b8624912aaeecbc7f525",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T13:46:17.6536487Z",
+      "finished_at": "2026-11-23T13:41:46.0289086Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "healthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-tls-tests",
+      "compose_service": "redis",
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "fcp-p1001-tls-tests_redis_data",
+          "destination": "/data",
+          "rw": true
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-tls-tests_private": {
+          "ip": "172.29.192.130",
+          "gateway": "172.29.192.128"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-admin-tests-gateway-1",
+      "id": "117700e3f06083f37c5281ad53398dd3bf60593ba908492ecd1f9dac0e0ebe09",
+      "image": "sha256:5813f7eb9b94fac4970f9f576695fe1ed1d53d41586fd3eaa350caf7c4627d9c",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T13:47:00.602893Z",
+      "finished_at": "2026-11-23T13:41:46.0351835Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "unhealthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-admin-tests",
+      "compose_service": "gateway",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/etc/caddy/Caddyfile",
+          "rw": false
+        },
+        {
+          "type": "volume",
+          "name": "fcp-p1001-admin-tests_django_static",
+          "destination": "/srv/django-static",
+          "rw": false
+        }
+      ],
+      "ports": {
+        "2019/tcp": null,
+        "443/tcp": null,
+        "443/udp": null,
+        "80/tcp": null,
+        "8080/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8084"
+          }
+        ]
+      },
+      "networks": {
+        "fcp-p1001-admin-tests_edge": {
+          "ip": "192.168.48.2",
+          "gateway": "192.168.48.1"
+        },
+        "fcp-p1001-admin-tests_private": {
+          "ip": "172.29.191.2",
+          "gateway": "172.29.191.128"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-admin-tests-postgres-1",
+      "id": "6b657c462fbf16529a271993f2e2816e05286db25e50568a70a6a64f604c9669",
+      "image": "sha256:39d36505873241b90584a61078c0a3af0a226a363854fcc2d722a72ce7a00500",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T13:46:15.1168633Z",
+      "finished_at": "2026-11-23T13:41:46.0374098Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "healthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-admin-tests",
+      "compose_service": "postgres",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/docker-entrypoint-initdb.d/01-application-role.sql",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/database_password",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/migration_password",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/postgres_password",
+          "rw": false
+        },
+        {
+          "type": "volume",
+          "name": "fcp-p1001-admin-tests_postgres_data",
+          "destination": "/var/lib/postgresql/data",
+          "rw": true
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-admin-tests_private": {
+          "ip": "172.29.191.132",
+          "gateway": "172.29.191.128"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-admin-tests-mailpit-1",
+      "id": "98b93aa4069ce9ab6320c836c98efce3585b3d2bf7200ba011d73ea1f8d4a7b2",
+      "image": "sha256:6bee76be921b372f8b452c11321831372a65cab168b57773ee60ca70dc0f3b0e",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T13:46:16.3849866Z",
+      "finished_at": "2026-11-23T13:41:46.0323062Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "healthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-admin-tests",
+      "compose_service": "mailpit",
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "fcp-p1001-admin-tests_mailpit_data",
+          "destination": "/data",
+          "rw": true
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-admin-tests_private": {
+          "ip": "172.29.191.134",
+          "gateway": "172.29.191.128"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-admin-tests-redis-1",
+      "id": "e6e0a76a4d1a11738f15a69dd62a8e893c2c74cb7626d22984b1fa880e3a8a5e",
+      "image": "sha256:d8642290c6a46f22d8ba0de16c5006b66a63b13412e5b8624912aaeecbc7f525",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T13:46:15.8627094Z",
+      "finished_at": "2026-11-23T13:41:46.0302263Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "healthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-admin-tests",
+      "compose_service": "redis",
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "fcp-p1001-admin-tests_redis_data",
+          "destination": "/data",
+          "rw": true
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-admin-tests_private": {
+          "ip": "172.29.191.133",
+          "gateway": "172.29.191.128"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-development-mail-worker-1",
+      "id": "967be0cd9a2f3593301be1c9a114c0aaa2951da4c54749e6b0450c50557b6aba",
+      "image": "sha256:57271c00d6abfbedfe3c5734f13bd06700fad718873b049d28ac65625641e564",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T13:46:55.6828247Z",
+      "finished_at": "2026-11-23T13:41:46.025437Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": null,
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-development",
+      "compose_service": "mail-worker",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/otp_mail_key",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/app/apps",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/app/config",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/app/shared",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/database_password",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/django_secret",
+          "rw": false
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-development_private": {
+          "ip": "172.29.187.134",
+          "gateway": "172.29.187.128"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": "development",
+        "DJANGO_SETTINGS_MODULE": "config.settings.local",
+        "DATABASE_HOST": "postgres",
+        "DATABASE_NAME": "fcp_development",
+        "DATABASE_USER": "fcp_app",
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": "172.29.187.2"
+      }
+    },
+    {
+      "name": "fcp-p1001-development-backend-1",
+      "id": "b4a32ba091ac1f7a0c9243e42bc9aeaaee86456dba9ad199a264c5f9642901f9",
+      "image": "sha256:57271c00d6abfbedfe3c5734f13bd06700fad718873b049d28ac65625641e564",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T13:46:55.3294104Z",
+      "finished_at": "2026-11-23T13:41:46.0304645Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "healthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-development",
+      "compose_service": "backend",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/app/apps",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/app/templates",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/django_secret",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/public_jwt_key",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/app/config",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/app/shared",
+          "rw": false
+        },
+        {
+          "type": "volume",
+          "name": "fcp-p1001-development_django_static",
+          "destination": "/app/static-collected",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/database_password",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/limiter_pepper",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/otp_mail_key",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/otp_pepper",
+          "rw": false
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-development_private": {
+          "ip": "172.29.187.133",
+          "gateway": "172.29.187.128"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": "development",
+        "DJANGO_SETTINGS_MODULE": "config.settings.local",
+        "DATABASE_HOST": "postgres",
+        "DATABASE_NAME": "fcp_development",
+        "DATABASE_USER": "fcp_app",
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": "172.29.187.2"
+      }
+    },
+    {
+      "name": "fcp-p1001-test-mail-worker-1",
+      "id": "02493a5b7c040b75d9e15f1d4aef6e3d5ce35e129c379731ce4ec074448acfc8",
+      "image": "sha256:2df8220ed6e703e66e3aa0f89e3e98a4dc0ab32ae78cea28ede2157ebaef4f05",
+      "running": false,
+      "status": "exited",
+      "started_at": "2026-11-23T19:06:24.3357929Z",
+      "finished_at": "2026-11-23T19:12:50.4808668Z",
+      "exit_code": 137,
+      "oom_killed": false,
+      "health": null,
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-test",
+      "compose_service": "mail-worker",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/django_secret",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/otp_mail_key",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/database_password",
+          "rw": false
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-test_private": {
+          "ip": "",
+          "gateway": ""
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": "test",
+        "DJANGO_SETTINGS_MODULE": "config.settings.local",
+        "DATABASE_HOST": "postgres",
+        "DATABASE_NAME": "fcp_test",
+        "DATABASE_USER": "fcp_app",
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": "172.29.189.2"
+      }
+    },
+    {
+      "name": "fcp-p1001-test-backend-1",
+      "id": "622cd7e3c97b73530c9ac2f94ee90991fe4b31c6fa23c4f460565dc2111fbe84",
+      "image": "sha256:2df8220ed6e703e66e3aa0f89e3e98a4dc0ab32ae78cea28ede2157ebaef4f05",
+      "running": false,
+      "status": "exited",
+      "started_at": "2026-11-23T19:06:23.5094482Z",
+      "finished_at": "2026-11-23T19:12:45.0808355Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "unhealthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-test",
+      "compose_service": "backend",
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "fcp-p1001-test_django_static",
+          "destination": "/app/static-collected",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/database_password",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/django_secret",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/limiter_pepper",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/otp_mail_key",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/otp_pepper",
+          "rw": false
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-test_private": {
+          "ip": "",
+          "gateway": ""
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": "test",
+        "DJANGO_SETTINGS_MODULE": "config.settings.local",
+        "DATABASE_HOST": "postgres",
+        "DATABASE_NAME": "fcp_test",
+        "DATABASE_USER": "fcp_app",
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": "172.29.189.2"
+      }
+    },
+    {
+      "name": "fcp-p1001-demo-mail-worker-1",
+      "id": "c6d6f659d655ec2486c5c46f826c7af86f0b5838ee98121c2f505f18c987187b",
+      "image": "sha256:2df8220ed6e703e66e3aa0f89e3e98a4dc0ab32ae78cea28ede2157ebaef4f05",
+      "running": false,
+      "status": "exited",
+      "started_at": "2026-11-23T19:06:25.9292066Z",
+      "finished_at": "2026-11-23T19:12:50.4112812Z",
+      "exit_code": 137,
+      "oom_killed": false,
+      "health": null,
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-demo",
+      "compose_service": "mail-worker",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/database_password",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/django_secret",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/otp_mail_key",
+          "rw": false
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-demo_private": {
+          "ip": "",
+          "gateway": ""
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": "demo",
+        "DJANGO_SETTINGS_MODULE": "config.settings.local",
+        "DATABASE_HOST": "postgres",
+        "DATABASE_NAME": "fcp_demo",
+        "DATABASE_USER": "fcp_app",
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": "172.29.188.2"
+      }
+    },
+    {
+      "name": "fcp-p1001-demo-backend-1",
+      "id": "4f8428d9d10a73fbead33cc9b9948cc709a2deaaaf49e67aa8bf974dd3f74067",
+      "image": "sha256:2df8220ed6e703e66e3aa0f89e3e98a4dc0ab32ae78cea28ede2157ebaef4f05",
+      "running": false,
+      "status": "exited",
+      "started_at": "2026-11-23T19:06:24.9180063Z",
+      "finished_at": "2026-11-23T19:12:44.1725757Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "unhealthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-demo",
+      "compose_service": "backend",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/otp_pepper",
+          "rw": false
+        },
+        {
+          "type": "volume",
+          "name": "fcp-p1001-demo_django_static",
+          "destination": "/app/static-collected",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/database_password",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/django_secret",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/limiter_pepper",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/otp_mail_key",
+          "rw": false
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-demo_private": {
+          "ip": "",
+          "gateway": ""
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": "demo",
+        "DJANGO_SETTINGS_MODULE": "config.settings.local",
+        "DATABASE_HOST": "postgres",
+        "DATABASE_NAME": "fcp_demo",
+        "DATABASE_USER": "fcp_app",
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": "172.29.188.2"
+      }
+    },
+    {
+      "name": "fcp-p1001-demo-frontend-1",
+      "id": "7e0a81d1d2c569ee2907ccf1a196e7059967db267d2b8b474f3fa4013b15b8c5",
+      "image": "sha256:0129e20178994a30350523a074864a2d4d576f806cfca78e9f97295a4df635c8",
+      "running": false,
+      "status": "exited",
+      "started_at": "2026-11-23T19:06:25.4171793Z",
+      "finished_at": "2026-11-23T19:12:40.4778079Z",
+      "exit_code": 143,
+      "oom_killed": false,
+      "health": "unhealthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-demo",
+      "compose_service": "frontend",
+      "mounts": [],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-demo_private": {
+          "ip": "",
+          "gateway": ""
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-test-frontend-1",
+      "id": "ed4863a1c2d1170f04322a4b4dd65f4917ef41615c09da18d2fc93b7bd965f5d",
+      "image": "sha256:0129e20178994a30350523a074864a2d4d576f806cfca78e9f97295a4df635c8",
+      "running": false,
+      "status": "exited",
+      "started_at": "2026-11-23T19:06:23.8453872Z",
+      "finished_at": "2026-11-23T19:12:40.4816887Z",
+      "exit_code": 143,
+      "oom_killed": false,
+      "health": "unhealthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-test",
+      "compose_service": "frontend",
+      "mounts": [],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-test_private": {
+          "ip": "",
+          "gateway": ""
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-development-frontend-1",
+      "id": "451a70a6e7eaba3f75ee3654df0d11420c581a68c2c9a770a16e006d78be4745",
+      "image": "sha256:e5f31c03dcd557e9ae690600ed06f8969880f14846c2a0037f96acf5b88f5ca1",
+      "running": false,
+      "status": "exited",
+      "started_at": "2026-11-23T19:06:40.753752Z",
+      "finished_at": "2026-11-23T19:12:41.42025Z",
+      "exit_code": 1,
+      "oom_killed": false,
+      "health": "unhealthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-development",
+      "compose_service": "frontend",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/app/public",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/app/src",
+          "rw": false
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-development_private": {
+          "ip": "",
+          "gateway": ""
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-gateway-tests-postgres-1",
+      "id": "cadf93eef3022c7495fd821dd884ba3dca326ff3dfa54afdf5d37e914d7d7797",
+      "image": "sha256:39d36505873241b90584a61078c0a3af0a226a363854fcc2d722a72ce7a00500",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T13:46:14.1593401Z",
+      "finished_at": "2026-11-23T13:41:46.0375514Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "healthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-gateway-tests",
+      "compose_service": "postgres",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/docker-entrypoint-initdb.d/01-application-role.sql",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/database_password",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/migration_password",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/postgres_password",
+          "rw": false
+        },
+        {
+          "type": "volume",
+          "name": "fcp-p1001-gateway-tests_postgres_data",
+          "destination": "/var/lib/postgresql/data",
+          "rw": true
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-gateway-tests_private": {
+          "ip": "172.29.190.132",
+          "gateway": "172.29.190.128"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-gateway-tests-redis-1",
+      "id": "6542ce46bd2cbcf551d08a7e0d248c8bd6ed41727cb8ad86c384ec9a2c58fba8",
+      "image": "sha256:d8642290c6a46f22d8ba0de16c5006b66a63b13412e5b8624912aaeecbc7f525",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T13:46:14.4655377Z",
+      "finished_at": "2026-11-23T13:41:46.0284336Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "healthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-gateway-tests",
+      "compose_service": "redis",
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "fcp-p1001-gateway-tests_redis_data",
+          "destination": "/data",
+          "rw": true
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-gateway-tests_private": {
+          "ip": "172.29.190.133",
+          "gateway": "172.29.190.128"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-gateway-tests-mailpit-1",
+      "id": "ddf48f179bea4127508e505906c9068a8a8247d7dc083a7042e6fbf40e01a696",
+      "image": "sha256:6bee76be921b372f8b452c11321831372a65cab168b57773ee60ca70dc0f3b0e",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T13:46:14.772907Z",
+      "finished_at": "2026-11-23T13:41:46.0260149Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "healthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-gateway-tests",
+      "compose_service": "mailpit",
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "fcp-p1001-gateway-tests_mailpit_data",
+          "destination": "/data",
+          "rw": true
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-gateway-tests_private": {
+          "ip": "172.29.190.134",
+          "gateway": "172.29.190.128"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-demo-postgres-1",
+      "id": "07378fd0a019777674e8c3d2f14665c45e6976f28a6b7952a1e3955b20f4c687",
+      "image": "sha256:39d36505873241b90584a61078c0a3af0a226a363854fcc2d722a72ce7a00500",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T13:46:12.0968213Z",
+      "finished_at": "2026-11-23T13:41:46.038235Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "healthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-demo",
+      "compose_service": "postgres",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/database_password",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/migration_password",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/postgres_password",
+          "rw": false
+        },
+        {
+          "type": "volume",
+          "name": "fcp-p1001-demo_postgres_data",
+          "destination": "/var/lib/postgresql/data",
+          "rw": true
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/docker-entrypoint-initdb.d/01-application-role.sql",
+          "rw": false
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-demo_private": {
+          "ip": "172.29.188.132",
+          "gateway": "172.29.188.128"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-development-postgres-1",
+      "id": "84c83c277b2432f785ac677c6cd42151cdf6102e377254df70188d0cf43360df",
+      "image": "sha256:39d36505873241b90584a61078c0a3af0a226a363854fcc2d722a72ce7a00500",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T13:46:10.9309797Z",
+      "finished_at": "2026-11-23T13:41:46.0231585Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "healthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-development",
+      "compose_service": "postgres",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/docker-entrypoint-initdb.d/01-application-role.sql",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/database_password",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/migration_password",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/postgres_password",
+          "rw": false
+        },
+        {
+          "type": "volume",
+          "name": "fcp-p1001-development_postgres_data",
+          "destination": "/var/lib/postgresql/data",
+          "rw": true
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-development_private": {
+          "ip": "172.29.187.130",
+          "gateway": "172.29.187.128"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-test-postgres-1",
+      "id": "d518a704546db4a578f1c5d5fb16fad86b888ae31cd93ca6630d693437cf6f2d",
+      "image": "sha256:39d36505873241b90584a61078c0a3af0a226a363854fcc2d722a72ce7a00500",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T13:46:13.0697142Z",
+      "finished_at": "2026-11-23T13:41:46.0375914Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "healthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-test",
+      "compose_service": "postgres",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/database_password",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/migration_password",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/postgres_password",
+          "rw": false
+        },
+        {
+          "type": "volume",
+          "name": "fcp-p1001-test_postgres_data",
+          "destination": "/var/lib/postgresql/data",
+          "rw": true
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/docker-entrypoint-initdb.d/01-application-role.sql",
+          "rw": false
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-test_private": {
+          "ip": "172.29.189.132",
+          "gateway": "172.29.189.128"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1002-tests-mailpit_test-1",
+      "id": "033b610aab3b13e042706352f7be3a14db2bde05b569f70703490a529f4c41dc",
+      "image": "sha256:6bee76be921b372f8b452c11321831372a65cab168b57773ee60ca70dc0f3b0e",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T13:46:22.2289152Z",
+      "finished_at": "2026-11-23T13:41:46.033183Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "healthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1002-tests",
+      "compose_service": "mailpit_test",
+      "mounts": [],
+      "ports": {},
+      "networks": {
+        "fcp-p1002-tests_isolated_test": {
+          "ip": "192.168.16.4",
+          "gateway": "192.168.16.1"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1002-tests-redis_test-1",
+      "id": "c669d064a77fb36991d686571ff268002d76b7094cdedf2a68464d9f5fbb1747",
+      "image": "sha256:d8642290c6a46f22d8ba0de16c5006b66a63b13412e5b8624912aaeecbc7f525",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T13:46:21.2946527Z",
+      "finished_at": "2026-11-23T13:41:46.0329138Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "healthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1002-tests",
+      "compose_service": "redis_test",
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "fcp-p1002-tests_p1003_redis_test_data",
+          "destination": "/data",
+          "rw": true
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1002-tests_isolated_test": {
+          "ip": "192.168.16.3",
+          "gateway": "192.168.16.1"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1002-tests-postgres_test-1",
+      "id": "32f9558da70beee0967838a37ca1bbbe5dde4a00d4e318c5789eabaacdc06146",
+      "image": "sha256:39d36505873241b90584a61078c0a3af0a226a363854fcc2d722a72ce7a00500",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T13:46:20.7075882Z",
+      "finished_at": "2026-11-23T13:41:46.0231119Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "healthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1002-tests",
+      "compose_service": "postgres_test",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/test_bootstrap_password",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/test_database_password",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/setup/application-role.sql",
+          "rw": false
+        },
+        {
+          "type": "volume",
+          "name": "fcp-p1002-tests_test_postgres_data",
+          "destination": "/var/lib/postgresql/data",
+          "rw": true
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/docker-entrypoint-initdb.d/01-test-role.sql",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/docker-entrypoint-initdb.d/02-migration-rehearsal.sql",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/database_password",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/migration_password",
+          "rw": false
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1002-tests_isolated_test": {
+          "ip": "192.168.16.2",
+          "gateway": "192.168.16.1"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-test-gateway-1",
+      "id": "06ff6c892be8ad1da0b56cee390986379cd0f6a6c85d2ec1e4e99c394b064d70",
+      "image": "sha256:5813f7eb9b94fac4970f9f576695fe1ed1d53d41586fd3eaa350caf7c4627d9c",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T13:46:59.3509489Z",
+      "finished_at": "2026-11-23T13:41:46.0379068Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "unhealthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-test",
+      "compose_service": "gateway",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/etc/caddy/Caddyfile",
+          "rw": false
+        },
+        {
+          "type": "volume",
+          "name": "fcp-p1001-test_django_static",
+          "destination": "/srv/django-static",
+          "rw": false
+        }
+      ],
+      "ports": {
+        "2019/tcp": null,
+        "443/tcp": null,
+        "443/udp": null,
+        "80/tcp": null,
+        "8080/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8082"
+          }
+        ]
+      },
+      "networks": {
+        "fcp-p1001-test_edge": {
+          "ip": "192.168.0.2",
+          "gateway": "192.168.0.1"
+        },
+        "fcp-p1001-test_private": {
+          "ip": "172.29.189.2",
+          "gateway": "172.29.189.128"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-test-redis-1",
+      "id": "09d70f89ab9f37b34b1b54ed733e6a7fa75b3855e5ec378bcd47607554dd07fc",
+      "image": "sha256:d8642290c6a46f22d8ba0de16c5006b66a63b13412e5b8624912aaeecbc7f525",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T13:46:13.4209349Z",
+      "finished_at": "2026-11-23T13:41:46.0230825Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "healthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-test",
+      "compose_service": "redis",
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "fcp-p1001-test_redis_data",
+          "destination": "/data",
+          "rw": true
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-test_private": {
+          "ip": "172.29.189.133",
+          "gateway": "172.29.189.128"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-test-mailpit-1",
+      "id": "903951127cb9f32e5ffc6c6bdb9f46d684eadb8fb5b32ed54b567424e5b2f1ba",
+      "image": "sha256:6bee76be921b372f8b452c11321831372a65cab168b57773ee60ca70dc0f3b0e",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T13:46:13.7882494Z",
+      "finished_at": "2026-11-23T13:41:46.0544691Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "healthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-test",
+      "compose_service": "mailpit",
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "fcp-p1001-test_mailpit_data",
+          "destination": "/data",
+          "rw": true
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-test_private": {
+          "ip": "172.29.189.134",
+          "gateway": "172.29.189.128"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-demo-gateway-1",
+      "id": "7ad336d57f52a11b05e0bf684c6fe14345e8ce72db8ccfefe247648a70820cdb",
+      "image": "sha256:5813f7eb9b94fac4970f9f576695fe1ed1d53d41586fd3eaa350caf7c4627d9c",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T13:46:57.0273962Z",
+      "finished_at": "2026-11-23T13:41:46.0375644Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "unhealthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-demo",
+      "compose_service": "gateway",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/etc/caddy/Caddyfile",
+          "rw": false
+        },
+        {
+          "type": "volume",
+          "name": "fcp-p1001-demo_django_static",
+          "destination": "/srv/django-static",
+          "rw": false
+        }
+      ],
+      "ports": {
+        "2019/tcp": null,
+        "443/tcp": null,
+        "443/udp": null,
+        "80/tcp": null,
+        "8080/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8081"
+          }
+        ]
+      },
+      "networks": {
+        "fcp-p1001-demo_edge": {
+          "ip": "172.27.0.2",
+          "gateway": "172.27.0.1"
+        },
+        "fcp-p1001-demo_private": {
+          "ip": "172.29.188.2",
+          "gateway": "172.29.188.128"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-demo-redis-1",
+      "id": "2755012586ecfffde3519e33f3bf6089c8dba43ce334b9a097263faf066a3cc4",
+      "image": "sha256:d8642290c6a46f22d8ba0de16c5006b66a63b13412e5b8624912aaeecbc7f525",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T13:46:12.4023842Z",
+      "finished_at": "2026-11-23T13:41:46.0377595Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "healthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-demo",
+      "compose_service": "redis",
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "fcp-p1001-demo_redis_data",
+          "destination": "/data",
+          "rw": true
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-demo_private": {
+          "ip": "172.29.188.133",
+          "gateway": "172.29.188.128"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-demo-mailpit-1",
+      "id": "74c9490412c945a8e5067c521815cbb791427d7eb6aef26ead53e856c8ee1c45",
+      "image": "sha256:6bee76be921b372f8b452c11321831372a65cab168b57773ee60ca70dc0f3b0e",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T13:46:12.726378Z",
+      "finished_at": "2026-11-23T13:41:46.0318876Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "healthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-demo",
+      "compose_service": "mailpit",
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "fcp-p1001-demo_mailpit_data",
+          "destination": "/data",
+          "rw": true
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-demo_private": {
+          "ip": "172.29.188.134",
+          "gateway": "172.29.188.128"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-development-gateway-1",
+      "id": "eb10df1ae8e050e976cc67c64e476d372fd3c2d6627263edf29abec94dfd1251",
+      "image": "sha256:5813f7eb9b94fac4970f9f576695fe1ed1d53d41586fd3eaa350caf7c4627d9c",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T13:46:56.2557889Z",
+      "finished_at": "2026-11-23T13:41:46.0279361Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "unhealthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-development",
+      "compose_service": "gateway",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/etc/caddy/Caddyfile",
+          "rw": false
+        },
+        {
+          "type": "volume",
+          "name": "fcp-p1001-development_django_static",
+          "destination": "/srv/django-static",
+          "rw": false
+        }
+      ],
+      "ports": {
+        "2019/tcp": null,
+        "443/tcp": null,
+        "443/udp": null,
+        "80/tcp": null,
+        "8080/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8080"
+          }
+        ]
+      },
+      "networks": {
+        "fcp-p1001-development_edge": {
+          "ip": "172.26.0.2",
+          "gateway": "172.26.0.1"
+        },
+        "fcp-p1001-development_private": {
+          "ip": "172.29.187.2",
+          "gateway": "172.29.187.128"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-development-mailpit-1",
+      "id": "172e74832b17881dbb85108aef456682eba16367c1fa2511bb3ac452b1ec646f",
+      "image": "sha256:6bee76be921b372f8b452c11321831372a65cab168b57773ee60ca70dc0f3b0e",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T13:46:11.6579043Z",
+      "finished_at": "2026-11-23T13:41:46.0319283Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "healthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-development",
+      "compose_service": "mailpit",
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "fcp-p1001-development_mailpit_data",
+          "destination": "/data",
+          "rw": true
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-development_private": {
+          "ip": "172.29.187.132",
+          "gateway": "172.29.187.128"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "fcp-p1001-development-redis-1",
+      "id": "dc9b454599e0809869292b04f922f7b005cdd2d8c213fe0fdbd462c16ac5c309",
+      "image": "sha256:d8642290c6a46f22d8ba0de16c5006b66a63b13412e5b8624912aaeecbc7f525",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T13:46:11.2931559Z",
+      "finished_at": "2026-11-23T13:41:46.0317244Z",
+      "exit_code": 0,
+      "oom_killed": false,
+      "health": "healthy",
+      "restart_count": 0,
+      "compose_project": "fcp-p1001-development",
+      "compose_service": "redis",
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "fcp-p1001-development_redis_data",
+          "destination": "/data",
+          "rw": true
+        }
+      ],
+      "ports": {},
+      "networks": {
+        "fcp-p1001-development_private": {
+          "ip": "172.29.187.131",
+          "gateway": "172.29.187.128"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    },
+    {
+      "name": "job-board-website_db_1",
+      "id": "324ebab857192046eda7efc41b6f5f811ce1513cdc37fd0d4c009559e01e7503",
+      "image": "sha256:11b713560ad5edc913a3b4f1cda951e72acb61fa9d0a96d7ceb3e14d95ec1c77",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-11-23T19:12:42.7187833Z",
+      "finished_at": "2026-11-23T19:12:41.4469328Z",
+      "exit_code": 0,
+      "oom_killed": true,
+      "health": null,
+      "restart_count": 18,
+      "compose_project": "job-board-website",
+      "compose_service": "db",
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "job-board-website_db_data",
+          "destination": "/var/lib/mysql",
+          "rw": true
+        }
+      ],
+      "ports": {
+        "3306/tcp": null,
+        "33060/tcp": null
+      },
+      "networks": {
+        "job-board-website_default": {
+          "ip": "172.30.0.2",
+          "gateway": "172.30.0.1"
+        }
+      },
+      "safe_environment": {
+        "FCP_ENVIRONMENT": null,
+        "DJANGO_SETTINGS_MODULE": null,
+        "DATABASE_HOST": null,
+        "DATABASE_NAME": null,
+        "DATABASE_USER": null,
+        "FCP_LOCAL_PROFILE": null,
+        "FCP_PHONE_DEMO_ENABLED": null,
+        "FCP_TRUSTED_PROXY_IPS": null
+      }
+    }
+  ],
+  "previous_19_app_stop_final_state": [
+    {
+      "name": "fcp-p1001-test-backend-1",
+      "running": false
+    },
+    {
+      "name": "fcp-p1001-test-frontend-1",
+      "running": false
+    },
+    {
+      "name": "fcp-p1001-test-mail-worker-1",
+      "running": false
+    },
+    {
+      "name": "fcp-p1001-demo-backend-1",
+      "running": false
+    },
+    {
+      "name": "fcp-p1001-demo-frontend-1",
+      "running": false
+    },
+    {
+      "name": "fcp-p1001-demo-mail-worker-1",
+      "running": false
+    },
+    {
+      "name": "fcp-p1001-gateway-tests-backend-1",
+      "running": false
+    },
+    {
+      "name": "fcp-p1001-gateway-tests-frontend-1",
+      "running": false
+    },
+    {
+      "name": "fcp-p1001-gateway-tests-mail-worker-1",
+      "running": false
+    },
+    {
+      "name": "fcp-p1001-admin-tests-backend-1",
+      "running": false
+    },
+    {
+      "name": "fcp-p1001-admin-tests-frontend-1",
+      "running": false
+    },
+    {
+      "name": "fcp-p1001-admin-tests-mail-worker-1",
+      "running": false
+    },
+    {
+      "name": "fcp-p1001-gateway-tests-probe_a-1",
+      "running": false
+    },
+    {
+      "name": "fcp-p1001-gateway-tests-probe_b-1",
+      "running": false
+    },
+    {
+      "name": "fcp-p1001-gateway-tests-probe_c-1",
+      "running": false
+    },
+    {
+      "name": "fcp-p1001-development-frontend-1",
+      "running": false
+    },
+    {
+      "name": "fcp-p1001-phone-demo-backend-1",
+      "running": false
+    },
+    {
+      "name": "fcp-p1001-phone-demo-frontend-1",
+      "running": false
+    },
+    {
+      "name": "fcp-p1001-phone-demo-mail-worker-1",
+      "running": false
+    }
+  ],
+  "vm_resources": {
+    "memory_total": 2081386496,
+    "cpus": 4,
+    "running": 36,
+    "stopped": 55
+  },
+  "kmsg.log": {
+    "last_modified_utc": "2026-11-23T19:12:50.956025+00:00",
+    "lines_scanned": 500,
+    "keyword_counts": {
+      "oom-kill": 2,
+      "out of memory": 1,
+      "killed process": 1,
+      "deadline exceeded": 0,
+      "no space left": 0,
+      "i/o error": 0,
+      "panic": 0
+    }
+  },
+  "dockerd.log": {
+    "last_modified_utc": "2026-11-23T19:12:50.514388+00:00",
+    "lines_scanned": 500,
+    "keyword_counts": {
+      "oom-kill": 0,
+      "out of memory": 0,
+      "killed process": 0,
+      "deadline exceeded": 226,
+      "no space left": 0,
+      "i/o error": 0,
+      "panic": 0
+    }
+  },
+  "containerd.log": {
+    "last_modified_utc": "2026-11-23T19:34:19.261499+00:00",
+    "lines_scanned": 500,
+    "keyword_counts": {
+      "oom-kill": 0,
+      "out of memory": 0,
+      "killed process": 0,
+      "deadline exceeded": 0,
+      "no space left": 0,
+      "i/o error": 0,
+      "panic": 0
+    }
+  }
+}

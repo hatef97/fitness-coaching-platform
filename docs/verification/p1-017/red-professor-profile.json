@@ -1,0 +1,20 @@
+{
+  "started_utc": "2026-11-23T09:03:44.082066+00:00",
+  "finished_utc": "2026-11-23T09:03:47.457544+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pytest",
+    "backend/tests/test_professor_demo.py",
+    "-q",
+    "--tb=short",
+    "--junitxml=docs/verification/p1-017/red-professor-profile.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n_ test_professor_demo_profile_is_isolated_and_repeated_setup_preserves_secrets _\nbackend\\tests\\test_professor_demo.py:11: in test_professor_demo_profile_is_isolated_and_repeated_setup_preserves_secrets\n    assert first.returncode == 0, \"Professor demo preparation failed; private output omitted\"\nE   AssertionError: Professor demo preparation failed; private output omitted\nE   assert 1 == 0\nE    +  where 1 = CompletedProcess(args=['node', 'C:\\\\Users\\\\Asus\\\\Desktop\\\\my projects\\\\fitness-coaching-platform\\\\scripts\\\\prepare-loc...6)\\r\\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\\r\\n\\r\\nNode.js v22.22.0\\r\\n').returncode\n=========================== short test summary info ===========================\nFAILED backend\\tests\\test_professor_demo.py::test_professor_demo_profile_is_isolated_and_repeated_setup_preserves_secrets\n1 failed in 0.45s\n",
+  "stderr": ""
+}

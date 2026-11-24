@@ -1,0 +1,37 @@
+{
+  "started_utc": "2026-11-23T18:48:01.986646+00:00",
+  "finished_utc": "2026-11-23T18:48:17.472022+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phone-demo/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.phone-demo.yaml",
+    "up",
+    "-d",
+    "backend",
+    "frontend",
+    "mail-worker",
+    "gateway"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "Container fcp-p1001-phone-demo-frontend-1  Creating\nContainer fcp-p1001-phone-demo-postgres-1  Running\nContainer fcp-p1001-phone-demo-redis-1  Running\nContainer fcp-p1001-phone-demo-mailpit-1  Running\nContainer fcp-p1001-phone-demo-backend-1  Creating\nContainer fcp-p1001-phone-demo-mail-worker-1  Creating\nContainer fcp-p1001-phone-demo-frontend-1  Created\nContainer fcp-p1001-phone-demo-mail-worker-1  Created\nContainer fcp-p1001-phone-demo-backend-1  Created\nContainer fcp-p1001-phone-demo-gateway-1  Creating\nContainer fcp-p1001-phone-demo-gateway-1  Created\nContainer fcp-p1001-phone-demo-postgres-1  Waiting\nContainer fcp-p1001-phone-demo-frontend-1  Starting\nContainer fcp-p1001-phone-demo-postgres-1  Waiting\nContainer fcp-p1001-phone-demo-mailpit-1  Waiting\nContainer fcp-p1001-phone-demo-redis-1  Waiting\nContainer fcp-p1001-phone-demo-postgres-1  Healthy\nContainer fcp-p1001-phone-demo-postgres-1  Healthy\nContainer fcp-p1001-phone-demo-mailpit-1  Healthy\nContainer fcp-p1001-phone-demo-redis-1  Healthy\nContainer fcp-p1001-phone-demo-mail-worker-1  Starting\nContainer fcp-p1001-phone-demo-backend-1  Starting\nContainer fcp-p1001-phone-demo-frontend-1  Started\nContainer fcp-p1001-phone-demo-mail-worker-1  Started\nContainer fcp-p1001-phone-demo-backend-1  Started\nContainer fcp-p1001-phone-demo-backend-1  Waiting\nContainer fcp-p1001-phone-demo-frontend-1  Waiting\nContainer fcp-p1001-phone-demo-mailpit-1  Waiting\nContainer fcp-p1001-phone-demo-mailpit-1  Healthy\nContainer fcp-p1001-phone-demo-frontend-1  Healthy\nContainer fcp-p1001-phone-demo-backend-1  Healthy\nContainer fcp-p1001-phone-demo-gateway-1  Starting\nContainer fcp-p1001-phone-demo-gateway-1  Started\n",
+  "source_identity": {
+    "before": {
+      "sha256": "79810a2313c832d570c7217bfb7ed3480eb086f22140e7fd9a9ed79e1d38cb61",
+      "manifest": "docs/verification/source-identities/79810a2313c832d570c7217bfb7ed3480eb086f22140e7fd9a9ed79e1d38cb61.json",
+      "files": 436
+    },
+    "after": {
+      "sha256": "79810a2313c832d570c7217bfb7ed3480eb086f22140e7fd9a9ed79e1d38cb61",
+      "manifest": "docs/verification/source-identities/79810a2313c832d570c7217bfb7ed3480eb086f22140e7fd9a9ed79e1d38cb61.json",
+      "files": 436
+    },
+    "changed_during_command": false
+  }
+}

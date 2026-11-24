@@ -1,0 +1,126 @@
+﻿;
+; Archive created at 2026-11-22 12:03:05 UTC
+;     dbname: fcp_development
+;     TOC Entries: 116
+;     Compression: gzip
+;     Dump Version: 1.16-0
+;     Format: CUSTOM
+;     Integer: 4 bytes
+;     Offset: 8 bytes
+;     Dumped from database version: 17.12 (Debian 17.12-1.pgdg12+1)
+;     Dumped by pg_dump version: 17.12 (Debian 17.12-1.pgdg12+1)
+;
+;
+; Selected TOC Entries:
+;
+3522; 0 0 ACL - SCHEMA public pg_database_owner
+227; 1259 16456 TABLE public accounts_user fcp_migrator
+3523; 0 0 ACL public TABLE accounts_user fcp_migrator
+229; 1259 16466 TABLE public accounts_user_groups fcp_migrator
+3524; 0 0 ACL public TABLE accounts_user_groups fcp_migrator
+228; 1259 16465 SEQUENCE public accounts_user_groups_id_seq fcp_migrator
+3525; 0 0 ACL public SEQUENCE accounts_user_groups_id_seq fcp_migrator
+231; 1259 16472 TABLE public accounts_user_user_permissions fcp_migrator
+3526; 0 0 ACL public TABLE accounts_user_user_permissions fcp_migrator
+230; 1259 16471 SEQUENCE public accounts_user_user_permissions_id_seq fcp_migrator
+3527; 0 0 ACL public SEQUENCE accounts_user_user_permissions_id_seq fcp_migrator
+234; 1259 16534 TABLE public admin_security_admintotpdevice fcp_migrator
+3528; 0 0 ACL public TABLE admin_security_admintotpdevice fcp_migrator
+224; 1259 16417 TABLE public auth_group fcp_migrator
+3529; 0 0 ACL public TABLE auth_group fcp_migrator
+223; 1259 16416 SEQUENCE public auth_group_id_seq fcp_migrator
+3530; 0 0 ACL public SEQUENCE auth_group_id_seq fcp_migrator
+226; 1259 16425 TABLE public auth_group_permissions fcp_migrator
+3531; 0 0 ACL public TABLE auth_group_permissions fcp_migrator
+225; 1259 16424 SEQUENCE public auth_group_permissions_id_seq fcp_migrator
+3532; 0 0 ACL public SEQUENCE auth_group_permissions_id_seq fcp_migrator
+222; 1259 16411 TABLE public auth_permission fcp_migrator
+3533; 0 0 ACL public TABLE auth_permission fcp_migrator
+221; 1259 16410 SEQUENCE public auth_permission_id_seq fcp_migrator
+3534; 0 0 ACL public SEQUENCE auth_permission_id_seq fcp_migrator
+233; 1259 16514 TABLE public django_admin_log fcp_migrator
+3535; 0 0 ACL public TABLE django_admin_log fcp_migrator
+232; 1259 16513 SEQUENCE public django_admin_log_id_seq fcp_migrator
+3536; 0 0 ACL public SEQUENCE django_admin_log_id_seq fcp_migrator
+220; 1259 16403 TABLE public django_content_type fcp_migrator
+3537; 0 0 ACL public TABLE django_content_type fcp_migrator
+219; 1259 16402 SEQUENCE public django_content_type_id_seq fcp_migrator
+3538; 0 0 ACL public SEQUENCE django_content_type_id_seq fcp_migrator
+218; 1259 16395 TABLE public django_migrations fcp_migrator
+3539; 0 0 ACL public TABLE django_migrations fcp_migrator
+217; 1259 16394 SEQUENCE public django_migrations_id_seq fcp_migrator
+3540; 0 0 ACL public SEQUENCE django_migrations_id_seq fcp_migrator
+236; 1259 16573 TABLE public django_session fcp_migrator
+3541; 0 0 ACL public TABLE django_session fcp_migrator
+235; 1259 16551 TABLE public public_auth_otpchallenge fcp_migrator
+3542; 0 0 ACL public TABLE public_auth_otpchallenge fcp_migrator
+3505; 0 16456 TABLE DATA public accounts_user fcp_migrator
+3507; 0 16466 TABLE DATA public accounts_user_groups fcp_migrator
+3509; 0 16472 TABLE DATA public accounts_user_user_permissions fcp_migrator
+3512; 0 16534 TABLE DATA public admin_security_admintotpdevice fcp_migrator
+3502; 0 16417 TABLE DATA public auth_group fcp_migrator
+3504; 0 16425 TABLE DATA public auth_group_permissions fcp_migrator
+3500; 0 16411 TABLE DATA public auth_permission fcp_migrator
+3511; 0 16514 TABLE DATA public django_admin_log fcp_migrator
+3498; 0 16403 TABLE DATA public django_content_type fcp_migrator
+3496; 0 16395 TABLE DATA public django_migrations fcp_migrator
+3514; 0 16573 TABLE DATA public django_session fcp_migrator
+3513; 0 16551 TABLE DATA public public_auth_otpchallenge fcp_migrator
+3543; 0 0 SEQUENCE SET public accounts_user_groups_id_seq fcp_migrator
+3544; 0 0 SEQUENCE SET public accounts_user_user_permissions_id_seq fcp_migrator
+3545; 0 0 SEQUENCE SET public auth_group_id_seq fcp_migrator
+3546; 0 0 SEQUENCE SET public auth_group_permissions_id_seq fcp_migrator
+3547; 0 0 SEQUENCE SET public auth_permission_id_seq fcp_migrator
+3548; 0 0 SEQUENCE SET public django_admin_log_id_seq fcp_migrator
+3549; 0 0 SEQUENCE SET public django_content_type_id_seq fcp_migrator
+3550; 0 0 SEQUENCE SET public django_migrations_id_seq fcp_migrator
+3306; 2606 16464 CONSTRAINT public accounts_user accounts_user_email_key fcp_migrator
+3311; 2606 16470 CONSTRAINT public accounts_user_groups accounts_user_groups_pkey fcp_migrator
+3314; 2606 16479 CONSTRAINT public accounts_user_groups accounts_user_groups_user_id_group_id_59c0b32f_uniq fcp_migrator
+3308; 2606 16462 CONSTRAINT public accounts_user accounts_user_pkey fcp_migrator
+3316; 2606 16493 CONSTRAINT public accounts_user_user_permissions accounts_user_user_permi_user_id_permission_id_2ab516c2_uniq fcp_migrator
+3319; 2606 16476 CONSTRAINT public accounts_user_user_permissions accounts_user_user_permissions_pkey fcp_migrator
+3326; 2606 16544 CONSTRAINT public admin_security_admintotpdevice admin_one_totp_device fcp_migrator
+3328; 2606 16542 CONSTRAINT public admin_security_admintotpdevice admin_security_admintotpdevice_pkey fcp_migrator
+3295; 2606 16454 CONSTRAINT public auth_group auth_group_name_key fcp_migrator
+3300; 2606 16440 CONSTRAINT public auth_group_permissions auth_group_permissions_group_id_permission_id_0cd325b0_uniq fcp_migrator
+3303; 2606 16429 CONSTRAINT public auth_group_permissions auth_group_permissions_pkey fcp_migrator
+3297; 2606 16421 CONSTRAINT public auth_group auth_group_pkey fcp_migrator
+3290; 2606 16431 CONSTRAINT public auth_permission auth_permission_content_type_id_codename_01ab375a_uniq fcp_migrator
+3292; 2606 16415 CONSTRAINT public auth_permission auth_permission_pkey fcp_migrator
+3323; 2606 16521 CONSTRAINT public django_admin_log django_admin_log_pkey fcp_migrator
+3285; 2606 16409 CONSTRAINT public django_content_type django_content_type_app_label_model_76bd3d3b_uniq fcp_migrator
+3287; 2606 16407 CONSTRAINT public django_content_type django_content_type_pkey fcp_migrator
+3283; 2606 16401 CONSTRAINT public django_migrations django_migrations_pkey fcp_migrator
+3337; 2606 16579 CONSTRAINT public django_session django_session_pkey fcp_migrator
+3333; 2606 16564 CONSTRAINT public public_auth_otpchallenge public_auth_otpchallenge_pkey fcp_migrator
+3304; 1259 16477 INDEX public accounts_user_email_b2644a56_like fcp_migrator
+3309; 1259 16491 INDEX public accounts_user_groups_group_id_bd11a704 fcp_migrator
+3312; 1259 16490 INDEX public accounts_user_groups_user_id_52b62117 fcp_migrator
+3317; 1259 16505 INDEX public accounts_user_user_permissions_permission_id_113bb443 fcp_migrator
+3320; 1259 16504 INDEX public accounts_user_user_permissions_user_id_e4f0a161 fcp_migrator
+3329; 1259 16550 INDEX public admin_security_admintotpdevice_user_id_6b1741ff fcp_migrator
+3293; 1259 16455 INDEX public auth_group_name_a6ea08ec_like fcp_migrator
+3298; 1259 16451 INDEX public auth_group_permissions_group_id_b120cbf9 fcp_migrator
+3301; 1259 16452 INDEX public auth_group_permissions_permission_id_84c5c92e fcp_migrator
+3288; 1259 16437 INDEX public auth_permission_content_type_id_2f476e4b fcp_migrator
+3321; 1259 16532 INDEX public django_admin_log_content_type_id_c4bce8eb fcp_migrator
+3324; 1259 16533 INDEX public django_admin_log_user_id_c564eba6 fcp_migrator
+3335; 1259 16581 INDEX public django_session_expire_date_a5c62663 fcp_migrator
+3338; 1259 16580 INDEX public django_session_session_key_c0390e0f_like fcp_migrator
+3330; 1259 16572 INDEX public otp_due_delivery fcp_migrator
+3331; 1259 16571 INDEX public otp_email_purpose_created fcp_migrator
+3334; 1259 16570 INDEX public public_auth_otpchallenge_subject_user_id_b30577d3 fcp_migrator
+3342; 2606 16485 FK CONSTRAINT public accounts_user_groups accounts_user_groups_group_id_bd11a704_fk_auth_group_id fcp_migrator
+3343; 2606 16480 FK CONSTRAINT public accounts_user_groups accounts_user_groups_user_id_52b62117_fk_accounts_user_id fcp_migrator
+3344; 2606 16499 FK CONSTRAINT public accounts_user_user_permissions accounts_user_user_p_permission_id_113bb443_fk_auth_perm fcp_migrator
+3345; 2606 16494 FK CONSTRAINT public accounts_user_user_permissions accounts_user_user_p_user_id_e4f0a161_fk_accounts_ fcp_migrator
+3348; 2606 16545 FK CONSTRAINT public admin_security_admintotpdevice admin_security_admin_user_id_6b1741ff_fk_accounts_ fcp_migrator
+3340; 2606 16446 FK CONSTRAINT public auth_group_permissions auth_group_permissio_permission_id_84c5c92e_fk_auth_perm fcp_migrator
+3341; 2606 16441 FK CONSTRAINT public auth_group_permissions auth_group_permissions_group_id_b120cbf9_fk_auth_group_id fcp_migrator
+3339; 2606 16432 FK CONSTRAINT public auth_permission auth_permission_content_type_id_2f476e4b_fk_django_co fcp_migrator
+3346; 2606 16522 FK CONSTRAINT public django_admin_log django_admin_log_content_type_id_c4bce8eb_fk_django_co fcp_migrator
+3347; 2606 16527 FK CONSTRAINT public django_admin_log django_admin_log_user_id_c564eba6_fk_accounts_user_id fcp_migrator
+3349; 2606 16565 FK CONSTRAINT public public_auth_otpchallenge public_auth_otpchall_subject_user_id_b30577d3_fk_accounts_ fcp_migrator
+2096; 826 16393 DEFAULT ACL public DEFAULT PRIVILEGES FOR SEQUENCES fcp_migrator
+2095; 826 16392 DEFAULT ACL public DEFAULT PRIVILEGES FOR TABLES fcp_migrator

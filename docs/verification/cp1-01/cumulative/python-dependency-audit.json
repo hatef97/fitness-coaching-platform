@@ -1,0 +1,31 @@
+{
+  "started_utc": "2026-11-23T20:34:34.414121+00:00",
+  "finished_utc": "2026-11-23T20:34:54.495118+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pip-audit",
+    "--progress-spinner",
+    "off"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "No known vulnerabilities found\n",
+  "source_identity": {
+    "before": {
+      "sha256": "1d99a6b93d313e8b9d12a1c420efb8e48442551f1548c699aa545028d2a31daf",
+      "manifest": "docs/verification/source-identities/1d99a6b93d313e8b9d12a1c420efb8e48442551f1548c699aa545028d2a31daf.json",
+      "files": 450
+    },
+    "after": {
+      "sha256": "1d99a6b93d313e8b9d12a1c420efb8e48442551f1548c699aa545028d2a31daf",
+      "manifest": "docs/verification/source-identities/1d99a6b93d313e8b9d12a1c420efb8e48442551f1548c699aa545028d2a31daf.json",
+      "files": 450
+    },
+    "changed_during_command": false
+  }
+}

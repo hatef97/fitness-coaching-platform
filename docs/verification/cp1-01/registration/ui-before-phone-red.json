@@ -1,0 +1,16 @@
+{
+  "observed_with": "T3 shared preview; own incognito tab; GET only; original8084immutable frontend still matches pre-redesign source",
+  "actual": {
+    "emailField": true,
+    "fa": true,
+    "mainHeadings": 1,
+    "phoneField": false,
+    "rtl": true,
+    "url": "http://localhost:8084/register"
+  },
+  "required": {
+    "phoneField": true,
+    "emailField": false
+  },
+  "outcome": "Expected unmet phone UI requirement before redesign; no form submitted or secret recorded"
+}

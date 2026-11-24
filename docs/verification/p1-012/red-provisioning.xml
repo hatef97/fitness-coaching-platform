@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="3.323" timestamp="2026-11-22T19:35:44.685378+00:00" hostname="7cfab7438c8a"><testcase classname="apps.admin_security.tests.test_provisioning" name="test_authorized_operator_provisions_dedicated_admin_and_private_single_use_grant" time="2.466"><failure message="django.core.management.base.CommandError: Unknown command: 'provision_admin'">/opt/venv/lib/python3.14/site-packages/django/core/management/__init__.py:110: in call_command
+    app_name = get_commands()[command_name]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'provision_admin'
+
+During handling of the above exception, another exception occurred:
+apps/admin_security/tests/test_provisioning.py:37: in test_authorized_operator_provisions_dedicated_admin_and_private_single_use_grant
+    call_command("provision_admin", operator="private-owner", email=email,
+/opt/venv/lib/python3.14/site-packages/django/core/management/__init__.py:112: in call_command
+    raise CommandError("Unknown command: %r" % command_name)
+E   django.core.management.base.CommandError: Unknown command: 'provision_admin'</failure></testcase></testsuite></testsuites>

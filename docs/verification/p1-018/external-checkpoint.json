@@ -1,0 +1,10 @@
+{
+  "observed_utc": "2026-11-23T14:19:27.492468+00:00",
+  "archive": "C:\\Users\\Asus\\fitness-coaching-checkpoints\\fitness-phase1-p1018-pending-human-uncommitted-20261123T141927Z.zip",
+  "sha256": "67ce4678d04867a7c394ea50ff65f9f4025ffc2af511ff76eaee0c40d6c1e562",
+  "files": 2469,
+  "source_files": 712,
+  "all_entries_verified_against_workspace": true,
+  "private_local_data_excluded": true,
+  "status": "018implementation/automated checks ready; required human review pending;017lastcomplete;Phase1incomplete;no Git release"
+}

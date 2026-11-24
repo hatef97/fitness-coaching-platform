@@ -1,0 +1,4 @@
+﻿users=0
+challenges=5
+SENT|5
+ciphertext_remaining=0

@@ -1,0 +1,29 @@
+{
+  "started_utc": "2026-11-23T09:23:20.446863+00:00",
+  "finished_utc": "2026-11-23T09:23:24.775166+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/gateway-tests/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.gateway-test.yaml",
+    "run",
+    "--rm",
+    "--env",
+    "PYTHONPATH=/app",
+    "--env",
+    "FCP_TEST_FIXTURE_MODE=p1005-only",
+    "--volume",
+    "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/tests/support/gateway_seed.py:/support/gateway_seed.py:ro",
+    "backend",
+    "python",
+    "/support/gateway_seed.py"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Container fcp-p1001-gateway-tests-postgres-1  Running\nContainer fcp-p1001-gateway-tests-redis-1  Running\nTraceback (most recent call last):\n  File \"/support/gateway_seed.py\", line 41, in <module>\n    assert public_account_eligible(user) is expected, \"Gateway fixture must represent actual current eligibility.\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Gateway fixture must represent actual current eligibility.\n"
+}

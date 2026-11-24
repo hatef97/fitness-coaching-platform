@@ -1,0 +1,24 @@
+{
+  "started_utc": "2026-11-22T12:12:50.475830+00:00",
+  "finished_utc": "2026-11-22T12:12:51.076318+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1006-test.yaml",
+    "run",
+    "--rm",
+    "--build",
+    "schema_migrate"
+  ],
+  "exit_code": 16,
+  "stdout": "",
+  "stderr": "unknown flag: --build\n"
+}

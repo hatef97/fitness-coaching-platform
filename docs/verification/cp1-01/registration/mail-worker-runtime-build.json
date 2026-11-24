@@ -1,0 +1,33 @@
+{
+  "started_utc": "2026-11-23T18:47:58.752810+00:00",
+  "finished_utc": "2026-11-23T18:48:01.016956+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phone-demo/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.phone-demo.yaml",
+    "build",
+    "mail-worker"
+  ],
+  "exit_code": 0,
+  "stdout": "#1 [internal] load build definition from Dockerfile\n#1 transferring dockerfile: 32B 0.0s done\n#1 DONE 0.0s\n\n#2 [internal] load .dockerignore\n#2 transferring context: 34B done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/library/python:3.14.10-slim-bookworm\n#3 DONE 0.0s\n\n#4 [base 1/7] FROM docker.io/library/python:3.14.10-slim-bookworm\n#4 DONE 0.0s\n\n#5 [internal] load build context\n#5 transferring context: 9.11kB 0.0s done\n#5 DONE 0.1s\n\n#6 [base 5/7] RUN uv sync --frozen --no-dev\n#6 CACHED\n\n#7 [base 4/7] COPY pyproject.toml uv.lock ./\n#7 CACHED\n\n#8 [base 3/7] RUN pip install --no-cache-dir uv==0.13.7\n#8 CACHED\n\n#9 [base 7/7] RUN DJANGO_SETTINGS_MODULE=config.settings.assets /opt/venv/bin/python manage.py collectstatic --noinput\n#9 CACHED\n\n#10 [base 6/7] COPY . .\n#10 CACHED\n\n#11 [base 2/7] WORKDIR /app\n#11 CACHED\n\n#12 [runtime 1/1] RUN useradd --uid 10001 --create-home app\n#12 CACHED\n\n#13 exporting to image\n#13 exporting layers done\n#13 writing image sha256:8964b7c8a62c4d976c69a7310937fd643db1ea72ce6df3d3158f608baf6b931f\n#13 writing image sha256:8964b7c8a62c4d976c69a7310937fd643db1ea72ce6df3d3158f608baf6b931f done\n#13 naming to docker.io/library/fcp-p1001-phone-demo_mail-worker done\n#13 DONE 0.0s\n",
+  "stderr": "\nUse 'docker scan' to run Snyk tests against images to find vulnerabilities and learn how to fix them\n",
+  "source_identity": {
+    "before": {
+      "sha256": "79810a2313c832d570c7217bfb7ed3480eb086f22140e7fd9a9ed79e1d38cb61",
+      "manifest": "docs/verification/source-identities/79810a2313c832d570c7217bfb7ed3480eb086f22140e7fd9a9ed79e1d38cb61.json",
+      "files": 436
+    },
+    "after": {
+      "sha256": "79810a2313c832d570c7217bfb7ed3480eb086f22140e7fd9a9ed79e1d38cb61",
+      "manifest": "docs/verification/source-identities/79810a2313c832d570c7217bfb7ed3480eb086f22140e7fd9a9ed79e1d38cb61.json",
+      "files": 436
+    },
+    "changed_during_command": false
+  }
+}

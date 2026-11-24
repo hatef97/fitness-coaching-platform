@@ -1,0 +1,26 @@
+{
+  "started_utc": "2026-11-22T12:15:18.110097+00:00",
+  "finished_utc": "2026-11-22T12:15:29.180460+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1006-test.yaml",
+    "run",
+    "--rm",
+    "-T",
+    "schema_migrate",
+    "python",
+    "-"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"database\": \"test_fcp_migrations\", \"tables\": [\"accounts_athleteprofile\", \"accounts_coachprofile\", \"accounts_user\", \"accounts_user_groups\", \"accounts_user_user_permissions\", \"admin_security_admintotpdevice\", \"auth_group\", \"auth_group_permissions\", \"auth_permission\", \"django_admin_log\", \"django_content_type\", \"django_migrations\", \"django_session\", \"public_auth_otpchallenge\", \"public_auth_publicsession\"], \"runtime_probe\": {\"role\": \"fcp_app\", \"superuser\": false, \"createdb\": false, \"createrole\": false, \"create_denied\": true, \"alter_denied\": true, \"insert_select_rolled_back\": true}, \"evidence\": \"/evidence/schema.json\"}\n",
+  "stderr": "Container fcp-p1002-tests-postgres_test-1  Running\n"
+}

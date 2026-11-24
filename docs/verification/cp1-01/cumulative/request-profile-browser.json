@@ -1,0 +1,39 @@
+{
+  "started_utc": "2026-11-23T23:54:56.560240+00:00",
+  "finished_utc": "2026-11-23T23:55:01.102175+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "registration-request\\.spec\\.ts$",
+    "login-request\\.spec\\.ts$",
+    "registration-verification\\.spec\\.ts$",
+    "profile-completion\\.spec\\.ts$",
+    "--project",
+    "chromium",
+    "--workers=1",
+    "--max-failures=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\nRunning 16 tests using 1 worker\n\n  x   1 [chromium] › ..\\tests\\e2e\\login-request.spec.ts:8:3 › existing athlete requests a real synthetic phone challenge through the Persian form (2.0s)\nTesting stopped early after 1 maximum allowed failures.\n\n\n  1) [chromium] › ..\\tests\\e2e\\login-request.spec.ts:8:3 › existing athlete requests a real synthetic phone challenge through the Persian form \n\n    Error: expect(locator).toContainText(expected) failed\n\n    Locator: getByRole('status')\n    Expected substring: \"اگر درخواست واجد شرایط باشد\"\n    Error: strict mode violation: getByRole('status') resolved to 2 elements:\n        1) <p role=\"status\" aria-live=\"polite\" class=\"SUv9sW_requestStatus\">اگر درخواست واجد شرایط باشد، می‌توانید مرحلهٔ تأی…</p> aka getByText('اگر درخواست واجد شرایط باشد، می‌توانید مرحلهٔ تأیید را ادامه دهید')\n        2) <output dir=\"ltr\" data-demo-otp=\"true\" aria-label=\"کد نمایشی\" class=\"SUv9sW_demoCode\"><REDACTED_OTP></output> aka getByRole('status', { name: 'کد نمایشی' })\n\n    Call log:\n      - Expect \"toContainText\" getByRole('status') with timeout 5000ms\n      - waiting for getByRole('status')\n\n\n      11 |     await expect(page.locator(\"html\")).toHaveAttribute(\"dir\", \"rtl\");\n      12 |     await expect(page.getByRole(\"radio\")).toHaveCount(0);\n    > 13 |     await expect(page.getByRole(\"status\")).toContainText(\"اگر درخواست واجد شرایط باشد\");\n         |                                            ^\n      14 |     await expect(page.locator(\"[data-demo-otp]\")).toBeVisible();\n      15 |     expect(await page.evaluate(() => Object.keys(localStorage))).toEqual([]);\n      16 |     expect(await page.evaluate(() => Object.keys(sessionStorage))).toEqual([]);\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\login-request.spec.ts:13:44\n\n    Error Context: test-results\\login-request-existing-ath-4bdd2-ge-through-the-Persian-form-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\login-request.spec.ts:8:3 › existing athlete requests a real synthetic phone challenge through the Persian form \n  15 did not run\n  1 error was not a part of any test, see above for details\n",
+  "stderr": "(node:5196) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "source_identity": {
+    "before": {
+      "sha256": "35b7dc4bf999ddcbffed97aacb76e385abb3dcd40236b94d47ad5817db5666d6",
+      "manifest": "docs/verification/source-identities/35b7dc4bf999ddcbffed97aacb76e385abb3dcd40236b94d47ad5817db5666d6.json",
+      "files": 450
+    },
+    "after": {
+      "sha256": "35b7dc4bf999ddcbffed97aacb76e385abb3dcd40236b94d47ad5817db5666d6",
+      "manifest": "docs/verification/source-identities/35b7dc4bf999ddcbffed97aacb76e385abb3dcd40236b94d47ad5817db5666d6.json",
+      "files": 450
+    },
+    "changed_during_command": false
+  },
+  "privacy_redaction": {
+    "utc": "2026-11-23T23:56:29.438631+00:00",
+    "reason": "Strict locator diagnostic included transient OTP; original quarantined privately, outcome unchanged",
+    "values_redacted": 1
+  }
+}

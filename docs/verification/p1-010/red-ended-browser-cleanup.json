@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-22T22:38:23.878273+00:00",
+  "finished_utc": "2026-11-22T22:38:34.405722+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "public-logout.spec.ts",
+    "--grep",
+    "sign-in can",
+    "--workers=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test public-logout.spec.ts --grep sign-in can --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [chromium] › ..\\tests\\e2e\\public-logout.spec.ts:104:1 › sign-in can explicitly close an identified ended browser session (7.0s)\n\n\n  1) [chromium] › ..\\tests\\e2e\\public-logout.spec.ts:104:1 › sign-in can explicitly close an identified ended browser session \n\n    Error: expect(locator).toBeVisible() failed\n\n    Locator: getByRole('button', { name: 'خروج از نشست قبلی', exact: true })\n    Expected: visible\n    Timeout: 5000ms\n    Error: element(s) not found\n\n    Call log:\n      - Expect \"toBeVisible\" getByRole('button', { name: 'خروج از نشست قبلی', exact: true }) with timeout 5000ms\n      - waiting for getByRole('button', { name: 'خروج از نشست قبلی', exact: true })\n\n\n      114 |   expect((await page.context().cookies()).some(c => c.name === \"fcp_refresh\")).toBe(true);\n      115 |   await page.goto(\"/sign-in\");\n    > 116 |   await expect(page.getByRole(\"button\", { name: \"خروج از نشست قبلی\", exact: true })).toBeVisible();\n          |                                                                                      ^\n      117 |   await page.getByRole(\"button\", { name: \"خروج از نشست قبلی\", exact: true }).click();\n      118 |   await expect.poll(async () => (await page.context().cookies()).some(c => c.name === \"fcp_refresh\")).toBe(false);\n      119 |   await expect(page).toHaveURL(/\\/sign-in$/);\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\public-logout.spec.ts:116:86\n\n    Error Context: test-results\\public-logout-sign-in-can--daaf5-ified-ended-browser-session-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\public-logout.spec.ts:104:1 › sign-in can explicitly close an identified ended browser session \n",
+  "stderr": "(node:34764) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

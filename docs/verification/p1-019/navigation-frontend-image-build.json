@@ -1,0 +1,37 @@
+{
+  "started_utc": "2026-11-24T08:12:14.815963+00:00",
+  "finished_utc": "2026-11-24T08:12:30.996633+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phone-demo/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.phone-demo.yaml",
+    "-f",
+    "infra/compose.admin.yaml",
+    "-f",
+    "infra/compose.phone-admin.yaml",
+    "build",
+    "frontend"
+  ],
+  "exit_code": 0,
+  "stdout": "#1 [internal] load build definition from Dockerfile\n#1 transferring dockerfile: 32B done\n#1 DONE 0.0s\n\n#2 [internal] load .dockerignore\n#2 transferring context: 34B done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/library/node:24.22.3-bookworm-slim\n#3 DONE 0.0s\n\n#4 [runtime 1/5] FROM docker.io/library/node:24.22.3-bookworm-slim\n#4 DONE 0.0s\n\n#5 [internal] load build context\n#5 transferring context: 8.62kB 0.0s done\n#5 DONE 0.0s\n\n#6 [runtime 2/5] WORKDIR /app\n#6 CACHED\n\n#7 [dependencies 3/4] COPY package.json package-lock.json ./\n#7 CACHED\n\n#8 [dependencies 4/4] RUN --mount=type=cache,id=fcp-p1001-npm,target=/root/.npm npm ci --fetch-retries=3 --fetch-timeout=600000 --loglevel=info\n#8 CACHED\n\n#9 [build 1/2] COPY . .\n#9 DONE 0.1s\n\n#10 [build 2/2] RUN npm run typecheck && npm run build\n#10 0.984 \n#10 0.984 > fitness-coaching-frontend@0.0.0 typecheck\n#10 0.984 > next typegen && tsc --noEmit\n#10 0.984 \n#10 1.330 Generating route types...\n#10 1.364 ✓ Types generated successfully\n#10 3.023 \n#10 3.023 > fitness-coaching-frontend@0.0.0 build\n#10 3.023 > next build\n#10 3.023 \n#10 3.507 ▲ Next.js 16.4.6 (Turbopack)\n#10 3.573 ✓ Running next.config.ts took 65ms\n#10 3.585 \n#10 3.612   Creating an optimized production build ...\n#10 7.664 ✓ Compiled successfully in 4.0s\n#10 7.668   Running TypeScript ...\n#10 9.873   Finished TypeScript in 2.2s ...\n#10 9.923   Collecting page data using 3 workers ...\n#10 11.08   Generating static pages using 3 workers (0/9) ...\n#10 11.35   Generating static pages using 3 workers (2/9) \n#10 11.36   Generating static pages using 3 workers (4/9) \n#10 11.37   Generating static pages using 3 workers (6/9) \n#10 11.39 ✓ Generating static pages using 3 workers (9/9) in 307ms\n#10 11.41   Finalizing page optimization ...\n#10 12.54 \n#10 12.55 Route (app)\n#10 12.55 ┌ ○ /\n#10 12.55 ├ ○ /_not-found\n#10 12.55 ├ ○ /account/profile\n#10 12.55 ├ ○ /athlete/dashboard\n#10 12.55 ├ ○ /coach/dashboard\n#10 12.55 ├ ○ /complete-profile\n#10 12.55 ├ ○ /register\n#10 12.55 └ ○ /sign-in\n#10 12.55 \n#10 12.55 \n#10 12.55 ○  (Static)  prerendered as static content\n#10 12.55 \n#10 DONE 13.1s\n\n#11 [runtime 3/5] COPY --from=build --chown=node:node /app/public ./public\n#11 CACHED\n\n#12 [runtime 4/5] COPY --from=build --chown=node:node /app/.next/standalone ./\n#12 DONE 0.4s\n\n#13 [runtime 5/5] COPY --from=build --chown=node:node /app/.next/static ./.next/static\n#13 DONE 0.1s\n\n#14 exporting to image\n#14 exporting layers\n#14 exporting layers 0.4s done\n#14 writing image sha256:e1422f5cc2ea2bfd4b1231f0bcec83e87cb0a5c10adafa993ed2d0bc10674353 done\n#14 naming to docker.io/library/fcp-p1001-phone-demo_frontend done\n#14 DONE 0.4s\n",
+  "stderr": "\nUse 'docker scan' to run Snyk tests against images to find vulnerabilities and learn how to fix them\n",
+  "source_identity": {
+    "before": {
+      "sha256": "9864b6bb6b52f12d8089d394b7b26e74f311896715a8f99a2d3849b3a82e57a6",
+      "manifest": "docs/verification/source-identities/9864b6bb6b52f12d8089d394b7b26e74f311896715a8f99a2d3849b3a82e57a6.json",
+      "files": 457
+    },
+    "after": {
+      "sha256": "9864b6bb6b52f12d8089d394b7b26e74f311896715a8f99a2d3849b3a82e57a6",
+      "manifest": "docs/verification/source-identities/9864b6bb6b52f12d8089d394b7b26e74f311896715a8f99a2d3849b3a82e57a6.json",
+      "files": 457
+    },
+    "changed_during_command": false
+  }
+}

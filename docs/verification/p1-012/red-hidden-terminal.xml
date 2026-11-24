@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="3.059" timestamp="2026-11-22T20:02:37.795861+00:00" hostname="7c6e7771bc03"><testcase classname="apps.admin_security.tests.test_provisioning" name="test_operator_command_refuses_getpass_echo_fallback_before_reading_secret" time="2.685"><failure message="assert [True] == []&#10;  &#10;  Left contains one more item: True&#10;  Use -v to get more diff">apps/admin_security/tests/test_provisioning.py:143: in test_operator_command_refuses_getpass_echo_fallback_before_reading_secret
+    assert reached_echo_input == []
+E   assert [True] == []
+E     
+E     Left contains one more item: True
+E     Use -v to get more diff</failure></testcase></testsuite></testsuites>

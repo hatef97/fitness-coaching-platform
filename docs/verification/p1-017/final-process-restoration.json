@@ -1,0 +1,8 @@
+{
+  "utc": "2026-11-23T13:53:07.722511+00:00",
+  "original_intentionally_paused_processes_restored": 16,
+  "extra_candidate_tls_apps_stopped": 8,
+  "volumes_preserved": true,
+  "unrelated_project_untouched": true,
+  "active_test_or_browser_driver": ""
+}

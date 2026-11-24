@@ -1,0 +1,16 @@
+{
+  "started_utc": "2026-11-23T04:33:25.392299+00:00",
+  "finished_utc": "2026-11-23T04:33:30.411099+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "exec",
+    "fcp-p1001-admin-tests-backend-1",
+    "python",
+    "-c",
+    "import django,json,redis; django.setup(); from django.conf import settings; r=redis.Redis.from_url(settings.REDIS_URL); n=r.time(); ms=n[0]*1000+n[1]//1000; print(json.dumps([{'scope':scope,'window_seconds':int(k.decode().split(':')[-2]),'requests_in_window':r.zcount(k,ms-int(k.decode().split(':')[-2])*1000,'+inf')} for scope in ['admin-factor-ip','admin-password-ip'] for k in r.scan_iter(match=settings.FCP_LIMITER_PREFIX+':'+scope+':*')])); r.close()"
+  ],
+  "exit_code": 0,
+  "stdout": "[{\"scope\": \"admin-factor-ip\", \"window_seconds\": 900, \"requests_in_window\": 20}, {\"scope\": \"admin-password-ip\", \"window_seconds\": 900, \"requests_in_window\": 10}]\n",
+  "stderr": ""
+}

@@ -1,0 +1,51 @@
+{
+  "utc": "2026-11-22T20:26:48.755300+00:00",
+  "method": "Current source-level review versus retained012 hashes, no Git ref/content diff available",
+  "files": [
+    {
+      "path": "backend/apps/admin_security/admin_site.py",
+      "baseline_sha256": "fa6f476bb43971af1ec887b309a7ec4ae2b8574d291f246784ff4885302014d2",
+      "review_sha256": "e005eda01250746e947d36e5a756d2a97b118003fb7dbcc13d67dfdfe10af829"
+    },
+    {
+      "path": "backend/apps/admin_security/read_only.py",
+      "baseline_sha256": null,
+      "review_sha256": "eaf4ad1514344438068d11a5f11175f79678d2facf7f5559370a700db4ff443d"
+    },
+    {
+      "path": "backend/apps/admin_security/authentication.py",
+      "baseline_sha256": null,
+      "review_sha256": "b2d3991229d78090bf0107025bf9f89abd5ca39cb1289e134079a58c2dacf8cd"
+    },
+    {
+      "path": "backend/apps/admin_security/views.py",
+      "baseline_sha256": "c10620e44581832961fd09674078356b85b5cbbe9e8f40394bb87984bad4b3e5",
+      "review_sha256": "51f003b6671fa5e69746a06618b6f78bb45b27e02faa6ba5207d3c3868feefed"
+    },
+    {
+      "path": "backend/apps/admin_security/middleware.py",
+      "baseline_sha256": "b2f3b53798280362c1d0c11e497776b19aa8cb556277fbe35be0f2d9eb77bab7",
+      "review_sha256": "d935755e4f3d8c7c0547c65990a38a5afe17a138f976a03b1f7daa156b479784"
+    },
+    {
+      "path": "backend/apps/security_audit/services.py",
+      "baseline_sha256": "e8ad3fc8770ae684c4799bdd099fe4fb14d37390cc1c9b523b88c8ef98802314",
+      "review_sha256": "b6b47cae92290ac105d4d00279f0f2f8f92465e443c1f7f4f2216bf97a66f4ae"
+    },
+    {
+      "path": "backend/apps/admin_security/tests/test_returning_administration.py",
+      "baseline_sha256": null,
+      "review_sha256": "1f665b4bb002869e5416f899f8b0a52a1ee81c14aec3d0505a92d87b2d9afdb3"
+    },
+    {
+      "path": "tests/e2e/administrator-returning.spec.ts",
+      "baseline_sha256": null,
+      "review_sha256": "a166bf9e3683cd6fc644d4baf576b0b37ca564024cc7a9f4d8a7a8fae1eeb06f"
+    },
+    {
+      "path": "infra/compose.p1013-test.yaml",
+      "baseline_sha256": null,
+      "review_sha256": "9bdadc9f2e26f8770fc22d2b4b2bb9e4e4d3bff205216df3d6291230e74b80e6"
+    }
+  ]
+}

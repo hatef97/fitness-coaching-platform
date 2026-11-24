@@ -1,0 +1,32 @@
+{
+  "started_utc": "2026-11-23T16:58:25.215338+00:00",
+  "finished_utc": "2026-11-23T17:06:08.129853+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1017-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/accounts/tests",
+    "apps/admin_security/tests",
+    "apps/public_auth/tests/test_phone_challenge_schema.py",
+    "-q",
+    "--tb=short",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/cp1-admin-schema-regression.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "........................................................................ [ 23%]\n....................................................F................... [ 46%]\n.....................................................................!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n/opt/venv/lib/python3.14/site-packages/argon2/low_level.py:102: KeyboardInterrupt\n(to show a full traceback on KeyboardInterrupt use --full-trace)\n",
+  "stderr": "Container fcp-p1002-tests-redis_test-1  Running\nContainer fcp-p1002-tests-mailpit_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\nTraceback (most recent call last):\n  File \"/opt/venv/bin/pytest\", line 10, in <module>\n    sys.exit(_console_main())\n             ~~~~~~~~~~~~~^^\n  File \"/opt/venv/lib/python3.14/site-packages/_pytest/config/__init__.py\", line 286, in _console_main\n    code = _main(prog=_get_prog_name(sys.argv))\n  File \"/opt/venv/lib/python3.14/site-packages/_pytest/config/__init__.py\", line 262, in _main\n    ret: ExitCode | int = config.hook.pytest_cmdline_main(config=config)\n                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"/opt/venv/lib/python3.14/site-packages/pluggy/_caller.py\", line 197, in __call__\n    return self._hookexec(\n           ~~~~~~~~~~~~~~^\n        self.name, self._hookimpls.copy(), call_kwargs, firstresult\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/opt/venv/lib/python3.14/site-packages/pluggy/_manager.py\", line 183, in _hookexec\n    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)\n           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/venv/lib/python3.14/site-packages/pluggy/_execution.py\", line 195, in _multicall\n    raise exception\n  File \"/opt/venv/lib/python3.14/site-packages/pluggy/_execution.py\", line 147, in _multicall\n    res = hook_impl.function(*args)\n  File \"/opt/venv/lib/python3.14/site-packages/_pytest/main.py\", line 380, in pytest_cmdline_main\n    return wrap_session(config, _main)\n  File \"/opt/venv/lib/python3.14/site-packages/_pytest/main.py\", line 368, in wrap_session\n    config.hook.pytest_sessionfinish(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        session=session, exitstatus=session.exitstatus\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/opt/venv/lib/python3.14/site-packages/pluggy/_caller.py\", line 197, in __call__\n    return self._hookexec(\n           ~~~~~~~~~~~~~~^\n        self.name, self._hookimpls.copy(), call_kwargs, firstresult\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/opt/venv/lib/python3.14/site-packages/pluggy/_manager.py\", line 183, in _hookexec\n    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)\n           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/venv/lib/python3.14/site-packages/pluggy/_execution.py\", line 195, in _multicall\n    raise exception\n  File \"/opt/venv/lib/python3.14/site-packages/pluggy/_execution.py\", line 167, in _multicall\n    teardown.throw(exception)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"/opt/venv/lib/python3.14/site-packages/_pytest/logging.py\", line 901, in pytest_sessionfinish\n    return (yield)\n            ^^^^^\n  File \"/opt/venv/lib/python3.14/site-packages/pluggy/_execution.py\", line 167, in _multicall\n    teardown.throw(exception)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"/opt/venv/lib/python3.14/site-packages/_pytest/terminal.py\", line 992, in pytest_sessionfinish\n    result = yield\n             ^^^^^\n  File \"/opt/venv/lib/python3.14/site-packages/pluggy/_execution.py\", line 167, in _multicall\n    teardown.throw(exception)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"/opt/venv/lib/python3.14/site-packages/_pytest/warnings.py\", line 104, in pytest_sessionfinish\n    return (yield)\n            ^^^^^\n  File \"/opt/venv/lib/python3.14/site-packages/pluggy/_execution.py\", line 147, in _multicall\n    res = hook_impl.function(*args)\n  File \"/opt/venv/lib/python3.14/site-packages/_pytest/runner.py\", line 112, in pytest_sessionfinish\n    session._setupstate.teardown_exact(None)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/opt/venv/lib/python3.14/site-packages/_pytest/runner.py\", line 579, in teardown_exact\n    raise exceptions[0]\n  File \"/opt/venv/lib/python3.14/site-packages/_pytest/runner.py\", line 568, in teardown_exact\n    fin()\n    ~~~^^\n  File \"/opt/venv/lib/python3.14/site-packages/_pytest/fixtures.py\", line 1235, in finish\n    raise exceptions[0]\n  File \"/opt/venv/lib/python3.14/site-packages/_pytest/fixtures.py\", line 1225, in finish\n    fin()\n    ~~~^^\n  File \"/opt/venv/lib/python3.14/site-packages/_pytest/fixtures.py\", line 1083, in _teardown_yield_fixture\n    next(it)\n    ~~~~^^^^\n  File \"/opt/venv/lib/python3.14/site-packages/_pytest/tmpdir.py\", line 343, in tmp_path\n    result_dict = request.node.stash[tmppath_result_key]\n                  ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/venv/lib/python3.14/site-packages/_pytest/stash.py\", line 84, in __getitem__\n    return cast(T, self._storage[key])\n                   ~~~~~~~~~~~~~^^^^^\nKeyError: <_pytest.stash.StashKey object at 0x7fd7b26a06e0>\n"
+}

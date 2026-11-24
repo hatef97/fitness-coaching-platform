@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1020" role="img" aria-labelledby="title" direction="ltr">
+<title id="title">Administrator recovery: no password-only bypass</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#476378"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="30" y="32" font-family="sans-serif" font-size="20" fill="#172e40">Administrator recovery: no password-only bypass</text>
+<path data-from="operator" data-to="auth" d="M470,135 V157.5 H470 V180" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path data-from="auth" data-to="password" d="M470,245 V272.5 H150 V300" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text data-edge-label="auth:password" x="315.0" y="266.5" font-family="sans-serif" font-size="12" fill="#172e40">password</text>
+<path data-from="auth" data-to="mfa" d="M470,245 V272.5 H780 V300" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text data-edge-label="auth:mfa" x="630.0" y="266.5" font-family="sans-serif" font-size="12" fill="#172e40">MFA</text>
+<path data-from="password" data-to="audit" d="M150,365 V397.5 H470 V430" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path data-from="mfa" data-to="audit" d="M780,365 V397.5 H470 V430" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path data-from="audit" data-to="partial" d="M470,495 V522.5 H470 V550" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path data-from="audit" data-to="old" d="M470,495 V577.5 H150 V660" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path data-from="partial" data-to="preserve" d="M470,615 V637.5 H470 V660" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path data-from="partial" data-to="enroll" d="M470,615 V637.5 H780 V660" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path data-from="preserve" data-to="gate" d="M470,725 V757.5 H470 V790" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path data-from="enroll" data-to="gate" d="M780,725 V757.5 H470 V790" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path data-from="gate" data-to="readonly" d="M470,855 V882.5 H470 V910" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text data-edge-label="gate:readonly" x="475.0" y="876.5" font-family="sans-serif" font-size="12" fill="#172e40">valid only</text>
+<rect data-node="operator" x="340" y="70" width="260" height="65" rx="9" fill="#edf5fa" stroke="#476378"/>
+<text x="470" y="96" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">Operator verifies target/action</text>
+<text x="470" y="114" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">authority</text>
+<rect data-node="auth" x="340" y="180" width="260" height="65" rx="9" fill="#edf5fa" stroke="#476378"/>
+<text x="470" y="206" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">Hidden credential, permission,</text>
+<text x="470" y="224" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">confirmation</text>
+<rect data-node="password" x="20" y="300" width="260" height="65" rx="9" fill="#edf5fa" stroke="#476378"/>
+<text x="150" y="326" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">Password reset: hash + session</text>
+<text x="150" y="344" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">epoch</text>
+<rect data-node="mfa" x="650" y="300" width="260" height="65" rx="9" fill="#edf5fa" stroke="#476378"/>
+<text x="780" y="326" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">MFA reset: both epochs + old-</text>
+<text x="780" y="344" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">factor invalidation</text>
+<rect data-node="audit" x="340" y="430" width="260" height="65" rx="9" fill="#edf5fa" stroke="#476378"/>
+<text x="470" y="456" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">Atomic audit and commit; new</text>
+<text x="470" y="474" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">private grant for MFA</text>
+<rect data-node="partial" x="340" y="550" width="260" height="65" rx="9" fill="#edf5fa" stroke="#476378"/>
+<text x="470" y="576" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">New valid password partial session</text>
+<rect data-node="old" x="20" y="660" width="260" height="65" rx="9" fill="#edf5fa" stroke="#476378"/>
+<text x="150" y="686" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">Old sessions/factors deny after</text>
+<text x="150" y="704" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">reset</text>
+<rect data-node="preserve" x="340" y="660" width="260" height="65" rx="9" fill="#edf5fa" stroke="#476378"/>
+<text x="470" y="686" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">Password reset: preserved current</text>
+<text x="470" y="704" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">factor</text>
+<rect data-node="enroll" x="650" y="660" width="260" height="65" rx="9" fill="#edf5fa" stroke="#476378"/>
+<text x="780" y="686" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">MFA reset: grant + new TOTP</text>
+<text x="780" y="704" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">enrollment</text>
+<rect data-node="gate" x="340" y="790" width="260" height="65" rx="9" fill="#edf5fa" stroke="#476378"/>
+<text x="470" y="816" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">Current factor, epochs and</text>
+<text x="470" y="834" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">permission gate</text>
+<rect data-node="readonly" x="340" y="910" width="260" height="65" rx="9" fill="#edf5fa" stroke="#476378"/>
+<text x="470" y="936" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">Verified read-only administration</text>
+</svg>

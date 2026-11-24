@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-11-23T14:12:19.246776+00:00",
+  "finished_utc": "2026-11-23T14:12:19.523269+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "scripts/verify-phase1-report.py"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\scripts\\verify-phase1-report.py\", line 74, in <module>\n    main()\n    ~~~~^^\n  File \"C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\scripts\\verify-phase1-report.py\", line 56, in main\n    assert prepare in text and text.index(prepare) < text.index(database_test), \"Standalone PostgreSQL test instructions omit isolated target preparation\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Standalone PostgreSQL test instructions omit isolated target preparation\n"
+}

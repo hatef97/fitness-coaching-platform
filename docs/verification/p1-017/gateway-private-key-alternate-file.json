@@ -1,0 +1,8 @@
+{
+  "utc": "2026-11-23T10:23:50.098184+00:00",
+  "selected_private_file": ".local\\gateway-tests\\secrets\\public_jwt_key_p1017_f165af1404b94ebf817284e17b8b12ed",
+  "previous_private_config_preserved": ".local\\gateway-tests\\compose-before-key-file-override-f165af1404b94ebf817284e17b8b12ed.env",
+  "same_generated_key_material": true,
+  "original_key_file_preserved": true,
+  "no_existing_credential_rotated_or_business_data_modified": true
+}

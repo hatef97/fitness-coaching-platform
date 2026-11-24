@@ -1,0 +1,32 @@
+{
+  "started_utc": "2026-11-24T08:41:26.126581+00:00",
+  "finished_utc": "2026-11-24T08:41:26.837595+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "scripts/probe-phase1-api.py",
+    "--origin",
+    "http://localhost:8087"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"origin\": \"http://localhost:8087\", \"checks\": [{\"method\": \"GET\", \"path\": \"/api/v1/auth/csrf/\", \"expected\": 200, \"status\": 200, \"error_code\": null, \"no_store\": true, \"bearer_challenge\": false}, {\"method\": \"GET\", \"path\": \"/api/v1/me/\", \"expected\": 401, \"status\": 401, \"error_code\": \"SESSION_INVALID\", \"no_store\": true, \"bearer_challenge\": true}, {\"method\": \"GET\", \"path\": \"/api/v1/dashboards/athlete/\", \"expected\": 401, \"status\": 401, \"error_code\": \"SESSION_INVALID\", \"no_store\": true, \"bearer_challenge\": true}, {\"method\": \"GET\", \"path\": \"/api/v1/dashboards/coach/\", \"expected\": 401, \"status\": 401, \"error_code\": \"SESSION_INVALID\", \"no_store\": true, \"bearer_challenge\": true}, {\"method\": \"POST\", \"path\": \"/api/v1/auth/session/refresh/\", \"expected\": 403, \"status\": 403, \"error_code\": \"CSRF_FAILED\", \"no_store\": true, \"bearer_challenge\": false}, {\"method\": \"POST\", \"path\": \"/api/v1/auth/session/refresh/\", \"expected\": 401, \"status\": 401, \"error_code\": \"SESSION_INVALID\", \"no_store\": true, \"bearer_challenge\": false}, {\"method\": \"POST\", \"path\": \"/api/v1/auth/session/logout/\", \"expected\": 403, \"status\": 403, \"error_code\": \"CSRF_FAILED\", \"no_store\": true, \"bearer_challenge\": false}, {\"method\": \"POST\", \"path\": \"/api/v1/auth/registration/request/\", \"expected\": 400, \"status\": 400, \"error_code\": \"VALIDATION_FAILED\", \"no_store\": true, \"bearer_challenge\": false}, {\"method\": \"POST\", \"path\": \"/api/v1/auth/login/request/\", \"expected\": 400, \"status\": 400, \"error_code\": \"VALIDATION_FAILED\", \"no_store\": true, \"bearer_challenge\": false}, {\"method\": \"GET\", \"path\": \"/api/v1/auth/registration/verify/\", \"expected\": 404, \"status\": 404, \"error_code\": null, \"no_store\": true, \"bearer_challenge\": false}, {\"method\": \"GET\", \"path\": \"/api/v1/auth/login/verify/\", \"expected\": 404, \"status\": 404, \"error_code\": null, \"no_store\": true, \"bearer_challenge\": false}, {\"method\": \"GET\", \"path\": \"/admin/accounts/user/\", \"expected\": 403, \"status\": 403, \"error_code\": null, \"no_store\": true, \"bearer_challenge\": false}], \"csrf_cookie_attributes_observed\": true, \"limits\": \"Unauthenticated/bootstrap/invalid-syntax representative calls only; no successful auth or timing claim\"}\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "31f9e16d7897a05b6a7a98058f1ae724534e20fe5ac7711cb071e488e589d45b",
+      "manifest": "docs/verification/source-identities/31f9e16d7897a05b6a7a98058f1ae724534e20fe5ac7711cb071e488e589d45b.json",
+      "files": 461
+    },
+    "after": {
+      "sha256": "31f9e16d7897a05b6a7a98058f1ae724534e20fe5ac7711cb071e488e589d45b",
+      "manifest": "docs/verification/source-identities/31f9e16d7897a05b6a7a98058f1ae724534e20fe5ac7711cb071e488e589d45b.json",
+      "files": 461
+    },
+    "changed_during_command": false
+  }
+}

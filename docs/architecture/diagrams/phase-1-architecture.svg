@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 860" role="img" aria-labelledby="title" direction="ltr">
+<title id="title">Implemented Phase 1: shared origin and authority</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#476378"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="30" y="32" font-family="sans-serif" font-size="20" fill="#172e40">Implemented Phase 1: shared origin and authority</text>
+<path data-from="browser" data-to="gateway" d="M470,135 V157.5 H470 V180" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path data-from="gateway" data-to="next" d="M470,245 V272.5 H160 V300" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text data-edge-label="gateway:next" x="320.0" y="266.5" font-family="sans-serif" font-size="12" fill="#172e40">pages</text>
+<path data-from="gateway" data-to="django" d="M470,245 V272.5 H780 V300" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text data-edge-label="gateway:django" x="630.0" y="266.5" font-family="sans-serif" font-size="12" fill="#172e40">API/Admin</text>
+<path data-from="django" data-to="accounts" d="M780,365 V407.5 H160 V450" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path data-from="django" data-to="public" d="M780,365 V407.5 H470 V450" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path data-from="django" data-to="mfa" d="M780,365 V407.5 H780 V450" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path data-from="accounts" data-to="pg" d="M160,515 V562.5 H470 V610" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path data-from="public" data-to="pg" d="M600,482 H620 V642 H600" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path data-from="mfa" data-to="pg" d="M780,515 V562.5 H470 V610" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path data-from="mfa" data-to="redis" d="M910,482 H930 V642 H910" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path data-from="public" data-to="redis" d="M470,515 V562.5 H780 V610" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path data-from="worker" data-to="pg" d="M290,642 H340" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text data-edge-label="worker:pg" x="315.0" y="634" font-family="sans-serif" font-size="12" fill="#172e40">leases</text>
+<path data-from="ops" data-to="mfa" d="M910,792 H930 V482 H910" stroke="#476378" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text data-edge-label="ops:mfa" x="924" y="637.0" transform="rotate(-90 924 637.0)" font-family="sans-serif" font-size="12" fill="#172e40">controlled commands</text>
+<rect data-node="browser" x="340" y="70" width="260" height="65" rx="9" fill="#edf5fa" stroke="#476378"/>
+<text x="470" y="96" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">Persian RTL browser</text>
+<rect data-node="gateway" x="340" y="180" width="260" height="65" rx="9" fill="#edf5fa" stroke="#476378"/>
+<text x="470" y="206" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">Caddy: sole browser origin</text>
+<rect data-node="next" x="30" y="300" width="260" height="65" rx="9" fill="#edf5fa" stroke="#476378"/>
+<text x="160" y="326" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">Next.js pages and assets</text>
+<rect data-node="django" x="650" y="300" width="260" height="65" rx="9" fill="#edf5fa" stroke="#476378"/>
+<text x="780" y="326" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">Django /api and gated /admin</text>
+<rect data-node="accounts" x="30" y="450" width="260" height="65" rx="9" fill="#edf5fa" stroke="#476378"/>
+<text x="160" y="476" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">accounts: identity and profile</text>
+<rect data-node="public" x="340" y="450" width="260" height="65" rx="9" fill="#edf5fa" stroke="#476378"/>
+<text x="470" y="476" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">public_auth: OTP and sessions</text>
+<rect data-node="mfa" x="650" y="450" width="260" height="65" rx="9" fill="#edf5fa" stroke="#476378"/>
+<text x="780" y="476" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">admin_security and security_audit</text>
+<rect data-node="pg" x="340" y="610" width="260" height="65" rx="9" fill="#edf5fa" stroke="#476378"/>
+<text x="470" y="636" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">PostgreSQL: current authority</text>
+<rect data-node="redis" x="650" y="610" width="260" height="65" rx="9" fill="#edf5fa" stroke="#476378"/>
+<text x="780" y="636" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">Redis: abuse controls</text>
+<rect data-node="worker" x="30" y="610" width="260" height="65" rx="9" fill="#edf5fa" stroke="#476378"/>
+<text x="160" y="636" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">Historical EMAIL outbox only</text>
+<rect data-node="ops" x="650" y="760" width="260" height="65" rx="9" fill="#edf5fa" stroke="#476378"/>
+<text x="780" y="786" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#172e40">Operations-only operator store</text>
+</svg>

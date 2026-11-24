@@ -1,0 +1,26 @@
+{
+  "started_utc": "2026-11-22T23:47:29.849956+00:00",
+  "finished_utc": "2026-11-22T23:48:10.449208+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pytest",
+    "backend/tests/test_public_contract.py",
+    "backend/tests/test_security.py",
+    "backend/tests/test_bootstrap.py",
+    "backend/tests/test_database_safety.py",
+    "backend/tests/test_infrastructure.py",
+    "backend/tests/test_operations_configuration.py",
+    "backend/apps/accounts/tests/test_display_name.py",
+    "-q",
+    "--tb=short",
+    "--junitxml=docs/verification/p1-011/host-regression.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "........................................................................ [ 82%]\n...............                                                          [100%]\n87 passed in 36.51s\n",
+  "stderr": ""
+}

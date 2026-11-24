@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-11-22T20:45:23.825747+00:00",
+  "finished_utc": "2026-11-22T20:45:58.157132+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "returning-login.spec.ts",
+    "--workers=1",
+    "--max-failures=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test returning-login.spec.ts --workers=1 --max-failures=1\n\n\nRunning 4 tests using 1 worker\n\n  x  1 [chromium] › ..\\tests\\e2e\\returning-login.spec.ts:16:1 › athlete returns from a fresh browser with complete profile intact (30.1s)\nTesting stopped early after 1 maximum allowed failures.\n\n\n  1) [chromium] › ..\\tests\\e2e\\returning-login.spec.ts:16:1 › athlete returns from a fresh browser with complete profile intact \n\n    Test timeout of 30000ms exceeded.\n\n    Error: expect(page).toHaveURL(expected) failed\n\n    Expected pattern: /\\/athlete\\/dashboard$/\n    Received string:  \"http://localhost:8080/complete-profile\"\n\n    Call log:\n      - Expect \"toHaveURL\" with timeout 5000ms\n        4 × locator resolved to <html lang=\"fa\" dir=\"rtl\" class=\"vazirmatn_a477ad87-module__C2S6iq__variable\">…</html>\n          - unexpected value \"http://localhost:8080/complete-profile\"\n      - Test timeout of 30000ms exceeded.\n\n\n      29 |     await page.getByLabel(\"نام نمایشی\", { exact: true }).fill(\"سارا بازگشته\");\n      30 |     await page.getByRole(\"button\", { name: \"ذخیره نام\" }).click();\n    > 31 |     await expect(page).toHaveURL(new RegExp(`/${role}/dashboard$`));\n         |                        ^\n      32 |   }\n      33 |   const fresh = await browser.newContext({ baseURL });\n      34 |   const returning = await fresh.newPage();\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\returning-login.spec.ts:31:24\n\n    Error Context: test-results\\returning-login-athlete-re-57586-ith-complete-profile-intact-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\returning-login.spec.ts:16:1 › athlete returns from a fresh browser with complete profile intact \n  3 did not run\n  1 error was not a part of any test, see above for details\n",
+  "stderr": "(node:25200) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

@@ -1,0 +1,20 @@
+{
+  "started_utc": "2026-11-23T04:12:16.138905+00:00",
+  "finished_utc": "2026-11-23T04:12:19.042468+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pytest",
+    "backend/tests/test_operations_configuration.py",
+    "-q",
+    "--tb=short",
+    "--junitxml=docs/verification/p1-015/operator-configuration.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "...                                                                      [100%]\n3 passed in 0.55s\n",
+  "stderr": ""
+}

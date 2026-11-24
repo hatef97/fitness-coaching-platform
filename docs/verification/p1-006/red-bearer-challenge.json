@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-11-22T17:59:49.518640+00:00",
+  "finished_utc": "2026-11-22T18:00:23.191667+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pytest",
+    "backend/tests/test_public_contract.py",
+    "-k",
+    "bearer_challenge",
+    "-q",
+    "--junitxml=docs/verification/p1-006/red-bearer-challenge.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n__ test_protected_public_api_returns_bearer_challenge_without_authorization ___\n\n    def test_protected_public_api_returns_bearer_challenge_without_authorization():\n        response = gateway_client().get(\"/api/v1/me/\")\n        assert response.status_code == 401\n        assert response.json()[\"code\"] == \"SESSION_INVALID\"\n>       assert response[\"WWW-Authenticate\"] == \"Bearer\"\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nbackend\\tests\\test_public_contract.py:10: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nbackend\\.venv\\Lib\\site-packages\\django\\http\\response.py:204: in __getitem__\n    return self.headers[header]\n           ^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nself = {'Content-Type': 'application/json', 'Vary': 'Accept', 'Allow': 'GET, HEAD, OPTIONS', 'X-Frame-Options': 'DENY', 'Cont...r-Policy': 'same-origin', 'X-Request-ID': 'fbfe5a04-e520-4058-b21e-4f4f4c940236', 'Cache-Control': 'no-store, private'}\nkey = 'WWW-Authenticate'\n\n    def __getitem__(self, key):\n>       return self._store[key.lower()][1]\n               ^^^^^^^^^^^^^^^^^^^^^^^^\nE       KeyError: 'www-authenticate'\n\nbackend\\.venv\\Lib\\site-packages\\django\\utils\\datastructures.py:308: KeyError\n------------------------------ Captured log call ------------------------------\nWARNING  django.request:log.py:293 Unauthorized: /api/v1/me/\n=========================== short test summary info ===========================\nFAILED backend\\tests\\test_public_contract.py::test_protected_public_api_returns_bearer_challenge_without_authorization\n1 failed, 2 deselected in 6.48s\n",
+  "stderr": ""
+}

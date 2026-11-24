@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-22T22:11:41.241676+00:00",
+  "finished_utc": "2026-11-22T22:12:12.709827+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1010-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/public_auth/tests/test_logout.py",
+    "-q",
+    "--tb=short",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/red-logout-api.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "FFF                                                                      [100%]\n=================================== FAILURES ===================================\n_ test_current_logout_revokes_access_and_refresh_preserves_independent_and_is_idempotent[cookie] _\napps/public_auth/tests/test_logout.py:31: in test_current_logout_revokes_access_and_refresh_preserves_independent_and_is_idempotent\n    assert response.status_code == 204 and response.content == b\"\"\nE   assert (404 == 204)\nE    +  where 404 = <HttpResponseNotFound status_code=404, \"text/html; charset=utf-8\">.status_code\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Not Found: /api/v1/auth/session/logout/\n_ test_current_logout_revokes_access_and_refresh_preserves_independent_and_is_idempotent[bearer] _\napps/public_auth/tests/test_logout.py:31: in test_current_logout_revokes_access_and_refresh_preserves_independent_and_is_idempotent\n    assert response.status_code == 204 and response.content == b\"\"\nE   assert (404 == 204)\nE    +  where 404 = <HttpResponseNotFound status_code=404, \"text/html; charset=utf-8\">.status_code\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Not Found: /api/v1/auth/session/logout/\n_ test_current_logout_revokes_access_and_refresh_preserves_independent_and_is_idempotent[both] _\napps/public_auth/tests/test_logout.py:31: in test_current_logout_revokes_access_and_refresh_preserves_independent_and_is_idempotent\n    assert response.status_code == 204 and response.content == b\"\"\nE   assert (404 == 204)\nE    +  where 404 = <HttpResponseNotFound status_code=404, \"text/html; charset=utf-8\">.status_code\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Not Found: /api/v1/auth/session/logout/\n=========================== short test summary info ============================\nFAILED apps/public_auth/tests/test_logout.py::test_current_logout_revokes_access_and_refresh_preserves_independent_and_is_idempotent[cookie]\nFAILED apps/public_auth/tests/test_logout.py::test_current_logout_revokes_access_and_refresh_preserves_independent_and_is_idempotent[bearer]\nFAILED apps/public_auth/tests/test_logout.py::test_current_logout_revokes_access_and_refresh_preserves_independent_and_is_idempotent[both]\n3 failed in 14.64s\n",
+  "stderr": "Container fcp-p1002-tests-redis_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\nContainer fcp-p1002-tests-mailpit_test-1  Running\n"
+}

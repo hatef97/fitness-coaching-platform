@@ -1,0 +1,16 @@
+{
+  "started_utc": "2026-11-23T05:21:05.503615+00:00",
+  "finished_utc": "2026-11-23T05:21:05.814502+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "exec",
+    "fcp-p1015-linux-webkit-93651bcf",
+    "node",
+    "-e",
+    "const http=require('node:http');const r=http.get('http://host.docker.internal:8084/admin/login/',response=>{console.log(JSON.stringify({status:response.statusCode}));response.resume();});r.setTimeout(8000,()=>{r.destroy();process.exitCode=1;});r.on('error',()=>{console.log('local gateway connection unavailable');process.exitCode=1;});"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"status\":400}\n",
+  "stderr": ""
+}

@@ -1,0 +1,44 @@
+{
+  "browser": "chromium",
+  "stage": "passed",
+  "loginGetStatus": 200,
+  "sameSiteStatus": 200,
+  "cookies": [
+    {
+      "name": "fcp_admin_session",
+      "path": "/admin/",
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Strict"
+    },
+    {
+      "name": "fcp_csrf",
+      "path": "/",
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Strict"
+    }
+  ],
+  "scriptCanSeeAdminCookie": false,
+  "sourceGetStatus": 200,
+  "crossSiteStatus": 403,
+  "returnedSameSiteStatus": 200,
+  "crossSiteAdminCookiePresent": false,
+  "wireLoginStatus": 302,
+  "wire": [
+    {
+      "administrator": true,
+      "httpOnly": true,
+      "strict": true,
+      "narrowPath": true,
+      "hostOnly": true
+    },
+    {
+      "administrator": false,
+      "httpOnly": true,
+      "strict": true,
+      "narrowPath": false,
+      "hostOnly": true
+    }
+  ]
+}

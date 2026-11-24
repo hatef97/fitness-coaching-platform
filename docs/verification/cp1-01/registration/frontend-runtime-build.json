@@ -1,0 +1,33 @@
+{
+  "started_utc": "2026-11-23T17:49:02.315075+00:00",
+  "finished_utc": "2026-11-23T17:49:22.585628+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phone-demo/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.phone-demo.yaml",
+    "build",
+    "frontend"
+  ],
+  "exit_code": 0,
+  "stdout": "#1 [internal] load build definition from Dockerfile\n#1 transferring dockerfile: 32B done\n#1 DONE 0.0s\n\n#2 [internal] load .dockerignore\n#2 transferring context: 34B done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/library/node:24.22.3-bookworm-slim\n#3 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/library/node:24.22.3-bookworm-slim\n#3 DONE 0.0s\n\n#4 [runtime 1/5] FROM docker.io/library/node:24.22.3-bookworm-slim\n#4 DONE 0.0s\n\n#5 [internal] load build context\n#5 transferring context: 68.24kB 0.0s done\n#5 DONE 0.0s\n\n#6 [dependencies 3/4] COPY package.json package-lock.json ./\n#6 CACHED\n\n#7 [runtime 2/5] WORKDIR /app\n#7 CACHED\n\n#8 [dependencies 4/4] RUN --mount=type=cache,id=fcp-p1001-npm,target=/root/.npm npm ci --fetch-retries=3 --fetch-timeout=600000 --loglevel=info\n#8 CACHED\n\n#9 [build 1/2] COPY . .\n#9 DONE 0.1s\n\n#10 [build 2/2] RUN npm run typecheck && npm run build\n#10 0.980 \n#10 0.980 > fitness-coaching-frontend@0.0.0 typecheck\n#10 0.980 > next typegen && tsc --noEmit\n#10 0.980 \n#10 1.699 Generating route types...\n#10 1.736 ✓ Types generated successfully\n#10 3.233 npm notice\n#10 3.233 npm notice New major version of npm available! 11.19.1 -> 12.2.3\n#10 3.233 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\n#10 3.233 npm notice To update run: npm install -g npm@12.2.3\n#10 3.233 npm notice\n#10 3.388 \n#10 3.388 > fitness-coaching-frontend@0.0.0 build\n#10 3.388 > next build\n#10 3.388 \n#10 3.886 ▲ Next.js 16.4.6 (Turbopack)\n#10 3.925 ✓ Running next.config.ts took 38ms\n#10 3.938 \n#10 3.963   Creating an optimized production build ...\n#10 8.763 ✓ Compiled successfully in 4.8s\n#10 8.770   Running TypeScript ...\n#10 11.67   Finished TypeScript in 2.9s ...\n#10 11.84   Collecting page data using 3 workers ...\n#10 13.51   Generating static pages using 3 workers (0/9) ...\n#10 13.93   Generating static pages using 3 workers (2/9) \n#10 13.95   Generating static pages using 3 workers (4/9) \n#10 13.95   Generating static pages using 3 workers (6/9) \n#10 13.97 ✓ Generating static pages using 3 workers (9/9) in 478ms\n#10 14.01   Finalizing page optimization ...\n#10 16.21 \n#10 16.22 Route (app)\n#10 16.22 ┌ ○ /\n#10 16.22 ├ ○ /_not-found\n#10 16.22 ├ ○ /account/profile\n#10 16.22 ├ ○ /athlete/dashboard\n#10 16.22 ├ ○ /coach/dashboard\n#10 16.22 ├ ○ /complete-profile\n#10 16.22 ├ ○ /register\n#10 16.22 └ ○ /sign-in\n#10 16.22 \n#10 16.22 \n#10 16.22 ○  (Static)  prerendered as static content\n#10 16.22 \n#10 DONE 16.9s\n\n#11 [runtime 3/5] COPY --from=build --chown=node:node /app/public ./public\n#11 CACHED\n\n#12 [runtime 4/5] COPY --from=build --chown=node:node /app/.next/standalone ./\n#12 DONE 0.5s\n\n#13 [runtime 5/5] COPY --from=build --chown=node:node /app/.next/static ./.next/static\n#13 DONE 0.1s\n\n#14 exporting to image\n#14 exporting layers\n#14 exporting layers 0.6s done\n#14 writing image sha256:ae53287fa8cb6efbf4c98fd43ff9a0a42b1811610a2083fde12447d649710c26 done\n#14 naming to docker.io/library/fcp-p1001-phone-demo_frontend done\n#14 DONE 0.6s\n",
+  "stderr": "\nUse 'docker scan' to run Snyk tests against images to find vulnerabilities and learn how to fix them\n",
+  "source_identity": {
+    "before": {
+      "sha256": "79810a2313c832d570c7217bfb7ed3480eb086f22140e7fd9a9ed79e1d38cb61",
+      "manifest": "docs/verification/source-identities/79810a2313c832d570c7217bfb7ed3480eb086f22140e7fd9a9ed79e1d38cb61.json",
+      "files": 436
+    },
+    "after": {
+      "sha256": "79810a2313c832d570c7217bfb7ed3480eb086f22140e7fd9a9ed79e1d38cb61",
+      "manifest": "docs/verification/source-identities/79810a2313c832d570c7217bfb7ed3480eb086f22140e7fd9a9ed79e1d38cb61.json",
+      "files": 436
+    },
+    "changed_during_command": false
+  }
+}

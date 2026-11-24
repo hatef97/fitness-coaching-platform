@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-24T08:27:18.918343+00:00",
+  "finished_utc": "2026-11-24T08:27:19.383268+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "scripts/reconcile-phase1-acceptance.py"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"scenario_sets\": 44, \"passed_technical\": 42, \"technically_verified_academic_qualification\": 2, \"failed_technical\": 0, \"unverified_technical\": 0}\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "2d308694e3cd680cc0c018a968f95f3b45cf075a891bf6b8d480b38f40be786b",
+      "manifest": "docs/verification/source-identities/2d308694e3cd680cc0c018a968f95f3b45cf075a891bf6b8d480b38f40be786b.json",
+      "files": 459
+    },
+    "after": {
+      "sha256": "2d308694e3cd680cc0c018a968f95f3b45cf075a891bf6b8d480b38f40be786b",
+      "manifest": "docs/verification/source-identities/2d308694e3cd680cc0c018a968f95f3b45cf075a891bf6b8d480b38f40be786b.json",
+      "files": 459
+    },
+    "changed_during_command": false
+  }
+}

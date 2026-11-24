@@ -1,0 +1,186 @@
+{
+  "executed_utc": "2026-11-22T11:46:25.562350+00:00",
+  "mode": "matrix-a-paused",
+  "records": [
+    {
+      "state": "athlete",
+      "sample": 1,
+      "purpose": "registration",
+      "smtp_condition": "paused",
+      "status": 202,
+      "elapsed_ms": 71.22869999875547,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "state": "coach",
+      "sample": 1,
+      "purpose": "registration",
+      "smtp_condition": "paused",
+      "status": 202,
+      "elapsed_ms": 75.08140000209096,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "state": "missing",
+      "sample": 1,
+      "purpose": "registration",
+      "smtp_condition": "paused",
+      "status": 202,
+      "elapsed_ms": 56.34940000163624,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "state": "administrator",
+      "sample": 1,
+      "purpose": "registration",
+      "smtp_condition": "paused",
+      "status": 202,
+      "elapsed_ms": 58.63619999945513,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "state": "inactive_athlete",
+      "sample": 1,
+      "purpose": "registration",
+      "smtp_condition": "paused",
+      "status": 202,
+      "elapsed_ms": 54.928099998505786,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "state": "inactive_coach",
+      "sample": 1,
+      "purpose": "registration",
+      "smtp_condition": "paused",
+      "status": 202,
+      "elapsed_ms": 53.96159999872907,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "state": "athlete",
+      "sample": 2,
+      "purpose": "registration",
+      "smtp_condition": "paused",
+      "status": 202,
+      "elapsed_ms": 51.69290000048932,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "state": "coach",
+      "sample": 2,
+      "purpose": "registration",
+      "smtp_condition": "paused",
+      "status": 202,
+      "elapsed_ms": 48.69680000047083,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "state": "missing",
+      "sample": 2,
+      "purpose": "registration",
+      "smtp_condition": "paused",
+      "status": 202,
+      "elapsed_ms": 53.71939999895403,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "state": "administrator",
+      "sample": 2,
+      "purpose": "registration",
+      "smtp_condition": "paused",
+      "status": 202,
+      "elapsed_ms": 55.40910000127042,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "state": "inactive_athlete",
+      "sample": 2,
+      "purpose": "registration",
+      "smtp_condition": "paused",
+      "status": 202,
+      "elapsed_ms": 70.52180000027874,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "state": "inactive_coach",
+      "sample": 2,
+      "purpose": "registration",
+      "smtp_condition": "paused",
+      "status": 202,
+      "elapsed_ms": 75.00530000106664,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    }
+  ]
+}

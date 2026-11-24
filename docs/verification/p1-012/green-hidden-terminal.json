@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-22T20:03:37.143996+00:00",
+  "finished_utc": "2026-11-22T20:04:03.299901+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1012-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/admin_security/tests/test_provisioning.py::test_operator_command_refuses_getpass_echo_fallback_before_reading_secret",
+    "-q",
+    "--tb=short",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/green-hidden-terminal.xml"
+  ],
+  "exit_code": 0,
+  "stdout": ".                                                                        [100%]\n1 passed in 4.88s\n",
+  "stderr": "Container fcp-p1002-tests-redis_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\nContainer fcp-p1002-tests-mailpit_test-1  Running\n"
+}

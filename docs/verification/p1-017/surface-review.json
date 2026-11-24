@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-23T10:09:23.865141+00:00",
+  "finished_utc": "2026-11-23T10:09:28.153363+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "professor-surface-review.spec.ts",
+    "--project",
+    "chromium",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test professor-surface-review.spec.ts --project chromium --workers=1\n\n\nRunning 1 test using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\professor-surface-review.spec.ts:5:1 › professor public and Admin entry surfaces retain Persian RTL, readable identifiers and safe validation (1.7s)\n\n  1 passed (3.1s)\n",
+  "stderr": "(node:42952) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

@@ -1,0 +1,24 @@
+{
+  "utc": "2026-11-24T00:38:00.352058+00:00",
+  "current_public_source_identity": {
+    "sha256": "732d4011cc54748d286c2495ad7919c18503335feef6c643ad3df08d9d8411a8",
+    "manifest": "docs/verification/source-identities/732d4011cc54748d286c2495ad7919c18503335feef6c643ad3df08d9d8411a8.json",
+    "files": 455
+  },
+  "postgresql_run_identity": {
+    "sha256": "d4e750c86896adc87b5e1ad18f885faf363d9e23a9a305801c338af46b44c912",
+    "manifest": "docs/verification/source-identities/d4e750c86896adc87b5e1ad18f885faf363d9e23a9a305801c338af46b44c912.json",
+    "files": 453
+  },
+  "tested_backend_application_and_selected_contract_files_unchanged": true,
+  "backend_compared_files": 133,
+  "frontend_runtime_build_identity": {
+    "sha256": "79810a2313c832d570c7217bfb7ed3480eb086f22140e7fd9a9ed79e1d38cb61",
+    "manifest": "docs/verification/source-identities/79810a2313c832d570c7217bfb7ed3480eb086f22140e7fd9a9ed79e1d38cb61.json",
+    "files": 436
+  },
+  "frontend_application_and_build_inputs_unchanged": true,
+  "frontend_compared_files": 37,
+  "current_physical_tables_equal_report_catalog": true,
+  "later_changes": "Report/browser captures, read-only inspectors, generated docs/evidence; affected TypeScript and capture tests passed. No application security rule changed after523PG suite."
+}

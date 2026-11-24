@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-23T20:25:01.548806+00:00",
+  "finished_utc": "2026-11-23T20:25:01.865978+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "scripts/render-phase1-diagrams.py"
+  ],
+  "exit_code": 0,
+  "stdout": "Rendered six self-contained SVG diagrams; Markdown remains the detailed semantic source.\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "23ecfd23394cee6d98630111cbb740a0eb31d674a57460a20c2c135b7f6392e2",
+      "manifest": "docs/verification/source-identities/23ecfd23394cee6d98630111cbb740a0eb31d674a57460a20c2c135b7f6392e2.json",
+      "files": 446
+    },
+    "after": {
+      "sha256": "23ecfd23394cee6d98630111cbb740a0eb31d674a57460a20c2c135b7f6392e2",
+      "manifest": "docs/verification/source-identities/23ecfd23394cee6d98630111cbb740a0eb31d674a57460a20c2c135b7f6392e2.json",
+      "files": 446
+    },
+    "changed_during_command": false
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-22T21:42:13.131001+00:00",
+  "finished_utc": "2026-11-22T21:42:23.816364+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "session-restoration.spec.ts",
+    "--grep",
+    "reload restores",
+    "--workers=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test session-restoration.spec.ts --grep reload restores --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:3:1 › reload restores the edited owned dashboard through CSRF, refresh and me (8.4s)\n\n\n  1) [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:3:1 › reload restores the edited owned dashboard through CSRF, refresh and me \n\n    Error: expect(received).toBe(expected) // Object.is equality\n\n    Expected: 4\n    Received: 3\n\n    Call Log:\n    - Timeout 5000ms exceeded while waiting on the predicate\n\n      58 |   });\n      59 |   await page.getByRole(\"link\", { name: \"ویرایش پروفایل\" }).click();\n    > 60 |   await expect.poll(() => calls.filter(x => x === \"refresh\").length).toBe(beforeExpiredRefreshes + 1);\n         |                                                                      ^\n      61 |   await expect(page.getByLabel(\"نام نمایشی\", { exact: true })).toHaveValue(\"سارا پایدار\");\n      62 |   await page.unroute(\"**/api/v1/me/\");\n      63 | });\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\session-restoration.spec.ts:60:70\n\n    Error Context: test-results\\session-restoration-reload-e85ac-through-CSRF-refresh-and-me-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:3:1 › reload restores the edited owned dashboard through CSRF, refresh and me \n",
+  "stderr": "(node:28552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

@@ -1,0 +1,17 @@
+{
+  "executed_utc": "2026-11-23T09:24:13.180573+00:00",
+  "mode": "independent-peer",
+  "records": [
+    {
+      "status": 202,
+      "elapsed_ms": 49.50609999650624,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    }
+  ]
+}

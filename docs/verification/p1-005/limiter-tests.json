@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-22T11:08:45.750919+00:00",
+  "finished_utc": "2026-11-22T11:09:02.017332+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1005-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/public_auth/tests/test_limiter.py",
+    "-v",
+    "--tb=short",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/limiter-tests.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- /opt/venv/bin/python\ncachedir: /tmp/pytest-cache\ndjango: version: 5.2.19, settings: config.settings.test_database (from env)\nrootdir: /app\nconfigfile: pyproject.toml\nplugins: platformdirs-4.14.8, cov-7.1.0, django-4.14.0\ncollecting ... collected 8 items\n\napps/public_auth/tests/test_limiter.py::test_approved_window_ceilings_are_enforced_by_real_redis[60-1] PASSED [ 12%]\napps/public_auth/tests/test_limiter.py::test_approved_window_ceilings_are_enforced_by_real_redis[900-5] PASSED [ 25%]\napps/public_auth/tests/test_limiter.py::test_approved_window_ceilings_are_enforced_by_real_redis[86400-20] PASSED [ 37%]\napps/public_auth/tests/test_limiter.py::test_approved_window_ceilings_are_enforced_by_real_redis[900-20] PASSED [ 50%]\napps/public_auth/tests/test_limiter.py::test_approved_window_ceilings_are_enforced_by_real_redis[86400-100] PASSED [ 62%]\napps/public_auth/tests/test_limiter.py::test_real_redis_cooldown_has_one_winner_under_concurrent_calls PASSED [ 75%]\napps/public_auth/tests/test_limiter.py::test_atomic_rejection_does_not_partially_charge_another_bucket PASSED [ 87%]\napps/public_auth/tests/test_limiter.py::test_real_rolling_window_releases_capacity_after_its_fixture_window PASSED [100%]\n\n--------------- generated xml file: /evidence/limiter-tests.xml ----------------\n============================== 8 passed in 3.83s ===============================\n",
+  "stderr": "Container fcp-p1002-tests-postgres_test-1  Running\nContainer fcp-p1002-tests-mailpit_test-1  Running\nContainer fcp-p1002-tests-redis_test-1  Running\n"
+}

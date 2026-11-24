@@ -1,0 +1,777 @@
+﻿[
+    {
+        "path":  "scripts\\record-verification.py",
+        "sha256":  "53902d39d6f1a650a3efc94c349ab8ade67f393309fec37e85a9e2cab2da04d3",
+        "bytes":  1263
+    },
+    {
+        "path":  "scripts\\prepare-local.mjs",
+        "sha256":  "a909e4f7c6d2c8883f2a9ca3c272233918d2f0b5fddd978718732fb193d644e7",
+        "bytes":  2519
+    },
+    {
+        "path":  "scripts\\prepare-database-tests.mjs",
+        "sha256":  "9ba678b28423b5c35a9a3c5b12af466aea28e25678388cbc613a9bacbc958299",
+        "bytes":  714
+    },
+    {
+        "path":  "scripts\\inspect-identity-schema.py",
+        "sha256":  "81da71c47e0924e2e0f65558819f032e659421e35ce21b23b4686767073d27bd",
+        "bytes":  4416
+    },
+    {
+        "path":  "scripts\\check-foundation-services.py",
+        "sha256":  "4b1ba239b3a2353e35661a313d7f5bdaa5a296417e1e1343c60ea09b9fcbf882",
+        "bytes":  1381
+    },
+    {
+        "path":  "infra\\Caddyfile",
+        "sha256":  "b0798a61678a2a5528fa26bc859b3511c0cc7eefef8b3c9dde3901c954913623",
+        "bytes":  1157
+    },
+    {
+        "path":  "backend\\manage.py",
+        "sha256":  "705d75c2e6d6440c178a37fc989c16f75a6737b4ca54e840944a816efdaa0130",
+        "bytes":  253
+    },
+    {
+        "path":  "backend\\Dockerfile",
+        "sha256":  "8b643bd6cb62cd514c01baf968ce261206d1a9a5e0520c7322f856a7e375cc8a",
+        "bytes":  660
+    },
+    {
+        "path":  "backend\\conftest.py",
+        "sha256":  "68917fb04d2d0b93a6030f6946ccbcfedd5cc0fe4d8a65f265df26452f182ce0",
+        "bytes":  832
+    },
+    {
+        "path":  "backend\\uv.lock",
+        "sha256":  "fbdf7e3fa0e74957007a3e83fb326b149f5180e0c232d1265992845948be3c86",
+        "bytes":  142820
+    },
+    {
+        "path":  "infra\\postgres-test-init.sql",
+        "sha256":  "ac3aeb1567d95ae75b8835e30703efd573f90a22c18cb616186be82bcee20e0b",
+        "bytes":  565
+    },
+    {
+        "path":  "infra\\postgres-migration-test-init.sql",
+        "sha256":  "95cebeb2866001f6b41f3948911a74e6f8df0ce47beed39e59e0e8111d534e93",
+        "bytes":  357
+    },
+    {
+        "path":  "infra\\postgres-init.sql",
+        "sha256":  "6d7981008e093ec92965a34030f401eebd215f1482e9986f7c976c20f684d299",
+        "bytes":  1332
+    },
+    {
+        "path":  "infra\\compose.yaml",
+        "sha256":  "9a8f3632dc6b34ecfb3eaf4cc1faca354ebb879106778bb4280b9463195ad134",
+        "bytes":  5798
+    },
+    {
+        "path":  "infra\\compose.test.yaml",
+        "sha256":  "995da789024069d1b26174c43844e8991dc168dc1aa83ebf12d7d157225a40d1",
+        "bytes":  3584
+    },
+    {
+        "path":  "infra\\compose.p1004-test.yaml",
+        "sha256":  "34ab01149cc5853bc56a604a83ab1c1dcb2df5002f3bd05c156b1025e964eb26",
+        "bytes":  539
+    },
+    {
+        "path":  "infra\\compose.p1003-test.yaml",
+        "sha256":  "59ca2a2ef60aced6f0ea16cdc345ad7a3eb95e3fc1acc3de04571562f8b145f7",
+        "bytes":  704
+    },
+    {
+        "path":  "infra\\compose.migrate.yaml",
+        "sha256":  "f3fcf363d9e32bf4594bd0f729ab9019f7dfd156654c8ea824d847b94a4dc324",
+        "bytes":  384
+    },
+    {
+        "path":  "infra\\compose.dev.yaml",
+        "sha256":  "744908c4421baa052a8ccf2c2b3fde518db3d6d3eac63c943c98aacd8c6b4bd9",
+        "bytes":  748
+    },
+    {
+        "path":  "tests\\e2e\\registration-request.spec.ts",
+        "sha256":  "1cfb5a37f14300bf44fd6338e64c8800adfa1e9d654c337d4b45f9d33e6d2d5e",
+        "bytes":  3205
+    },
+    {
+        "path":  "tests\\e2e\\foundation.spec.ts",
+        "sha256":  "03c8adcfac0dc0bd4ec8de11d8f8b9554c645be41fbd8c36f61af42d58c7539c",
+        "bytes":  3239
+    },
+    {
+        "path":  "backend\\tests\\test_security.py",
+        "sha256":  "ecad8c3c2a0ef0cde8bf3d62584ae5e97c2075cf8cc97b2a8dcbecda1222c8ab",
+        "bytes":  5669
+    },
+    {
+        "path":  "backend\\tests\\test_public_contract.py",
+        "sha256":  "9543b3162821169694343db131336fc7ed9a17f208819b7cbf76e763beea0500",
+        "bytes":  1082
+    },
+    {
+        "path":  "backend\\tests\\test_infrastructure.py",
+        "sha256":  "50127de5f8d9aa4eb315aa8483bcbe04b918711acb6c76471ca14d4b5e6f3267",
+        "bytes":  2623
+    },
+    {
+        "path":  "backend\\tests\\test_database_safety.py",
+        "sha256":  "6b471071d811f1a66ac4c724cb7c05c9f86994a67f9ebb6ea2683b08911ce654",
+        "bytes":  3850
+    },
+    {
+        "path":  "backend\\tests\\test_bootstrap.py",
+        "sha256":  "205f16b992b8584b9f923f7144b568bcc083736504ddcd726a544e91f9e20b9d",
+        "bytes":  1013
+    },
+    {
+        "path":  "backend\\shared\\__init__.py",
+        "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes":  0
+    },
+    {
+        "path":  "backend\\shared\\secrets.py",
+        "sha256":  "232175a1b1568117299d75f12899f114c88080159edcacac65545e3864c28889",
+        "bytes":  1170
+    },
+    {
+        "path":  "backend\\shared\\rate_limits.py",
+        "sha256":  "ac2f8bb670cb1ebad5dab90822b7365514982177ae3958c8c6b8f0da81927942",
+        "bytes":  1611
+    },
+    {
+        "path":  "backend\\shared\\middleware.py",
+        "sha256":  "2e6d3553c39f4db3cf4f806ab3af2c0378ab2593616e2ce7d062604b3d6e1e2a",
+        "bytes":  2273
+    },
+    {
+        "path":  "backend\\shared\\api.py",
+        "sha256":  "a7c497fddc4c1ed3a890558941a47e8b991237e5470e99987c565edacddd12d8",
+        "bytes":  1221
+    },
+    {
+        "path":  "backend\\pyproject.toml",
+        "sha256":  "29a0e6cfb6af927e56b5065a714df183edfff55381bdca96d5e5cd24fa6948a4",
+        "bytes":  718
+    },
+    {
+        "path":  "backend\\config\\__init__.py",
+        "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes":  0
+    },
+    {
+        "path":  "backend\\config\\urls.py",
+        "sha256":  "5db0bc7b46946ec1358566651bec6b9ec17b637f311c9fba3367cdee1449b417",
+        "bytes":  972
+    },
+    {
+        "path":  "backend\\config\\testing.py",
+        "sha256":  "082e188ef15b242cb8fa5e116a61db32e7648f67bcc94db8a1c788e52652e1bf",
+        "bytes":  468
+    },
+    {
+        "path":  "backend\\apps\\__init__.py",
+        "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes":  0
+    },
+    {
+        "path":  "docs\\specifications\\phase-1-technical-plan.md",
+        "sha256":  "e04020f5d2de4604761c124f9238fb88c7adb6b4af0922ba77312c6fcd4ac5e7",
+        "bytes":  97422
+    },
+    {
+        "path":  "docs\\specifications\\phase-1-specification.md",
+        "sha256":  "f94842b8b96a0e9a83050e5d51c840b32eb2b0629035c402671aa41c7a843c79",
+        "bytes":  67353
+    },
+    {
+        "path":  "docs\\specifications\\phase-1-acceptance-checklist.md",
+        "sha256":  "93849f0227ceb3a15209d8a7d7da3c6d303841bcbd989cd067c6804ae6417c93",
+        "bytes":  26745
+    },
+    {
+        "path":  "docs\\api\\phase-1-openapi.json",
+        "sha256":  "9ed97b95fcee6c739175f7511215a245768f149c7577f8b7928862289612e918",
+        "bytes":  7156
+    },
+    {
+        "path":  "docs\\database\\phase-1-physical-erd.md",
+        "sha256":  "5157a21139d6d1833a742e07f61838c75cd750c789ac0123b328761cd89fc34f",
+        "bytes":  11929
+    },
+    {
+        "path":  "docs\\database\\phase-1-identity.md",
+        "sha256":  "63b63e8edeeb4a7fc77b3f1c77e9e10b7ec7a07c7c1d7cc0b0b440e8def212bd",
+        "bytes":  6751
+    },
+    {
+        "path":  "backend\\apps\\security_audit\\__init__.py",
+        "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes":  0
+    },
+    {
+        "path":  "backend\\apps\\security_audit\\apps.py",
+        "sha256":  "71ecf6ef01cfdc17fcbcd163fe4f29ff1cf55a9ba2f3ee3dd65820125ed62183",
+        "bytes":  107
+    },
+    {
+        "path":  "backend\\templates\\admin_security\\access.html",
+        "sha256":  "872336174230058f17fc830dcb248a512bdebea1fc2b0556ad97d948897c1fd9",
+        "bytes":  800
+    },
+    {
+        "path":  "docs\\setup\\p1-004.md",
+        "sha256":  "9e56517c5595f3b484db77564f1fcfbd4006e1bfcf5383d1e21ec82e2a2a0e6a",
+        "bytes":  5709
+    },
+    {
+        "path":  "docs\\setup\\p1-003.md",
+        "sha256":  "8c1357b060fb3e13be5f8ae72e737a246e215f2f6acdb185b997ade4b8aee7ed",
+        "bytes":  3625
+    },
+    {
+        "path":  "docs\\setup\\p1-002.md",
+        "sha256":  "bedbf2d4f533ccb5b8dfb748dcafcc9385a932259f2399988d016e50f04f46c7",
+        "bytes":  7115
+    },
+    {
+        "path":  "docs\\setup\\p1-001.md",
+        "sha256":  "a391b0885f50d1428536b40ad6f09cba033ee3b8d4faece2f97d1a3ed366c793",
+        "bytes":  10471
+    },
+    {
+        "path":  "docs\\agents\\triage-labels.md",
+        "sha256":  "153b7437ef540e6bc4b9cc8c75354742a8559c17e88cd42b9534c608b9b95ed9",
+        "bytes":  1257
+    },
+    {
+        "path":  "docs\\agents\\issue-tracker.md",
+        "sha256":  "e923f136357b4b249161355f98a326fdff1513950d72bb6c02e38442586766b4",
+        "bytes":  5274
+    },
+    {
+        "path":  "docs\\agents\\domain.md",
+        "sha256":  "6002455af7a7033c305ccb3ab3cd44121c0b147f345a7308052714387a4c9d36",
+        "bytes":  854
+    },
+    {
+        "path":  "frontend\\Dockerfile",
+        "sha256":  "312f6e4968121c12c1f4eb4a391f2846212daf3c6a4035c46c3294d328aeba39",
+        "bytes":  768
+    },
+    {
+        "path":  ".scratch/phase-1/issues\\P1-002-isolated-postgresql-and-identity-schema.md",
+        "sha256":  "65349a310b5e75c0109658b02def8267292480d58dd6c26d1add939dde1f5410",
+        "bytes":  16753
+    },
+    {
+        "path":  ".scratch/phase-1/issues\\P1-001-build-verified-shared-origin-application.md",
+        "sha256":  "8a7edd57a97c75cacca33a8b2feba7132a6c69376a59e2681c857f2d4697cd00",
+        "bytes":  16102
+    },
+    {
+        "path":  ".scratch/phase-1/issues\\P1-003-encrypted-device-and-mfa-gate-feasibility.md",
+        "sha256":  "d2cc88b3cc14a4de18076a875bf6e3ef636ac6a9919066d67969c5846fe57da5",
+        "bytes":  14356
+    },
+    {
+        "path":  "backend\\config\\settings\\__init__.py",
+        "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes":  0
+    },
+    {
+        "path":  "backend\\config\\settings\\test_database.py",
+        "sha256":  "2d8b26b6a1e52bc9a65d9d2c0ccbdd4889dbdd1a20d5f9d3db6064b56ee622e5",
+        "bytes":  188
+    },
+    {
+        "path":  "backend\\config\\settings\\test.py",
+        "sha256":  "4874cbe5238abb1819172f752e5f3a602dc6f7626d2aa22433a61305961d808f",
+        "bytes":  618
+    },
+    {
+        "path":  "backend\\config\\settings\\production.py",
+        "sha256":  "8695b3d5e29de503b6609997d3e30078d6079fa1d7bc6fb99cbc531ca400ab4e",
+        "bytes":  807
+    },
+    {
+        "path":  "backend\\config\\settings\\migration.py",
+        "sha256":  "c9cbcfeeec9ff118f8aaa29ac10614add2b6b9b020859fa4dd53c39d49d571e8",
+        "bytes":  386
+    },
+    {
+        "path":  "backend\\config\\settings\\local.py",
+        "sha256":  "a8714f1939ad38d2ff40e5ef97fa46864d2edd506032499df350eb1fc572869a",
+        "bytes":  808
+    },
+    {
+        "path":  "backend\\config\\settings\\environment.py",
+        "sha256":  "a4af0d1a9abff5a1493e76bfac809af8f1a725c3bf9041875bc9a437f7ce401f",
+        "bytes":  1903
+    },
+    {
+        "path":  "backend\\config\\settings\\base.py",
+        "sha256":  "426b2d6d9cf5545e8b9691559a1f28af12cf3c7fd47212193800f2bce94c0c38",
+        "bytes":  4945
+    },
+    {
+        "path":  "backend\\config\\settings\\assets.py",
+        "sha256":  "1119a63b1cfff6652422e71c35bcd46b963a8152cb543772738702c5b08251b6",
+        "bytes":  20
+    },
+    {
+        "path":  "backend\\config\\database_safety.py",
+        "sha256":  "5e7217c4e2387ef18bc8a03f7eefe60486a8ac2817eae48e49fedead78c9c76e",
+        "bytes":  3268
+    },
+    {
+        "path":  "backend\\config\\asgi.py",
+        "sha256":  "a2cf068dd7ec40f2b9145c9321a473c34093034d54bfe8a7025541fe4f48b552",
+        "bytes":  420
+    },
+    {
+        "path":  "frontend\\next.config.ts",
+        "sha256":  "240b24e2ffbf381aa4862bee53aa60dda87e47fd9990ac58762197a3f8be4c20",
+        "bytes":  258
+    },
+    {
+        "path":  "frontend\\next-env.d.ts",
+        "sha256":  "1862ac4bbbc5192d4bf562161df66ea547ed3e67173100656ab606ae9797db2b",
+        "bytes":  288
+    },
+    {
+        "path":  "frontend\\package-lock.json",
+        "sha256":  "7c62a462319831770d7ff87853aa4e42171171da0ada77b136596cb2d12bf2b8",
+        "bytes":  83675
+    },
+    {
+        "path":  "frontend\\package.json",
+        "sha256":  "e040fad158e59d43f6d5b906707806384cad0950d4d34f1b5255f3b4c258fc4d",
+        "bytes":  623
+    },
+    {
+        "path":  "docs\\architecture\\p1-001-foundation.md",
+        "sha256":  "e404a3ebc1bc2c3f4177d3fb7a2b639024ac5d0463898f765fc0994cb243017d",
+        "bytes":  4959
+    },
+    {
+        "path":  "docs\\architecture\\p1-003-administrator-gate.md",
+        "sha256":  "af02fc66f8bd5ab9c4cd7fbe089c358a720b7b2d40dd32de75793d526b19963b",
+        "bytes":  4944
+    },
+    {
+        "path":  ".scratch/phase-1/issues\\P1-006-atomic-registration-and-restricted-account.md",
+        "sha256":  "0ed3abf073f8c630e4c2b3e10767f8f6fd11b3998af161517626e826c50e6f96",
+        "bytes":  14950
+    },
+    {
+        "path":  ".scratch/phase-1/issues\\P1-005-login-otp-requests-and-abuse-safeguards.md",
+        "sha256":  "390da6b151ae5749b222550e126fef02e35515fe302a5d73fa06772a06a26649",
+        "bytes":  13896
+    },
+    {
+        "path":  ".scratch/phase-1/issues\\P1-004-registration-otp-requests-and-email-delivery.md",
+        "sha256":  "929ffc822a79d2ecaf17815e889429d529035c390273b74ae766db4fc0956be4",
+        "bytes":  15372
+    },
+    {
+        "path":  ".scratch/phase-1/issues\\P1-007-profile-completion-and-role-dashboards.md",
+        "sha256":  "c09be262996a3559995e70d68bd6c299e72c362421bf81dd70e18c686c1988cf",
+        "bytes":  12572
+    },
+    {
+        "path":  ".scratch/phase-1/issues\\P1-008-returning-user-otp-login.md",
+        "sha256":  "bda1afcfc62a9eaf497873fcdd7be026b7d34eec6c086e2aec07fad3bb6854d5",
+        "bytes":  12789
+    },
+    {
+        "path":  ".scratch/phase-1/issues\\P1-009-memory-only-session-restoration.md",
+        "sha256":  "0d159843fae8b3ffe93cef19452ef72a7cd7051fa4e7409326586eef223cfa92",
+        "bytes":  12358
+    },
+    {
+        "path":  "docs\\PROJECT_RULES.md",
+        "sha256":  "271b75070392e4f406c5a1a5a653fc04aa30986ff55f54989ab8761a4999c7e9",
+        "bytes":  23507
+    },
+    {
+        "path":  "docs\\architecture\\p1-004-registration-request.md",
+        "sha256":  "1639eb6166bb753ac53ba106c60f6982f3ca9a9096636b70bfb0a47c9c3db8d2",
+        "bytes":  6498
+    },
+    {
+        "path":  "backend\\apps\\public_auth\\api.py",
+        "sha256":  "8106c5a2d54bac392f5c5b87b66c194afcfe83c30593b65356b824992fcf2a21",
+        "bytes":  3884
+    },
+    {
+        "path":  "frontend\\playwright.config.ts",
+        "sha256":  "cf235d49a76a924ce980fc0ef4febc1e6c3a24414bc1ab2bf4739749380e50a2",
+        "bytes":  381
+    },
+    {
+        "path":  "backend\\templates\\admin\\base_site.html",
+        "sha256":  "6e0426dd950234b42ebf4617cf4bbb6f6047ce1e8e84771dffe10396c9172fe5",
+        "bytes":  428
+    },
+    {
+        "path":  "docs\\implementation\\phase-1-progress.md",
+        "sha256":  "33f6f28332e26628d450ebd7577f49f790c19e6ad5d2b6215809795543740c55",
+        "bytes":  4293
+    },
+    {
+        "path":  ".scratch/phase-1/issues\\P1-011-cross-tab-session-races-and-failure-handling.md",
+        "sha256":  "df874d9edc92eaf2da7fa71fdcd222fc02d5b6502b484cd1bc661a549022c621",
+        "bytes":  13402
+    },
+    {
+        "path":  ".scratch/phase-1/issues\\P1-010-logout-and-immediate-session-revocation.md",
+        "sha256":  "2b550a59ef05164f027f9c7c564a4dbec8c828cfc83a953470e2a40f3f1a40b5",
+        "bytes":  11826
+    },
+    {
+        "path":  ".scratch/phase-1/issues\\P1-012-administrator-provisioning-and-mfa-enrollment.md",
+        "sha256":  "e729fda0155e95682a8ee07110da0c5023eaa53f0e76b8fbcd71fc46534b1cfe",
+        "bytes":  14545
+    },
+    {
+        "path":  ".scratch/phase-1/issues\\P1-013-administrator-password-and-totp-login.md",
+        "sha256":  "af351b76a99772118f0243dccaa9a9954ebcf679ff39312427763b4dbc088bcf",
+        "bytes":  12692
+    },
+    {
+        "path":  "backend\\apps\\public_auth\\apps.py",
+        "sha256":  "af67eeb9e1852f93c1f4908367be9581bc692dbdebac90a7de4c8a96f67b69b2",
+        "bytes":  101
+    },
+    {
+        "path":  "backend\\apps\\public_auth\\delivery.py",
+        "sha256":  "a3829afd0b18f0a46f54d0e5d75a5b9102fa0656cc060a80e04facdfe56276bd",
+        "bytes":  4459
+    },
+    {
+        "path":  ".scratch/phase-1/issues\\P1-019-acceptance-reconciliation-and-release-checkpoint.md",
+        "sha256":  "05d318aeb63d85abc1c3198a30d03c706b7f358c36fdbadf0c9f1edee269004b",
+        "bytes":  21950
+    },
+    {
+        "path":  ".scratch/phase-1/issues\\P1-018-self-contained-persian-professor-report.md",
+        "sha256":  "756a815f775a5d2128788791e361a7d621cfb02d7c1ef5ba25e44d4bb28e0707",
+        "bytes":  12110
+    },
+    {
+        "path":  ".scratch/phase-1/issues\\P1-017-cumulative-verification-and-professor-demo.md",
+        "sha256":  "1533e7577bf25e19662ce284220c440c1cf4032b6794c9b20c0d0809e6837938",
+        "bytes":  21781
+    },
+    {
+        "path":  ".scratch/phase-1/issues\\P1-016-academic-database-and-api-documentation.md",
+        "sha256":  "f888756e967791c7ca304462c3991d770faf76f7daf43498d86fac14fb2966db",
+        "bytes":  12242
+    },
+    {
+        "path":  ".scratch/phase-1/issues\\P1-015-operator-controlled-recovery-and-auditing.md",
+        "sha256":  "320a98b310081e2677ad2619ba483fa1d72a35590c94b416146274fdd334f6ad",
+        "bytes":  13012
+    },
+    {
+        "path":  ".scratch/phase-1/issues\\P1-014-administrator-emergency-recovery-login.md",
+        "sha256":  "127119f30a2a2ef03c4226797cb1416c307b10eefddf4d6711ad84714870be26",
+        "bytes":  11541
+    },
+    {
+        "path":  "frontend\\vitest.config.mts",
+        "sha256":  "e2dc4bea9025458710a484f9e01857c47792243b578ca4f2f7b807b88d9c61e1",
+        "bytes":  143
+    },
+    {
+        "path":  "frontend\\tsconfig.json",
+        "sha256":  "5de7c1493b666fd70bc5f0f5e913c52d141e9756d00918d88dc7ecc479456d37",
+        "bytes":  835
+    },
+    {
+        "path":  "backend\\apps\\admin_security\\admin_site.py",
+        "sha256":  "fa6f476bb43971af1ec887b309a7ec4ae2b8574d291f246784ff4885302014d2",
+        "bytes":  958
+    },
+    {
+        "path":  "backend\\apps\\public_auth\\otp.py",
+        "sha256":  "06313847d73b15107afd4ffc624fbf06466d948e964d2cd95b3d0af354535f2a",
+        "bytes":  3420
+    },
+    {
+        "path":  "backend\\apps\\public_auth\\__init__.py",
+        "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes":  0
+    },
+    {
+        "path":  "backend\\apps\\public_auth\\models.py",
+        "sha256":  "53b3e120ea311485613182044155c0eb88b3c4082ae9645903ffefcc7efb9df7",
+        "bytes":  2767
+    },
+    {
+        "path":  "backend\\apps\\accounts\\__init__.py",
+        "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes":  0
+    },
+    {
+        "path":  "backend\\apps\\accounts\\validation.py",
+        "sha256":  "c2857805ff34028eefd55a0222856ca08bea0be866b23e3a16ab8f506a561b18",
+        "bytes":  1334
+    },
+    {
+        "path":  "backend\\apps\\public_auth\\tests\\__init__.py",
+        "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes":  0
+    },
+    {
+        "path":  "backend\\apps\\public_auth\\tests\\test_requests.py",
+        "sha256":  "d73faf5ac53946ecf0f6e58789e0deb0b3aab04576d5c3e0a7548ab622b487f9",
+        "bytes":  11764
+    },
+    {
+        "path":  "backend\\apps\\public_auth\\serializers.py",
+        "sha256":  "368e81c0b8560eec9280e00bf19dd8ee3d83fb6f86e71ba2303905e566699a32",
+        "bytes":  1512
+    },
+    {
+        "path":  "frontend\\tests\\csrf.test.ts",
+        "sha256":  "13c006da1dbf614f448c40cfdce2afdecfb66f80840e8569b097dad391a2a7f2",
+        "bytes":  534
+    },
+    {
+        "path":  "backend\\apps\\public_auth\\migrations\\__init__.py",
+        "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes":  0
+    },
+    {
+        "path":  "backend\\apps\\public_auth\\migrations\\0001_initial.py",
+        "sha256":  "d3c19a114a432b6f099fd81bbebba888ed278e24b86b9615144d49dbbd8d660a",
+        "bytes":  3263
+    },
+    {
+        "path":  "frontend\\public\\fonts\\Vazirmatn.woff2",
+        "sha256":  "4e3fa217d38fdafc1fea4414ceb58ca5e662cf0ab5fa735a8c8c20e8b42cad92",
+        "bytes":  111152
+    },
+    {
+        "path":  "frontend\\public\\fonts\\OFL.txt",
+        "sha256":  "17e355067c8284f47743a1ee3b1ef7ff684ff0601eda357f9353b10b3016ab31",
+        "bytes":  4391
+    },
+    {
+        "path":  "frontend\\src\\styles\\global.css",
+        "sha256":  "f1724c25c60cd1e7cad01c609e9f4fd924fdd08b57d315a13601d09c7f6c3ff0",
+        "bytes":  632
+    },
+    {
+        "path":  "backend\\apps\\admin_security\\__init__.py",
+        "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes":  0
+    },
+    {
+        "path":  "backend\\apps\\admin_security\\views.py",
+        "sha256":  "70c96671ed54f54afa3ceef2c55406252f9cbad804d51f02182da8b05253463e",
+        "bytes":  4998
+    },
+    {
+        "path":  "backend\\apps\\admin_security\\urls.py",
+        "sha256":  "8725db2aef9c1f6728d47b9c7eecd3b29ca294486add330f49e3397e9c8cf833",
+        "bytes":  434
+    },
+    {
+        "path":  "backend\\apps\\accounts\\tests\\__init__.py",
+        "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes":  0
+    },
+    {
+        "path":  "backend\\apps\\accounts\\tests\\test_postgresql.py",
+        "sha256":  "3dd5cdd618996ff2173a491b734a6206f7c02471105b9219fdb672891c88f4b5",
+        "bytes":  8079
+    },
+    {
+        "path":  "backend\\apps\\accounts\\tests\\test_identity.py",
+        "sha256":  "d7c985b34f2a81d77471a0adb92ea0dbb77f5fd0012283e37598548b779bd250",
+        "bytes":  442
+    },
+    {
+        "path":  "backend\\apps\\accounts\\tests\\test_email.py",
+        "sha256":  "c0b3241dd3f12128559db179c95351120a71ffe5a582d1a5ec821f0c51345867",
+        "bytes":  1644
+    },
+    {
+        "path":  "backend\\apps\\accounts\\models.py",
+        "sha256":  "0c0d37bc81fb623483dccde2c65fb160b5901445df1e0efb0b68c14749fed7c9",
+        "bytes":  5417
+    },
+    {
+        "path":  "backend\\apps\\public_auth\\management\\__init__.py",
+        "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes":  0
+    },
+    {
+        "path":  "backend\\apps\\accounts\\management\\__init__.py",
+        "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes":  0
+    },
+    {
+        "path":  "backend\\apps\\admin_security\\tests\\__init__.py",
+        "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes":  0
+    },
+    {
+        "path":  "backend\\apps\\admin_security\\tests\\test_gate.py",
+        "sha256":  "120a076eb295ae32a4ed073166fe0145ccdcc87997d2829182ee44867153c6d9",
+        "bytes":  15647
+    },
+    {
+        "path":  "backend\\apps\\admin_security\\otp_middleware.py",
+        "sha256":  "f3aff1c44d8bcd64656c659e3a9a2b6ba90dc56b80655a502be5baabdefaa88f",
+        "bytes":  1092
+    },
+    {
+        "path":  "backend\\apps\\admin_security\\models.py",
+        "sha256":  "dd9fc82e4172e608eb6dc4e70149666d68b868fa7dc59fc12d01d9d8db4ede93",
+        "bytes":  2743
+    },
+    {
+        "path":  "backend\\apps\\accounts\\migrations\\__init__.py",
+        "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes":  0
+    },
+    {
+        "path":  "backend\\apps\\accounts\\migrations\\0003_user_user_category_valid_user_user_category_flags_and_more.py",
+        "sha256":  "8c29819f03f90b879617b76ac5b39499d343ed02189bf39814f00ec4fa56c8b8",
+        "bytes":  2047
+    },
+    {
+        "path":  "backend\\apps\\accounts\\migrations\\0002_user_user_email_lowercase_and_more.py",
+        "sha256":  "0c186138fb40f641f288061ae062f6158e4b0b1358855a44c0525101a118a899",
+        "bytes":  874
+    },
+    {
+        "path":  "backend\\apps\\accounts\\migrations\\0001_initial.py",
+        "sha256":  "6a9384605115123ef1cdf2bd83c00a0b12c347e8f1ddd041a7f30e54b4525a87",
+        "bytes":  2460
+    },
+    {
+        "path":  "frontend\\src\\app\\not-found.tsx",
+        "sha256":  "89d21f281acf8f6599eac17440093ee4704f99fe0e7f7fc4c47c12257357252f",
+        "bytes":  389
+    },
+    {
+        "path":  "frontend\\src\\app\\layout.tsx",
+        "sha256":  "c1cbc51026983ab2fc899d0e760910a58eed9bf6cacb71df5e090dbaf709706b",
+        "bytes":  640
+    },
+    {
+        "path":  "frontend\\src\\app\\page.module.css",
+        "sha256":  "ceba7a45e1e755b0f87381946666df0874dab204585987c31befa4b42c9d9a7f",
+        "bytes":  1750
+    },
+    {
+        "path":  "frontend\\src\\app\\page.tsx",
+        "sha256":  "7060929b1d878ad46111868af4421311e155512c23db5f83b16bb2344cb13827",
+        "bytes":  1385
+    },
+    {
+        "path":  "frontend\\src\\app\\register\\page.tsx",
+        "sha256":  "c40c9758e3f8bc7a634068601d896ca8ba39b0239d94466d28dfd286cf6e974c",
+        "bytes":  159
+    },
+    {
+        "path":  "backend\\apps\\admin_security\\backends.py",
+        "sha256":  "a54102e7d45bdc9ca4dd4822e5dc8bd080dad1750848bea75aa96efa12a6fd7c",
+        "bytes":  1339
+    },
+    {
+        "path":  "backend\\apps\\admin_security\\apps.py",
+        "sha256":  "938580e4dd9597ffc0492e149c94a986242b06048b01b7b5f784a6b815ec054f",
+        "bytes":  107
+    },
+    {
+        "path":  "backend\\apps\\admin_security\\gate.py",
+        "sha256":  "eb902f4338d5b739fe31d8ea4dadfd50c17e8f1a119b122f1b059aa8040fea90",
+        "bytes":  1446
+    },
+    {
+        "path":  "backend\\apps\\admin_security\\middleware.py",
+        "sha256":  "b2f3b53798280362c1d0c11e497776b19aa8cb556277fbe35be0f2d9eb77bab7",
+        "bytes":  1345
+    },
+    {
+        "path":  "backend\\apps\\accounts\\apps.py",
+        "sha256":  "7c662c06ffb5368690043ae4fa522d376f0fe202bff3f7a26ea6052facd8d863",
+        "bytes":  96
+    },
+    {
+        "path":  "backend\\apps\\accounts\\management\\commands\\makemigrations.py",
+        "sha256":  "e64ceded129678b9c92974a0945d5c9d94a94e9a9e32379c31e9aa7df4c25d41",
+        "bytes":  767
+    },
+    {
+        "path":  "frontend\\src\\shared\\api\\csrf.ts",
+        "sha256":  "5631bd3c9ef3327ac25fb918d589f1b4cb3ea4d46706b17034c7b30ae1872120",
+        "bytes":  689
+    },
+    {
+        "path":  "backend\\apps\\accounts\\management\\commands\\migrate.py",
+        "sha256":  "856fd7a2cab743ed1bb1d0df44fb49ef8698cf84f8a8bbc08dcb7420fecceccb",
+        "bytes":  1081
+    },
+    {
+        "path":  "backend\\apps\\accounts\\management\\commands\\__init__.py",
+        "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes":  0
+    },
+    {
+        "path":  "frontend\\src\\features\\foundation\\BrowserPreparation.module.css",
+        "sha256":  "686b9262a533c14ccb78e5a294fcc39b89f5b369dcdf5fecc11585e0cec7f7ca",
+        "bytes":  364
+    },
+    {
+        "path":  "backend\\apps\\public_auth\\management\\commands\\deliver_auth_mail.py",
+        "sha256":  "7986ba66391b650a8652f6238a02da843fddf50dd6bf7478990137f1728a8bc0",
+        "bytes":  1064
+    },
+    {
+        "path":  "frontend\\src\\features\\foundation\\BrowserPreparation.tsx",
+        "sha256":  "b1f9fa851980008b76f12d53acf5bcae8d5363ce44432e44abb8e13d8ebe491c",
+        "bytes":  1157
+    },
+    {
+        "path":  "backend\\apps\\public_auth\\management\\commands\\__init__.py",
+        "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes":  0
+    },
+    {
+        "path":  "backend\\apps\\admin_security\\migrations\\__init__.py",
+        "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes":  0
+    },
+    {
+        "path":  "backend\\apps\\admin_security\\migrations\\0001_initial.py",
+        "sha256":  "3c127b091325fc0356c9cf1c86ebf546ba822fc627f4f3dfff03a512e72c67cf",
+        "bytes":  2052
+    },
+    {
+        "path":  "frontend\\src\\features\\auth\\RegistrationRequest.tsx",
+        "sha256":  "87318ff8bcbce769a88dc22094930e43a9b3f9dc1d9bcc9387da390fed9928ad",
+        "bytes":  3456
+    },
+    {
+        "path":  "frontend\\src\\features\\auth\\registration.ts",
+        "sha256":  "a5761849f53a2bba264f2df05d57ebe4d27fc83f2b0ce1b6abc85a4c797b666f",
+        "bytes":  1868
+    },
+    {
+        "path":  "frontend\\src\\features\\auth\\auth.module.css",
+        "sha256":  "68192c488ee0162e06859f21495122f6d2cb44363ed70c01f116ee43b4d4864c",
+        "bytes":  951
+    }
+]

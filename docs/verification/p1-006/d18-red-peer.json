@@ -1,0 +1,19 @@
+{
+  "started_utc": "2026-11-22T19:04:11.676895+00:00",
+  "finished_utc": "2026-11-22T19:04:28.911108+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "registration-session-replacement.spec.ts",
+    "-g",
+    "peer identity",
+    "--workers=1",
+    "--timeout=40000"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test registration-session-replacement.spec.ts -g peer identity --workers=1 --timeout=40000\n\n\nRunning 1 test using 1 worker\n\n  x  1 [chromium] › ..\\tests\\e2e\\registration-session-replacement.spec.ts:42:1 › a peer identity change discards a delayed own-account response (11.9s)\n\n\n  1) [chromium] › ..\\tests\\e2e\\registration-session-replacement.spec.ts:42:1 › a peer identity change discards a delayed own-account response \n\n    Error: expect(locator).toHaveCount(expected) failed\n\n    Locator:  getByTestId('own-email')\n    Expected: 0\n    Received: 1\n    Timeout:  5000ms\n\n    Call log:\n      - Expect \"toHaveCount\" getByTestId('own-email') with timeout 5000ms\n      - waiting for getByTestId('own-email')\n        14 × locator resolved to 1 element\n           - unexpected value \"1\"\n\n\n      58 |     release();\n      59 |     await expect(page.getByRole(\"alert\")).toBeVisible();\n    > 60 |     await expect(page.getByTestId(\"own-email\")).toHaveCount(0);\n         |                                                 ^\n      61 |     expect((await request.get(\"/api/v1/me/\", { headers: { Authorization: `Bearer ${firstToken}` } })).status()).toBe(401);\n      62 |   } finally { release(); await peer.close(); }\n      63 | });\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\registration-session-replacement.spec.ts:60:49\n\n    Error Context: test-results\\registration-session-repla-8a5ea-elayed-own-account-response-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\registration-session-replacement.spec.ts:42:1 › a peer identity change discards a delayed own-account response \n",
+  "stderr": "(node:49108) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

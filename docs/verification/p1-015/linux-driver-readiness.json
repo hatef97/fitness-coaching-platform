@@ -1,0 +1,19 @@
+{
+  "utc": "2026-11-23T05:16:26.902665+00:00",
+  "container": "fcp-p1015-linux-webkit-93651bcf",
+  "running": true,
+  "image_id": "sha256:12708c20bc005b7ecc920dd23b27079baa55359fd2739c7f0f3070c47cf263e9",
+  "private_endpoint_file_exists": true,
+  "endpoint_is_local_only": true,
+  "server_platform": "linux",
+  "server_playwright_version": "1.65.1",
+  "port_bindings": {
+    "9345/tcp": [
+      {
+        "HostIp": "127.0.0.1",
+        "HostPort": "9345"
+      }
+    ]
+  },
+  "credential_capability_omitted": true
+}

@@ -1,0 +1,16 @@
+{
+  "started_utc": "2026-11-22T22:30:06.185364+00:00",
+  "finished_utc": "2026-11-22T22:30:09.759987+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "exec",
+    "fcp-p1001-development-backend-1",
+    "python",
+    "-c",
+    "import os,django,json,redis; django.setup(); from django.conf import settings; r=redis.Redis.from_url(settings.REDIS_URL); now=r.time(); ms=now[0]*1000+now[1]//1000; out=[]; keys=list(r.scan_iter(match=settings.FCP_LIMITER_PREFIX+':otp-request-ip:*')); [(out.append({'window_seconds':int(k.decode().split(':')[-2]),'requests_in_window':r.zcount(k,ms-int(k.decode().split(':')[-2])*1000,'+inf'),'seconds_until_oldest_expires':max(0,int((r.zrange(k,0,0,withscores=True)[0][1]+int(k.decode().split(':')[-2])*1000-ms)/1000)+1)}) if r.zcard(k) else None) for k in keys]; print(json.dumps(out)); r.close()"
+  ],
+  "exit_code": 0,
+  "stdout": "[{\"window_seconds\": 900, \"requests_in_window\": 1, \"seconds_until_oldest_expires\": 0}, {\"window_seconds\": 86400, \"requests_in_window\": 100, \"seconds_until_oldest_expires\": 43861}]\n",
+  "stderr": ""
+}

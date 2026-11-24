@@ -1,0 +1,9 @@
+# Use with compose.yaml, compose.phone-demo.yaml and compose.admin.yaml only.
+# The same strict local demo policy also gates the one-shot operator process.
+services:
+  operations:
+    environment:
+      FCP_LOCAL_PROFILE: phone-demo
+      FCP_PHONE_DEMO_ENABLED: ${FCP_PHONE_DEMO_ENABLED:?Explicit local synthetic demo required}
+      FCP_PHONE_DEMO_NUMBERS_FILE: /run/secrets/phone_demo_numbers
+    secrets: [phone_demo_numbers]

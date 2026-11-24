@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-22T23:30:57.462964+00:00",
+  "finished_utc": "2026-11-22T23:31:22.806128+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "public-session-coordination.spec.ts",
+    "--grep",
+    "profile CSRF bootstrap",
+    "--workers=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test public-session-coordination.spec.ts --grep profile CSRF bootstrap --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:89:1 › a stalled profile CSRF bootstrap releases the form without sending a mutation (21.6s)\n\n\n  1) [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:89:1 › a stalled profile CSRF bootstrap releases the form without sending a mutation \n\n    Error: expect(locator).toContainText(expected) failed\n\n    Locator: locator('#name-error')\n    Expected substring: \"ذخیره نام انجام نشد\"\n    Received string:    \"\"\n    Timeout: 20000ms\n\n    Call log:\n      - Expect \"toContainText\" locator('#name-error') with timeout 20000ms\n      - waiting for locator('#name-error')\n        44 × locator resolved to <p role=\"alert\" id=\"name-error\"></p>\n           - unexpected value \"\"\n\n\n       98 |     await page.getByLabel(\"نام نمایشی\", { exact: true }).fill(\"نام تازه\");\n       99 |     await page.getByRole(\"button\", { name: \"ذخیره نام\", exact: true }).click();\n    > 100 |     await expect(page.locator(\"#name-error\")).toContainText(\"ذخیره نام انجام نشد\", { timeout: 20_000 });\n          |                                               ^\n      101 |     await expect(page.getByRole(\"button\", { name: \"ذخیره نام\", exact: true })).toBeEnabled();\n      102 |     expect(mutations).toBe(0);\n      103 |     await expect(page.getByTestId(\"own-name\")).toBeEmpty();\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\public-session-coordination.spec.ts:100:47\n\n    Error Context: test-results\\public-session-coordinatio-ef380--without-sending-a-mutation-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:89:1 › a stalled profile CSRF bootstrap releases the form without sending a mutation \n",
+  "stderr": "(node:13296) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

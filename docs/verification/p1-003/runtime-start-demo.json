@@ -1,0 +1,20 @@
+{
+  "started_utc": "2026-11-21T23:13:24.148126+00:00",
+  "finished_utc": "2026-11-21T23:13:26.281945+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/demo/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "up",
+    "-d",
+    "--no-deps",
+    "backend"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Container fcp-p1001-demo-backend-1  Recreate\nContainer fcp-p1001-demo-backend-1  Recreated\nno such service: redis\n"
+}

@@ -1,0 +1,43 @@
+{
+  "started_utc": "2026-11-23T17:29:06.802162+00:00",
+  "finished_utc": "2026-11-23T17:29:23.701316+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1017-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/public_auth/tests/test_phone_registration.py",
+    "-q",
+    "--tb=short",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/cp1-disabled-verification-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "..F..F                                                                   [100%]\n=================================== FAILURES ===================================\n_ test_disabled_demo_verification_is_unavailable_without_consuming_a_challenge _\napps/public_auth/tests/test_phone_registration.py:92: in test_disabled_demo_verification_is_unavailable_without_consuming_a_challenge\n    assert issued.status_code == 503\nE   assert 400 == 503\nE    +  where 400 = <Response status_code=400, \"application/json\">.status_code\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Bad Request: /api/v1/auth/session/registration/verify/\n______ test_request_result_representation_omits_sensitive_disclosed_code _______\napps/public_auth/tests/test_phone_registration.py:102: in test_request_result_representation_omits_sensitive_disclosed_code\n    raise AssertionError(\"Request result representation must omit the disclosed code field\")\nE   AssertionError: Request result representation must omit the disclosed code field\n=========================== short test summary info ============================\nFAILED apps/public_auth/tests/test_phone_registration.py::test_disabled_demo_verification_is_unavailable_without_consuming_a_challenge\nFAILED apps/public_auth/tests/test_phone_registration.py::test_request_result_representation_omits_sensitive_disclosed_code\n2 failed, 4 passed in 4.25s\n",
+  "stderr": "Container fcp-p1002-tests-mailpit_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\nContainer fcp-p1002-tests-redis_test-1  Running\n",
+  "source_identity": {
+    "before": {
+      "sha256": "c8f97b4f17f9af45afc1202e3cb94da87449ff43e2a921122cff14c8faed4178",
+      "manifest": "docs/verification/source-identities/c8f97b4f17f9af45afc1202e3cb94da87449ff43e2a921122cff14c8faed4178.json",
+      "files": 427
+    },
+    "after": {
+      "sha256": "c8f97b4f17f9af45afc1202e3cb94da87449ff43e2a921122cff14c8faed4178",
+      "manifest": "docs/verification/source-identities/c8f97b4f17f9af45afc1202e3cb94da87449ff43e2a921122cff14c8faed4178.json",
+      "files": 427
+    },
+    "changed_during_command": false
+  }
+}

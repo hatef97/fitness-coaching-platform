@@ -1,0 +1,29 @@
+{
+  "started_utc": "2026-11-22T10:37:39.327291+00:00",
+  "finished_utc": "2026-11-22T10:37:41.872866+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/development/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "--user",
+    "0",
+    "--volume",
+    "fcp-p1001-development_django_static:/app/static-collected",
+    "backend",
+    "python",
+    "manage.py",
+    "collectstatic",
+    "--noinput",
+    "--settings=config.settings.assets"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Error response from daemon: i/o timeout\n"
+}

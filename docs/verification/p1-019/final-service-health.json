@@ -1,0 +1,110 @@
+{
+  "utc": "2026-11-24T08:41:25.608603+00:00",
+  "services": [
+    {
+      "name": "fcp-p1001-phone-demo-gateway-1",
+      "running": true,
+      "health": "healthy",
+      "image": "sha256:5813f7eb9b94fac4970f9f576695fe1ed1d53d41586fd3eaa350caf7c4627d9c"
+    },
+    {
+      "name": "fcp-p1001-phone-demo-backend-1",
+      "running": true,
+      "health": "healthy",
+      "image": "sha256:070353b141eb48603a524e98371ccfea5a77daceb20a010cdbb10e9df26567c4"
+    },
+    {
+      "name": "fcp-p1001-phone-demo-frontend-1",
+      "running": true,
+      "health": "healthy",
+      "image": "sha256:e1422f5cc2ea2bfd4b1231f0bcec83e87cb0a5c10adafa993ed2d0bc10674353"
+    },
+    {
+      "name": "fcp-p1001-phone-demo-mail-worker-1",
+      "running": true,
+      "health": null,
+      "image": "sha256:070353b141eb48603a524e98371ccfea5a77daceb20a010cdbb10e9df26567c4"
+    },
+    {
+      "name": "fcp-p1001-phone-demo-postgres-1",
+      "running": true,
+      "health": "healthy",
+      "image": "sha256:39d36505873241b90584a61078c0a3af0a226a363854fcc2d722a72ce7a00500"
+    },
+    {
+      "name": "fcp-p1001-phone-demo-redis-1",
+      "running": true,
+      "health": "healthy",
+      "image": "sha256:d8642290c6a46f22d8ba0de16c5006b66a63b13412e5b8624912aaeecbc7f525"
+    },
+    {
+      "name": "fcp-p1001-phone-demo-mailpit-1",
+      "running": true,
+      "health": "healthy",
+      "image": "sha256:6bee76be921b372f8b452c11321831372a65cab168b57773ee60ca70dc0f3b0e"
+    }
+  ],
+  "candidate_service_count": 7,
+  "csrf_status": 200,
+  "csrf_no_store": true,
+  "legacy": [
+    {
+      "profile": "development",
+      "accounts": 73,
+      "baseline_equal": true
+    },
+    {
+      "profile": "demo",
+      "accounts": 0,
+      "baseline_equal": true
+    },
+    {
+      "profile": "test",
+      "accounts": 0,
+      "baseline_equal": true
+    },
+    {
+      "profile": "gateway-tests",
+      "accounts": 67,
+      "baseline_equal": true
+    },
+    {
+      "profile": "admin-tests",
+      "accounts": 106,
+      "baseline_equal": true
+    },
+    {
+      "profile": "tls-tests",
+      "accounts": 54,
+      "baseline_equal": true
+    },
+    {
+      "profile": "professor-demo",
+      "accounts": 33,
+      "baseline_equal": true
+    }
+  ],
+  "preserved_legacy_accounts": 333,
+  "read_only_quota_observation": [
+    {
+      "scope": "otp-request-ip",
+      "window_seconds": 900,
+      "count": 0,
+      "ceiling": 20,
+      "required_new_requests": 4,
+      "four_request_capacity_utc": "2026-11-24T08:41:25.313000+00:00"
+    },
+    {
+      "scope": "otp-request-ip",
+      "window_seconds": 86400,
+      "count": 100,
+      "ceiling": 100,
+      "required_new_requests": 4,
+      "four_request_capacity_utc": "2026-11-24T18:49:33.483000+00:00"
+    }
+  ],
+  "next_four_request_demo_capacity_utc": "2026-11-24T18:49:33.483000+00:00",
+  "operational_note": "Genuine verification reached the unchanged shared100/daydemoquota. FreshOTPrequests legitimately429until naturalcapacity; existingvalidsessions/Admin remainindependent. Do not clearcounters/changeprefix/pepper/peers or resetdata. This is currentruntime waitingcondition, not an invented failedsecurityrequirement.",
+  "original16apps": "remain paused for2GiBVMcapacity; data/unrelatedworkloads untouched",
+  "no_database_or_limiter_writes_in_this_observation": true
+}

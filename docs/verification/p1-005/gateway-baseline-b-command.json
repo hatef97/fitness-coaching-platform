@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-11-22T10:57:42.784752+00:00",
+  "finished_utc": "2026-11-22T10:57:44.204613+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "exec",
+    "fcp-p1001-gateway-tests-probe_b-1",
+    "python",
+    "/support/gateway_probe.py",
+    "matrix-b-baseline",
+    "/evidence/gateway-baseline-b.json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"mode\": \"matrix-b-baseline\", \"checks\": 6, \"statuses\": {\"202\": 6}}\n",
+  "stderr": ""
+}

@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-21T23:10:13.023244+00:00",
+  "finished_utc": "2026-11-21T23:10:38.666756+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "build",
+    "schema_migrate"
+  ],
+  "exit_code": 0,
+  "stdout": "#1 [internal] load build definition from Dockerfile\n#1 transferring dockerfile: 32B 0.0s done\n#1 DONE 0.2s\n\n#2 [internal] load .dockerignore\n#2 transferring context:\n#2 transferring context: 34B 0.0s done\n#2 DONE 0.1s\n\n#3 [internal] load metadata for docker.io/library/python:3.14.10-slim-bookworm\n#3 DONE 0.0s\n\n#4 [base 1/7] FROM docker.io/library/python:3.14.10-slim-bookworm\n#4 DONE 0.0s\n\n#5 [internal] load build context\n#5 transferring context: 34.98kB 0.1s done\n#5 DONE 0.1s\n\n#6 [base 2/7] WORKDIR /app\n#6 CACHED\n\n#7 [base 3/7] RUN pip install --no-cache-dir uv==0.13.7\n#7 CACHED\n\n#8 [base 4/7] COPY pyproject.toml uv.lock ./\n#8 CACHED\n\n#9 [base 5/7] RUN uv sync --frozen --no-dev\n#9 CACHED\n\n#10 [base 6/7] COPY . .\n#10 DONE 0.2s\n\n#11 [base 7/7] RUN DJANGO_SETTINGS_MODULE=config.settings.assets /opt/venv/bin/python manage.py collectstatic --noinput\n#11 7.667 \n#11 7.667 155 static files copied to '/app/static-collected'.\n#11 DONE 8.3s\n\n#12 [test 1/1] RUN uv sync --frozen --all-groups\n#12 4.002 Downloading pip (1.9MiB)\n#12 4.006 Downloading pygments (1.2MiB)\n#12 10.19  Downloaded pygments\n#12 10.34  Downloaded pip\n#12 10.35 Prepared 37 packages in 8.19s\n#12 11.33 Installed 37 packages in 982ms\n#12 11.34  + boolean-py==5.0\n#12 11.34  + cachecontrol==0.15.0\n#12 11.34  + certifi==2026.11.20\n#12 11.35  + charset-normalizer==3.5.2\n#12 11.35  + coverage==7.17.4\n#12 11.35  + cyclonedx-python-lib==11.12.0\n#12 11.35  + defusedxml==0.7.1\n#12 11.35  + filelock==4.2.12\n#12 11.35  + freezegun==1.5.5\n#12 11.35  + iniconfig==2.3.1\n#12 11.35  + license-expression==30.4.4\n#12 11.35  + markdown-it-py==4.3.0\n#12 11.35  + mdurl==0.1.2\n#12 11.35  + msgpack==1.2.4\n#12 11.35  + packageurl-python==0.17.6\n#12 11.35  + packaging==26.3\n#12 11.35  + pip==26.3\n#12 11.35  + pip-api==0.0.35\n#12 11.35  + pip-audit==2.10.1\n#12 11.35  + pip-requirements-parser==32.0.1\n#12 11.35  + platformdirs==4.14.8\n#12 11.35  + pluggy==1.7.0\n#12 11.35  + py-serializable==2.2.0\n#12 11.35  + pygments==2.21.0\n#12 11.35  + pyparsing==3.3.3\n#12 11.35  + pytest==9.2.0\n#12 11.35  + pytest-cov==7.1.0\n#12 11.36  + pytest-django==4.14.0\n#12 11.36  + python-dateutil==4.0.0\n#12 11.36  + pyyaml==6.0.4\n#12 11.36  + requests==2.34.2\n#12 11.36  + rich==15.0.0\n#12 11.36  + sortedcontainers==2.4.0\n#12 11.36  + tomli==2.5.0\n#12 11.36  + tomli-w==1.2.0\n#12 11.36  + tzdata==2026.6\n#12 11.36  + urllib3==2.8.0\n#12 DONE 11.6s\n\n#13 exporting to image\n#13 exporting layers\n#13 exporting layers 1.5s done\n#13 writing image sha256:7530579f69620da5e1bedae69a966f8a11dbf7f4f3fb16ca920d6ae760cacf71 done\n#13 naming to docker.io/library/fcp-p1002-tests_schema_migrate done\n#13 DONE 1.6s\n",
+  "stderr": "\nUse 'docker scan' to run Snyk tests against images to find vulnerabilities and learn how to fix them\n"
+}

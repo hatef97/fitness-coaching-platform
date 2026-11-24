@@ -1,0 +1,19 @@
+{
+  "started_utc": "2026-11-22T21:19:00.244866+00:00",
+  "finished_utc": "2026-11-22T21:19:33.707661+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "returning-login.spec.ts",
+    "registration-verification.spec.ts",
+    "registration-session-replacement.spec.ts",
+    "profile-completion.spec.ts",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test returning-login.spec.ts registration-verification.spec.ts registration-session-replacement.spec.ts profile-completion.spec.ts --workers=1\n\n\nRunning 11 tests using 1 worker\n\n  ok  1 [chromium] › ..\\tests\\e2e\\profile-completion.spec.ts:4:1 › athlete completes and edits the owned profile through the real dashboard (4.3s)\n  ok  2 [chromium] › ..\\tests\\e2e\\profile-completion.spec.ts:4:1 › coach completes and edits the owned profile through the real dashboard (2.6s)\n  ok  3 [chromium] › ..\\tests\\e2e\\registration-session-replacement.spec.ts:27:1 › replacing a browser session revokes the previous JWT despite reload (5.0s)\n  ok  4 [chromium] › ..\\tests\\e2e\\registration-session-replacement.spec.ts:42:1 › a peer identity change discards a delayed own-account response (2.5s)\n  ok  5 [chromium] › ..\\tests\\e2e\\registration-verification.spec.ts:4:3 › register ورزشکار through real email and reach restricted own account (1.1s)\n  ok  6 [chromium] › ..\\tests\\e2e\\registration-verification.spec.ts:4:3 › register مربی through real email and reach restricted own account (1.1s)\n  ok  7 [chromium] › ..\\tests\\e2e\\returning-login.spec.ts:18:1 › athlete returns from a fresh browser with complete profile intact (2.5s)\n  ok  8 [chromium] › ..\\tests\\e2e\\returning-login.spec.ts:18:1 › athlete returns from a fresh browser with incomplete profile intact (1.9s)\n  ok  9 [chromium] › ..\\tests\\e2e\\returning-login.spec.ts:18:1 › coach returns from a fresh browser with complete profile intact (2.5s)\n  ok 10 [chromium] › ..\\tests\\e2e\\returning-login.spec.ts:18:1 › coach returns from a fresh browser with incomplete profile intact (3.0s)\n  ok 11 [chromium] › ..\\tests\\e2e\\returning-login.spec.ts:77:1 › login receives the scoped browser cookie and revokes the replaced JWT (4.1s)\n\n  11 passed (32.2s)\n",
+  "stderr": "(node:37556) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

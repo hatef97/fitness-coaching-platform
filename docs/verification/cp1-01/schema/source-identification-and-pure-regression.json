@@ -1,0 +1,35 @@
+{
+  "started_utc": "2026-11-23T17:01:17.615657+00:00",
+  "finished_utc": "2026-11-23T17:01:22.658053+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pytest",
+    "backend/tests/test_verification_record.py",
+    "backend/apps/accounts/tests/test_phone.py",
+    "backend/apps/accounts/tests/test_email.py",
+    "backend/apps/accounts/tests/test_display_name.py",
+    "-q",
+    "--tb=short"
+  ],
+  "exit_code": 0,
+  "stdout": "........................................................................ [ 92%]\n......                                                                   [100%]\n78 passed in 1.29s\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "27f132b09fdbfc6b3aef836b79a71cb32a584f969e87f9b0fb0a99ff395add97",
+      "manifest": "docs/verification/source-identities/27f132b09fdbfc6b3aef836b79a71cb32a584f969e87f9b0fb0a99ff395add97.json",
+      "files": 423
+    },
+    "after": {
+      "sha256": "27f132b09fdbfc6b3aef836b79a71cb32a584f969e87f9b0fb0a99ff395add97",
+      "manifest": "docs/verification/source-identities/27f132b09fdbfc6b3aef836b79a71cb32a584f969e87f9b0fb0a99ff395add97.json",
+      "files": 423
+    },
+    "changed_during_command": false
+  }
+}

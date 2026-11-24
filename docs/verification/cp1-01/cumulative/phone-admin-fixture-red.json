@@ -1,0 +1,33 @@
+{
+  "started_utc": "2026-11-23T20:06:04.969506+00:00",
+  "finished_utc": "2026-11-23T20:06:07.996644+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pytest",
+    "backend/tests/test_phone_admin_fixture.py",
+    "-q",
+    "--tb=short",
+    "--maxfail=1"
+  ],
+  "exit_code": 1,
+  "stdout": "F\n================================== FAILURES ===================================\n_ test_new_phone_demo_admin_fixture_is_private_and_preserves_existing_operator_material _\nbackend\\tests\\test_phone_admin_fixture.py:27: in test_new_phone_demo_admin_fixture_is_private_and_preserves_existing_operator_material\n    assert first.returncode == 0, \"Dedicated synthetic phone-demo setup must succeed; private output omitted\"\nE   AssertionError: Dedicated synthetic phone-demo setup must succeed; private output omitted\nE   assert 2 == 0\nE    +  where 2 = CompletedProcess(args=['C:\\\\Users\\\\Asus\\\\Desktop\\\\my projects\\\\fitness-coaching-platform\\\\backend\\\\.venv\\\\Scripts\\\\pyt...ure.py: error: argument --environment: invalid choice: 'phone-demo' (choose from 'admin-tests', 'professor-demo')\\r\\n\").returncode\n=========================== short test summary info ===========================\nFAILED backend\\tests\\test_phone_admin_fixture.py::test_new_phone_demo_admin_fixture_is_private_and_preserves_existing_operator_material\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.89s\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "6d218c1cda3205f43bdad7a57e73d0c619114f0a2060574e3dca97d851f829dd",
+      "manifest": "docs/verification/source-identities/6d218c1cda3205f43bdad7a57e73d0c619114f0a2060574e3dca97d851f829dd.json",
+      "files": 444
+    },
+    "after": {
+      "sha256": "6d218c1cda3205f43bdad7a57e73d0c619114f0a2060574e3dca97d851f829dd",
+      "manifest": "docs/verification/source-identities/6d218c1cda3205f43bdad7a57e73d0c619114f0a2060574e3dca97d851f829dd.json",
+      "files": 444
+    },
+    "changed_during_command": false
+  }
+}

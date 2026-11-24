@@ -1,0 +1,44 @@
+{
+  "started_utc": "2026-11-23T19:36:19.473462+00:00",
+  "finished_utc": "2026-11-23T19:36:32.164757+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1017-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/public_auth/tests/test_registration_verification.py",
+    "-q",
+    "--tb=short",
+    "--maxfail=1",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/cp1-registration-conversion-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F\n=================================== FAILURES ===================================\n_ test_verification_atomically_creates_one_restricted_account_and_session[ATHLETE] _\napps/public_auth/tests/test_registration_verification.py:51: in test_verification_atomically_creates_one_restricted_account_and_session\n    client, token, payload = issue_registration(role)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^\napps/public_auth/tests/test_registration_verification.py:37: in issue_registration\n    assert accepted.status_code == 202\nE   assert 400 == 202\nE    +  where 400 = <Response status_code=400, \"application/json\">.status_code\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Bad Request: /api/v1/auth/registration/request/\n=========================== short test summary info ============================\nFAILED apps/public_auth/tests/test_registration_verification.py::test_verification_atomically_creates_one_restricted_account_and_session[ATHLETE]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 4.00s\n",
+  "stderr": "Container fcp-p1002-tests-redis_test-1  Running\nContainer fcp-p1002-tests-mailpit_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\n",
+  "source_identity": {
+    "before": {
+      "sha256": "8032a11543558d7cbea4a3177930624cc80f012b85ca10d7510335a742af5469",
+      "manifest": "docs/verification/source-identities/8032a11543558d7cbea4a3177930624cc80f012b85ca10d7510335a742af5469.json",
+      "files": 439
+    },
+    "after": {
+      "sha256": "8032a11543558d7cbea4a3177930624cc80f012b85ca10d7510335a742af5469",
+      "manifest": "docs/verification/source-identities/8032a11543558d7cbea4a3177930624cc80f012b85ca10d7510335a742af5469.json",
+      "files": 439
+    },
+    "changed_during_command": false
+  }
+}

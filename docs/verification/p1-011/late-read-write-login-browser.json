@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-22T23:36:01.180064+00:00",
+  "finished_utc": "2026-11-22T23:36:13.673598+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "public-session-coordination.spec.ts",
+    "--grep",
+    "authorized.*response|completed login",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test public-session-coordination.spec.ts --grep authorized.*response|completed login --workers=1\n\n\nRunning 3 tests using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:141:1 › an authorized read response held before logout cannot restore the private view (4.0s)\n  ok 2 [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:141:1 › an authorized write response held before logout cannot restore the private view (3.2s)\n  ok 3 [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:178:1 › a completed login response arriving after a peer logout intent cannot adopt a stale identity (2.6s)\n\n  3 passed (11.2s)\n",
+  "stderr": "(node:47372) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

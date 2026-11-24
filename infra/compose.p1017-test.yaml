@@ -1,0 +1,8 @@
+services:
+  test_runner:
+    volumes:
+      - ../docs/verification/p1-017:/evidence
+  schema_migrate:
+    volumes:
+      - ../docs/verification/p1-017:/evidence
+      - ../scripts/inspect-identity-schema.py:/checks/inspect-identity-schema.py:ro

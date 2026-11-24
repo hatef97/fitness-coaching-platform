@@ -1,0 +1,28 @@
+{
+  "started_utc": "2026-11-23T04:32:32.874929+00:00",
+  "finished_utc": "2026-11-23T04:32:42.686318+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/admin-tests/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.admin.yaml",
+    "--profile",
+    "operations",
+    "run",
+    "--rm",
+    "--volume",
+    "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/tests/e2e/provision-admin-fixture.py:/checks/provision-admin-fixture.py:ro",
+    "operations",
+    "python",
+    "/checks/provision-admin-fixture.py",
+    "7b5c69b3a12a42c5bfb9c551c9158c0d-fixture.json"
+  ],
+  "exit_code": 0,
+  "stdout": "Synthetic Administrator provisioned through the real authorized command; private presentation retained outside evidence.\n",
+  "stderr": "Container fcp-p1001-admin-tests-postgres-1  Running\n"
+}

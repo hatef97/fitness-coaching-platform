@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-11-22T18:16:17.092159+00:00",
+  "finished_utc": "2026-11-22T18:16:17.556832+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "curl.exe",
+    "--fail",
+    "--silent",
+    "--show-error",
+    "--output",
+    "NUL",
+    "--write-out",
+    "%{http_code}",
+    "--max-time",
+    "15",
+    "http://localhost:8080/register"
+  ],
+  "exit_code": 0,
+  "stdout": "200",
+  "stderr": ""
+}

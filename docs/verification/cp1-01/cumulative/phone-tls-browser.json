@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-23T20:34:05.345999+00:00",
+  "finished_utc": "2026-11-23T20:34:09.067588+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "tls-session-restoration\\.spec\\.ts$",
+    "--project",
+    "chromium",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\nRunning 1 test using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\tls-session-restoration.spec.ts:8:1 › local TLS delivers narrowly scoped Secure cookies and restores without rotation (1.6s)\n\n  1 passed (2.7s)\n",
+  "stderr": "(node:16416) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "source_identity": {
+    "before": {
+      "sha256": "1d99a6b93d313e8b9d12a1c420efb8e48442551f1548c699aa545028d2a31daf",
+      "manifest": "docs/verification/source-identities/1d99a6b93d313e8b9d12a1c420efb8e48442551f1548c699aa545028d2a31daf.json",
+      "files": 450
+    },
+    "after": {
+      "sha256": "1d99a6b93d313e8b9d12a1c420efb8e48442551f1548c699aa545028d2a31daf",
+      "manifest": "docs/verification/source-identities/1d99a6b93d313e8b9d12a1c420efb8e48442551f1548c699aa545028d2a31daf.json",
+      "files": 450
+    },
+    "changed_during_command": false
+  }
+}

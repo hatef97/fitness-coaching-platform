@@ -1,0 +1,171 @@
+{
+  "run_id": "8ffe1eae0dd4409ea4453f16ff129cf4",
+  "executed_utc": "2026-11-22T11:02:15.214783+00:00",
+  "runtime_image": "sha256:56b6535bbd9d8f2c2452d5f7b6b0829a2f3f0c057c08f1b77ecc5ff5d1b8a4fb",
+  "limiter_namespace": "p1005-gateway:8ffe1eae0dd4409ea4453f16ff129cf4",
+  "matrix_requests": 36,
+  "network_peers": {
+    "a": {
+      "fcp-p1001-gateway-tests_edge": {
+        "IPAMConfig": null,
+        "Links": null,
+        "Aliases": [
+          "fcp-p1001-gateway-tests-probe_a-1",
+          "probe_a",
+          "240f329b1ba7"
+        ],
+        "NetworkID": "04d15f815a743925ef621cd2926fa21381e109e3d50d8282bb4bbe76726c8dc6",
+        "EndpointID": "3a29b513035cf2c583eb9e5ab842095a00ffa7cd98e8d8d908589aa3115b6c50",
+        "Gateway": "192.168.32.1",
+        "IPAddress": "192.168.32.3",
+        "IPPrefixLen": 20,
+        "IPv6Gateway": "",
+        "GlobalIPv6Address": "",
+        "GlobalIPv6PrefixLen": 0,
+        "MacAddress": "02:42:c0:a8:20:03",
+        "DriverOpts": null
+      }
+    },
+    "b": {
+      "fcp-p1001-gateway-tests_edge": {
+        "IPAMConfig": null,
+        "Links": null,
+        "Aliases": [
+          "fcp-p1001-gateway-tests-probe_b-1",
+          "probe_b",
+          "d2a69ec50892"
+        ],
+        "NetworkID": "04d15f815a743925ef621cd2926fa21381e109e3d50d8282bb4bbe76726c8dc6",
+        "EndpointID": "4012505862f75e8e4cab7eda7c8c31c9297afe12fc8f62bd056d2280bc847820",
+        "Gateway": "192.168.32.1",
+        "IPAddress": "192.168.32.2",
+        "IPPrefixLen": 20,
+        "IPv6Gateway": "",
+        "GlobalIPv6Address": "",
+        "GlobalIPv6PrefixLen": 0,
+        "MacAddress": "02:42:c0:a8:20:02",
+        "DriverOpts": null
+      }
+    },
+    "c": {
+      "fcp-p1001-gateway-tests_edge": {
+        "IPAMConfig": null,
+        "Links": null,
+        "Aliases": [
+          "fcp-p1001-gateway-tests-probe_c-1",
+          "probe_c",
+          "aa052e16b0d0"
+        ],
+        "NetworkID": "04d15f815a743925ef621cd2926fa21381e109e3d50d8282bb4bbe76726c8dc6",
+        "EndpointID": "65c60d31451a9b9b9f3383ebb84978e0ae41a3503b0b449c863b0e2de2ec73c3",
+        "Gateway": "192.168.32.1",
+        "IPAddress": "192.168.32.4",
+        "IPPrefixLen": 20,
+        "IPv6Gateway": "",
+        "GlobalIPv6Address": "",
+        "GlobalIPv6PrefixLen": 0,
+        "MacAddress": "02:42:c0:a8:20:04",
+        "DriverOpts": null
+      }
+    }
+  },
+  "timing_distributions": [
+    {
+      "purpose": "registration",
+      "state": "athlete",
+      "samples": 3,
+      "min_ms": 67.19480000174372,
+      "median_ms": 78.9282000005187,
+      "max_ms": 179.2314999984228
+    },
+    {
+      "purpose": "registration",
+      "state": "coach",
+      "samples": 3,
+      "min_ms": 51.06250000244472,
+      "median_ms": 53.37569999755942,
+      "max_ms": 69.82179999977234
+    },
+    {
+      "purpose": "registration",
+      "state": "missing",
+      "samples": 3,
+      "min_ms": 51.627900000312366,
+      "median_ms": 57.67519999790238,
+      "max_ms": 70.95040000058361
+    },
+    {
+      "purpose": "registration",
+      "state": "administrator",
+      "samples": 3,
+      "min_ms": 52.1188999991864,
+      "median_ms": 54.017999998905,
+      "max_ms": 77.37410000117961
+    },
+    {
+      "purpose": "registration",
+      "state": "inactive_athlete",
+      "samples": 3,
+      "min_ms": 50.43360000126995,
+      "median_ms": 58.736300001328345,
+      "max_ms": 80.98489999974845
+    },
+    {
+      "purpose": "registration",
+      "state": "inactive_coach",
+      "samples": 3,
+      "min_ms": 53.384199996799,
+      "median_ms": 59.63089999931981,
+      "max_ms": 65.87579999904847
+    },
+    {
+      "purpose": "login",
+      "state": "athlete",
+      "samples": 3,
+      "min_ms": 56.438100000377744,
+      "median_ms": 57.47669999982463,
+      "max_ms": 63.18259999898146
+    },
+    {
+      "purpose": "login",
+      "state": "coach",
+      "samples": 3,
+      "min_ms": 54.03669999941485,
+      "median_ms": 59.300299999449635,
+      "max_ms": 62.69909999900847
+    },
+    {
+      "purpose": "login",
+      "state": "missing",
+      "samples": 3,
+      "min_ms": 55.24169999989681,
+      "median_ms": 60.444999999162974,
+      "max_ms": 61.43130000054953
+    },
+    {
+      "purpose": "login",
+      "state": "administrator",
+      "samples": 3,
+      "min_ms": 55.96059999879799,
+      "median_ms": 65.6682999979239,
+      "max_ms": 89.96069999921019
+    },
+    {
+      "purpose": "login",
+      "state": "inactive_athlete",
+      "samples": 3,
+      "min_ms": 51.3941999997769,
+      "median_ms": 57.13780000223778,
+      "max_ms": 60.117900000477675
+    },
+    {
+      "purpose": "login",
+      "state": "inactive_coach",
+      "samples": 3,
+      "min_ms": 61.334699999861186,
+      "median_ms": 71.27830000172253,
+      "max_ms": 77.13959999819053
+    }
+  ],
+  "limitations": "Three samples per state/purpose (one baseline, two paused SMTP). No constant-time or numerical timing guarantee. Separate network peers share no application secrets; old limiter namespaces and data were preserved."
+}

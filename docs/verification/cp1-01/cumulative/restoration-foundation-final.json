@@ -1,0 +1,33 @@
+{
+  "started_utc": "2026-11-24T00:14:11.733935+00:00",
+  "finished_utc": "2026-11-24T00:14:28.169646+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "[\\\\/]session-restoration\\.spec\\.ts$",
+    "restoration-identity\\.spec\\.ts$",
+    "foundation\\.spec\\.ts$",
+    "--project",
+    "chromium",
+    "--workers=1",
+    "--max-failures=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\nRunning 14 tests using 1 worker\n\n  ok  1 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:3:1 › Persian browser shell calls real same-origin Django CSRF (405ms)\n  ok  2 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:20:1 › gateway rejects hostile Host before forwarding the local inbox (33ms)\n  ok  3 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:25:1 › unknown public pages remain Persian (220ms)\n  ok  4 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:32:1 › real routing, cookies and CSRF safeguards hold through Caddy (52ms)\n  ok  5 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:51:3 › Persian shell fits 360px and captures real evidence (299ms)\n  ok  6 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:51:3 › Persian shell fits 768px and captures real evidence (295ms)\n  ok  7 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:51:3 › Persian shell fits 1440px and captures real evidence (322ms)\n  ok  8 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › athlete retains incomplete and completed gates after cookie restoration (2.3s)\n  ok  9 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › coach retains incomplete and completed gates after cookie restoration (2.3s)\n  ok 10 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › a held refresh response cannot adopt identity after a peer replacement (2.5s)\n  ok 11 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › reload restores the edited owned dashboard through CSRF, refresh and me (3.4s)\n  ok 12 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › missing refresh returns an anonymous protected visit to sign-in (463ms)\n  ok 13 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › refresh reacquires rotated CSRF proof once before reporting anonymous (456ms)\n  ok 14 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › repeated CSRF rejection is bounded and exposes a retry without private content (327ms)\n\n  14 passed (15.4s)\n",
+  "stderr": "(node:15540) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:17092) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "source_identity": {
+    "before": {
+      "sha256": "cea35ba28910e42ef920946af4ee99f83e9b88c3ebe43685af22a2e857f4361b",
+      "manifest": "docs/verification/source-identities/cea35ba28910e42ef920946af4ee99f83e9b88c3ebe43685af22a2e857f4361b.json",
+      "files": 453
+    },
+    "after": {
+      "sha256": "cea35ba28910e42ef920946af4ee99f83e9b88c3ebe43685af22a2e857f4361b",
+      "manifest": "docs/verification/source-identities/cea35ba28910e42ef920946af4ee99f83e9b88c3ebe43685af22a2e857f4361b.json",
+      "files": 453
+    },
+    "changed_during_command": false
+  }
+}

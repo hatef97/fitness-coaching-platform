@@ -1,0 +1,33 @@
+{
+  "started_utc": "2026-11-22T12:01:13.163466+00:00",
+  "finished_utc": "2026-11-22T12:01:32.705827+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1006-test.yaml",
+    "run",
+    "--rm",
+    "-v",
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\\apps\\accounts\\migrations:/app/apps/accounts/migrations",
+    "-v",
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\\apps\\public_auth\\migrations:/app/apps/public_auth/migrations",
+    "test_runner",
+    "python",
+    "manage.py",
+    "makemigrations",
+    "accounts",
+    "public_auth",
+    "--noinput"
+  ],
+  "exit_code": 0,
+  "stdout": "Migrations for 'accounts':\n  apps/accounts/migrations/0004_athleteprofile_coachprofile.py\n    + Create model AthleteProfile\n    + Create model CoachProfile\nMigrations for 'public_auth':\n  apps/public_auth/migrations/0002_publicsession.py\n    + Create model PublicSession\n",
+  "stderr": "Container fcp-p1002-tests-redis_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\nContainer fcp-p1002-tests-mailpit_test-1  Running\n"
+}

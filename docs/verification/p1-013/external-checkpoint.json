@@ -1,0 +1,21 @@
+{
+  "utc": "20261122T204111Z",
+  "archive": "C:\\Users\\Asus\\fitness-coaching-checkpoints\\fitness-phase1-vs05-uncommitted-20261122T204111Z.zip",
+  "sha256": "f10a6357473141342df9925e7ae84aaab361ad30642382f6f985155e965411b3",
+  "files": 1168,
+  "all_entries_verified_against_workspace": true,
+  "excluded_private_data": [
+    ".git",
+    ".local",
+    ".next",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".venv",
+    "__pycache__",
+    "node_modules",
+    "playwright-report",
+    "static-collected",
+    "test-results"
+  ],
+  "status": "Uncommitted local source/evidence backup; no release or academic acceptance"
+}

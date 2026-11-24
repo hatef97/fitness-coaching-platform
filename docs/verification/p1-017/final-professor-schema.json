@@ -1,0 +1,1310 @@
+{
+  "utc": "2026-11-23T10:31:43.176010+00:00",
+  "database": "fcp_professor_demo",
+  "runtime_user": "fcp_app",
+  "debug": false,
+  "tables": [
+    {
+      "table": "accounts_athleteprofile",
+      "columns": [
+        {
+          "name": "id",
+          "postgres_type": "uuid",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "created_at",
+          "postgres_type": "timestamptz",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "user_id",
+          "postgres_type": "uuid",
+          "nullable": "NO",
+          "maximum_length": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "accounts_athleteprofile_pkey",
+          "kind": "p",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "accounts_athleteprofile_user_id_46c5cd53_fk_accounts_user_id",
+          "kind": "f",
+          "definition": "FOREIGN KEY (user_id) REFERENCES accounts_user(id) DEFERRABLE INITIALLY DEFERRED"
+        },
+        {
+          "name": "accounts_athleteprofile_user_id_key",
+          "kind": "u",
+          "definition": "UNIQUE (user_id)"
+        }
+      ]
+    },
+    {
+      "table": "accounts_coachprofile",
+      "columns": [
+        {
+          "name": "id",
+          "postgres_type": "uuid",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "credential_verified",
+          "postgres_type": "bool",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "created_at",
+          "postgres_type": "timestamptz",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "user_id",
+          "postgres_type": "uuid",
+          "nullable": "NO",
+          "maximum_length": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "accounts_coachprofile_pkey",
+          "kind": "p",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "accounts_coachprofile_user_id_9eec5bec_fk_accounts_user_id",
+          "kind": "f",
+          "definition": "FOREIGN KEY (user_id) REFERENCES accounts_user(id) DEFERRABLE INITIALLY DEFERRED"
+        },
+        {
+          "name": "accounts_coachprofile_user_id_key",
+          "kind": "u",
+          "definition": "UNIQUE (user_id)"
+        }
+      ]
+    },
+    {
+      "table": "accounts_user",
+      "columns": [
+        {
+          "name": "last_login",
+          "postgres_type": "timestamptz",
+          "nullable": "YES",
+          "maximum_length": null
+        },
+        {
+          "name": "is_superuser",
+          "postgres_type": "bool",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "id",
+          "postgres_type": "uuid",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "email",
+          "postgres_type": "varchar",
+          "nullable": "NO",
+          "maximum_length": 254
+        },
+        {
+          "name": "account_category",
+          "postgres_type": "varchar",
+          "nullable": "NO",
+          "maximum_length": 16
+        },
+        {
+          "name": "display_name",
+          "postgres_type": "varchar",
+          "nullable": "NO",
+          "maximum_length": 80
+        },
+        {
+          "name": "password",
+          "postgres_type": "varchar",
+          "nullable": "NO",
+          "maximum_length": 128
+        },
+        {
+          "name": "is_active",
+          "postgres_type": "bool",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "is_staff",
+          "postgres_type": "bool",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "email_verified_at",
+          "postgres_type": "timestamptz",
+          "nullable": "YES",
+          "maximum_length": null
+        },
+        {
+          "name": "admin_security_version",
+          "postgres_type": "int8",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "mfa_version",
+          "postgres_type": "int8",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "created_at",
+          "postgres_type": "timestamptz",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "updated_at",
+          "postgres_type": "timestamptz",
+          "nullable": "NO",
+          "maximum_length": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "accounts_user_admin_security_version_check",
+          "kind": "c",
+          "definition": "CHECK ((admin_security_version >= 0))"
+        },
+        {
+          "name": "accounts_user_email_key",
+          "kind": "u",
+          "definition": "UNIQUE (email)"
+        },
+        {
+          "name": "accounts_user_mfa_version_check",
+          "kind": "c",
+          "definition": "CHECK ((mfa_version >= 0))"
+        },
+        {
+          "name": "accounts_user_pkey",
+          "kind": "p",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "user_category_flags",
+          "kind": "c",
+          "definition": "CHECK (((((account_category)::text = ANY ((ARRAY['ATHLETE'::character varying, 'COACH'::character varying])::text[])) AND (NOT is_staff) AND (NOT is_superuser)) OR (((account_category)::text = 'ADMINISTRATOR'::text) AND is_staff)))"
+        },
+        {
+          "name": "user_category_password",
+          "kind": "c",
+          "definition": "CHECK (((((account_category)::text = ANY ((ARRAY['ATHLETE'::character varying, 'COACH'::character varying])::text[])) AND ((password)::text ~~ '!%'::text)) OR (((account_category)::text = 'ADMINISTRATOR'::text) AND ((password)::text ~~ 'argon2$%'::text))))"
+        },
+        {
+          "name": "user_category_valid",
+          "kind": "c",
+          "definition": "CHECK (((account_category)::text = ANY ((ARRAY['ATHLETE'::character varying, 'COACH'::character varying, 'ADMINISTRATOR'::character varying])::text[])))"
+        },
+        {
+          "name": "user_display_name_length",
+          "kind": "c",
+          "definition": "CHECK ((((display_name)::text = ''::text) OR ((length((display_name)::text) >= 2) AND (length((display_name)::text) <= 80))))"
+        },
+        {
+          "name": "user_email_ascii_visible",
+          "kind": "c",
+          "definition": "CHECK ((((email)::text ~ '^[!-~]+$'::text) AND (NOT ((email)::text ~ '[^!-~]'::text))))"
+        },
+        {
+          "name": "user_email_lowercase",
+          "kind": "c",
+          "definition": "CHECK (((email)::text = lower((email)::text)))"
+        },
+        {
+          "name": "user_public_email_verified",
+          "kind": "c",
+          "definition": "CHECK ((((account_category)::text = 'ADMINISTRATOR'::text) OR (email_verified_at IS NOT NULL)))"
+        }
+      ]
+    },
+    {
+      "table": "accounts_user_groups",
+      "columns": [
+        {
+          "name": "id",
+          "postgres_type": "int8",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "user_id",
+          "postgres_type": "uuid",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "group_id",
+          "postgres_type": "int4",
+          "nullable": "NO",
+          "maximum_length": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "accounts_user_groups_group_id_bd11a704_fk_auth_group_id",
+          "kind": "f",
+          "definition": "FOREIGN KEY (group_id) REFERENCES auth_group(id) DEFERRABLE INITIALLY DEFERRED"
+        },
+        {
+          "name": "accounts_user_groups_pkey",
+          "kind": "p",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "accounts_user_groups_user_id_52b62117_fk_accounts_user_id",
+          "kind": "f",
+          "definition": "FOREIGN KEY (user_id) REFERENCES accounts_user(id) DEFERRABLE INITIALLY DEFERRED"
+        },
+        {
+          "name": "accounts_user_groups_user_id_group_id_59c0b32f_uniq",
+          "kind": "u",
+          "definition": "UNIQUE (user_id, group_id)"
+        }
+      ]
+    },
+    {
+      "table": "accounts_user_user_permissions",
+      "columns": [
+        {
+          "name": "id",
+          "postgres_type": "int8",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "user_id",
+          "postgres_type": "uuid",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "permission_id",
+          "postgres_type": "int4",
+          "nullable": "NO",
+          "maximum_length": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "accounts_user_user_p_permission_id_113bb443_fk_auth_perm",
+          "kind": "f",
+          "definition": "FOREIGN KEY (permission_id) REFERENCES auth_permission(id) DEFERRABLE INITIALLY DEFERRED"
+        },
+        {
+          "name": "accounts_user_user_p_user_id_e4f0a161_fk_accounts_",
+          "kind": "f",
+          "definition": "FOREIGN KEY (user_id) REFERENCES accounts_user(id) DEFERRABLE INITIALLY DEFERRED"
+        },
+        {
+          "name": "accounts_user_user_permi_user_id_permission_id_2ab516c2_uniq",
+          "kind": "u",
+          "definition": "UNIQUE (user_id, permission_id)"
+        },
+        {
+          "name": "accounts_user_user_permissions_pkey",
+          "kind": "p",
+          "definition": "PRIMARY KEY (id)"
+        }
+      ]
+    },
+    {
+      "table": "admin_security_admintotpdevice",
+      "columns": [
+        {
+          "name": "name",
+          "postgres_type": "varchar",
+          "nullable": "NO",
+          "maximum_length": 64
+        },
+        {
+          "name": "throttling_failure_timestamp",
+          "postgres_type": "timestamptz",
+          "nullable": "YES",
+          "maximum_length": null
+        },
+        {
+          "name": "throttling_failure_count",
+          "postgres_type": "int4",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "created_at",
+          "postgres_type": "timestamptz",
+          "nullable": "YES",
+          "maximum_length": null
+        },
+        {
+          "name": "last_used_at",
+          "postgres_type": "timestamptz",
+          "nullable": "YES",
+          "maximum_length": null
+        },
+        {
+          "name": "id",
+          "postgres_type": "uuid",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "confirmed",
+          "postgres_type": "bool",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "issued_mfa_version",
+          "postgres_type": "int8",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "secret_ciphertext",
+          "postgres_type": "text",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "key_id",
+          "postgres_type": "varchar",
+          "nullable": "NO",
+          "maximum_length": 32
+        },
+        {
+          "name": "last_accepted_step",
+          "postgres_type": "int8",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "user_id",
+          "postgres_type": "uuid",
+          "nullable": "NO",
+          "maximum_length": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "admin_one_totp_device",
+          "kind": "u",
+          "definition": "UNIQUE (user_id)"
+        },
+        {
+          "name": "admin_security_admin_user_id_6b1741ff_fk_accounts_",
+          "kind": "f",
+          "definition": "FOREIGN KEY (user_id) REFERENCES accounts_user(id) DEFERRABLE INITIALLY DEFERRED"
+        },
+        {
+          "name": "admin_security_admintotpdevice_issued_mfa_version_check",
+          "kind": "c",
+          "definition": "CHECK ((issued_mfa_version >= 0))"
+        },
+        {
+          "name": "admin_security_admintotpdevice_pkey",
+          "kind": "p",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "admin_security_admintotpdevice_throttling_failure_count_check",
+          "kind": "c",
+          "definition": "CHECK ((throttling_failure_count >= 0))"
+        }
+      ]
+    },
+    {
+      "table": "admin_security_enrollmentgrant",
+      "columns": [
+        {
+          "name": "id",
+          "postgres_type": "uuid",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "token_digest",
+          "postgres_type": "varchar",
+          "nullable": "NO",
+          "maximum_length": 64
+        },
+        {
+          "name": "issued_mfa_version",
+          "postgres_type": "int8",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "expires_at",
+          "postgres_type": "timestamptz",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "used_at",
+          "postgres_type": "timestamptz",
+          "nullable": "YES",
+          "maximum_length": null
+        },
+        {
+          "name": "revoked_at",
+          "postgres_type": "timestamptz",
+          "nullable": "YES",
+          "maximum_length": null
+        },
+        {
+          "name": "operator_id",
+          "postgres_type": "varchar",
+          "nullable": "NO",
+          "maximum_length": 64
+        },
+        {
+          "name": "created_at",
+          "postgres_type": "timestamptz",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "user_id",
+          "postgres_type": "uuid",
+          "nullable": "NO",
+          "maximum_length": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "admin_security_enrol_user_id_f98ab26d_fk_accounts_",
+          "kind": "f",
+          "definition": "FOREIGN KEY (user_id) REFERENCES accounts_user(id) DEFERRABLE INITIALLY DEFERRED"
+        },
+        {
+          "name": "admin_security_enrollmentgrant_issued_mfa_version_check",
+          "kind": "c",
+          "definition": "CHECK ((issued_mfa_version >= 0))"
+        },
+        {
+          "name": "admin_security_enrollmentgrant_pkey",
+          "kind": "p",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "admin_security_enrollmentgrant_token_digest_key",
+          "kind": "u",
+          "definition": "UNIQUE (token_digest)"
+        }
+      ]
+    },
+    {
+      "table": "admin_security_recoverycode",
+      "columns": [
+        {
+          "name": "id",
+          "postgres_type": "uuid",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "issued_mfa_version",
+          "postgres_type": "int8",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "code_digest",
+          "postgres_type": "varchar",
+          "nullable": "NO",
+          "maximum_length": 64
+        },
+        {
+          "name": "created_at",
+          "postgres_type": "timestamptz",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "consumed_at",
+          "postgres_type": "timestamptz",
+          "nullable": "YES",
+          "maximum_length": null
+        },
+        {
+          "name": "revoked_at",
+          "postgres_type": "timestamptz",
+          "nullable": "YES",
+          "maximum_length": null
+        },
+        {
+          "name": "user_id",
+          "postgres_type": "uuid",
+          "nullable": "NO",
+          "maximum_length": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "admin_security_recov_user_id_d4ab88fb_fk_accounts_",
+          "kind": "f",
+          "definition": "FOREIGN KEY (user_id) REFERENCES accounts_user(id) DEFERRABLE INITIALLY DEFERRED"
+        },
+        {
+          "name": "admin_security_recoverycode_code_digest_key",
+          "kind": "u",
+          "definition": "UNIQUE (code_digest)"
+        },
+        {
+          "name": "admin_security_recoverycode_issued_mfa_version_check",
+          "kind": "c",
+          "definition": "CHECK ((issued_mfa_version >= 0))"
+        },
+        {
+          "name": "admin_security_recoverycode_pkey",
+          "kind": "p",
+          "definition": "PRIMARY KEY (id)"
+        }
+      ]
+    },
+    {
+      "table": "auth_group",
+      "columns": [
+        {
+          "name": "id",
+          "postgres_type": "int4",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "name",
+          "postgres_type": "varchar",
+          "nullable": "NO",
+          "maximum_length": 150
+        }
+      ],
+      "constraints": [
+        {
+          "name": "auth_group_name_key",
+          "kind": "u",
+          "definition": "UNIQUE (name)"
+        },
+        {
+          "name": "auth_group_pkey",
+          "kind": "p",
+          "definition": "PRIMARY KEY (id)"
+        }
+      ]
+    },
+    {
+      "table": "auth_group_permissions",
+      "columns": [
+        {
+          "name": "id",
+          "postgres_type": "int8",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "group_id",
+          "postgres_type": "int4",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "permission_id",
+          "postgres_type": "int4",
+          "nullable": "NO",
+          "maximum_length": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "auth_group_permissio_permission_id_84c5c92e_fk_auth_perm",
+          "kind": "f",
+          "definition": "FOREIGN KEY (permission_id) REFERENCES auth_permission(id) DEFERRABLE INITIALLY DEFERRED"
+        },
+        {
+          "name": "auth_group_permissions_group_id_b120cbf9_fk_auth_group_id",
+          "kind": "f",
+          "definition": "FOREIGN KEY (group_id) REFERENCES auth_group(id) DEFERRABLE INITIALLY DEFERRED"
+        },
+        {
+          "name": "auth_group_permissions_group_id_permission_id_0cd325b0_uniq",
+          "kind": "u",
+          "definition": "UNIQUE (group_id, permission_id)"
+        },
+        {
+          "name": "auth_group_permissions_pkey",
+          "kind": "p",
+          "definition": "PRIMARY KEY (id)"
+        }
+      ]
+    },
+    {
+      "table": "auth_permission",
+      "columns": [
+        {
+          "name": "id",
+          "postgres_type": "int4",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "name",
+          "postgres_type": "varchar",
+          "nullable": "NO",
+          "maximum_length": 255
+        },
+        {
+          "name": "content_type_id",
+          "postgres_type": "int4",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "codename",
+          "postgres_type": "varchar",
+          "nullable": "NO",
+          "maximum_length": 100
+        }
+      ],
+      "constraints": [
+        {
+          "name": "auth_permission_content_type_id_2f476e4b_fk_django_co",
+          "kind": "f",
+          "definition": "FOREIGN KEY (content_type_id) REFERENCES django_content_type(id) DEFERRABLE INITIALLY DEFERRED"
+        },
+        {
+          "name": "auth_permission_content_type_id_codename_01ab375a_uniq",
+          "kind": "u",
+          "definition": "UNIQUE (content_type_id, codename)"
+        },
+        {
+          "name": "auth_permission_pkey",
+          "kind": "p",
+          "definition": "PRIMARY KEY (id)"
+        }
+      ]
+    },
+    {
+      "table": "django_admin_log",
+      "columns": [
+        {
+          "name": "id",
+          "postgres_type": "int4",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "action_time",
+          "postgres_type": "timestamptz",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "object_id",
+          "postgres_type": "text",
+          "nullable": "YES",
+          "maximum_length": null
+        },
+        {
+          "name": "object_repr",
+          "postgres_type": "varchar",
+          "nullable": "NO",
+          "maximum_length": 200
+        },
+        {
+          "name": "action_flag",
+          "postgres_type": "int2",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "change_message",
+          "postgres_type": "text",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "content_type_id",
+          "postgres_type": "int4",
+          "nullable": "YES",
+          "maximum_length": null
+        },
+        {
+          "name": "user_id",
+          "postgres_type": "uuid",
+          "nullable": "NO",
+          "maximum_length": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "django_admin_log_action_flag_check",
+          "kind": "c",
+          "definition": "CHECK ((action_flag >= 0))"
+        },
+        {
+          "name": "django_admin_log_content_type_id_c4bce8eb_fk_django_co",
+          "kind": "f",
+          "definition": "FOREIGN KEY (content_type_id) REFERENCES django_content_type(id) DEFERRABLE INITIALLY DEFERRED"
+        },
+        {
+          "name": "django_admin_log_pkey",
+          "kind": "p",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "django_admin_log_user_id_c564eba6_fk_accounts_user_id",
+          "kind": "f",
+          "definition": "FOREIGN KEY (user_id) REFERENCES accounts_user(id) DEFERRABLE INITIALLY DEFERRED"
+        }
+      ]
+    },
+    {
+      "table": "django_content_type",
+      "columns": [
+        {
+          "name": "id",
+          "postgres_type": "int4",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "app_label",
+          "postgres_type": "varchar",
+          "nullable": "NO",
+          "maximum_length": 100
+        },
+        {
+          "name": "model",
+          "postgres_type": "varchar",
+          "nullable": "NO",
+          "maximum_length": 100
+        }
+      ],
+      "constraints": [
+        {
+          "name": "django_content_type_app_label_model_76bd3d3b_uniq",
+          "kind": "u",
+          "definition": "UNIQUE (app_label, model)"
+        },
+        {
+          "name": "django_content_type_pkey",
+          "kind": "p",
+          "definition": "PRIMARY KEY (id)"
+        }
+      ]
+    },
+    {
+      "table": "django_migrations",
+      "columns": [
+        {
+          "name": "id",
+          "postgres_type": "int8",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "app",
+          "postgres_type": "varchar",
+          "nullable": "NO",
+          "maximum_length": 255
+        },
+        {
+          "name": "name",
+          "postgres_type": "varchar",
+          "nullable": "NO",
+          "maximum_length": 255
+        },
+        {
+          "name": "applied",
+          "postgres_type": "timestamptz",
+          "nullable": "NO",
+          "maximum_length": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "django_migrations_pkey",
+          "kind": "p",
+          "definition": "PRIMARY KEY (id)"
+        }
+      ]
+    },
+    {
+      "table": "django_session",
+      "columns": [
+        {
+          "name": "session_key",
+          "postgres_type": "varchar",
+          "nullable": "NO",
+          "maximum_length": 40
+        },
+        {
+          "name": "session_data",
+          "postgres_type": "text",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "expire_date",
+          "postgres_type": "timestamptz",
+          "nullable": "NO",
+          "maximum_length": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "django_session_pkey",
+          "kind": "p",
+          "definition": "PRIMARY KEY (session_key)"
+        }
+      ]
+    },
+    {
+      "table": "public_auth_otpchallenge",
+      "columns": [
+        {
+          "name": "id",
+          "postgres_type": "uuid",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "purpose",
+          "postgres_type": "varchar",
+          "nullable": "NO",
+          "maximum_length": 16
+        },
+        {
+          "name": "email",
+          "postgres_type": "varchar",
+          "nullable": "NO",
+          "maximum_length": 254
+        },
+        {
+          "name": "selected_category",
+          "postgres_type": "varchar",
+          "nullable": "YES",
+          "maximum_length": 16
+        },
+        {
+          "name": "eligible",
+          "postgres_type": "bool",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "code_digest",
+          "postgres_type": "varchar",
+          "nullable": "NO",
+          "maximum_length": 64
+        },
+        {
+          "name": "mail_payload_ciphertext",
+          "postgres_type": "text",
+          "nullable": "YES",
+          "maximum_length": null
+        },
+        {
+          "name": "created_at",
+          "postgres_type": "timestamptz",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "expires_at",
+          "postgres_type": "timestamptz",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "consumed_at",
+          "postgres_type": "timestamptz",
+          "nullable": "YES",
+          "maximum_length": null
+        },
+        {
+          "name": "invalidated_at",
+          "postgres_type": "timestamptz",
+          "nullable": "YES",
+          "maximum_length": null
+        },
+        {
+          "name": "failed_attempts",
+          "postgres_type": "int2",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "delivery_status",
+          "postgres_type": "varchar",
+          "nullable": "NO",
+          "maximum_length": 16
+        },
+        {
+          "name": "delivery_attempts",
+          "postgres_type": "int2",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "next_attempt_at",
+          "postgres_type": "timestamptz",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "lease_until",
+          "postgres_type": "timestamptz",
+          "nullable": "YES",
+          "maximum_length": null
+        },
+        {
+          "name": "subject_user_id",
+          "postgres_type": "uuid",
+          "nullable": "YES",
+          "maximum_length": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "otp_delivery_state",
+          "kind": "c",
+          "definition": "CHECK (((delivery_status)::text = ANY ((ARRAY['PENDING'::character varying, 'LEASED'::character varying, 'SENT'::character varying, 'SUPPRESSED'::character varying, 'FAILED'::character varying, 'EXPIRED'::character varying, 'INVALIDATED'::character varying])::text[])))"
+        },
+        {
+          "name": "otp_expiry_after_creation",
+          "kind": "c",
+          "definition": "CHECK ((expires_at > created_at))"
+        },
+        {
+          "name": "otp_max_delivery_attempts",
+          "kind": "c",
+          "definition": "CHECK ((delivery_attempts <= 3))"
+        },
+        {
+          "name": "otp_max_failures",
+          "kind": "c",
+          "definition": "CHECK ((failed_attempts <= 5))"
+        },
+        {
+          "name": "otp_purpose_context",
+          "kind": "c",
+          "definition": "CHECK (((((purpose)::text = 'REGISTRATION'::text) AND ((selected_category)::text = ANY ((ARRAY['ATHLETE'::character varying, 'COACH'::character varying])::text[])) AND (selected_category IS NOT NULL) AND (subject_user_id IS NULL)) OR (((purpose)::text = 'LOGIN'::text) AND (selected_category IS NULL))))"
+        },
+        {
+          "name": "public_auth_otpchall_subject_user_id_b30577d3_fk_accounts_",
+          "kind": "f",
+          "definition": "FOREIGN KEY (subject_user_id) REFERENCES accounts_user(id) DEFERRABLE INITIALLY DEFERRED"
+        },
+        {
+          "name": "public_auth_otpchallenge_delivery_attempts_check",
+          "kind": "c",
+          "definition": "CHECK ((delivery_attempts >= 0))"
+        },
+        {
+          "name": "public_auth_otpchallenge_failed_attempts_check",
+          "kind": "c",
+          "definition": "CHECK ((failed_attempts >= 0))"
+        },
+        {
+          "name": "public_auth_otpchallenge_pkey",
+          "kind": "p",
+          "definition": "PRIMARY KEY (id)"
+        }
+      ]
+    },
+    {
+      "table": "public_auth_publicsession",
+      "columns": [
+        {
+          "name": "id",
+          "postgres_type": "uuid",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "refresh_digest",
+          "postgres_type": "varchar",
+          "nullable": "NO",
+          "maximum_length": 64
+        },
+        {
+          "name": "created_at",
+          "postgres_type": "timestamptz",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "expires_at",
+          "postgres_type": "timestamptz",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "revoked_at",
+          "postgres_type": "timestamptz",
+          "nullable": "YES",
+          "maximum_length": null
+        },
+        {
+          "name": "user_id",
+          "postgres_type": "uuid",
+          "nullable": "NO",
+          "maximum_length": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "public_auth_publicsession_pkey",
+          "kind": "p",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "public_auth_publicsession_refresh_digest_key",
+          "kind": "u",
+          "definition": "UNIQUE (refresh_digest)"
+        },
+        {
+          "name": "public_auth_publicsession_user_id_194608ff_fk_accounts_user_id",
+          "kind": "f",
+          "definition": "FOREIGN KEY (user_id) REFERENCES accounts_user(id) DEFERRABLE INITIALLY DEFERRED"
+        },
+        {
+          "name": "public_session_expiry_after_creation",
+          "kind": "c",
+          "definition": "CHECK ((expires_at > created_at))"
+        }
+      ]
+    },
+    {
+      "table": "security_audit_event",
+      "columns": [
+        {
+          "name": "id",
+          "postgres_type": "uuid",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "action",
+          "postgres_type": "varchar",
+          "nullable": "NO",
+          "maximum_length": 48
+        },
+        {
+          "name": "outcome",
+          "postgres_type": "varchar",
+          "nullable": "NO",
+          "maximum_length": 16
+        },
+        {
+          "name": "occurred_at",
+          "postgres_type": "timestamptz",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "target_reference",
+          "postgres_type": "uuid",
+          "nullable": "YES",
+          "maximum_length": null
+        },
+        {
+          "name": "operator_id",
+          "postgres_type": "varchar",
+          "nullable": "NO",
+          "maximum_length": 64
+        },
+        {
+          "name": "unverified_operator_claim",
+          "postgres_type": "varchar",
+          "nullable": "NO",
+          "maximum_length": 64
+        },
+        {
+          "name": "correlation_id",
+          "postgres_type": "uuid",
+          "nullable": "NO",
+          "maximum_length": null
+        },
+        {
+          "name": "reason",
+          "postgres_type": "varchar",
+          "nullable": "NO",
+          "maximum_length": 240
+        },
+        {
+          "name": "administrator_actor_id",
+          "postgres_type": "uuid",
+          "nullable": "YES",
+          "maximum_length": null
+        },
+        {
+          "name": "target_id",
+          "postgres_type": "uuid",
+          "nullable": "YES",
+          "maximum_length": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "security_audit_event_administrator_actor__5859d454_fk_accounts_",
+          "kind": "f",
+          "definition": "FOREIGN KEY (administrator_actor_id) REFERENCES accounts_user(id) DEFERRABLE INITIALLY DEFERRED"
+        },
+        {
+          "name": "security_audit_event_pkey",
+          "kind": "p",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "security_audit_event_target_id_2bfff1c9_fk_accounts_user_id",
+          "kind": "f",
+          "definition": "FOREIGN KEY (target_id) REFERENCES accounts_user(id) DEFERRABLE INITIALLY DEFERRED"
+        }
+      ]
+    }
+  ],
+  "account_category_counts": {
+    "ADMINISTRATOR": 3,
+    "ATHLETE": 21,
+    "COACH": 9
+  },
+  "runtime_forbidden_privileges": [
+    false,
+    false,
+    false,
+    false
+  ],
+  "applied_migrations": [
+    [
+      "accounts",
+      "0001_initial"
+    ],
+    [
+      "accounts",
+      "0002_user_user_email_lowercase_and_more"
+    ],
+    [
+      "accounts",
+      "0003_user_user_category_valid_user_user_category_flags_and_more"
+    ],
+    [
+      "accounts",
+      "0004_athleteprofile_coachprofile"
+    ],
+    [
+      "admin",
+      "0001_initial"
+    ],
+    [
+      "admin",
+      "0002_logentry_remove_auto_add"
+    ],
+    [
+      "admin",
+      "0003_logentry_add_action_flag_choices"
+    ],
+    [
+      "admin_security",
+      "0001_initial"
+    ],
+    [
+      "admin_security",
+      "0002_recoverycode_enrollmentgrant"
+    ],
+    [
+      "auth",
+      "0001_initial"
+    ],
+    [
+      "auth",
+      "0002_alter_permission_name_max_length"
+    ],
+    [
+      "auth",
+      "0003_alter_user_email_max_length"
+    ],
+    [
+      "auth",
+      "0004_alter_user_username_opts"
+    ],
+    [
+      "auth",
+      "0005_alter_user_last_login_null"
+    ],
+    [
+      "auth",
+      "0006_require_contenttypes_0002"
+    ],
+    [
+      "auth",
+      "0007_alter_validators_add_error_messages"
+    ],
+    [
+      "auth",
+      "0008_alter_user_username_max_length"
+    ],
+    [
+      "auth",
+      "0009_alter_user_last_name_max_length"
+    ],
+    [
+      "auth",
+      "0010_alter_group_name_max_length"
+    ],
+    [
+      "auth",
+      "0011_update_proxy_permissions"
+    ],
+    [
+      "auth",
+      "0012_alter_user_first_name_max_length"
+    ],
+    [
+      "contenttypes",
+      "0001_initial"
+    ],
+    [
+      "contenttypes",
+      "0002_remove_content_type_name"
+    ],
+    [
+      "public_auth",
+      "0001_initial"
+    ],
+    [
+      "public_auth",
+      "0002_publicsession"
+    ],
+    [
+      "security_audit",
+      "0001_initial"
+    ],
+    [
+      "security_audit",
+      "0002_runtime_append_only"
+    ],
+    [
+      "sessions",
+      "0001_initial"
+    ]
+  ]
+}

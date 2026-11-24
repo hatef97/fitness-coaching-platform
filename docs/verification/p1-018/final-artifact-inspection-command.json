@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-11-23T14:14:13.367300+00:00",
+  "finished_utc": "2026-11-23T14:14:17.894621+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--no-project",
+    "--with",
+    "pymupdf==1.27.2",
+    "python",
+    "docs/verification/p1-018/inspect-artifacts.py"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"observed_utc\": \"2026-11-23T14:14:17.610474+00:00\", \"report_sha256\": \"4579dba4628d64fb494fa4d657d9911e88c864e5c6ef5c74aa2be1c1e603d2eb\", \"pdf_sha256\": \"ce20891e034b14f80a9215a7ee6acba7af7707e99f8944dc609ae39f9211884b\", \"pages\": 45, \"rendered_pages_1_based\": [1, 2, 6, 13, 21, 37, 38, 39, 40, 45], \"page_sizes_pt\": [[595.92, 842.88]], \"pages_without_text\": [], \"text_blocks_outside_page\": [], \"synthetic_json_files_read\": 27, \"known_synthetic_values\": 49, \"text_artifacts_scanned\": 2, \"matching_artifacts\": [], \"limits\": \"Finite known synthetic values only; PDF text extraction and AI visual inspection are not OCR/exhaustive secret detection or human review\"}\n",
+  "stderr": "Installed 1 package in 53ms\n"
+}

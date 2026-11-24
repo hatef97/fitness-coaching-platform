@@ -1,0 +1,96 @@
+{
+  "executed_utc": "2026-11-23T09:23:56.619835+00:00",
+  "mode": "matrix-a-baseline",
+  "records": [
+    {
+      "state": "athlete",
+      "sample": 0,
+      "purpose": "registration",
+      "smtp_condition": "baseline",
+      "status": 202,
+      "elapsed_ms": 398.09210000385065,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "state": "coach",
+      "sample": 0,
+      "purpose": "registration",
+      "smtp_condition": "baseline",
+      "status": 202,
+      "elapsed_ms": 122.80460000329185,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "state": "missing",
+      "sample": 0,
+      "purpose": "registration",
+      "smtp_condition": "baseline",
+      "status": 202,
+      "elapsed_ms": 74.68910000170581,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "state": "administrator",
+      "sample": 0,
+      "purpose": "registration",
+      "smtp_condition": "baseline",
+      "status": 202,
+      "elapsed_ms": 68.1382000038866,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "state": "inactive_athlete",
+      "sample": 0,
+      "purpose": "registration",
+      "smtp_condition": "baseline",
+      "status": 202,
+      "elapsed_ms": 53.460599985555746,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    },
+    {
+      "state": "inactive_coach",
+      "sample": 0,
+      "purpose": "registration",
+      "smtp_condition": "baseline",
+      "status": 202,
+      "elapsed_ms": 64.4938000041293,
+      "fields": [
+        "challenge_id",
+        "expires_in",
+        "message"
+      ],
+      "message": "اگر درخواست واجد شرایط باشد، کد تأیید به ایمیل شما ارسال می‌شود.",
+      "code": null
+    }
+  ]
+}

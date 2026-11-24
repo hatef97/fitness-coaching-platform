@@ -1,0 +1,88 @@
+{
+  "observed_utc": "2026-11-23T19:33:34.703522+00:00",
+  "scope": "bounded read-only assessment; no restart/reset/service mutation",
+  "previous_harness_attempt": "First diagnostic harness did not finish because wsl executable was absent; no outcome claimed from its unsaved probes. OSError handling added.",
+  "probes": [
+    {
+      "name": "local_contexts",
+      "command": [
+        "docker",
+        "context",
+        "ls",
+        "--format",
+        "{{json .}}"
+      ],
+      "elapsed_seconds": 0.15,
+      "exit_code": 0,
+      "stdout": "{\"Current\":true,\"Description\":\"Current DOCKER_HOST based configuration\",\"DockerEndpoint\":\"npipe:////./pipe/docker_engine\",\"KubernetesEndpoint\":\"\",\"ContextType\":\"moby\",\"Name\":\"default\",\"StackOrchestrator\":\"swarm\"}\n{\"Current\":false,\"Description\":\"\",\"DockerEndpoint\":\"npipe:////./pipe/dockerDesktopLinuxEngine\",\"KubernetesEndpoint\":\"\",\"ContextType\":\"moby\",\"Name\":\"desktop-linux\",\"StackOrchestrator\":\"\"}",
+      "stderr": ""
+    },
+    {
+      "name": "engine_version",
+      "command": [
+        "docker",
+        "version",
+        "--format",
+        "{{json .}}"
+      ],
+      "elapsed_seconds": 0.14,
+      "exit_code": 0,
+      "stdout": "{\"Client\":{\"Platform\":{\"Name\":\"\"},\"CloudIntegration\":\"v1.0.28\",\"Version\":\"20.10.17\",\"ApiVersion\":\"1.41\",\"DefaultAPIVersion\":\"1.41\",\"GitCommit\":\"100c701\",\"GoVersion\":\"go1.17.11\",\"Os\":\"windows\",\"Arch\":\"amd64\",\"BuildTime\":\"Mon Jun  6 23:09:02 2022\",\"Context\":\"default\",\"Experimental\":true},\"Server\":{\"Platform\":{\"Name\":\"Docker Desktop 4.11.1 (84025)\"},\"Components\":[{\"Name\":\"Engine\",\"Version\":\"20.10.17\",\"Details\":{\"ApiVersion\":\"1.41\",\"Arch\":\"amd64\",\"BuildTime\":\"Mon Jun  6 23:01:23 2022\",\"Experimental\":\"false\",\"GitCommit\":\"a89b842\",\"GoVersion\":\"go1.17.11\",\"KernelVersion\":\"5.10.104-linuxkit\",\"MinAPIVersion\":\"1.12\",\"Os\":\"linux\"}},{\"Name\":\"containerd\",\"Version\":\"1.6.6\",\"Details\":{\"GitCommit\":\"10c12954828e7c7c9b6e0ea9b0c02b01407d3ae1\"}},{\"Name\":\"runc\",\"Version\":\"1.1.2\",\"Details\":{\"GitCommit\":\"v1.1.2-0-ga916309\"}},{\"Name\":\"docker-init\",\"Version\":\"0.19.0\",\"Details\":{\"GitCommit\":\"de40ad0\"}}],\"Version\":\"20.10.17\",\"ApiVersion\":\"1.41\",\"MinAPIVersion\":\"1.12\",\"GitCommit\":\"a89b842\",\"GoVersion\":\"go1.17.11\",\"Os\":\"linux\",\"Arch\":\"amd64\",\"KernelVersion\":\"5.10.104-linuxkit\",\"BuildTime\":\"2022-06-06T23:01:23.000000000+00:00\"}}",
+      "stderr": ""
+    },
+    {
+      "name": "host_resources_and_processes",
+      "command": [
+        "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "-NoProfile",
+        "-Command",
+        "$os=Get-CimInstance Win32_OperatingSystem; $cpu=Get-CimInstance Win32_ComputerSystem; $disk=Get-CimInstance Win32_LogicalDisk -Filter \"DeviceID='C:'\"; $procs=Get-Process -Name '*docker*','*vmmem*','*wsl*' -ErrorAction SilentlyContinue | Select-Object ProcessName,Id,CPU,WorkingSet64,Responding; [pscustomobject]@{Memory=[pscustomobject]@{TotalPhysicalKiB=$os.TotalVisibleMemorySize;FreePhysicalKiB=$os.FreePhysicalMemory;TotalVirtualKiB=$os.TotalVirtualMemorySize;FreeVirtualKiB=$os.FreeVirtualMemory;LogicalProcessors=$cpu.NumberOfLogicalProcessors};Disk=[pscustomobject]@{Size=$disk.Size;FreeSpace=$disk.FreeSpace};Processes=@($procs)} | ConvertTo-Json -Depth 5"
+      ],
+      "elapsed_seconds": 0.56,
+      "exit_code": 0,
+      "stdout": "{\r\n    \"Memory\":  {\r\n                   \"TotalPhysicalKiB\":  12458928,\r\n                   \"FreePhysicalKiB\":  1956276,\r\n                   \"TotalVirtualKiB\":  20061104,\r\n                   \"FreeVirtualKiB\":  4284172,\r\n                   \"LogicalProcessors\":  8\r\n               },\r\n    \"Disk\":  {\r\n                 \"Size\":  255383826432,\r\n                 \"FreeSpace\":  16472526848\r\n             },\r\n    \"Processes\":  [\r\n                      {\r\n                          \"ProcessName\":  \"com.docker.backend\",\r\n                          \"Id\":  7488,\r\n                          \"CPU\":  1.828125,\r\n                          \"WorkingSet64\":  18960384,\r\n                          \"Responding\":  true\r\n                      },\r\n                      {\r\n                          \"ProcessName\":  \"com.docker.backend\",\r\n                          \"Id\":  11740,\r\n                          \"CPU\":  629.203125,\r\n                          \"WorkingSet64\":  50266112,\r\n                          \"Responding\":  true\r\n                      },\r\n                      {\r\n                          \"ProcessName\":  \"com.docker.dev-envs\",\r\n                          \"Id\":  5676,\r\n                          \"CPU\":  0.125,\r\n                          \"WorkingSet64\":  10649600,\r\n                          \"Responding\":  true\r\n                      },\r\n                      {\r\n                          \"ProcessName\":  \"com.docker.extensions\",\r\n                          \"Id\":  11116,\r\n                          \"CPU\":  1.03125,\r\n                          \"WorkingSet64\":  21356544,\r\n                          \"Responding\":  true\r\n                      },\r\n                      {\r\n                          \"ProcessName\":  \"com.docker.proxy\",\r\n                          \"Id\":  1564,\r\n                          \"CPU\":  81.09375,\r\n                          \"WorkingSet64\":  26181632,\r\n                          \"Responding\":  true\r\n                      },\r\n                      {\r\n                          \"ProcessName\":  \"com.docker.service\",\r\n                          \"Id\":  5456,\r\n                          \"CPU\":  null,\r\n                          \"WorkingSet64\":  34226176,\r\n                          \"Responding\":  true\r\n                      },\r\n                      {\r\n                          \"ProcessName\":  \"com.docker.vpnkit\",\r\n                          \"Id\":  13196,\r\n                          \"CPU\":  0.984375,\r\n                          \"WorkingSet64\":  17100800,\r\n                          \"Responding\":  true\r\n                      },\r\n                      {\r\n                          \"ProcessName\":  \"docker\",\r\n                          \"Id\":  5696,\r\n                          \"CPU\":  0.1875,\r\n                          \"WorkingSet64\":  17571840,\r\n                          \"Responding\":  true\r\n                      },\r\n                      {\r\n                          \"ProcessName\":  \"Docker Desktop\",\r\n                          \"Id\":  2668,\r\n                          \"CPU\":  2.078125,\r\n                          \"WorkingSet64\":  20054016,\r\n                          \"Responding\":  true\r\n                      },\r\n                      {\r\n                          \"ProcessName\":  \"Docker Desktop\",\r\n                          \"Id\":  4304,\r\n                          \"CPU\":  16.625,\r\n                          \"WorkingSet64\":  53870592,\r\n                          \"Responding\":  true\r\n                      },\r\n                      {\r\n                          \"ProcessName\":  \"Docker Desktop\",\r\n                          \"Id\":  5144,\r\n                          \"CPU\":  2.484375,\r\n                          \"WorkingSet64\":  57491456,\r\n                          \"Responding\":  true\r\n                      },\r\n                      {\r\n                          \"ProcessName\":  \"Docker Desktop\",\r\n                          \"Id\":  13168,\r\n                          \"CPU\":  115.328125,\r\n                          \"WorkingSet64\":  84201472,\r\n                          \"Responding\":  true\r\n                      },\r\n                      {\r\n                          \"ProcessName\":  \"Docker Desktop\",\r\n                          \"Id\":  13976,\r\n                          \"CPU\":  1276.09375,\r\n                          \"WorkingSet64\":  105783296,\r\n                          \"Responding\":  true\r\n                      },\r\n                      {\r\n                          \"ProcessName\":  \"vmmem\",\r\n                          \"Id\":  6744,\r\n                          \"CPU\":  null,\r\n                          \"WorkingSet64\":  0,\r\n                          \"Responding\":  true\r\n                      }\r\n                  ]\r\n}",
+      "stderr": ""
+    }
+  ],
+  "client_environment": {
+    "DOCKER_HOST": null,
+    "DOCKER_CONTEXT": null,
+    "DOCKER_TLS_VERIFY": null,
+    "DOCKER_CONFIG": null,
+    "DOCKER_API_VERSION": null
+  },
+  "safe_client_config": {
+    "currentContext": null,
+    "credsStore": "desktop"
+  },
+  "safe_desktop_settings": {
+    "wslEngineEnabled": false,
+    "memoryMiB": 2048,
+    "cpus": 4,
+    "swapMiB": 1024,
+    "diskSizeMiB": 65536,
+    "dataFolder": "C:\\ProgramData\\DockerDesktop\\vm-data",
+    "useVirtualizationFramework": false
+  },
+  "wsl": {
+    "executable_on_path": null,
+    "system_executable_present": false,
+    "configured_wsl_engine": false
+  },
+  "backup": {
+    "path": "C:\\Users\\Asus\\fitness-coaching-checkpoints\\fitness-phase1-cp1-runtime-blocked-20261123T191300Z.zip",
+    "exists": true,
+    "sha256": "368e1089d713e4a80803d241cea033e474eeb9f3f57b0a9a3ede0506a5165131",
+    "matches_recorded_sha256": true,
+    "entries": 2660,
+    "all_zip_CRCs_valid": true,
+    "checkpoint_and_ticket_present": true,
+    "private_local_excluded": true
+  },
+  "private_state_presence": {
+    "phone_demo_directory": true,
+    "compose_env_present": true,
+    "synthetic_allowlist_present": true,
+    "secret_values_not_read": true
+  }
+}

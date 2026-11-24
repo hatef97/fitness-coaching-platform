@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-22T23:40:24.123456+00:00",
+  "finished_utc": "2026-11-22T23:40:35.235226+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "public-session-coordination.spec.ts",
+    "--grep",
+    "unconfirmed login transport",
+    "--workers=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test public-session-coordination.spec.ts --grep unconfirmed login transport --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:221:1 › an unconfirmed login transport result clears peer private state without claiming server logout (8.8s)\n\n\n  1) [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:221:1 › an unconfirmed login transport result clears peer private state without claiming server logout \n\n    Error: expect(locator).toHaveCount(expected) failed\n\n    Locator:  getByTestId('own-email')\n    Expected: 0\n    Received: 1\n    Timeout:  5000ms\n\n    Call log:\n      - Expect \"toHaveCount\" getByTestId('own-email') with timeout 5000ms\n      - waiting for getByTestId('own-email')\n        14 × locator resolved to 1 element\n           - unexpected value \"1\"\n\n\n      238 |     await expect(page.locator(\"#verify-error\")).not.toBeEmpty();\n      239 |     await expect(page.getByTestId(\"own-email\")).toHaveCount(0);\n    > 240 |     await expect(peer.getByTestId(\"own-email\")).toHaveCount(0);\n          |                                                 ^\n      241 |     await expect(peer.getByRole(\"main\").getByRole(\"alert\")).toContainText(\"هویت نشست تغییر کرده است\");\n      242 |   } finally { await peer.close(); }\n      243 | });\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\public-session-coordination.spec.ts:240:49\n\n    Error Context: test-results\\public-session-coordinatio-393e0-hout-claiming-server-logout-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:221:1 › an unconfirmed login transport result clears peer private state without claiming server logout \n",
+  "stderr": "(node:27212) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

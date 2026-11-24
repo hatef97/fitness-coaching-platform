@@ -1,0 +1,19 @@
+{
+  "started_utc": "2026-11-23T10:31:39.734531+00:00",
+  "finished_utc": "2026-11-23T10:31:43.193758+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "scripts/inspect-professor-demo.py",
+    "--record",
+    "docs/verification/p1-017/final-professor-schema.json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"physical_catalog_matches\": true, \"physical_tables\": 18, \"category_counts\": {\"ADMINISTRATOR\": 3, \"ATHLETE\": 21, \"COACH\": 9}, \"debug_false\": true, \"runtime_ddl_audit_mutation_denied\": true}\n",
+  "stderr": ""
+}

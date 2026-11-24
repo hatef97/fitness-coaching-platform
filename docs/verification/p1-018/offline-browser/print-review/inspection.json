@@ -1,0 +1,19 @@
+{
+  "pages": 45,
+  "rendered_pages_1_based": [
+    1,
+    2,
+    6,
+    13,
+    21,
+    45
+  ],
+  "page_sizes_pt": [
+    [
+      595.92,
+      842.88
+    ]
+  ],
+  "pages_without_text": [],
+  "pdf_sha256": "39d76d580db39421bd1e1b5c42fb510e152711dafd72e28e003ef2f126ce5f9c"
+}

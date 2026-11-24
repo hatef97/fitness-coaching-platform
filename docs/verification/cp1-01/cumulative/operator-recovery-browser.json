@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-23T20:20:19.619586+00:00",
+  "finished_utc": "2026-11-23T20:21:02.062177+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "administrator-operator-recovery\\.spec\\.ts$",
+    "--project",
+    "chromium",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\nRunning 1 test using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\administrator-operator-recovery.spec.ts:7:1 › operator resets revoke old Administrator sessions and require the correct second factor (35.9s)\n\n  1 passed (37.7s)\n",
+  "stderr": "(node:9704) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "source_identity": {
+    "before": {
+      "sha256": "b512965fb4098005b59af26a769481693d7beeb37da7dc396ca6d86c30cd1b2a",
+      "manifest": "docs/verification/source-identities/b512965fb4098005b59af26a769481693d7beeb37da7dc396ca6d86c30cd1b2a.json",
+      "files": 445
+    },
+    "after": {
+      "sha256": "b512965fb4098005b59af26a769481693d7beeb37da7dc396ca6d86c30cd1b2a",
+      "manifest": "docs/verification/source-identities/b512965fb4098005b59af26a769481693d7beeb37da7dc396ca6d86c30cd1b2a.json",
+      "files": 445
+    },
+    "changed_during_command": false
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "status": "pending-required-human-review",
+  "reviewer": null,
+  "reviewed_utc": null,
+  "authority": ".scratch/phase-1/issues/P1-018-self-contained-persian-professor-report.md: Perform recorded human readability/content/screenshot-secret review; user CP1-01 approval requires human review before019.",
+  "artifacts": [
+    {
+      "path": "docs/reports/phase-1-professor-report.html",
+      "sha256": "55173f3aa18c916c2bc921af5847d3bbc390d795b8a2864070c571618bac03b5"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/offline-report-final/phase-1-professor-report-print.pdf",
+      "sha256": "c5300c568aee09064ef858a35edf27851b1f03617f0292f824ebdf9c4cddaaab"
+    }
+  ],
+  "questions": [
+    "Persian RTL and mixed LTR technical text readable?",
+    "Diagrams and real screenshots readable?",
+    "A4 print layout readable without clipping?",
+    "Setup and evaluation steps understandable?",
+    "Any usable OTP/password/TOTP/recovery/session/signing secret visible?"
+  ],
+  "automated_and_ai_checks": "Passed separately; cannot substitute for human participation. Finite33known synthetic values /138textartifacts0matches, not OCR/exhaustive guarantee. Prior transient OTP diagnostic incident invalidated/redacted and documented.",
+  "acceptance_limits": "Narrow human018artifact review, not professor/academic acceptance;019final and EXT-01/02 remain pending."
+}

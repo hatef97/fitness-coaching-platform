@@ -1,0 +1,44 @@
+{
+  "started_utc": "2026-11-23T17:07:50.887503+00:00",
+  "finished_utc": "2026-11-23T17:08:02.817262+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1017-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/accounts/tests/test_profile_api.py::test_invalid_persisted_data_does_not_enable_dashboard_completion",
+    "-q",
+    "--tb=short",
+    "--maxfail=1",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/cp1-focused-broad-failure.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "...                                                                      [100%]\n3 passed in 3.35s\n",
+  "stderr": "Container fcp-p1002-tests-redis_test-1  Running\nContainer fcp-p1002-tests-mailpit_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\n",
+  "source_identity": {
+    "before": {
+      "sha256": "27f132b09fdbfc6b3aef836b79a71cb32a584f969e87f9b0fb0a99ff395add97",
+      "manifest": "docs/verification/source-identities/27f132b09fdbfc6b3aef836b79a71cb32a584f969e87f9b0fb0a99ff395add97.json",
+      "files": 423
+    },
+    "after": {
+      "sha256": "27f132b09fdbfc6b3aef836b79a71cb32a584f969e87f9b0fb0a99ff395add97",
+      "manifest": "docs/verification/source-identities/27f132b09fdbfc6b3aef836b79a71cb32a584f969e87f9b0fb0a99ff395add97.json",
+      "files": 423
+    },
+    "changed_during_command": false
+  }
+}

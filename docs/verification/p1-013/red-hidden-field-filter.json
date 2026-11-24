@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-22T20:25:08.685607+00:00",
+  "finished_utc": "2026-11-22T20:25:27.112732+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1013-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/admin_security/tests/test_returning_administration.py::test_hidden_account_fields_cannot_be_probed_through_admin_filter_parameters",
+    "-q",
+    "--tb=short",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/red-hidden-field-filter.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "FFF                                                                      [100%]\n=================================== FAILURES ===================================\n_ test_hidden_account_fields_cannot_be_probed_through_admin_filter_parameters[password__startswith=argon2] _\napps/admin_security/tests/test_returning_administration.py:160: in test_hidden_account_fields_cannot_be_probed_through_admin_filter_parameters\n    assert client.get(\"/admin/accounts/user/?\" + lookup).status_code in {400, 403}\nE   assert 200 in {400, 403}\nE    +  where 200 = <TemplateResponse status_code=200, \"text/html; charset=utf-8\">.status_code\nE    +    where <TemplateResponse status_code=200, \"text/html; charset=utf-8\"> = get(('/admin/accounts/user/?' + 'password__startswith=argon2'))\nE    +      where get = <django.test.client.Client object at 0x7f6c128d7ed0>.get\n_ test_hidden_account_fields_cannot_be_probed_through_admin_filter_parameters[is_superuser__exact=1] _\napps/admin_security/tests/test_returning_administration.py:160: in test_hidden_account_fields_cannot_be_probed_through_admin_filter_parameters\n    assert client.get(\"/admin/accounts/user/?\" + lookup).status_code in {400, 403}\nE   assert 200 in {400, 403}\nE    +  where 200 = <TemplateResponse status_code=200, \"text/html; charset=utf-8\">.status_code\nE    +    where <TemplateResponse status_code=200, \"text/html; charset=utf-8\"> = get(('/admin/accounts/user/?' + 'is_superuser__exact=1'))\nE    +      where get = <django.test.client.Client object at 0x7f6c11f076f0>.get\n_ test_hidden_account_fields_cannot_be_probed_through_admin_filter_parameters[admin_security_version__gte=0] _\napps/admin_security/tests/test_returning_administration.py:160: in test_hidden_account_fields_cannot_be_probed_through_admin_filter_parameters\n    assert client.get(\"/admin/accounts/user/?\" + lookup).status_code in {400, 403}\nE   assert 200 in {400, 403}\nE    +  where 200 = <TemplateResponse status_code=200, \"text/html; charset=utf-8\">.status_code\nE    +    where <TemplateResponse status_code=200, \"text/html; charset=utf-8\"> = get(('/admin/accounts/user/?' + 'admin_security_version__gte=0'))\nE    +      where get = <django.test.client.Client object at 0x7f6c11c2da30>.get\n=========================== short test summary info ============================\nFAILED apps/admin_security/tests/test_returning_administration.py::test_hidden_account_fields_cannot_be_probed_through_admin_filter_parameters[password__startswith=argon2]\nFAILED apps/admin_security/tests/test_returning_administration.py::test_hidden_account_fields_cannot_be_probed_through_admin_filter_parameters[is_superuser__exact=1]\nFAILED apps/admin_security/tests/test_returning_administration.py::test_hidden_account_fields_cannot_be_probed_through_admin_filter_parameters[admin_security_version__gte=0]\n3 failed in 6.26s\n",
+  "stderr": "Container fcp-p1002-tests-mailpit_test-1  Running\nContainer fcp-p1002-tests-redis_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\n"
+}

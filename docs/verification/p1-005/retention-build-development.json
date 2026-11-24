@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-11-22T11:49:17.470767+00:00",
+  "finished_utc": "2026-11-22T11:49:20.865680+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/development/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.dev.yaml",
+    "build",
+    "backend",
+    "mail-worker"
+  ],
+  "exit_code": 0,
+  "stdout": "#1 [fcp-p1001-development_backend internal] load build definition from Dockerfile\n#1 transferring dockerfile: 32B done\n#1 DONE 0.1s\n\n#2 [fcp-p1001-development_mail-worker internal] load build definition from Dockerfile\n#2 transferring dockerfile: 32B done\n#2 DONE 0.1s\n\n#3 [fcp-p1001-development_backend internal] load .dockerignore\n#3 transferring context: 34B done\n#3 DONE 0.0s\n\n#4 [fcp-p1001-development_mail-worker internal] load .dockerignore\n#4 transferring context: 34B done\n#4 DONE 0.1s\n\n#5 [fcp-p1001-development_backend base 1/7] FROM docker.io/library/python:3.14.10-slim-bookworm\n#5 DONE 0.0s\n\n#6 [fcp-p1001-development_backend internal] load metadata for docker.io/library/python:3.14.10-slim-bookworm\n#6 DONE 0.0s\n\n#7 [fcp-p1001-development_backend internal] load build context\n#7 transferring context: 5.07kB 0.0s done\n#7 DONE 0.1s\n\n#5 [fcp-p1001-development_mail-worker base 1/7] FROM docker.io/library/python:3.14.10-slim-bookworm\n#5 DONE 0.0s\n\n#6 [fcp-p1001-development_mail-worker internal] load metadata for docker.io/library/python:3.14.10-slim-bookworm\n#6 DONE 0.0s\n\n#8 [fcp-p1001-development_backend base 7/7] RUN DJANGO_SETTINGS_MODULE=config.settings.assets /opt/venv/bin/python manage.py collectstatic --noinput\n#8 CACHED\n\n#9 [fcp-p1001-development_backend base 5/7] RUN uv sync --frozen --no-dev\n#9 CACHED\n\n#10 [fcp-p1001-development_backend base 2/7] WORKDIR /app\n#10 CACHED\n\n#11 [fcp-p1001-development_backend base 4/7] COPY pyproject.toml uv.lock ./\n#11 CACHED\n\n#12 [fcp-p1001-development_backend base 6/7] COPY . .\n#12 CACHED\n\n#13 [fcp-p1001-development_backend base 3/7] RUN pip install --no-cache-dir uv==0.13.7\n#13 CACHED\n\n#14 [fcp-p1001-development_backend runtime 1/1] RUN useradd --uid 10001 --create-home app\n#14 CACHED\n\n#15 [fcp-p1001-development_mail-worker internal] load build context\n#15 transferring context: 5.07kB 0.0s done\n#15 DONE 0.1s\n\n#10 [fcp-p1001-development_mail-worker base 2/7] WORKDIR /app\n#10 CACHED\n\n#16 [fcp-p1001-development_mail-worker base 5/7] RUN uv sync --frozen --no-dev\n#16 CACHED\n\n#17 [fcp-p1001-development_mail-worker base 7/7] RUN DJANGO_SETTINGS_MODULE=config.settings.assets /opt/venv/bin/python manage.py collectstatic --noinput\n#17 CACHED\n\n#13 [fcp-p1001-development_mail-worker base 3/7] RUN pip install --no-cache-dir uv==0.13.7\n#13 CACHED\n\n#18 [fcp-p1001-development_mail-worker base 6/7] COPY . .\n#18 CACHED\n\n#19 [fcp-p1001-development_mail-worker base 4/7] COPY pyproject.toml uv.lock ./\n#19 CACHED\n\n#20 [fcp-p1001-development_mail-worker runtime 1/1] RUN useradd --uid 10001 --create-home app\n#20 CACHED\n\n#21 [fcp-p1001-development_mail-worker] exporting to image\n#21 exporting layers done\n#21 writing image sha256:2df8220ed6e703e66e3aa0f89e3e98a4dc0ab32ae78cea28ede2157ebaef4f05\n#21 naming to docker.io/library/fcp-p1001-development_backend done\n#21 writing image sha256:2df8220ed6e703e66e3aa0f89e3e98a4dc0ab32ae78cea28ede2157ebaef4f05 done\n#21 naming to docker.io/library/fcp-p1001-development_mail-worker done\n#21 DONE 0.1s\n",
+  "stderr": "\nUse 'docker scan' to run Snyk tests against images to find vulnerabilities and learn how to fix them\n"
+}

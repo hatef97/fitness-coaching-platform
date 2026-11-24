@@ -1,0 +1,32 @@
+{
+  "started_utc": "2026-11-23T17:22:54.577940+00:00",
+  "finished_utc": "2026-11-23T17:22:57.127824+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pytest",
+    "backend/tests/test_phone_demo_boundary.py",
+    "-q",
+    "--tb=short"
+  ],
+  "exit_code": 1,
+  "stdout": "FFF.                                                                     [100%]\n================================== FAILURES ===================================\n_ test_phone_demo_api_rejects_nonloopback_ingress_after_trusted_gateway_resolution[192.0.2.10] _\nbackend\\tests\\test_phone_demo_boundary.py:12: in test_phone_demo_api_rejects_nonloopback_ingress_after_trusted_gateway_resolution\n    assert response.status_code == 403\nE   assert 200 == 403\nE    +  where 200 = <Response status_code=200, \"application/json\">.status_code\n_ test_phone_demo_api_rejects_nonloopback_ingress_after_trusted_gateway_resolution[172.29.194.128] _\nbackend\\tests\\test_phone_demo_boundary.py:12: in test_phone_demo_api_rejects_nonloopback_ingress_after_trusted_gateway_resolution\n    assert response.status_code == 403\nE   assert 200 == 403\nE    +  where 200 = <Response status_code=200, \"application/json\">.status_code\n_ test_phone_demo_api_rejects_nonloopback_ingress_after_trusted_gateway_resolution[172.29.193.1] _\nbackend\\tests\\test_phone_demo_boundary.py:12: in test_phone_demo_api_rejects_nonloopback_ingress_after_trusted_gateway_resolution\n    assert response.status_code == 403\nE   assert 200 == 403\nE    +  where 200 = <Response status_code=200, \"application/json\">.status_code\n=========================== short test summary info ===========================\nFAILED backend\\tests\\test_phone_demo_boundary.py::test_phone_demo_api_rejects_nonloopback_ingress_after_trusted_gateway_resolution[192.0.2.10]\nFAILED backend\\tests\\test_phone_demo_boundary.py::test_phone_demo_api_rejects_nonloopback_ingress_after_trusted_gateway_resolution[172.29.194.128]\nFAILED backend\\tests\\test_phone_demo_boundary.py::test_phone_demo_api_rejects_nonloopback_ingress_after_trusted_gateway_resolution[172.29.193.1]\n3 failed, 1 passed in 0.52s\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "394cfd1632dfb30898b3f20d12bc252ed8fc819d8f26363ca68b418273e585b0",
+      "manifest": "docs/verification/source-identities/394cfd1632dfb30898b3f20d12bc252ed8fc819d8f26363ca68b418273e585b0.json",
+      "files": 426
+    },
+    "after": {
+      "sha256": "394cfd1632dfb30898b3f20d12bc252ed8fc819d8f26363ca68b418273e585b0",
+      "manifest": "docs/verification/source-identities/394cfd1632dfb30898b3f20d12bc252ed8fc819d8f26363ca68b418273e585b0.json",
+      "files": 426
+    },
+    "changed_during_command": false
+  }
+}

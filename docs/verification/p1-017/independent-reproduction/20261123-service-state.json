@@ -1,0 +1,19 @@
+{
+  "started_utc": "2026-11-23T09:35:02.623662+00:00",
+  "finished_utc": "2026-11-23T09:35:02.911940+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/professor-demo/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.admin.yaml",
+    "ps"
+  ],
+  "exit_code": 0,
+  "stdout": "NAME                                     COMMAND                  SERVICE             STATUS              PORTS\nfcp-p1001-professor-demo-backend-1       \"uvicorn config.asgi…\"   backend             running (healthy)   \nfcp-p1001-professor-demo-frontend-1      \"docker-entrypoint.s…\"   frontend            running (healthy)   \nfcp-p1001-professor-demo-gateway-1       \"caddy run --config …\"   gateway             running (healthy)   80/tcp, 443/tcp, 2019/tcp, 443/udp, 127.0.0.1:8086->8080/tcp\nfcp-p1001-professor-demo-mail-worker-1   \"python manage.py de…\"   mail-worker         running             \nfcp-p1001-professor-demo-mailpit-1       \"/mailpit\"               mailpit             running (healthy)   \nfcp-p1001-professor-demo-postgres-1      \"docker-entrypoint.s…\"   postgres            running (healthy)   \nfcp-p1001-professor-demo-redis-1         \"docker-entrypoint.s…\"   redis               running (healthy)   \n",
+  "stderr": ""
+}

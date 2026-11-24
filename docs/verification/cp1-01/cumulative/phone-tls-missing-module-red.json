@@ -1,0 +1,33 @@
+{
+  "started_utc": "2026-11-23T20:31:54.263183+00:00",
+  "finished_utc": "2026-11-23T20:31:56.660294+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pytest",
+    "backend/tests/test_phone_demo_tls.py",
+    "-q",
+    "--tb=short",
+    "--maxfail=1"
+  ],
+  "exit_code": 1,
+  "stdout": "F\n================================== FAILURES ===================================\n_ test_exact_phone_demo_https_rehearsal_has_secure_cookies_and_no_persistent_hsts _\nbackend\\tests\\test_phone_demo_tls.py:34: in test_exact_phone_demo_https_rehearsal_has_secure_cookies_and_no_persistent_hsts\n    assert result.returncode == 0, \"Local TLS configuration must load; private values omitted\"\nE   AssertionError: Local TLS configuration must load; private values omitted\nE   assert 1 == 0\nE    +  where 1 = CompletedProcess(args=['C:\\\\Users\\\\Asus\\\\Desktop\\\\my projects\\\\fitness-coaching-platform\\\\backend\\\\.venv\\\\Scripts\\\\pyt...ttings\\' (C:\\\\Users\\\\Asus\\\\Desktop\\\\my projects\\\\fitness-coaching-platform\\\\backend\\\\config\\\\settings\\\\__init__.py)\\n').returncode\n=========================== short test summary info ===========================\nFAILED backend\\tests\\test_phone_demo_tls.py::test_exact_phone_demo_https_rehearsal_has_secure_cookies_and_no_persistent_hsts\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.42s\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "80cfd7ca3bf7a55149f8f7349e12584f1b25378682b0f089e922895eb25f2399",
+      "manifest": "docs/verification/source-identities/80cfd7ca3bf7a55149f8f7349e12584f1b25378682b0f089e922895eb25f2399.json",
+      "files": 447
+    },
+    "after": {
+      "sha256": "80cfd7ca3bf7a55149f8f7349e12584f1b25378682b0f089e922895eb25f2399",
+      "manifest": "docs/verification/source-identities/80cfd7ca3bf7a55149f8f7349e12584f1b25378682b0f089e922895eb25f2399.json",
+      "files": 447
+    },
+    "changed_during_command": false
+  }
+}

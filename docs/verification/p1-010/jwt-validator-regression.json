@@ -1,0 +1,32 @@
+{
+  "started_utc": "2026-11-22T22:32:29.033730+00:00",
+  "finished_utc": "2026-11-22T22:32:48.109366+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1010-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/public_auth/tests/test_registration_verification.py",
+    "-k",
+    "jwt or live_database_authority",
+    "-q",
+    "--tb=short",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/jwt-validator-regression.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "...................                                                      [100%]\n19 passed, 33 deselected in 9.03s\n",
+  "stderr": "Container fcp-p1002-tests-redis_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\nContainer fcp-p1002-tests-mailpit_test-1  Running\n"
+}

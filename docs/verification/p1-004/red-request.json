@@ -1,0 +1,28 @@
+{
+  "started_utc": "2026-11-22T10:19:37.918774+00:00",
+  "finished_utc": "2026-11-22T10:20:04.234194+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/public_auth/tests/test_requests.py",
+    "-v",
+    "--tb=short",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/red-request.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- /opt/venv/bin/python\ncachedir: /tmp/pytest-cache\ndjango: version: 5.2.19, settings: config.settings.test_database (from env)\nrootdir: /app\nconfigfile: pyproject.toml\nplugins: platformdirs-4.14.8, cov-7.1.0, django-4.14.0\ncollecting ... collected 1 item\n\napps/public_auth/tests/test_requests.py::test_registration_request_returns_generic_acceptance_without_creating_a_user FAILED [100%]\n\n=================================== FAILURES ===================================\n_ test_registration_request_returns_generic_acceptance_without_creating_a_user _\napps/public_auth/tests/test_requests.py:16: in test_registration_request_returns_generic_acceptance_without_creating_a_user\n    assert response.status_code == 202\nE   assert 404 == 202\nE    +  where 404 = <HttpResponseNotFound status_code=404, \"text/html; charset=utf-8\">.status_code\n---------------------------- Captured stderr setup -----------------------------\nCreating test database for alias 'default'...\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Not Found: /api/v1/auth/registration/request/\n--------------------------- Captured stderr teardown ---------------------------\nDestroying test database for alias 'default'...\n---------------- generated xml file: /evidence/red-request.xml -----------------\n=========================== short test summary info ============================\nFAILED apps/public_auth/tests/test_requests.py::test_registration_request_returns_generic_acceptance_without_creating_a_user\n============================== 1 failed in 5.49s ===============================\n",
+  "stderr": "Container fcp-p1002-tests-mailpit_test-1  Creating\nContainer fcp-p1002-tests-redis_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\nContainer fcp-p1002-tests-mailpit_test-1  Created\nContainer fcp-p1002-tests-mailpit_test-1  Starting\nContainer fcp-p1002-tests-mailpit_test-1  Started\n"
+}

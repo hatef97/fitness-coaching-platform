@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-22T20:02:24.376233+00:00",
+  "finished_utc": "2026-11-22T20:02:41.425941+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1012-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/admin_security/tests/test_provisioning.py::test_operator_command_refuses_getpass_echo_fallback_before_reading_secret",
+    "-q",
+    "--tb=short",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/red-hidden-terminal.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n__ test_operator_command_refuses_getpass_echo_fallback_before_reading_secret ___\napps/admin_security/tests/test_provisioning.py:143: in test_operator_command_refuses_getpass_echo_fallback_before_reading_secret\n    assert reached_echo_input == []\nE   assert [True] == []\nE     \nE     Left contains one more item: True\nE     Use -v to get more diff\n=============================== warnings summary ===============================\napps/admin_security/tests/test_provisioning.py::test_operator_command_refuses_getpass_echo_fallback_before_reading_secret\n  /app/apps/admin_security/tests/test_provisioning.py:136: GetPassWarning: Can not control echo on the terminal.\n    warnings.warn(\"Can not control echo on the terminal.\", getpass.GetPassWarning)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED apps/admin_security/tests/test_provisioning.py::test_operator_command_refuses_getpass_echo_fallback_before_reading_secret\n1 failed, 1 warning in 3.05s\n",
+  "stderr": "Container fcp-p1002-tests-redis_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\nContainer fcp-p1002-tests-mailpit_test-1  Running\n"
+}

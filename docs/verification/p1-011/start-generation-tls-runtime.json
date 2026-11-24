@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-11-22T23:28:36.942289+00:00",
+  "finished_utc": "2026-11-22T23:28:38.705901+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/tls-tests/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.tls-test.yaml",
+    "up",
+    "-d",
+    "frontend"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "Container fcp-p1001-tls-tests-frontend-1  Recreate\nContainer fcp-p1001-tls-tests-frontend-1  Recreated\nContainer fcp-p1001-tls-tests-frontend-1  Starting\nContainer fcp-p1001-tls-tests-frontend-1  Started\n"
+}

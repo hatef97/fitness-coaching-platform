@@ -1,0 +1,7 @@
+{
+  "utc": "2026-11-23T03:48:35.434167+00:00",
+  "known_private_synthetic_values_checked": 23,
+  "text_artifacts_scanned": 43,
+  "matching_paths": [],
+  "scope": "Known private synthetic Admin fixture passwords/operator credentials/grants; no recovery code persistence, no exhaustive OTP/TOTP analysis, no screenshot OCR"
+}

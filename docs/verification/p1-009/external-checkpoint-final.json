@@ -1,0 +1,10 @@
+{
+  "utc": "2026-11-22T22:09:03.048307+00:00",
+  "archive": "C:\\Users\\Asus\\fitness-coaching-checkpoints\\fitness-phase1-p1009-complete-uncommitted-20261122T220903Z.zip",
+  "sha256": "fb5d5bdfb14ff224d400e3147143747e12b8569b256311294435be23d0bcddeb",
+  "files": 1593,
+  "source_files": 643,
+  "all_entries_verified_against_workspace": true,
+  "private_local_data_excluded": true,
+  "status": "Uncommitted009scoped checkpoint; not academic/release acceptance"
+}

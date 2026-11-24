@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-22T23:24:32.185584+00:00",
+  "finished_utc": "2026-11-22T23:24:45.376540+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "public-session-coordination.spec.ts",
+    "--grep",
+    "fresh peer",
+    "--workers=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test public-session-coordination.spec.ts --grep fresh peer --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:55:1 › fresh peer identity restoration does not join a held refresh from an older generation (9.7s)\n\n\n  1) [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:55:1 › fresh peer identity restoration does not join a held refresh from an older generation \n\n    Error: expect(locator).toHaveText(expected) failed\n\n    Locator: getByTestId('own-email')\n    Expected: \"restore-ca53f283-7860-4e77-9593-202f152ca067@example.test\"\n    Timeout: 5000ms\n    Error: element(s) not found\n\n    Call log:\n      - Expect \"toHaveText\" getByTestId('own-email') with timeout 5000ms\n      - waiting for getByTestId('own-email')\n\n\n      80 |     // No release yet: this valid generation must use the current cookie instead\n      81 |     // of waiting for or adopting the older generation's held capability.\n    > 82 |     await expect(page.getByTestId(\"own-email\")).toHaveText(currentEmail);\n         |                                                 ^\n      83 |     expect(refreshes).toBe(2);\n      84 |     release();\n      85 |     await expect(page.getByTestId(\"own-role\")).toHaveText(\"مربی\");\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\public-session-coordination.spec.ts:82:49\n\n    Error Context: test-results\\public-session-coordinatio-b2455-sh-from-an-older-generation-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:55:1 › fresh peer identity restoration does not join a held refresh from an older generation \n",
+  "stderr": "(node:25080) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

@@ -1,0 +1,9 @@
+{
+  "observed_utc": "2026-11-23T17:13:08.324176+00:00",
+  "archive": "C:\\Users\\Asus\\fitness-coaching-checkpoints\\fitness-phase1-p1020-complete-uncommitted-20261123T171308Z.zip",
+  "sha256": "f7a4df34349c6e823863c780fa5f4265bf4b43f4c935445144aeab3767a1d0e0",
+  "files": 2516,
+  "all_entries_verified_against_workspace": true,
+  "private_local_data_excluded": true,
+  "state": "P1-020scoped complete;021active;phone/UIamendmentnotyetimplemented;Phase1incomplete;uncommittednoGitrelease"
+}

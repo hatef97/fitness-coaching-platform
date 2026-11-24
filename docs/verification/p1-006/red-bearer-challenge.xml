@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="6.079" timestamp="2026-11-22T21:30:14.549339+03:30" hostname="DESKTOP-JBQ0NM0"><testcase classname="tests.test_public_contract" name="test_protected_public_api_returns_bearer_challenge_without_authorization" time="2.728"><failure message="KeyError: 'www-authenticate'">def test_protected_public_api_returns_bearer_challenge_without_authorization():
+        response = gateway_client().get("/api/v1/me/")
+        assert response.status_code == 401
+        assert response.json()["code"] == "SESSION_INVALID"
+&gt;       assert response["WWW-Authenticate"] == "Bearer"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+backend\tests\test_public_contract.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\.venv\Lib\site-packages\django\http\response.py:204: in __getitem__
+    return self.headers[header]
+           ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = {'Content-Type': 'application/json', 'Vary': 'Accept', 'Allow': 'GET, HEAD, OPTIONS', 'X-Frame-Options': 'DENY', 'Cont...r-Policy': 'same-origin', 'X-Request-ID': 'fbfe5a04-e520-4058-b21e-4f4f4c940236', 'Cache-Control': 'no-store, private'}
+key = 'WWW-Authenticate'
+
+    def __getitem__(self, key):
+&gt;       return self._store[key.lower()][1]
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'www-authenticate'
+
+backend\.venv\Lib\site-packages\django\utils\datastructures.py:308: KeyError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,17 @@
+{
+  "verifiedAt": "2026-11-21T21:58:25.308Z",
+  "protectedFilesCompared": 137,
+  "protectedChanges": [],
+  "markdownFilesChecked": 5,
+  "unresolvedLinks": [],
+  "ticketCount": 19,
+  "otherTicketStatus": "18 not-started, byte-identical to continuation baseline",
+  "evidenceCounts": {
+    "backend": 28,
+    "frontendUnit": 6,
+    "browserEachEnvironment": 7
+  },
+  "taskFileCount": 84,
+  "sourceFileCount": 65,
+  "gitNote": "No commit, tag, push, reset or release performed. Protected comparison covers the continuation baseline, not an invented Git revision."
+}

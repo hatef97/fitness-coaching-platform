@@ -1,0 +1,31 @@
+{
+  "started_utc": "2026-11-23T16:52:25.496742+00:00",
+  "finished_utc": "2026-11-23T16:52:41.321198+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1017-test.yaml",
+    "run",
+    "--rm",
+    "--volume",
+    "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/backend/apps/accounts/migrations:/app/apps/accounts/migrations",
+    "test_runner",
+    "python",
+    "manage.py",
+    "makemigrations",
+    "accounts",
+    "--name",
+    "expand_phone_identity"
+  ],
+  "exit_code": 0,
+  "stdout": "Migrations for 'accounts':\n  apps/accounts/migrations/0005_expand_phone_identity.py\n    - Remove constraint user_public_email_verified from model user\n    + Add field demo_otp_confirmed_at to user\n    + Add field identity_kind to user\n    + Add field phone to user\n    + Add field phone_verified_at to user\n    ~ Alter field email on user\n    + Create constraint user_phone_canonical on model user\n    + Create constraint user_identity_proof_context on model user\n",
+  "stderr": "Container fcp-p1002-tests-mailpit_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\nContainer fcp-p1002-tests-redis_test-1  Running\n"
+}

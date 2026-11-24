@@ -1,0 +1,13 @@
+{
+  "started_utc": "2026-11-22T22:17:01.531373+00:00",
+  "finished_utc": "2026-11-22T22:17:06.239187+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "typecheck"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 typecheck\n> next typegen && tsc --noEmit\n\nGenerating route types...\n✓ Types generated successfully\n",
+  "stderr": ""
+}

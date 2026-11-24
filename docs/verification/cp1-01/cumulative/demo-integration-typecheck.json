@@ -1,0 +1,26 @@
+{
+  "started_utc": "2026-11-23T20:19:40.682270+00:00",
+  "finished_utc": "2026-11-23T20:19:46.246343+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "node",
+    "node_modules/typescript/bin/tsc",
+    "--noEmit"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "b512965fb4098005b59af26a769481693d7beeb37da7dc396ca6d86c30cd1b2a",
+      "manifest": "docs/verification/source-identities/b512965fb4098005b59af26a769481693d7beeb37da7dc396ca6d86c30cd1b2a.json",
+      "files": 445
+    },
+    "after": {
+      "sha256": "b512965fb4098005b59af26a769481693d7beeb37da7dc396ca6d86c30cd1b2a",
+      "manifest": "docs/verification/source-identities/b512965fb4098005b59af26a769481693d7beeb37da7dc396ca6d86c30cd1b2a.json",
+      "files": 445
+    },
+    "changed_during_command": false
+  }
+}

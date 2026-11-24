@@ -1,0 +1,25 @@
+{
+  "generated_utc": "2026-11-23T09:18:49.405786+00:00",
+  "environment": "isolated professor-demo",
+  "origin": "http://localhost:8086",
+  "public_accounts": [
+    {
+      "role": "ATHLETE",
+      "email": "restore-3711353e-02d3-48c9-b85d-7587d71e4db9@example.test",
+      "display_name": "سارا ورزشکار نمایشی ویرایش‌شده",
+      "authentication": "Email OTP through local Mailpit; no platform password"
+    },
+    {
+      "role": "COACH",
+      "email": "restore-a83de70b-8e68-45a5-a0ca-3102c231c329@example.test",
+      "display_name": "مربی نمونهٔ نمایشی ویرایش‌شده",
+      "authentication": "Email OTP through local Mailpit; no platform password"
+    }
+  ],
+  "administrator": {
+    "email": "admin-dbd08460d13a4ae3ae80fa5c7440dc60@example.test",
+    "private_access_file": ".local/professor-demo/admin-output/dbd08460d13a4ae3ae80fa5c7440dc60-demo-access.json",
+    "authentication": "Current synthetic password plus private locally retained authenticator/recovery codes; values intentionally excluded"
+  },
+  "warning": "Synthetic local demonstration only; do not use or publish private files as real production credentials"
+}

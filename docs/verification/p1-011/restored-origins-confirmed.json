@@ -1,0 +1,13 @@
+{
+  "started_utc": "2026-11-23T00:01:12.429932+00:00",
+  "finished_utc": "2026-11-23T00:01:13.204460+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "python",
+    "-c",
+    "import urllib.request,json,concurrent.futures; origins=['http://localhost:'+str(p) for p in range(8080,8085)]; probe=lambda o: urllib.request.urlopen(o+'/api/v1/auth/csrf/',timeout=25); check=lambda o:(o,probe(o)); results=list(concurrent.futures.ThreadPoolExecutor(max_workers=5).map(check,origins)); rows=[{'origin':o,'status':r.status,'cache_control':r.headers.get('Cache-Control')} for o,r in results]; print(json.dumps(rows)); assert all(x['status']==200 and 'no-store' in x['cache_control'] for x in rows)"
+  ],
+  "exit_code": 0,
+  "stdout": "[{\"origin\": \"http://localhost:8080\", \"status\": 200, \"cache_control\": \"no-store, private\"}, {\"origin\": \"http://localhost:8081\", \"status\": 200, \"cache_control\": \"no-store, private\"}, {\"origin\": \"http://localhost:8082\", \"status\": 200, \"cache_control\": \"no-store, private\"}, {\"origin\": \"http://localhost:8083\", \"status\": 200, \"cache_control\": \"no-store, private\"}, {\"origin\": \"http://localhost:8084\", \"status\": 200, \"cache_control\": \"no-store, private\"}]\n",
+  "stderr": ""
+}

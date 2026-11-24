@@ -1,0 +1,20 @@
+{
+  "started_utc": "2026-11-22T11:29:55.928860+00:00",
+  "finished_utc": "2026-11-22T11:30:00.832388+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/demo/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "up",
+    "-d",
+    "--no-deps",
+    "frontend"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Container fcp-p1001-demo-frontend-1  Recreate\nError response from daemon: i/o timeout\n"
+}

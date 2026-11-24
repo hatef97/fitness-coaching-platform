@@ -1,0 +1,24 @@
+{
+  "started_utc": "2026-11-22T20:01:32.054069+00:00",
+  "finished_utc": "2026-11-22T20:01:59.840124+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/admin-tests/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.admin.yaml",
+    "up",
+    "-d",
+    "backend",
+    "frontend",
+    "gateway",
+    "mail-worker"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "Container fcp-p1001-admin-tests-frontend-1  Creating\nContainer fcp-p1001-admin-tests-postgres-1  Running\nContainer fcp-p1001-admin-tests-mailpit-1  Running\nContainer fcp-p1001-admin-tests-redis-1  Running\nContainer fcp-p1001-admin-tests-mail-worker-1  Creating\nContainer fcp-p1001-admin-tests-backend-1  Creating\nContainer fcp-p1001-admin-tests-frontend-1  Created\nContainer fcp-p1001-admin-tests-mail-worker-1  Created\nContainer fcp-p1001-admin-tests-backend-1  Created\nContainer fcp-p1001-admin-tests-gateway-1  Creating\nContainer fcp-p1001-admin-tests-gateway-1  Created\nContainer fcp-p1001-admin-tests-frontend-1  Starting\nContainer fcp-p1001-admin-tests-postgres-1  Waiting\nContainer fcp-p1001-admin-tests-redis-1  Waiting\nContainer fcp-p1001-admin-tests-postgres-1  Waiting\nContainer fcp-p1001-admin-tests-mailpit-1  Waiting\nContainer fcp-p1001-admin-tests-postgres-1  Healthy\nContainer fcp-p1001-admin-tests-redis-1  Healthy\nContainer fcp-p1001-admin-tests-postgres-1  Healthy\nContainer fcp-p1001-admin-tests-backend-1  Starting\nContainer fcp-p1001-admin-tests-mailpit-1  Healthy\nContainer fcp-p1001-admin-tests-mail-worker-1  Starting\nContainer fcp-p1001-admin-tests-frontend-1  Started\nContainer fcp-p1001-admin-tests-mail-worker-1  Started\nContainer fcp-p1001-admin-tests-backend-1  Started\nContainer fcp-p1001-admin-tests-mailpit-1  Waiting\nContainer fcp-p1001-admin-tests-backend-1  Waiting\nContainer fcp-p1001-admin-tests-frontend-1  Waiting\nContainer fcp-p1001-admin-tests-mailpit-1  Healthy\nContainer fcp-p1001-admin-tests-frontend-1  Healthy\nContainer fcp-p1001-admin-tests-backend-1  Healthy\nContainer fcp-p1001-admin-tests-gateway-1  Starting\nContainer fcp-p1001-admin-tests-gateway-1  Started\n"
+}

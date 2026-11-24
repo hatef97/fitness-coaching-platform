@@ -1,0 +1,6 @@
+{
+  "browser": "webkit",
+  "stage": "login page",
+  "errorType": "Error",
+  "precredentialNavigationError": "page.goto: Could not connect to localhost: Connection refused"
+}

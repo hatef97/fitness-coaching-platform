@@ -1,0 +1,26 @@
+{
+  "started_utc": "2026-11-23T23:52:29.448186+00:00",
+  "finished_utc": "2026-11-23T23:52:30.198307+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "stop",
+    "fcp-cp1-linux-webkit-b7e48f02"
+  ],
+  "exit_code": 0,
+  "stdout": "fcp-cp1-linux-webkit-b7e48f02\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "c942b167cd9de29410beb2d64da060050277ec71dcd69e512b291874fab0a104",
+      "manifest": "docs/verification/source-identities/c942b167cd9de29410beb2d64da060050277ec71dcd69e512b291874fab0a104.json",
+      "files": 450
+    },
+    "after": {
+      "sha256": "c942b167cd9de29410beb2d64da060050277ec71dcd69e512b291874fab0a104",
+      "manifest": "docs/verification/source-identities/c942b167cd9de29410beb2d64da060050277ec71dcd69e512b291874fab0a104.json",
+      "files": 450
+    },
+    "changed_during_command": false
+  }
+}

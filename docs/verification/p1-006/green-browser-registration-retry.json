@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-11-22T12:06:55.885806+00:00",
+  "finished_utc": "2026-11-22T12:07:04.073498+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "registration-verification.spec.ts",
+    "--workers=1",
+    "--timeout=30000"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test registration-verification.spec.ts --workers=1 --timeout=30000\n\n\nRunning 2 tests using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\registration-verification.spec.ts:4:3 › register ورزشکار through real email and reach restricted own account (3.1s)\n  ok 2 [chromium] › ..\\tests\\e2e\\registration-verification.spec.ts:4:3 › register مربی through real email and reach restricted own account (2.4s)\n\n  2 passed (6.6s)\n",
+  "stderr": "(node:40316) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

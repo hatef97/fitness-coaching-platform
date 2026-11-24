@@ -1,0 +1,39 @@
+{
+  "observed_utc": "2026-11-23T18:55:39.040987+00:00",
+  "untrusted_peer_probes": [
+    {
+      "network": "fcp-p1001-phone-demo_edge",
+      "target": "http://gateway:8080",
+      "status": 403,
+      "forged_loopback_headers": true,
+      "body_or_cookie_values_recorded": false
+    },
+    {
+      "network": "fcp-p1001-phone-demo_private",
+      "target": "http://backend:8000",
+      "status": 400,
+      "forged_loopback_headers": true,
+      "body_or_cookie_values_recorded": false
+    }
+  ],
+  "real_host_loopback": {
+    "status": 200,
+    "cache_control": "no-store, private",
+    "body_or_cookie_values_recorded": false
+  },
+  "published_ports": {
+    "fcp-p1001-phone-demo-gateway-1": {
+      "8080/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "8087"
+        }
+      ]
+    },
+    "fcp-p1001-phone-demo-backend-1": {},
+    "fcp-p1001-phone-demo-postgres-1": {},
+    "fcp-p1001-phone-demo-redis-1": {},
+    "fcp-p1001-phone-demo-mailpit-1": {}
+  },
+  "limits": "Controlled local networks/loopback only; not a public deployment or proof against a hostile host/root"
+}

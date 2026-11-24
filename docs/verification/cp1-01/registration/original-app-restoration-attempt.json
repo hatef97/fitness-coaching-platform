@@ -1,0 +1,7 @@
+{
+  "observed_utc": "2026-11-23T19:08:54.409686+00:00",
+  "docker_start_exit_code": 0,
+  "all_16_running_inspect_succeeded": true,
+  "origin_probe": "First HTTP probe timed out; no current five-origin200 claim. Earlier P1-020 restoration remains historical. Resource pressure requires serialized work.",
+  "data_services_untouched": true
+}

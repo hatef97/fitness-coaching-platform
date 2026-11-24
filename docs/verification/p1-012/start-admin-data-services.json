@@ -1,0 +1,23 @@
+{
+  "started_utc": "2026-11-22T19:57:01.922366+00:00",
+  "finished_utc": "2026-11-22T19:57:07.879564+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/admin-tests/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.admin.yaml",
+    "up",
+    "-d",
+    "postgres",
+    "redis",
+    "mailpit"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "Network fcp-p1001-admin-tests_edge  Creating\nNetwork fcp-p1001-admin-tests_edge  Created\nNetwork fcp-p1001-admin-tests_private  Creating\nNetwork fcp-p1001-admin-tests_private  Created\nVolume \"fcp-p1001-admin-tests_mailpit_data\"  Creating\nVolume \"fcp-p1001-admin-tests_mailpit_data\"  Created\nVolume \"fcp-p1001-admin-tests_postgres_data\"  Creating\nVolume \"fcp-p1001-admin-tests_postgres_data\"  Created\nVolume \"fcp-p1001-admin-tests_redis_data\"  Creating\nVolume \"fcp-p1001-admin-tests_redis_data\"  Created\nVolume \"fcp-p1001-admin-tests_django_static\"  Creating\nVolume \"fcp-p1001-admin-tests_django_static\"  Created\nContainer fcp-p1001-admin-tests-postgres-1  Creating\nContainer fcp-p1001-admin-tests-mailpit-1  Creating\nContainer fcp-p1001-admin-tests-redis-1  Creating\nContainer fcp-p1001-admin-tests-mailpit-1  Created\nContainer fcp-p1001-admin-tests-redis-1  Created\nContainer fcp-p1001-admin-tests-postgres-1  Created\nContainer fcp-p1001-admin-tests-redis-1  Starting\nContainer fcp-p1001-admin-tests-postgres-1  Starting\nContainer fcp-p1001-admin-tests-mailpit-1  Starting\nContainer fcp-p1001-admin-tests-redis-1  Started\nContainer fcp-p1001-admin-tests-postgres-1  Started\nContainer fcp-p1001-admin-tests-mailpit-1  Started\n"
+}

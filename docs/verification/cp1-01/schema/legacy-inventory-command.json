@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-11-23T16:53:11.911083+00:00",
+  "finished_utc": "2026-11-23T16:53:16.386784+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "scripts/inspect-legacy-inventory.py"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"profiles\": 7, \"accounts\": 333, \"reserved_test_domain_accounts\": 333, \"confirmed_selected_manifest_identities\": 3, \"existing_environment_cutovers\": 0, \"database_writes\": 0}\n",
+  "stderr": ""
+}

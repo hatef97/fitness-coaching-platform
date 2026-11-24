@@ -1,0 +1,32 @@
+{
+  "started_utc": "2026-11-23T19:54:00.627646+00:00",
+  "finished_utc": "2026-11-23T19:54:05.193285+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pytest",
+    "backend/tests/test_verification_record.py::test_concurrent_recorders_never_observe_a_partially_published_source_manifest",
+    "-q",
+    "--tb=short"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n_ test_concurrent_recorders_never_observe_a_partially_published_source_manifest _\nbackend\\tests\\test_verification_record.py:67: in test_concurrent_recorders_never_observe_a_partially_published_source_manifest\n    assert reader.returncode == 0, reader.stderr\nE   AssertionError: Traceback (most recent call last):\nE       File \"C:\\Users\\Asus\\AppData\\Local\\Temp\\pytest-of-Asus\\pytest-73\\test_concurrent_recorders_neve0\\isolated\\scripts\\record-verification.py\", line 58, in <module>\nE         before_source = source_snapshot()\nE       File \"C:\\Users\\Asus\\AppData\\Local\\Temp\\pytest-of-Asus\\pytest-73\\test_concurrent_recorders_neve0\\isolated\\scripts\\record-verification.py\", line 42, in source_snapshot\nE         if json.loads(location.read_text(encoding=\"utf-8\")) != manifest:\nE            ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       File \"C:\\Users\\Asus\\AppData\\Roaming\\uv\\python\\cpython-3.14.10-windows-x86_64-none\\Lib\\json\\__init__.py\", line 352, in loads\nE         return _default_decoder.decode(s)\nE                ~~~~~~~~~~~~~~~~~~~~~~~^^^\nE       File \"C:\\Users\\Asus\\AppData\\Roaming\\uv\\python\\cpython-3.14.10-windows-x86_64-none\\Lib\\json\\decoder.py\", line 345, in decode\nE         obj, end = self.raw_decode(s, idx=_w(s, 0).end())\nE                    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\nE       File \"C:\\Users\\Asus\\AppData\\Roaming\\uv\\python\\cpython-3.14.10-windows-x86_64-none\\Lib\\json\\decoder.py\", line 363, in raw_decode\nE         raise JSONDecodeError(\"Expecting value\", s, err.value) from None\nE     json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\nE     \nE   assert 1 == 0\nE    +  where 1 = CompletedProcess(args=['C:\\\\Users\\\\Asus\\\\Desktop\\\\my projects\\\\fitness-coaching-platform\\\\backend\\\\.venv\\\\Scripts\\\\pyt...\"Expecting value\", s, err.value) from None\\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\\n').returncode\n=========================== short test summary info ===========================\nFAILED backend\\tests\\test_verification_record.py::test_concurrent_recorders_never_observe_a_partially_published_source_manifest\n1 failed in 0.57s\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "7445f7799ccbdc9daeb018eb5546d752adbb0a5f9fac4d1cfe82a82f7fde3448",
+      "manifest": "docs/verification/source-identities/7445f7799ccbdc9daeb018eb5546d752adbb0a5f9fac4d1cfe82a82f7fde3448.json",
+      "files": 442
+    },
+    "after": {
+      "sha256": "7445f7799ccbdc9daeb018eb5546d752adbb0a5f9fac4d1cfe82a82f7fde3448",
+      "manifest": "docs/verification/source-identities/7445f7799ccbdc9daeb018eb5546d752adbb0a5f9fac4d1cfe82a82f7fde3448.json",
+      "files": 442
+    },
+    "changed_during_command": false
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "started_utc": "2026-11-22T10:38:48.965385+00:00",
+  "finished_utc": "2026-11-22T10:38:49.424107+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "start",
+    "fcp-p1001-development-backend-1",
+    "fcp-p1001-development-mail-worker-1"
+  ],
+  "exit_code": 1,
+  "stdout": "fcp-p1001-development-backend-1\n",
+  "stderr": "Error response from daemon: No such container: fcp-p1001-development-mail-worker-1\nError: failed to start containers: fcp-p1001-development-mail-worker-1\n"
+}

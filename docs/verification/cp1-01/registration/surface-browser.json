@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-23T18:52:34.462758+00:00",
+  "finished_utc": "2026-11-23T18:52:41.738248+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "phone-demo-surfaces\\.spec\\.ts$",
+    "--project",
+    "chromium",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\nRunning 1 test using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\phone-demo-surfaces.spec.ts:6:1 › redesigned entry pages are responsive, keyboard usable and contrast-readable without a disclosed code (3.4s)\n\n  1 passed (5.2s)\n",
+  "stderr": "(node:7756) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "source_identity": {
+    "before": {
+      "sha256": "f110aa35f661caecd67686c8edf04c6848a50e91ea542c92102bcb2a1c44a93b",
+      "manifest": "docs/verification/source-identities/f110aa35f661caecd67686c8edf04c6848a50e91ea542c92102bcb2a1c44a93b.json",
+      "files": 437
+    },
+    "after": {
+      "sha256": "f110aa35f661caecd67686c8edf04c6848a50e91ea542c92102bcb2a1c44a93b",
+      "manifest": "docs/verification/source-identities/f110aa35f661caecd67686c8edf04c6848a50e91ea542c92102bcb2a1c44a93b.json",
+      "files": 437
+    },
+    "changed_during_command": false
+  }
+}

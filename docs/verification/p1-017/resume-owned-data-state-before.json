@@ -1,0 +1,125 @@
+{
+  "utc": "2026-11-23T13:46:09.391335+00:00",
+  "containers": [
+    {
+      "name": "fcp-p1001-development-postgres-1",
+      "status": "exited",
+      "finished_at": "2026-11-23T13:41:46.0231585Z"
+    },
+    {
+      "name": "fcp-p1001-development-redis-1",
+      "status": "exited",
+      "finished_at": "2026-11-23T13:41:46.0317244Z"
+    },
+    {
+      "name": "fcp-p1001-development-mailpit-1",
+      "status": "exited",
+      "finished_at": "2026-11-23T13:41:46.0319283Z"
+    },
+    {
+      "name": "fcp-p1001-demo-postgres-1",
+      "status": "exited",
+      "finished_at": "2026-11-23T13:41:46.038235Z"
+    },
+    {
+      "name": "fcp-p1001-demo-redis-1",
+      "status": "exited",
+      "finished_at": "2026-11-23T13:41:46.0377595Z"
+    },
+    {
+      "name": "fcp-p1001-demo-mailpit-1",
+      "status": "exited",
+      "finished_at": "2026-11-23T13:41:46.0318876Z"
+    },
+    {
+      "name": "fcp-p1001-test-postgres-1",
+      "status": "exited",
+      "finished_at": "2026-11-23T13:41:46.0375914Z"
+    },
+    {
+      "name": "fcp-p1001-test-redis-1",
+      "status": "exited",
+      "finished_at": "2026-11-23T13:41:46.0230825Z"
+    },
+    {
+      "name": "fcp-p1001-test-mailpit-1",
+      "status": "exited",
+      "finished_at": "2026-11-23T13:41:46.0544691Z"
+    },
+    {
+      "name": "fcp-p1001-gateway-tests-postgres-1",
+      "status": "exited",
+      "finished_at": "2026-11-23T13:41:46.0375514Z"
+    },
+    {
+      "name": "fcp-p1001-gateway-tests-redis-1",
+      "status": "exited",
+      "finished_at": "2026-11-23T13:41:46.0284336Z"
+    },
+    {
+      "name": "fcp-p1001-gateway-tests-mailpit-1",
+      "status": "exited",
+      "finished_at": "2026-11-23T13:41:46.0260149Z"
+    },
+    {
+      "name": "fcp-p1001-admin-tests-postgres-1",
+      "status": "exited",
+      "finished_at": "2026-11-23T13:41:46.0374098Z"
+    },
+    {
+      "name": "fcp-p1001-admin-tests-redis-1",
+      "status": "exited",
+      "finished_at": "2026-11-23T13:41:46.0302263Z"
+    },
+    {
+      "name": "fcp-p1001-admin-tests-mailpit-1",
+      "status": "exited",
+      "finished_at": "2026-11-23T13:41:46.0323062Z"
+    },
+    {
+      "name": "fcp-p1001-tls-tests-postgres-1",
+      "status": "exited",
+      "finished_at": "2026-11-23T13:41:46.0472041Z"
+    },
+    {
+      "name": "fcp-p1001-tls-tests-redis-1",
+      "status": "exited",
+      "finished_at": "2026-11-23T13:41:46.0289086Z"
+    },
+    {
+      "name": "fcp-p1001-tls-tests-mailpit-1",
+      "status": "exited",
+      "finished_at": "2026-11-23T13:41:46.023366Z"
+    },
+    {
+      "name": "fcp-p1001-professor-demo-postgres-1",
+      "status": "exited",
+      "finished_at": "2026-11-23T13:41:46.0308303Z"
+    },
+    {
+      "name": "fcp-p1001-professor-demo-redis-1",
+      "status": "exited",
+      "finished_at": "2026-11-23T13:41:46.0321968Z"
+    },
+    {
+      "name": "fcp-p1001-professor-demo-mailpit-1",
+      "status": "exited",
+      "finished_at": "2026-11-23T13:41:46.0325472Z"
+    },
+    {
+      "name": "fcp-p1002-tests-postgres_test-1",
+      "status": "exited",
+      "finished_at": "2026-11-23T13:41:46.0231119Z"
+    },
+    {
+      "name": "fcp-p1002-tests-redis_test-1",
+      "status": "exited",
+      "finished_at": "2026-11-23T13:41:46.0329138Z"
+    },
+    {
+      "name": "fcp-p1002-tests-mailpit_test-1",
+      "status": "exited",
+      "finished_at": "2026-11-23T13:41:46.033183Z"
+    }
+  ]
+}

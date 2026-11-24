@@ -1,0 +1,3 @@
+# Preserve exact source and immutable delivery/evidence bytes on every platform.
+# Release manifests hash the delivered file bytes; do not normalize line endings.
+* -text

@@ -1,0 +1,13 @@
+{
+  "started_utc": "2026-11-22T22:00:51.210595+00:00",
+  "finished_utc": "2026-11-22T22:00:52.620178+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "restart",
+    "fcp-p1001-tls-tests-gateway-1"
+  ],
+  "exit_code": 0,
+  "stdout": "fcp-p1001-tls-tests-gateway-1\n",
+  "stderr": ""
+}

@@ -1,0 +1,16 @@
+{
+  "started_utc": "2026-11-22T21:43:01.749438+00:00",
+  "finished_utc": "2026-11-22T21:43:11.300499+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "session-restoration.spec.ts",
+    "--workers=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test session-restoration.spec.ts --workers=1\n\n\nRunning 2 tests using 1 worker\n\n  x  1 [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:3:1 › reload restores the edited owned dashboard through CSRF, refresh and me (4.2s)\n  ok 2 [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:65:1 › missing refresh returns an anonymous protected visit to sign-in (1.3s)\n\n\n  1) [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:3:1 › reload restores the edited owned dashboard through CSRF, refresh and me \n\n    Error: expect(received).toBeLessThan(expected)\n\n    Expected: < 0\n    Received:   3\n\n      33 |   expect(calls.filter(x => x === \"refresh\")).toHaveLength(1);\n      34 |   expect(calls.indexOf(\"csrf\")).toBeLessThan(calls.indexOf(\"refresh\"));\n    > 35 |   expect(calls.indexOf(\"refresh\")).toBeLessThan(calls.indexOf(\"me\"));\n         |                                    ^\n      36 |   const after = (await page.context().cookies()).find(c => c.name === \"fcp_refresh\");\n      37 |   // Compare privately without printing either credential on failure.\n      38 |   expect(Boolean(before && after && before.value === after.value && before.expires === after.expires)).toBe(true);\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\session-restoration.spec.ts:35:36\n\n    Error Context: test-results\\session-restoration-reload-e85ac-through-CSRF-refresh-and-me-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:3:1 › reload restores the edited owned dashboard through CSRF, refresh and me \n  1 passed (7.9s)\n",
+  "stderr": "(node:14712) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:34872) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

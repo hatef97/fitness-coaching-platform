@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-23T04:27:51.506568+00:00",
+  "finished_utc": "2026-11-23T04:28:23.387956+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "administrator-operator-recovery.spec.ts",
+    "--project",
+    "firefox",
+    "--workers=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test administrator-operator-recovery.spec.ts --project firefox --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [firefox] › ..\\tests\\e2e\\administrator-operator-recovery.spec.ts:7:1 › operator resets revoke old Administrator sessions and require the correct second factor (27.1s)\n\n\n  1) [firefox] › ..\\tests\\e2e\\administrator-operator-recovery.spec.ts:7:1 › operator resets revoke old Administrator sessions and require the correct second factor \n\n    Error: Operator recovery failed at safe stage: controlled new enrollment and real permitted access\n\n      101 |     await Promise.all([page.waitForURL(\"**/admin/login/\"), page.getByRole(\"button\", { name: \"خروج\", exact: true }).click()]);\n      102 |   } catch {\n    > 103 |     throw new Error(\"Operator recovery failed at safe stage: \" + stage);\n          |           ^\n      104 |   } finally { await page.goto(\"about:blank\"); }\n      105 | });\n      106 |\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\administrator-operator-recovery.spec.ts:103:11\n\n    Error Context: test-results\\administrator-operator-rec-78cf9-e-the-correct-second-factor-firefox\\error-context.md\n\n  1 failed\n    [firefox] › ..\\tests\\e2e\\administrator-operator-recovery.spec.ts:7:1 › operator resets revoke old Administrator sessions and require the correct second factor \n",
+  "stderr": "(node:19524) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

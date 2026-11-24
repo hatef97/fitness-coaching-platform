@@ -1,0 +1,31 @@
+{
+  "started_utc": "2026-11-24T00:22:11.375438+00:00",
+  "finished_utc": "2026-11-24T00:22:21.027167+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "professor-public-demo\\.spec\\.ts$",
+    "--project",
+    "chromium",
+    "--workers=1",
+    "--max-failures=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\nRunning 2 tests using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › professor demonstration preserves the real athlete account through completion, edit, reload and login/logout (4.8s)\nSafe HTTP status: login request 429\n  x  2 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › professor demonstration preserves the real coach account through completion, edit, reload and login/logout (2.9s)\nTesting stopped early after 1 maximum allowed failures.\n\n\n  1) [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › professor demonstration preserves the real coach account through completion, edit, reload and login/logout \n\n    Error: Private phone browser regression failed; action details omitted\n\n      16 |     // Playwright strict locator diagnostics can embed matching DOM, even with\n      17 |     // automatic page snapshots disabled. Never propagate the original error.\n    > 18 |     throw new Error(\"Private phone browser regression failed; action details omitted\");\n         |           ^\n      19 |   }\n      20 | }\n      21 |\n        at runPrivatePhoneFlow (C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts:18:11)\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts:24:5\n\n    Error Context: test-results\\professor-public-demo-prof-3e528-dit-reload-and-login-logout-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › professor demonstration preserves the real coach account through completion, edit, reload and login/logout \n  1 passed (8.7s)\n  1 error was not a part of any test, see above for details\n",
+  "stderr": "(node:11616) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "source_identity": {
+    "before": {
+      "sha256": "879d0763b28806c3b4276bf8cae1a25c8dea476ee6b382b6dc23bb5e12b0fe9b",
+      "manifest": "docs/verification/source-identities/879d0763b28806c3b4276bf8cae1a25c8dea476ee6b382b6dc23bb5e12b0fe9b.json",
+      "files": 454
+    },
+    "after": {
+      "sha256": "223502e1dcd9084549cdf07bbb25ab28d847a8947be561c6fd84070cac477b90",
+      "manifest": "docs/verification/source-identities/223502e1dcd9084549cdf07bbb25ab28d847a8947be561c6fd84070cac477b90.json",
+      "files": 454
+    },
+    "changed_during_command": true
+  }
+}

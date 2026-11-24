@@ -1,0 +1,23 @@
+{
+  "started_utc": "2026-11-22T21:57:56.523850+00:00",
+  "finished_utc": "2026-11-22T21:57:59.534913+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/tls-tests/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.tls-test.yaml",
+    "up",
+    "-d",
+    "postgres",
+    "redis",
+    "mailpit"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "Network fcp-p1001-tls-tests_private  Creating\nNetwork fcp-p1001-tls-tests_private  Created\nNetwork fcp-p1001-tls-tests_edge  Creating\nNetwork fcp-p1001-tls-tests_edge  Created\nVolume \"fcp-p1001-tls-tests_django_static\"  Creating\nVolume \"fcp-p1001-tls-tests_django_static\"  Created\nVolume \"fcp-p1001-tls-tests_mailpit_data\"  Creating\nVolume \"fcp-p1001-tls-tests_mailpit_data\"  Created\nVolume \"fcp-p1001-tls-tests_postgres_data\"  Creating\nVolume \"fcp-p1001-tls-tests_postgres_data\"  Created\nVolume \"fcp-p1001-tls-tests_redis_data\"  Creating\nVolume \"fcp-p1001-tls-tests_redis_data\"  Created\nContainer fcp-p1001-tls-tests-redis-1  Creating\nContainer fcp-p1001-tls-tests-mailpit-1  Creating\nContainer fcp-p1001-tls-tests-postgres-1  Creating\nContainer fcp-p1001-tls-tests-mailpit-1  Created\nContainer fcp-p1001-tls-tests-redis-1  Created\nContainer fcp-p1001-tls-tests-postgres-1  Created\nContainer fcp-p1001-tls-tests-mailpit-1  Starting\nContainer fcp-p1001-tls-tests-postgres-1  Starting\nContainer fcp-p1001-tls-tests-redis-1  Starting\nContainer fcp-p1001-tls-tests-mailpit-1  Started\nContainer fcp-p1001-tls-tests-postgres-1  Started\nContainer fcp-p1001-tls-tests-redis-1  Started\n"
+}

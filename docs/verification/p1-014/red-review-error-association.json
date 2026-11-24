@@ -1,0 +1,32 @@
+{
+  "started_utc": "2026-11-23T03:37:26.596757+00:00",
+  "finished_utc": "2026-11-23T03:37:37.120538+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1014-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/admin_security/tests/test_recovery_authentication.py",
+    "-k",
+    "error_is_programmatically",
+    "-q",
+    "--tb=short",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/red-review-error-association.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n______ test_recovery_error_is_programmatically_associated_with_its_input _______\napps/admin_security/tests/test_recovery_authentication.py:284: in test_recovery_error_is_programmatically_associated_with_its_input\n    assert form.code.get(\"aria-invalid\") == \"true\"\nE   AssertionError: assert None == 'true'\nE    +  where None = <built-in method get of dict object at 0x7fb1bf628d00>('aria-invalid')\nE    +    where <built-in method get of dict object at 0x7fb1bf628d00> = {'type': 'password', 'name': 'code', 'dir': 'ltr', 'pattern': '[a-f0-9]{32}', ...}.get\nE    +      where {'type': 'password', 'name': 'code', 'dir': 'ltr', 'pattern': '[a-f0-9]{32}', ...} = <apps.admin_security.tests.test_recovery_authentication.test_recovery_error_is_programmatically_associated_with_its_input.<locals>.Form object at 0x7fb1bf5b3230>.code\n=========================== short test summary info ============================\nFAILED apps/admin_security/tests/test_recovery_authentication.py::test_recovery_error_is_programmatically_associated_with_its_input\n1 failed, 25 deselected in 3.51s\n",
+  "stderr": "Container fcp-p1002-tests-redis_test-1  Running\nContainer fcp-p1002-tests-mailpit_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\n"
+}

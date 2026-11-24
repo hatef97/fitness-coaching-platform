@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-23T05:26:23.722300+00:00",
+  "finished_utc": "2026-11-23T05:26:29.233059+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "administrator-cookie-enforcement.spec.ts",
+    "--project",
+    "webkit",
+    "--workers=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test administrator-cookie-enforcement.spec.ts --project webkit --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [webkit] › ..\\tests\\e2e\\administrator-cookie-enforcement.spec.ts:7:1 › Administrator Strict cookie is withheld on a real cross-site navigation (3.2s)\n\n\n  1) [webkit] › ..\\tests\\e2e\\administrator-cookie-enforcement.spec.ts:7:1 › Administrator Strict cookie is withheld on a real cross-site navigation \n\n    Error: page.waitForResponse: Target page, context or browser has been closed\n\n      40 |     }, target);\n      41 |     save(\"cross-site link navigation\");\n    > 42 |     const navigating = page.waitForResponse(response => response.url() === target && response.request().isNavigationRequest());\n         |                             ^\n      43 |     await page.locator(\"#cross-site-admin-probe\").click();\n      44 |     const crossSite = await navigating;\n      45 |     const headers = await crossSite.request().allHeaders();\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\administrator-cookie-enforcement.spec.ts:42:29\n\n    Error: Administrator cookie enforcement check failed at safe stage: cross-site link navigation\n\n      81 |       observation.precredentialNavigationError = error.message.split(\"\\n\")[0].replace(/wss?:\\/\\/\\S+/g, \"[private-driver]\").replace(/https?:\\/\\/\\S+/g, \"[local-url]\");\n      82 |     save(String(observation.stage));\n    > 83 |     throw new Error(\"Administrator cookie enforcement check failed at safe stage: \" + observation.stage);\n         |           ^\n      84 |   } finally {\n      85 |     try { if (!page.isClosed()) await page.goto(\"about:blank\"); } catch { /* Closed engine has no DOM to capture. */ }\n      86 |     await independent.dispose();\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\administrator-cookie-enforcement.spec.ts:83:11\n\n    Error Context: test-results\\administrator-cookie-enfor-1f7a8--real-cross-site-navigation-webkit\\error-context.md\n\n  1 failed\n    [webkit] › ..\\tests\\e2e\\administrator-cookie-enforcement.spec.ts:7:1 › Administrator Strict cookie is withheld on a real cross-site navigation \n",
+  "stderr": "(node:8488) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

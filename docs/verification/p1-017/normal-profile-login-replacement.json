@@ -1,0 +1,20 @@
+{
+  "started_utc": "2026-11-23T10:12:21.891376+00:00",
+  "finished_utc": "2026-11-23T10:12:47.580841+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "profile-completion.spec.ts",
+    "returning-login.spec.ts",
+    "registration-session-replacement.spec.ts",
+    "--project",
+    "chromium",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test profile-completion.spec.ts returning-login.spec.ts registration-session-replacement.spec.ts --project chromium --workers=1\n\n\nRunning 9 tests using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\profile-completion.spec.ts:4:1 › athlete completes and edits the owned profile through the real dashboard (2.6s)\n  ok 2 [chromium] › ..\\tests\\e2e\\profile-completion.spec.ts:4:1 › coach completes and edits the owned profile through the real dashboard (3.4s)\n  ok 3 [chromium] › ..\\tests\\e2e\\registration-session-replacement.spec.ts:27:1 › replacing a browser session revokes the previous JWT despite reload (2.5s)\n  ok 4 [chromium] › ..\\tests\\e2e\\registration-session-replacement.spec.ts:42:1 › a peer identity change discards a delayed own-account response (2.2s)\n  ok 5 [chromium] › ..\\tests\\e2e\\returning-login.spec.ts:18:1 › athlete returns from a fresh browser with complete profile intact (2.3s)\n  ok 6 [chromium] › ..\\tests\\e2e\\returning-login.spec.ts:18:1 › athlete returns from a fresh browser with incomplete profile intact (1.9s)\n  ok 7 [chromium] › ..\\tests\\e2e\\returning-login.spec.ts:18:1 › coach returns from a fresh browser with complete profile intact (2.4s)\n  ok 8 [chromium] › ..\\tests\\e2e\\returning-login.spec.ts:18:1 › coach returns from a fresh browser with incomplete profile intact (2.2s)\n  ok 9 [chromium] › ..\\tests\\e2e\\returning-login.spec.ts:77:1 › login receives the scoped browser cookie and revokes the replaced JWT (3.8s)\n\n  9 passed (24.5s)\n",
+  "stderr": "(node:26060) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

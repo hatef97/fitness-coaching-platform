@@ -1,0 +1,31 @@
+{
+  "started_utc": "2026-11-22T19:22:32.401707+00:00",
+  "finished_utc": "2026-11-22T19:22:57.064628+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1007-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/accounts/tests/test_profile_api.py",
+    "apps/accounts/tests/test_display_name.py",
+    "-q",
+    "--tb=short",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/profile-ownership-concurrency.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "...............F........................................                 [100%]\n=================================== FAILURES ===================================\n___ test_waiting_profile_mutation_rechecks_session_after_revocation_commits ____\napps/accounts/tests/test_profile_api.py:136: in test_waiting_profile_mutation_rechecks_session_after_revocation_commits\n    assert blocked, \"mutation must reach the real PostgreSQL row lock\"\nE   AssertionError: mutation must reach the real PostgreSQL row lock\nE   assert False\n=========================== short test summary info ============================\nFAILED apps/accounts/tests/test_profile_api.py::test_waiting_profile_mutation_rechecks_session_after_revocation_commits\n1 failed, 55 passed in 16.28s\n",
+  "stderr": "Container fcp-p1002-tests-redis_test-1  Running\nContainer fcp-p1002-tests-mailpit_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\n"
+}

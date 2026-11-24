@@ -1,0 +1,31 @@
+{
+  "started_utc": "2026-11-23T20:37:38.209940+00:00",
+  "finished_utc": "2026-11-23T20:38:04.093171+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "professor-public-demo\\.spec\\.ts$",
+    "--project",
+    "firefox",
+    "--workers=1",
+    "--max-failures=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\nRunning 2 tests using 1 worker\n\n  ok 1 [firefox] › ..\\tests\\e2e\\professor-public-demo.spec.ts:8:3 › professor demonstration preserves the real athlete account through completion, edit, reload and login/logout (13.6s)\n  ok 2 [firefox] › ..\\tests\\e2e\\professor-public-demo.spec.ts:8:3 › professor demonstration preserves the real coach account through completion, edit, reload and login/logout (6.2s)\n\n  2 passed (24.8s)\n",
+  "stderr": "(node:4296) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "source_identity": {
+    "before": {
+      "sha256": "1d99a6b93d313e8b9d12a1c420efb8e48442551f1548c699aa545028d2a31daf",
+      "manifest": "docs/verification/source-identities/1d99a6b93d313e8b9d12a1c420efb8e48442551f1548c699aa545028d2a31daf.json",
+      "files": 450
+    },
+    "after": {
+      "sha256": "1d99a6b93d313e8b9d12a1c420efb8e48442551f1548c699aa545028d2a31daf",
+      "manifest": "docs/verification/source-identities/1d99a6b93d313e8b9d12a1c420efb8e48442551f1548c699aa545028d2a31daf.json",
+      "files": 450
+    },
+    "changed_during_command": false
+  }
+}

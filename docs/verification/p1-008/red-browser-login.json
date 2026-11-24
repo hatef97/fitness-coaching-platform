@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-11-22T20:44:41.746611+00:00",
+  "finished_utc": "2026-11-22T20:45:16.147198+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "returning-login.spec.ts",
+    "--workers=1",
+    "--max-failures=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test returning-login.spec.ts --workers=1 --max-failures=1\n\n\nRunning 4 tests using 1 worker\n\n  x  1 [chromium] › ..\\tests\\e2e\\returning-login.spec.ts:16:1 › athlete returns from a fresh browser with complete profile intact (30.0s)\nTesting stopped early after 1 maximum allowed failures.\n\n\n  1) [chromium] › ..\\tests\\e2e\\returning-login.spec.ts:16:1 › athlete returns from a fresh browser with complete profile intact \n\n    Test timeout of 30000ms exceeded.\n\n    Error: locator.fill: Test timeout of 30000ms exceeded.\n    Call log:\n      - waiting for getByLabel('ایمیل', { exact: true })\n\n\n      17 |   const email = `return-${crypto.randomUUID()}@example.test`;\n      18 |   await page.goto(\"/register\");\n    > 19 |   await page.getByLabel(\"ایمیل\", { exact: true }).fill(email);\n         |                                                   ^\n      20 |   if (role === \"coach\") await page.getByRole(\"radio\", { name: \"مربی\", exact: true }).check();\n      21 |   await page.getByRole(\"button\", { name: \"دریافت کد ثبت‌نام\" }).click();\n      22 |   const registration = await mailboxCode(request, email);\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\returning-login.spec.ts:19:51\n\n    Error Context: test-results\\returning-login-athlete-re-57586-ith-complete-profile-intact-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\returning-login.spec.ts:16:1 › athlete returns from a fresh browser with complete profile intact \n  3 did not run\n  1 error was not a part of any test, see above for details\n",
+  "stderr": "(node:23160) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

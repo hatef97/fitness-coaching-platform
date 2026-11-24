@@ -1,0 +1,20 @@
+{
+  "started_utc": "2026-11-21T23:09:55.440657+00:00",
+  "finished_utc": "2026-11-21T23:10:35.914998+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pytest",
+    "backend/tests",
+    "backend/apps/accounts/tests/test_email.py",
+    "backend/apps/accounts/tests/test_identity.py",
+    "--junitxml=docs/verification/p1-003/host-tests.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0\ndjango: version: 5.2.19, settings: config.settings.test (from ini)\nrootdir: C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\nconfigfile: pyproject.toml\nplugins: platformdirs-4.14.8, cov-7.1.0, django-4.14.0\ncollected 53 items\n\nbackend\\tests\\test_bootstrap.py ..                                       [  3%]\nbackend\\tests\\test_database_safety.py .....                              [ 13%]\nbackend\\tests\\test_infrastructure.py ...                                 [ 18%]\nbackend\\tests\\test_security.py .......................                   [ 62%]\nbackend\\apps\\accounts\\tests\\test_email.py ...................            [ 98%]\nbackend\\apps\\accounts\\tests\\test_identity.py .                           [100%]\n\n- generated xml file: C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\docs\\verification\\p1-003\\host-tests.xml -\n============================= 53 passed in 35.38s =============================\n",
+  "stderr": ""
+}

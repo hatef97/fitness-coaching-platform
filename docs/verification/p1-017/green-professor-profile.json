@@ -1,0 +1,20 @@
+{
+  "started_utc": "2026-11-23T09:03:59.420712+00:00",
+  "finished_utc": "2026-11-23T09:04:02.660585+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pytest",
+    "backend/tests/test_professor_demo.py",
+    "-q",
+    "--tb=short",
+    "--junitxml=docs/verification/p1-017/green-professor-profile.xml"
+  ],
+  "exit_code": 0,
+  "stdout": ".                                                                        [100%]\n1 passed in 0.34s\n",
+  "stderr": ""
+}

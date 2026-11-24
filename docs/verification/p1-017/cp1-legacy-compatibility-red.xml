@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="15" time="2.080" timestamp="2026-11-23T16:54:02.882963+00:00" hostname="db16ae3a1932"><testcase classname="apps.accounts.tests.test_phone_schema" name="test_phone_identity_needs_no_fabricated_email_or_phone_ownership_claim" time="1.295" /><testcase classname="apps.accounts.tests.test_phone_schema" name="test_database_rejects_invalid_phone_or_demo_identity_context[change0]" time="0.009" /><testcase classname="apps.accounts.tests.test_phone_schema" name="test_database_rejects_invalid_phone_or_demo_identity_context[change1]" time="0.006" /><testcase classname="apps.accounts.tests.test_phone_schema" name="test_database_rejects_invalid_phone_or_demo_identity_context[change2]" time="0.006" /><testcase classname="apps.accounts.tests.test_phone_schema" name="test_database_rejects_invalid_phone_or_demo_identity_context[change3]" time="0.008" /><testcase classname="apps.accounts.tests.test_phone_schema" name="test_database_rejects_invalid_phone_or_demo_identity_context[change4]" time="0.007" /><testcase classname="apps.accounts.tests.test_phone_schema" name="test_database_rejects_invalid_phone_or_demo_identity_context[change5]" time="0.006" /><testcase classname="apps.accounts.tests.test_phone_schema" name="test_database_rejects_invalid_phone_or_demo_identity_context[change6]" time="0.006" /><testcase classname="apps.accounts.tests.test_phone_schema" name="test_database_rejects_invalid_phone_or_demo_identity_context[change7]" time="0.007" /><testcase classname="apps.accounts.tests.test_phone_schema" name="test_database_rejects_invalid_phone_or_demo_identity_context[change8]" time="0.005" /><testcase classname="apps.accounts.tests.test_phone_schema" name="test_database_rejects_invalid_phone_or_demo_identity_context[change9]" time="0.005" /><testcase classname="apps.accounts.tests.test_phone_schema" name="test_database_rejects_invalid_phone_or_demo_identity_context[change10]" time="0.005" /><testcase classname="apps.accounts.tests.test_phone_schema" name="test_legacy_email_rows_keep_values_and_nullable_phone_without_a_uniqueness_collision" time="0.056" /><testcase classname="apps.accounts.tests.test_phone_schema" name="test_existing_email_application_can_insert_using_its_original_column_contract" time="0.005"><failure message="django.db.utils.IntegrityError: null value in column &quot;identity_kind&quot; of relation &quot;accounts_user&quot; violates not-null constraint&#10;DETAIL:  Failing row contains (null, f, 4654c86c-6d10-44ac-99bd-5bd3b9bc70a7, old-binary@example.test, ATHLETE, , !synthetic, t, f, 2026-11-23 16:54:04.581508+00, 0, 0, 2026-11-23 16:54:04.581508+00, 2026-11-23 16:54:04.581508+00, null, null, null, null).">/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:105: in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/psycopg/cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.NotNullViolation: null value in column "identity_kind" of relation "accounts_user" violates not-null constraint
+E   DETAIL:  Failing row contains (null, f, 4654c86c-6d10-44ac-99bd-5bd3b9bc70a7, old-binary@example.test, ATHLETE, , !synthetic, t, f, 2026-11-23 16:54:04.581508+00, 0, 0, 2026-11-23 16:54:04.581508+00, 2026-11-23 16:54:04.581508+00, null, null, null, null).
+
+The above exception was the direct cause of the following exception:
+apps/accounts/tests/test_phone_schema.py:81: in test_existing_email_application_can_insert_using_its_original_column_contract
+    cursor.execute("""INSERT INTO accounts_user
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:79: in execute
+    return self._execute_with_wrappers(
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:92: in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:100: in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/utils.py:91: in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:105: in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/psycopg/cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   django.db.utils.IntegrityError: null value in column "identity_kind" of relation "accounts_user" violates not-null constraint
+E   DETAIL:  Failing row contains (null, f, 4654c86c-6d10-44ac-99bd-5bd3b9bc70a7, old-binary@example.test, ATHLETE, , !synthetic, t, f, 2026-11-23 16:54:04.581508+00, 0, 0, 2026-11-23 16:54:04.581508+00, 2026-11-23 16:54:04.581508+00, null, null, null, null).</failure></testcase><testcase classname="apps.accounts.tests.test_phone_schema" name="test_concurrent_phone_identity_inserts_have_one_database_winner" time="0.224" /></testsuite></testsuites>

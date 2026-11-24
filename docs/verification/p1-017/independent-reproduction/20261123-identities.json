@@ -1,0 +1,76 @@
+{
+  "utc": "2026-11-23T09:35:59.874105+00:00",
+  "fixture_uuid": "5bc96b07603c4263842812d3f77105f3",
+  "scope": "Existing isolated fresh-initialized professor-demo environment; no pristine-host installation or independent dependency/build reproduction claimed.",
+  "sha256": {
+    "docs/demo/phase-1-professor-demonstration.md": "d2f6b28f644b003ebccd187ae1decd17373344454348f40ab27baa710d2a9e75",
+    "backend/uv.lock": "7cb10aebbe5d71c0d7f0b228510b34b34458e20d9b4691cf15a04c312fee3e5e",
+    "frontend/package-lock.json": "7c62a462319831770d7ff87853aa4e42171171da0ada77b136596cb2d12bf2b8",
+    "frontend/playwright.config.ts": "667676df371617e21739d9b623746a2f9143220dba3a0eaf0a6b454d325875bb",
+    "tests/e2e/administrator-operator-recovery.spec.ts": "7d99833678a4254a416ee0fb1a8de878a4010a5062e79a219dcb2c18fc1a59e0",
+    "tests/e2e/professor-admin-returning.spec.ts": "ba7ed1a0c798f66a8cbd4c25870efdbe53d829860c59acf6bf75f254ea3c26cf",
+    "tests/e2e/professor-public-demo.spec.ts": "febd1bb09afa03368812d9e8d07750c36310752b16622d23fd0e2b3dfd4170be",
+    "scripts/record-verification.py": "52a4e714a22bc5ba95a739d7454086e9dfb461fd610b6a80147b553305b6634b",
+    "tests/e2e/prepare-admin-fixture.py": "e4a1b8389b83d7aa4fdef017c64407cdfa779b4428023c06175808d99e18285a",
+    "tests/e2e/provision-admin-fixture.py": "9e5c12dc331436c11d7a3d60c79cb9e83eb0ba0bef0fb142b4200cb4ef7e332c"
+  },
+  "runtime_images": {
+    "backend": {
+      "container": "fcp-p1001-professor-demo-backend-1",
+      "image_id": "sha256:ee6ca8b220a8bb16d19d2d175fb1447c3e6583072505c2db8d4d966d82f44b3e",
+      "repo_digests": [],
+      "status": "running",
+      "health": "healthy"
+    },
+    "frontend": {
+      "container": "fcp-p1001-professor-demo-frontend-1",
+      "image_id": "sha256:6288984e196336634a047149d7f13f8dc6dd585cf574822710323358177fc59d",
+      "repo_digests": [],
+      "status": "running",
+      "health": "healthy"
+    },
+    "gateway": {
+      "container": "fcp-p1001-professor-demo-gateway-1",
+      "image_id": "sha256:5813f7eb9b94fac4970f9f576695fe1ed1d53d41586fd3eaa350caf7c4627d9c",
+      "repo_digests": [
+        "caddy@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0"
+      ],
+      "status": "running",
+      "health": "healthy"
+    },
+    "postgres": {
+      "container": "fcp-p1001-professor-demo-postgres-1",
+      "image_id": "sha256:39d36505873241b90584a61078c0a3af0a226a363854fcc2d722a72ce7a00500",
+      "repo_digests": [
+        "postgres@sha256:837bed18782820fe967067cb5328b02b0d9992c1be9a37ee0c9c492cfc03af3b"
+      ],
+      "status": "running",
+      "health": "healthy"
+    },
+    "redis": {
+      "container": "fcp-p1001-professor-demo-redis-1",
+      "image_id": "sha256:d8642290c6a46f22d8ba0de16c5006b66a63b13412e5b8624912aaeecbc7f525",
+      "repo_digests": [
+        "redis@sha256:7958cfbb9d152f87dadfbc89f1b0b15938f0b81ff8982feb327476f4911935c3"
+      ],
+      "status": "running",
+      "health": "healthy"
+    },
+    "mailpit": {
+      "container": "fcp-p1001-professor-demo-mailpit-1",
+      "image_id": "sha256:6bee76be921b372f8b452c11321831372a65cab168b57773ee60ca70dc0f3b0e",
+      "repo_digests": [
+        "axllent/mailpit@sha256:23a2ef85bc50853ab3093645d1d64679afd8887e89da5e48a88940c172591a4e"
+      ],
+      "status": "running",
+      "health": "healthy"
+    },
+    "mail-worker": {
+      "container": "fcp-p1001-professor-demo-mail-worker-1",
+      "image_id": "sha256:ee6ca8b220a8bb16d19d2d175fb1447c3e6583072505c2db8d4d966d82f44b3e",
+      "repo_digests": [],
+      "status": "running",
+      "health": null
+    }
+  }
+}

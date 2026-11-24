@@ -1,0 +1,33 @@
+{
+  "started_utc": "2026-11-24T00:20:38.446607+00:00",
+  "finished_utc": "2026-11-24T00:20:40.676876+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "tests/e2e/prepare-admin-fixture.py",
+    "--environment",
+    "phone-demo",
+    "--with-recovery"
+  ],
+  "exit_code": 0,
+  "stdout": "Existing operator store preserved; no credential or permission change performed.\nAdministrator keys/output directory prepared; existing values preserved; no secrets printed.\nNew private operator store created with only the explicitly selected permissions; no secrets printed.\nSynthetic fixture prepared: 117b086b2c3548ba89e9b842f04edbe9 (no secrets printed)\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "2a728dd9c13b9cb8d9bf13d89be67a9893055c5c92803a0d2a24c13fa29d6c09",
+      "manifest": "docs/verification/source-identities/2a728dd9c13b9cb8d9bf13d89be67a9893055c5c92803a0d2a24c13fa29d6c09.json",
+      "files": 454
+    },
+    "after": {
+      "sha256": "2a728dd9c13b9cb8d9bf13d89be67a9893055c5c92803a0d2a24c13fa29d6c09",
+      "manifest": "docs/verification/source-identities/2a728dd9c13b9cb8d9bf13d89be67a9893055c5c92803a0d2a24c13fa29d6c09.json",
+      "files": 454
+    },
+    "changed_during_command": false
+  }
+}

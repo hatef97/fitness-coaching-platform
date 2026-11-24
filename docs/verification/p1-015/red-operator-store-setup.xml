@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.252" timestamp="2026-11-23T07:37:38.045215+03:30" hostname="DESKTOP-JBQ0NM0"><testcase classname="tests.test_operations_configuration" name="test_new_operator_store_has_explicit_permissions_and_never_overwrites_existing" time="0.007"><failure message="FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\scripts\\prepare-operator.py'">backend\tests\test_operations_configuration.py:17: in test_new_operator_store_has_explicit_permissions_and_never_overwrites_existing
+    spec.loader.exec_module(setup)
+&lt;frozen importlib._bootstrap_external&gt;:759: in exec_module
+    ???
+&lt;frozen importlib._bootstrap_external&gt;:896: in get_code
+    ???
+&lt;frozen importlib._bootstrap_external&gt;:954: in get_data
+    ???
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\scripts\\prepare-operator.py'</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-23T20:01:27.432898+00:00",
+  "finished_utc": "2026-11-23T20:01:52.632669+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "phone-fixture-safety\\.spec\\.ts$",
+    "--project",
+    "chromium",
+    "--workers=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\nRunning 3 tests using 1 worker\n\n  x  1 [chromium] › ..\\tests\\e2e\\phone-fixture-safety.spec.ts:8:1 › phone fixtures refuse automatic failure-snapshot capture before any request (41ms)\n  x  2 [chromium] › ..\\tests\\e2e\\phone-fixture-safety.spec.ts:19:3 › registration helper failure removes private DOM and omits original action details (10.8s)\n  x  3 [chromium] › ..\\tests\\e2e\\phone-fixture-safety.spec.ts:19:3 › login helper failure removes private DOM and omits original action details (10.8s)\n\n\n  1) [chromium] › ..\\tests\\e2e\\phone-fixture-safety.spec.ts:8:1 › phone fixtures refuse automatic failure-snapshot capture before any request \n\n    AssertionError: Private browser fixtures must require disabled automatic snapshots\n\n      12 |     let rejected = false;\n      13 |     try { requirePhoneDemo(); } catch { rejected = true; }\n    > 14 |     assert.ok(rejected, \"Private browser fixtures must require disabled automatic snapshots\");\n         |            ^\n      15 |   } finally { process.env.PLAYWRIGHT_NO_COPY_PROMPT = previous; }\n      16 | });\n      17 |\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phone-fixture-safety.spec.ts:14:12\n\n    Error Context: test-results\\phone-fixture-safety-phone-52658--capture-before-any-request-chromium\\error-context.md\n\n  2) [chromium] › ..\\tests\\e2e\\phone-fixture-safety.spec.ts:19:3 › registration helper failure removes private DOM and omits original action details \n\n    Error: expect(locator).toHaveCount(expected) failed\n\n    Locator:  locator('[data-demo-otp]')\n    Expected: 0\n    Received: 1\n    Timeout:  5000ms\n\n    Call log:\n      - Expect \"toHaveCount\" locator('[data-demo-otp]') with timeout 5000ms\n      - waiting for locator('[data-demo-otp]')\n        14 × locator resolved to 1 element\n           - unexpected value \"1\"\n\n\n      36 |     }\n      37 |     assert.ok(rejected);\n    > 38 |     await expect(page.locator(\"[data-demo-otp]\")).toHaveCount(0);\n         |                                                   ^\n      39 |     assert.ok(safe, \"Only the safe fixture error may reach ordinary reporters\");\n      40 |   });\n      41 | }\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phone-fixture-safety.spec.ts:38:51\n\n    Error Context: test-results\\phone-fixture-safety-regis-1e616-its-original-action-details-chromium\\error-context.md\n\n  3) [chromium] › ..\\tests\\e2e\\phone-fixture-safety.spec.ts:19:3 › login helper failure removes private DOM and omits original action details \n\n    Error: expect(locator).toHaveCount(expected) failed\n\n    Locator:  locator('[data-demo-otp]')\n    Expected: 0\n    Received: 1\n    Timeout:  5000ms\n\n    Call log:\n      - Expect \"toHaveCount\" locator('[data-demo-otp]') with timeout 5000ms\n      - waiting for locator('[data-demo-otp]')\n        14 × locator resolved to 1 element\n           - unexpected value \"1\"\n\n\n      36 |     }\n      37 |     assert.ok(rejected);\n    > 38 |     await expect(page.locator(\"[data-demo-otp]\")).toHaveCount(0);\n         |                                                   ^\n      39 |     assert.ok(safe, \"Only the safe fixture error may reach ordinary reporters\");\n      40 |   });\n      41 | }\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phone-fixture-safety.spec.ts:38:51\n\n    Error Context: test-results\\phone-fixture-safety-login-9e4a6-its-original-action-details-chromium\\error-context.md\n\n  3 failed\n    [chromium] › ..\\tests\\e2e\\phone-fixture-safety.spec.ts:8:1 › phone fixtures refuse automatic failure-snapshot capture before any request \n    [chromium] › ..\\tests\\e2e\\phone-fixture-safety.spec.ts:19:3 › registration helper failure removes private DOM and omits original action details \n    [chromium] › ..\\tests\\e2e\\phone-fixture-safety.spec.ts:19:3 › login helper failure removes private DOM and omits original action details \n",
+  "stderr": "(node:15464) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:17700) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:15012) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "source_identity": {
+    "before": {
+      "sha256": "86295bf6c8c3c1ef503474c061e064edfd297282481970ab9ce0ec0af10f312f",
+      "manifest": "docs/verification/source-identities/86295bf6c8c3c1ef503474c061e064edfd297282481970ab9ce0ec0af10f312f.json",
+      "files": 443
+    },
+    "after": {
+      "sha256": "86295bf6c8c3c1ef503474c061e064edfd297282481970ab9ce0ec0af10f312f",
+      "manifest": "docs/verification/source-identities/86295bf6c8c3c1ef503474c061e064edfd297282481970ab9ce0ec0af10f312f.json",
+      "files": 443
+    },
+    "changed_during_command": false
+  }
+}

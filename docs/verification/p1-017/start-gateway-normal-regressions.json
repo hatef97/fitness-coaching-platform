@@ -1,0 +1,15 @@
+{
+  "started_utc": "2026-11-23T10:15:46.090808+00:00",
+  "finished_utc": "2026-11-23T10:15:48.101408+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "start",
+    "fcp-p1001-gateway-tests-backend-1",
+    "fcp-p1001-gateway-tests-frontend-1",
+    "fcp-p1001-gateway-tests-mail-worker-1"
+  ],
+  "exit_code": 0,
+  "stdout": "fcp-p1001-gateway-tests-backend-1\nfcp-p1001-gateway-tests-frontend-1\nfcp-p1001-gateway-tests-mail-worker-1\n",
+  "stderr": ""
+}

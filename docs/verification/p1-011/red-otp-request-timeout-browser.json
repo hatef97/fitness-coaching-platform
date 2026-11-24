@@ -1,0 +1,16 @@
+{
+  "started_utc": "2026-11-22T23:12:18.939622+00:00",
+  "finished_utc": "2026-11-22T23:12:43.198056+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "public-session-coordination.spec.ts",
+    "--workers=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test public-session-coordination.spec.ts --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:3:1 › an unresponsive OTP request becomes retryable without an automatic resend loop (20.7s)\n\n\n  1) [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:3:1 › an unresponsive OTP request becomes retryable without an automatic resend loop \n\n    Error: expect(locator).toContainText(expected) failed\n\n    Locator: locator('#request-error')\n    Expected substring: \"ارتباط با سرویس برقرار نشد\"\n    Received string:    \"\"\n    Timeout: 20000ms\n\n    Call log:\n      - Expect \"toContainText\" locator('#request-error') with timeout 20000ms\n      - waiting for locator('#request-error')\n        43 × locator resolved to <p role=\"alert\" id=\"request-error\"></p>\n           - unexpected value \"\"\n\n\n      15 |     await page.getByLabel(\"ایمیل\", { exact: true }).fill(`timeout-${crypto.randomUUID()}@example.test`);\n      16 |     await page.getByRole(\"button\", { name: \"دریافت کد ورود\", exact: true }).click();\n    > 17 |     await expect(page.locator(\"#request-error\")).toContainText(\"ارتباط با سرویس برقرار نشد\", { timeout: 20_000 });\n         |                                                  ^\n      18 |     await expect(page.getByRole(\"button\", { name: \"دریافت کد ورود\", exact: true })).toBeEnabled();\n      19 |     expect(requests).toBe(1);\n      20 |     await expect(page.getByTestId(\"own-email\")).toHaveCount(0);\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\public-session-coordination.spec.ts:17:50\n\n    Error Context: test-results\\public-session-coordinatio-e7a78-ut-an-automatic-resend-loop-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:3:1 › an unresponsive OTP request becomes retryable without an automatic resend loop \n",
+  "stderr": "(node:39168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

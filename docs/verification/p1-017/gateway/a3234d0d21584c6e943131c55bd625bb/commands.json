@@ -1,0 +1,291 @@
+[
+  {
+    "executed_utc": "2026-11-23T09:23:35.217469+00:00",
+    "command": [
+      "docker",
+      "image",
+      "inspect",
+      "fcp-p1001-gateway-tests_backend",
+      "--format",
+      "{{.Id}}"
+    ],
+    "exit_code": 0,
+    "stdout": "sha256:ee6ca8b220a8bb16d19d2d175fb1447c3e6583072505c2db8d4d966d82f44b3e\n",
+    "stderr": ""
+  },
+  {
+    "executed_utc": "2026-11-23T09:23:48.673451+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "--env-file",
+      ".local/gateway-tests/compose.env",
+      "-f",
+      "infra/compose.yaml",
+      "-f",
+      "infra/compose.gateway-test.yaml",
+      "up",
+      "-d",
+      "backend",
+      "mail-worker",
+      "frontend",
+      "gateway"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "Container fcp-p1001-gateway-tests-frontend-1  Recreate\nContainer fcp-p1001-gateway-tests-postgres-1  Running\nContainer fcp-p1001-gateway-tests-redis-1  Running\nContainer fcp-p1001-gateway-tests-mailpit-1  Running\nContainer fcp-p1001-gateway-tests-mail-worker-1  Recreate\nContainer fcp-p1001-gateway-tests-backend-1  Recreate\nContainer fcp-p1001-gateway-tests-backend-1  Recreated\nContainer fcp-p1001-gateway-tests-mail-worker-1  Recreated\nContainer fcp-p1001-gateway-tests-frontend-1  Recreated\nContainer fcp-p1001-gateway-tests-gateway-1  Recreate\nContainer fcp-p1001-gateway-tests-gateway-1  Recreated\nContainer fcp-p1001-gateway-tests-mailpit-1  Waiting\nContainer fcp-p1001-gateway-tests-frontend-1  Starting\nContainer fcp-p1001-gateway-tests-postgres-1  Waiting\nContainer fcp-p1001-gateway-tests-postgres-1  Waiting\nContainer fcp-p1001-gateway-tests-redis-1  Waiting\nContainer fcp-p1001-gateway-tests-mailpit-1  Healthy\nContainer fcp-p1001-gateway-tests-frontend-1  Started\nContainer fcp-p1001-gateway-tests-postgres-1  Healthy\nContainer fcp-p1001-gateway-tests-redis-1  Healthy\nContainer fcp-p1001-gateway-tests-postgres-1  Healthy\nContainer fcp-p1001-gateway-tests-backend-1  Starting\nContainer fcp-p1001-gateway-tests-mail-worker-1  Starting\nContainer fcp-p1001-gateway-tests-mail-worker-1  Started\nContainer fcp-p1001-gateway-tests-backend-1  Started\nContainer fcp-p1001-gateway-tests-frontend-1  Waiting\nContainer fcp-p1001-gateway-tests-mailpit-1  Waiting\nContainer fcp-p1001-gateway-tests-backend-1  Waiting\nContainer fcp-p1001-gateway-tests-mailpit-1  Healthy\nContainer fcp-p1001-gateway-tests-frontend-1  Healthy\nContainer fcp-p1001-gateway-tests-backend-1  Healthy\nContainer fcp-p1001-gateway-tests-gateway-1  Starting\nContainer fcp-p1001-gateway-tests-gateway-1  Started\n"
+  },
+  {
+    "executed_utc": "2026-11-23T09:23:48.978819+00:00",
+    "command": [
+      "docker",
+      "start",
+      "fcp-p1001-gateway-tests-backend-1",
+      "fcp-p1001-gateway-tests-mail-worker-1"
+    ],
+    "exit_code": 0,
+    "stdout": "fcp-p1001-gateway-tests-backend-1\nfcp-p1001-gateway-tests-mail-worker-1\n",
+    "stderr": ""
+  },
+  {
+    "executed_utc": "2026-11-23T09:23:49.119209+00:00",
+    "command": [
+      "docker",
+      "inspect",
+      "fcp-p1001-gateway-tests-backend-1",
+      "--format",
+      "{{.Image}}"
+    ],
+    "exit_code": 0,
+    "stdout": "sha256:ee6ca8b220a8bb16d19d2d175fb1447c3e6583072505c2db8d4d966d82f44b3e\n",
+    "stderr": ""
+  },
+  {
+    "executed_utc": "2026-11-23T09:23:49.249382+00:00",
+    "command": [
+      "docker",
+      "inspect",
+      "fcp-p1001-gateway-tests-mail-worker-1",
+      "--format",
+      "{{.Image}}"
+    ],
+    "exit_code": 0,
+    "stdout": "sha256:ee6ca8b220a8bb16d19d2d175fb1447c3e6583072505c2db8d4d966d82f44b3e\n",
+    "stderr": ""
+  },
+  {
+    "executed_utc": "2026-11-23T09:23:49.466970+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "fcp-p1001-gateway-tests-backend-1",
+      "python",
+      "-c",
+      "import os; print(os.environ['FCP_LIMITER_PREFIX'])"
+    ],
+    "exit_code": 0,
+    "stdout": "p1005-gateway:a3234d0d21584c6e943131c55bd625bb\n",
+    "stderr": ""
+  },
+  {
+    "executed_utc": "2026-11-23T09:23:52.789123+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "-e",
+      "FCP_TEST_FIXTURE_MODE=p1005-only",
+      "fcp-p1001-gateway-tests-backend-1",
+      "python",
+      "-"
+    ],
+    "exit_code": 0,
+    "stdout": "[private synthetic fixture output retained only in ignored local file]",
+    "stderr": ""
+  },
+  {
+    "executed_utc": "2026-11-23T09:23:54.480178+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "--env-file",
+      ".local/gateway-tests/compose.env",
+      "-f",
+      "infra/compose.yaml",
+      "-f",
+      "infra/compose.gateway-test.yaml",
+      "up",
+      "-d",
+      "probe_a",
+      "probe_b",
+      "probe_c"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "Container fcp-p1001-gateway-tests-probe_a-1  Recreate\nContainer fcp-p1001-gateway-tests-probe_c-1  Recreate\nContainer fcp-p1001-gateway-tests-probe_b-1  Recreate\nContainer fcp-p1001-gateway-tests-probe_b-1  Recreated\nContainer fcp-p1001-gateway-tests-probe_c-1  Recreated\nContainer fcp-p1001-gateway-tests-probe_a-1  Recreated\nContainer fcp-p1001-gateway-tests-probe_b-1  Starting\nContainer fcp-p1001-gateway-tests-probe_c-1  Starting\nContainer fcp-p1001-gateway-tests-probe_a-1  Starting\nContainer fcp-p1001-gateway-tests-probe_c-1  Started\nContainer fcp-p1001-gateway-tests-probe_a-1  Started\nContainer fcp-p1001-gateway-tests-probe_b-1  Started\n"
+  },
+  {
+    "executed_utc": "2026-11-23T09:23:56.687983+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "fcp-p1001-gateway-tests-probe_a-1",
+      "python",
+      "/support/gateway_probe.py",
+      "matrix-a-baseline",
+      "/evidence/a3234d0d21584c6e943131c55bd625bb/baseline-a.json"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"mode\": \"matrix-a-baseline\", \"checks\": 6, \"statuses\": {\"202\": 6}}\n",
+    "stderr": ""
+  },
+  {
+    "executed_utc": "2026-11-23T09:23:57.860884+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "fcp-p1001-gateway-tests-probe_b-1",
+      "python",
+      "/support/gateway_probe.py",
+      "matrix-b-baseline",
+      "/evidence/a3234d0d21584c6e943131c55bd625bb/baseline-b.json"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"mode\": \"matrix-b-baseline\", \"checks\": 6, \"statuses\": {\"202\": 6}}\n",
+    "stderr": ""
+  },
+  {
+    "executed_utc": "2026-11-23T09:23:58.048206+00:00",
+    "command": [
+      "docker",
+      "pause",
+      "fcp-p1001-gateway-tests-mailpit-1"
+    ],
+    "exit_code": 0,
+    "stdout": "fcp-p1001-gateway-tests-mailpit-1\n",
+    "stderr": ""
+  },
+  {
+    "executed_utc": "2026-11-23T09:23:59.205855+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "fcp-p1001-gateway-tests-probe_a-1",
+      "python",
+      "/support/gateway_probe.py",
+      "matrix-a-paused",
+      "/evidence/a3234d0d21584c6e943131c55bd625bb/paused-a.json"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"mode\": \"matrix-a-paused\", \"checks\": 12, \"statuses\": {\"202\": 12}}\n",
+    "stderr": ""
+  },
+  {
+    "executed_utc": "2026-11-23T09:24:00.317303+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "fcp-p1001-gateway-tests-probe_b-1",
+      "python",
+      "/support/gateway_probe.py",
+      "matrix-b-paused",
+      "/evidence/a3234d0d21584c6e943131c55bd625bb/paused-b.json"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"mode\": \"matrix-b-paused\", \"checks\": 12, \"statuses\": {\"202\": 12}}\n",
+    "stderr": ""
+  },
+  {
+    "executed_utc": "2026-11-23T09:24:00.466462+00:00",
+    "command": [
+      "docker",
+      "inspect",
+      "fcp-p1001-gateway-tests-mailpit-1",
+      "--format",
+      "{{.State.Paused}}"
+    ],
+    "exit_code": 0,
+    "stdout": "true\n",
+    "stderr": ""
+  },
+  {
+    "executed_utc": "2026-11-23T09:24:00.644904+00:00",
+    "command": [
+      "docker",
+      "unpause",
+      "fcp-p1001-gateway-tests-mailpit-1"
+    ],
+    "exit_code": 0,
+    "stdout": "fcp-p1001-gateway-tests-mailpit-1\n",
+    "stderr": ""
+  },
+  {
+    "executed_utc": "2026-11-23T09:24:02.771167+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "fcp-p1001-gateway-tests-probe_c-1",
+      "python",
+      "/support/gateway_probe.py",
+      "concurrent-forgery",
+      "/evidence/a3234d0d21584c6e943131c55bd625bb/concurrent-forgery.json"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"mode\": \"concurrent-forgery\", \"checks\": 36, \"statuses\": {\"202\": 20, \"429\": 16}}\n",
+    "stderr": ""
+  },
+  {
+    "executed_utc": "2026-11-23T09:24:13.228262+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "fcp-p1001-gateway-tests-probe_a-1",
+      "python",
+      "/support/gateway_probe.py",
+      "independent-peer",
+      "/evidence/a3234d0d21584c6e943131c55bd625bb/independent-peer.json"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"mode\": \"independent-peer\", \"checks\": 1, \"statuses\": {\"202\": 1}}\n",
+    "stderr": ""
+  },
+  {
+    "executed_utc": "2026-11-23T09:24:13.366413+00:00",
+    "command": [
+      "docker",
+      "inspect",
+      "fcp-p1001-gateway-tests-probe_a-1",
+      "--format",
+      "{{json .NetworkSettings.Networks}}"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"fcp-p1001-gateway-tests_edge\":{\"IPAMConfig\":null,\"Links\":null,\"Aliases\":[\"fcp-p1001-gateway-tests-probe_a-1\",\"probe_a\",\"198ca9695635\"],\"NetworkID\":\"04d15f815a743925ef621cd2926fa21381e109e3d50d8282bb4bbe76726c8dc6\",\"EndpointID\":\"e83e0f647178e93342ebfd683093bd424ac0aad87a2d1e65efb77d7dbc3b917e\",\"Gateway\":\"192.168.32.1\",\"IPAddress\":\"192.168.32.5\",\"IPPrefixLen\":20,\"IPv6Gateway\":\"\",\"GlobalIPv6Address\":\"\",\"GlobalIPv6PrefixLen\":0,\"MacAddress\":\"02:42:c0:a8:20:05\",\"DriverOpts\":null}}\n",
+    "stderr": ""
+  },
+  {
+    "executed_utc": "2026-11-23T09:24:13.497167+00:00",
+    "command": [
+      "docker",
+      "inspect",
+      "fcp-p1001-gateway-tests-probe_b-1",
+      "--format",
+      "{{json .NetworkSettings.Networks}}"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"fcp-p1001-gateway-tests_edge\":{\"IPAMConfig\":null,\"Links\":null,\"Aliases\":[\"fcp-p1001-gateway-tests-probe_b-1\",\"probe_b\",\"b3e82a813f1c\"],\"NetworkID\":\"04d15f815a743925ef621cd2926fa21381e109e3d50d8282bb4bbe76726c8dc6\",\"EndpointID\":\"c56670e20532cf47a3669d4cf7fa4b13d08e535ea90475264858380dac71ab16\",\"Gateway\":\"192.168.32.1\",\"IPAddress\":\"192.168.32.3\",\"IPPrefixLen\":20,\"IPv6Gateway\":\"\",\"GlobalIPv6Address\":\"\",\"GlobalIPv6PrefixLen\":0,\"MacAddress\":\"02:42:c0:a8:20:03\",\"DriverOpts\":null}}\n",
+    "stderr": ""
+  },
+  {
+    "executed_utc": "2026-11-23T09:24:13.635483+00:00",
+    "command": [
+      "docker",
+      "inspect",
+      "fcp-p1001-gateway-tests-probe_c-1",
+      "--format",
+      "{{json .NetworkSettings.Networks}}"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"fcp-p1001-gateway-tests_edge\":{\"IPAMConfig\":null,\"Links\":null,\"Aliases\":[\"fcp-p1001-gateway-tests-probe_c-1\",\"probe_c\",\"eebd2acb238c\"],\"NetworkID\":\"04d15f815a743925ef621cd2926fa21381e109e3d50d8282bb4bbe76726c8dc6\",\"EndpointID\":\"0ff24e66cb38efb5b92cf6f69ab225b8a8f0275bbe58bf26620c86e82b1b1111\",\"Gateway\":\"192.168.32.1\",\"IPAddress\":\"192.168.32.4\",\"IPPrefixLen\":20,\"IPv6Gateway\":\"\",\"GlobalIPv6Address\":\"\",\"GlobalIPv6PrefixLen\":0,\"MacAddress\":\"02:42:c0:a8:20:04\",\"DriverOpts\":null}}\n",
+    "stderr": ""
+  }
+]

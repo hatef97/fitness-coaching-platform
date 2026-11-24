@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-22T10:54:48.093932+00:00",
+  "finished_utc": "2026-11-22T10:55:12.952592+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1005-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/public_auth/tests/test_delivery_faults.py",
+    "-v",
+    "--tb=short",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/delivery-fault-tests-retry.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- /opt/venv/bin/python\ncachedir: /tmp/pytest-cache\ndjango: version: 5.2.19, settings: config.settings.test_database (from env)\nrootdir: /app\nconfigfile: pyproject.toml\nplugins: platformdirs-4.14.8, cov-7.1.0, django-4.14.0\ncollecting ... collected 3 items\n\napps/public_auth/tests/test_delivery_faults.py::test_approved_temporary_metadata_retention_cleans_only_expired_challenges PASSED [ 33%]\napps/public_auth/tests/test_delivery_faults.py::test_slow_real_smtp_holds_no_database_lock_and_does_not_block_http_requests PASSED [ 66%]\napps/public_auth/tests/test_delivery_faults.py::test_killed_worker_lease_recovers_and_can_duplicate_accepted_smtp_delivery PASSED [100%]\n\n--------- generated xml file: /evidence/delivery-fault-tests-retry.xml ---------\n============================== 3 passed in 14.14s ==============================\n",
+  "stderr": "Container fcp-p1002-tests-redis_test-1  Running\nContainer fcp-p1002-tests-mailpit_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\n"
+}

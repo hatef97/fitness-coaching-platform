@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-23T03:47:50.252580+00:00",
+  "finished_utc": "2026-11-23T03:47:59.457376+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "administrator-recovery.spec.ts",
+    "--project",
+    "webkit",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test administrator-recovery.spec.ts --project webkit --workers=1\n\n\nRunning 1 test using 1 worker\n\n  ok 1 [webkit] › ..\\tests\\e2e\\administrator-recovery.spec.ts:7:1 › Administrator recovery requires password, consumes once and keeps the shared gate (6.5s)\n\n  1 passed (7.8s)\n",
+  "stderr": "(node:6440) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

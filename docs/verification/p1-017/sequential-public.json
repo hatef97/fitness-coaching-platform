@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-23T10:11:02.523954+00:00",
+  "finished_utc": "2026-11-23T10:11:13.708442+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "professor-public-demo.spec.ts",
+    "--project",
+    "chromium",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test professor-public-demo.spec.ts --project chromium --workers=1\n\n\nRunning 2 tests using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\professor-public-demo.spec.ts:8:3 › professor demonstration preserves the real athlete account through completion, edit, reload and login/logout (4.9s)\n  ok 2 [chromium] › ..\\tests\\e2e\\professor-public-demo.spec.ts:8:3 › professor demonstration preserves the real coach account through completion, edit, reload and login/logout (4.0s)\n\n  2 passed (9.8s)\n",
+  "stderr": "(node:46656) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

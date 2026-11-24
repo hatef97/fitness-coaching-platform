@@ -1,0 +1,266 @@
+{
+  "algorithm": "SHA-256",
+  "purpose": "Verified foundation source identity; not a release manifest or checkpoint.",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "1f5cd6214cdaf8f3f63a4a2c62a6fa3c7bb78c2fa1053d83eb9eec54181c8912"
+    },
+    {
+      "path": "README.md",
+      "sha256": "84a56fd26c6f68363315bb055607cbba0f848af640da235bab8a10b2e148ca28"
+    },
+    {
+      "path": "backend/.dockerignore",
+      "sha256": "04469b89b11b99b4f3bb7e92702962edc18d8c1f1fd7df89be721ce3f6ba32ed"
+    },
+    {
+      "path": "backend/.python-version",
+      "sha256": "4f4c88910b6d485ae689143880e5e81b595a48a51ecb391b2f14feaec106d180"
+    },
+    {
+      "path": "backend/Dockerfile",
+      "sha256": "8b643bd6cb62cd514c01baf968ce261206d1a9a5e0520c7322f856a7e375cc8a"
+    },
+    {
+      "path": "backend/apps/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/apps/accounts/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/apps/accounts/apps.py",
+      "sha256": "7c662c06ffb5368690043ae4fa522d376f0fe202bff3f7a26ea6052facd8d863"
+    },
+    {
+      "path": "backend/apps/accounts/management/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/apps/accounts/management/commands/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/apps/accounts/management/commands/makemigrations.py",
+      "sha256": "14113ba8a970c51b6cb78a7b9171c2ab4bac09186faf34f8abfe10f0195c0359"
+    },
+    {
+      "path": "backend/apps/accounts/management/commands/migrate.py",
+      "sha256": "790497d315c8413ba6c722f9621cf2a4e22855983b252a832313d43b2cc5c070"
+    },
+    {
+      "path": "backend/apps/admin_security/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/apps/admin_security/apps.py",
+      "sha256": "938580e4dd9597ffc0492e149c94a986242b06048b01b7b5f784a6b815ec054f"
+    },
+    {
+      "path": "backend/apps/admin_security/views.py",
+      "sha256": "c93ad67d991697906f75888b38ee93d5518ff694f7e55dcd8f94972868ae9956"
+    },
+    {
+      "path": "backend/apps/public_auth/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/apps/public_auth/api.py",
+      "sha256": "228119ce88b6914b8a6c61906443bec267325a61f3c3562f2f3202c77fcb8f72"
+    },
+    {
+      "path": "backend/apps/public_auth/apps.py",
+      "sha256": "af67eeb9e1852f93c1f4908367be9581bc692dbdebac90a7de4c8a96f67b69b2"
+    },
+    {
+      "path": "backend/apps/security_audit/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/apps/security_audit/apps.py",
+      "sha256": "71ecf6ef01cfdc17fcbcd163fe4f29ff1cf55a9ba2f3ee3dd65820125ed62183"
+    },
+    {
+      "path": "backend/config/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/config/asgi.py",
+      "sha256": "9f84189123748748e96a88021b8cebd1e21978812847758b7031896d386213d1"
+    },
+    {
+      "path": "backend/config/settings/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/config/settings/assets.py",
+      "sha256": "1119a63b1cfff6652422e71c35bcd46b963a8152cb543772738702c5b08251b6"
+    },
+    {
+      "path": "backend/config/settings/base.py",
+      "sha256": "4fa80d527f878e8027f010c7dda9cdbd1dcf0fb4031ab90308ae59cd51ffde8f"
+    },
+    {
+      "path": "backend/config/settings/environment.py",
+      "sha256": "a4af0d1a9abff5a1493e76bfac809af8f1a725c3bf9041875bc9a437f7ce401f"
+    },
+    {
+      "path": "backend/config/settings/local.py",
+      "sha256": "a8714f1939ad38d2ff40e5ef97fa46864d2edd506032499df350eb1fc572869a"
+    },
+    {
+      "path": "backend/config/settings/production.py",
+      "sha256": "8695b3d5e29de503b6609997d3e30078d6079fa1d7bc6fb99cbc531ca400ab4e"
+    },
+    {
+      "path": "backend/config/settings/test.py",
+      "sha256": "6b9b0598fd68bddd7aa427c1c4f742aab4fa9bf017096f7cfe2f1e41216a693c"
+    },
+    {
+      "path": "backend/config/urls.py",
+      "sha256": "6fd367df04438971799dc4bfaf6e6debc523949157c14295bb0fdb9076b77fb6"
+    },
+    {
+      "path": "backend/manage.py",
+      "sha256": "705d75c2e6d6440c178a37fc989c16f75a6737b4ca54e840944a816efdaa0130"
+    },
+    {
+      "path": "backend/pyproject.toml",
+      "sha256": "2a08dbf9135cee31ae78b72b7a82a47ce141ac70e4ce188ff62ad33e3e562fff"
+    },
+    {
+      "path": "backend/shared/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/shared/middleware.py",
+      "sha256": "aaeaa6b0a083b930ddb85059be81cd467f8a77fa1a476b1339ed6b40d1d29f3c"
+    },
+    {
+      "path": "backend/tests/test_bootstrap.py",
+      "sha256": "205f16b992b8584b9f923f7144b568bcc083736504ddcd726a544e91f9e20b9d"
+    },
+    {
+      "path": "backend/tests/test_infrastructure.py",
+      "sha256": "36aaffef4a3586864db803d1a1a2182e01ad3c2ac71e16d9e04d3e49f6d62e31"
+    },
+    {
+      "path": "backend/tests/test_security.py",
+      "sha256": "3261589be70b2b8da0142bed4f4043f5a427a7fdf8b89a846df47fdfca021df8"
+    },
+    {
+      "path": "backend/uv.lock",
+      "sha256": "817ab27eb9ad39db6980a4c03423f74e9020b358080fdeb0c239a5187aceec6c"
+    },
+    {
+      "path": "frontend/.dockerignore",
+      "sha256": "e4eaaa47701be79503ac2597583e83b444822220ef3bb09356f749e97fe9eb9c"
+    },
+    {
+      "path": "frontend/Dockerfile",
+      "sha256": "312f6e4968121c12c1f4eb4a391f2846212daf3c6a4035c46c3294d328aeba39"
+    },
+    {
+      "path": "frontend/next-env.d.ts",
+      "sha256": "1862ac4bbbc5192d4bf562161df66ea547ed3e67173100656ab606ae9797db2b"
+    },
+    {
+      "path": "frontend/next.config.ts",
+      "sha256": "240b24e2ffbf381aa4862bee53aa60dda87e47fd9990ac58762197a3f8be4c20"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "sha256": "7c62a462319831770d7ff87853aa4e42171171da0ada77b136596cb2d12bf2b8"
+    },
+    {
+      "path": "frontend/package.json",
+      "sha256": "e040fad158e59d43f6d5b906707806384cad0950d4d34f1b5255f3b4c258fc4d"
+    },
+    {
+      "path": "frontend/playwright.config.ts",
+      "sha256": "cf235d49a76a924ce980fc0ef4febc1e6c3a24414bc1ab2bf4739749380e50a2"
+    },
+    {
+      "path": "frontend/public/fonts/OFL.txt",
+      "sha256": "17e355067c8284f47743a1ee3b1ef7ff684ff0601eda357f9353b10b3016ab31"
+    },
+    {
+      "path": "frontend/public/fonts/Vazirmatn.woff2",
+      "sha256": "4e3fa217d38fdafc1fea4414ceb58ca5e662cf0ab5fa735a8c8c20e8b42cad92"
+    },
+    {
+      "path": "frontend/src/app/layout.tsx",
+      "sha256": "c1cbc51026983ab2fc899d0e760910a58eed9bf6cacb71df5e090dbaf709706b"
+    },
+    {
+      "path": "frontend/src/app/not-found.tsx",
+      "sha256": "89d21f281acf8f6599eac17440093ee4704f99fe0e7f7fc4c47c12257357252f"
+    },
+    {
+      "path": "frontend/src/app/page.module.css",
+      "sha256": "ceba7a45e1e755b0f87381946666df0874dab204585987c31befa4b42c9d9a7f"
+    },
+    {
+      "path": "frontend/src/app/page.tsx",
+      "sha256": "c0458bbd5cd074a59d455eee25703c8e47f7bb676c29a1624f6103e2f46ea2d4"
+    },
+    {
+      "path": "frontend/src/features/foundation/BrowserPreparation.module.css",
+      "sha256": "686b9262a533c14ccb78e5a294fcc39b89f5b369dcdf5fecc11585e0cec7f7ca"
+    },
+    {
+      "path": "frontend/src/features/foundation/BrowserPreparation.tsx",
+      "sha256": "b1f9fa851980008b76f12d53acf5bcae8d5363ce44432e44abb8e13d8ebe491c"
+    },
+    {
+      "path": "frontend/src/shared/api/csrf.ts",
+      "sha256": "5631bd3c9ef3327ac25fb918d589f1b4cb3ea4d46706b17034c7b30ae1872120"
+    },
+    {
+      "path": "frontend/src/styles/global.css",
+      "sha256": "f1724c25c60cd1e7cad01c609e9f4fd924fdd08b57d315a13601d09c7f6c3ff0"
+    },
+    {
+      "path": "frontend/tests/csrf.test.ts",
+      "sha256": "13c006da1dbf614f448c40cfdce2afdecfb66f80840e8569b097dad391a2a7f2"
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "sha256": "5de7c1493b666fd70bc5f0f5e913c52d141e9756d00918d88dc7ecc479456d37"
+    },
+    {
+      "path": "frontend/vitest.config.mts",
+      "sha256": "e2dc4bea9025458710a484f9e01857c47792243b578ca4f2f7b807b88d9c61e1"
+    },
+    {
+      "path": "infra/Caddyfile",
+      "sha256": "b0798a61678a2a5528fa26bc859b3511c0cc7eefef8b3c9dde3901c954913623"
+    },
+    {
+      "path": "infra/compose.dev.yaml",
+      "sha256": "d6ad7c6c96937ebead68a7fc5882ffaba603e07aadc4afa40e4c4b33d42e5fa1"
+    },
+    {
+      "path": "infra/compose.yaml",
+      "sha256": "5b1a67a8b2902b210dee0b0e2e61bcc2bb343f2706bce39c42ca64c3583eeb6d"
+    },
+    {
+      "path": "infra/postgres-init.sql",
+      "sha256": "c208dfc39581ce0b336322ae91071003a33c7eeb96cbcdae03471f860cd5fe4d"
+    },
+    {
+      "path": "scripts/check-foundation-services.py",
+      "sha256": "4b1ba239b3a2353e35661a313d7f5bdaa5a296417e1e1343c60ea09b9fcbf882"
+    },
+    {
+      "path": "scripts/prepare-local.mjs",
+      "sha256": "847804a6a8df5a221029abdc3711081c63721b7b6b1d297dc3a934218eb0c485"
+    },
+    {
+      "path": "tests/e2e/foundation.spec.ts",
+      "sha256": "30def78ec436f40914c675e4a82e8f2111a4b30787cf3a210d6a3706a81fa96a"
+    }
+  ]
+}

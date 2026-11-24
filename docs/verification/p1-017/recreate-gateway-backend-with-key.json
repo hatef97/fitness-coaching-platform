@@ -1,0 +1,22 @@
+{
+  "started_utc": "2026-11-23T10:22:35.963179+00:00",
+  "finished_utc": "2026-11-23T10:22:36.320568+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/gateway-tests/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.gateway-test.yaml",
+    "up",
+    "-d",
+    "--force-recreate",
+    "backend"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Container fcp-p1001-gateway-tests-postgres-1  Running\nContainer fcp-p1001-gateway-tests-redis-1  Running\nContainer fcp-p1001-gateway-tests-backend-1  Recreate\nError response from daemon: invalid mount config for type \"bind\": stat /host_mnt/c/Users/Asus/Desktop/my projects/fitness-coaching-platform/.local/gateway-tests/secrets/public_jwt_key: input/output error\n"
+}

@@ -1,0 +1,31 @@
+{
+  "started_utc": "2026-11-24T08:23:01.620731+00:00",
+  "finished_utc": "2026-11-24T08:23:11.868428+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "authenticated-surface-observations\\.spec\\.ts$",
+    "--project",
+    "chromium",
+    "--workers=1",
+    "--max-failures=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\nRunning 2 tests using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › athlete authenticated completion/profile/dashboard states satisfy rendered accessibility checks (5.2s)\n  ok 2 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › coach authenticated completion/profile/dashboard states satisfy rendered accessibility checks (3.0s)\n\n  2 passed (9.3s)\n",
+  "stderr": "(node:15608) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "source_identity": {
+    "before": {
+      "sha256": "b57a475cdb052a14213e2a8afdb62ae32a10fe19e4a87a66885d18de11646984",
+      "manifest": "docs/verification/source-identities/b57a475cdb052a14213e2a8afdb62ae32a10fe19e4a87a66885d18de11646984.json",
+      "files": 458
+    },
+    "after": {
+      "sha256": "b57a475cdb052a14213e2a8afdb62ae32a10fe19e4a87a66885d18de11646984",
+      "manifest": "docs/verification/source-identities/b57a475cdb052a14213e2a8afdb62ae32a10fe19e4a87a66885d18de11646984.json",
+      "files": 458
+    },
+    "changed_during_command": false
+  }
+}

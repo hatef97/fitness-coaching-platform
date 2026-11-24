@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-11-23T14:03:52.193449+00:00",
+  "finished_utc": "2026-11-23T14:03:53.225158+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "scripts/build-phase1-report.py"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"report\": \"docs\\\\reports\\\\phase-1-professor-report.html\", \"bytes\": 1050904, \"input_files\": 60, \"backend_cases\": 467, \"host_cases_overlap\": 92, \"frontend_unit_cases\": 46, \"report_sha256\": \"f2e89f25e7849c73574109ebe4dfadeedcf17579830fd61376ede8329a622504\"}\n",
+  "stderr": ""
+}

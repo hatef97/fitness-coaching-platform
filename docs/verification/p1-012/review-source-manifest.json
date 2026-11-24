@@ -1,0 +1,251 @@
+{
+  "captured_utc": "2026-11-22T20:00:15.532433+00:00",
+  "comparison": "Uncommitted working sources versus retained P1-007 source hashes; no Git ref exists",
+  "changes": [
+    {
+      "path": ".scratch/phase-1/issues/P1-012-administrator-provisioning-and-mfa-enrollment.md",
+      "baseline_sha256": "081fd3a64c1449b162430d9421b7ed4c422d81a191599037db7e0cdf78c1662c",
+      "review_sha256": "9e8aaaa9cb281b5cc5e9574a8fddef36726b99dc2c22ddf4272a86b8d0ad081d"
+    },
+    {
+      "path": "backend/apps/accounts/models.py",
+      "baseline_sha256": "e93e976f4185d8ce94eecf53f0cfd86447af30616103686757a46d12c18b6853",
+      "review_sha256": "7054eec2b889e50bd4cca5d17a2e5d8971a68e3ba641288ea046fd0b6a799dcd"
+    },
+    {
+      "path": "backend/apps/accounts/services.py",
+      "baseline_sha256": "b3c03a70a10be81ed9de2b635ed9e5d86bd38eff4a6d42a49ce33423c68fe20b",
+      "review_sha256": "0f5a06c8ac69ebe69bdddd7270d78a2007e727e4e9890206097625ccd842addb"
+    },
+    {
+      "path": "backend/apps/admin_security/enrollment.py",
+      "baseline_sha256": null,
+      "review_sha256": "6a9afd357cd08fcf7193415e019361aa177bbb2c5cb7223ba45246925020076a"
+    },
+    {
+      "path": "backend/apps/admin_security/gate.py",
+      "baseline_sha256": "eb902f4338d5b739fe31d8ea4dadfd50c17e8f1a119b122f1b059aa8040fea90",
+      "review_sha256": "7e81cce9c8c02d9c9fe7d67740ba28de20342cd94e61fcb7f717d79adf946905"
+    },
+    {
+      "path": "backend/apps/admin_security/management/__init__.py",
+      "baseline_sha256": null,
+      "review_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/apps/admin_security/management/commands/__init__.py",
+      "baseline_sha256": null,
+      "review_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/apps/admin_security/management/commands/changepassword.py",
+      "baseline_sha256": null,
+      "review_sha256": "8f2c5096e56edf7c6fe6c825ffe74911b0dc593ed67a75c2045c06e3375f1b24"
+    },
+    {
+      "path": "backend/apps/admin_security/management/commands/createsuperuser.py",
+      "baseline_sha256": null,
+      "review_sha256": "fc75cce55f9f1e7ca949fe856ca61b5111551d6574a9a8e5d8d270bca19b8901"
+    },
+    {
+      "path": "backend/apps/admin_security/management/commands/provision_admin.py",
+      "baseline_sha256": null,
+      "review_sha256": "9ee5093aa8ddd386b7a8d761593ce1667d98cb5af2232e93cd6e1fd47fd77ec1"
+    },
+    {
+      "path": "backend/apps/admin_security/migrations/0002_recoverycode_enrollmentgrant.py",
+      "baseline_sha256": null,
+      "review_sha256": "f27957879c97b9a874be13c8154a65abf6777e80873a9d32f6f2f827740c60b7"
+    },
+    {
+      "path": "backend/apps/admin_security/models.py",
+      "baseline_sha256": "dd9fc82e4172e608eb6dc4e70149666d68b868fa7dc59fc12d01d9d8db4ede93",
+      "review_sha256": "1332a8de67904f214fff2d7aec6e10cf5614fc9f069d061dad41190b88d287e3"
+    },
+    {
+      "path": "backend/apps/admin_security/operators.py",
+      "baseline_sha256": null,
+      "review_sha256": "97dc3c2d4e03acb932ef461258d0bda3008c0a22bf15cd9c658e3bf76220531a"
+    },
+    {
+      "path": "backend/apps/admin_security/provisioning.py",
+      "baseline_sha256": null,
+      "review_sha256": "0b269faaf0d37338dd6e2fd4bea8640a059ddc65aeae22207fac909a8c1af005"
+    },
+    {
+      "path": "backend/apps/admin_security/tests/test_enrollment.py",
+      "baseline_sha256": null,
+      "review_sha256": "169ce70c5d3f4a4e5c245f5d30a2c6a8be98a47847d778c5a39ff79d41b6590a"
+    },
+    {
+      "path": "backend/apps/admin_security/tests/test_provisioning.py",
+      "baseline_sha256": null,
+      "review_sha256": "c77d48387975ffdb466c0f3294b0046c293524ac4ea70cde10131b7e463c9166"
+    },
+    {
+      "path": "backend/apps/admin_security/urls.py",
+      "baseline_sha256": "8725db2aef9c1f6728d47b9c7eecd3b29ca294486add330f49e3397e9c8cf833",
+      "review_sha256": "7a13f31b8657cd2e1f85dd75f69a41bb8604ba87a7d2e0c8b761b67b3c3af730"
+    },
+    {
+      "path": "backend/apps/admin_security/views.py",
+      "baseline_sha256": "70c96671ed54f54afa3ceef2c55406252f9cbad804d51f02182da8b05253463e",
+      "review_sha256": "c10620e44581832961fd09674078356b85b5cbbe9e8f40394bb87984bad4b3e5"
+    },
+    {
+      "path": "backend/apps/security_audit/migrations/0001_initial.py",
+      "baseline_sha256": null,
+      "review_sha256": "e47c88ef471b519550349839cac2fecf27a2ed7868cf83a6c1802f203e9f992f"
+    },
+    {
+      "path": "backend/apps/security_audit/migrations/0002_runtime_append_only.py",
+      "baseline_sha256": null,
+      "review_sha256": "e27a0e14aff40a2b9dfce7cc7aef863a8afc543e866b295c5771a7c9355be67c"
+    },
+    {
+      "path": "backend/apps/security_audit/migrations/__init__.py",
+      "baseline_sha256": null,
+      "review_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/apps/security_audit/models.py",
+      "baseline_sha256": null,
+      "review_sha256": "a0c1009112d54e82accaf976c518f72c5e325f78a31037adfe8dc1f2becfa0c8"
+    },
+    {
+      "path": "backend/apps/security_audit/services.py",
+      "baseline_sha256": null,
+      "review_sha256": "e8ad3fc8770ae684c4799bdd099fe4fb14d37390cc1c9b523b88c8ef98802314"
+    },
+    {
+      "path": "backend/config/settings/administration.py",
+      "baseline_sha256": null,
+      "review_sha256": "fb62847a33732f5bf9ea7db0e5eda368629c13ddf46fc02c4c24f6382a6da441"
+    },
+    {
+      "path": "backend/config/settings/base.py",
+      "baseline_sha256": "ff91229d7041dfc530f2ffa7d77225d6fc1124bacacad9b89621cfa9f28dcbda",
+      "review_sha256": "84ff132169d9958830302783df83066b6710a5b9fcc32d4845b23edfaa6faf5b"
+    },
+    {
+      "path": "backend/config/settings/operations.py",
+      "baseline_sha256": null,
+      "review_sha256": "005d8f368a879b1dfbd2db9f7a76f5b72b05bf473774ed28bd5b6ec64813ac75"
+    },
+    {
+      "path": "backend/pyproject.toml",
+      "baseline_sha256": "63d5a67edddea2355d5d299c0d12929463c24ad37edebf40b18c91fbacc71616",
+      "review_sha256": "bb3a30d6a5fe29e064777b53278b8ca4e5b796f4d339a048b6541e0324a1cddc"
+    },
+    {
+      "path": "backend/templates/admin/base_site.html",
+      "baseline_sha256": null,
+      "review_sha256": "6e0426dd950234b42ebf4617cf4bbb6f6047ce1e8e84771dffe10396c9172fe5"
+    },
+    {
+      "path": "backend/templates/admin_security/access.html",
+      "baseline_sha256": null,
+      "review_sha256": "8cb6f93acfc0d3c522ab4831aafba44f7d139aa391179c7425d08ce22cd50bd7"
+    },
+    {
+      "path": "backend/templates/admin_security/enroll.html",
+      "baseline_sha256": null,
+      "review_sha256": "504de37fa8903872de002f3b761fe01fb081910ab71ab5d893c2d0f860851473"
+    },
+    {
+      "path": "backend/templates/admin_security/recovery_presentation.html",
+      "baseline_sha256": null,
+      "review_sha256": "9e9b30cba8c9f551ed769f16d85e7828bdf3a545a60395ad57846e1bef552b5e"
+    },
+    {
+      "path": "backend/tests/private_mail_worker.py",
+      "baseline_sha256": null,
+      "review_sha256": "e877ace310194430092dc9c08fab6ea05a86863ed7f2d3f4be0851af5e83dc45"
+    },
+    {
+      "path": "backend/tests/smtp_probe.py",
+      "baseline_sha256": null,
+      "review_sha256": "bd045e9de8d9ee2e4375b516ee2b36c05b8f524a5a5ad0004c9bd952c76cec9c"
+    },
+    {
+      "path": "backend/tests/test_bootstrap.py",
+      "baseline_sha256": null,
+      "review_sha256": "205f16b992b8584b9f923f7144b568bcc083736504ddcd726a544e91f9e20b9d"
+    },
+    {
+      "path": "backend/tests/test_database_safety.py",
+      "baseline_sha256": null,
+      "review_sha256": "6b471071d811f1a66ac4c724cb7c05c9f86994a67f9ebb6ea2683b08911ce654"
+    },
+    {
+      "path": "backend/tests/test_infrastructure.py",
+      "baseline_sha256": null,
+      "review_sha256": "50127de5f8d9aa4eb315aa8483bcbe04b918711acb6c76471ca14d4b5e6f3267"
+    },
+    {
+      "path": "backend/tests/test_operations_configuration.py",
+      "baseline_sha256": null,
+      "review_sha256": "890c247565b4e51963f2d968c276a66266f5e3f788345f41680f347f9d0107f3"
+    },
+    {
+      "path": "backend/tests/test_public_contract.py",
+      "baseline_sha256": null,
+      "review_sha256": "20af7fd7b8e1b85fa5a022a9c7a9b264d5c2e786686b240ed147ae8d0164af1c"
+    },
+    {
+      "path": "backend/tests/test_security.py",
+      "baseline_sha256": null,
+      "review_sha256": "242a95fb2f2fcf858406e2043ac3bb268a420cd9733d1c5ac1693e4636058f16"
+    },
+    {
+      "path": "backend/uv.lock",
+      "baseline_sha256": "b7d20552f558bb4c08206512c235bad15d229e4bf32166295fbfb6a777a2f55d",
+      "review_sha256": "7cb10aebbe5d71c0d7f0b228510b34b34458e20d9b4691cf15a04c312fee3e5e"
+    },
+    {
+      "path": "infra/compose.admin.yaml",
+      "baseline_sha256": null,
+      "review_sha256": "13e4e03470ec1c009242c3fe1d0a66f1a49db10de5b6d778ed1151e77df6257a"
+    },
+    {
+      "path": "infra/compose.p1012-test.yaml",
+      "baseline_sha256": null,
+      "review_sha256": "86423c0ab32c919631c9af6270c4c345875ab2380355fe342496cd184ae31d24"
+    },
+    {
+      "path": "scripts/inspect-identity-schema.py",
+      "baseline_sha256": "81da71c47e0924e2e0f65558819f032e659421e35ce21b23b4686767073d27bd",
+      "review_sha256": "f9093eac53ac14d39b0a97a07199e1f87ce6463688ef6fcbd8cfbb4dbcd431da"
+    },
+    {
+      "path": "scripts/prepare-admin.py",
+      "baseline_sha256": null,
+      "review_sha256": "61cd15354f5d1786e9e25b9f94d9e1d9aeb0fa4186dfadb9f390675a97a329bd"
+    },
+    {
+      "path": "scripts/prepare-local.mjs",
+      "baseline_sha256": "5249e9b58c7f3def53aa3f2ea830912d3dcda325e7a36a98de2a50d99f2cacd2",
+      "review_sha256": "d12035290ceea5fd8cbcb0e4b0b56cc3be8e4825477eb800d4df4015840b167c"
+    },
+    {
+      "path": "tests/e2e/administrator-enrollment.spec.ts",
+      "baseline_sha256": null,
+      "review_sha256": "66e049130a079c3087b3f2cefa5c2da56636173799e12e0cac70bfd6a06c5656"
+    },
+    {
+      "path": "tests/e2e/prepare-admin-fixture.py",
+      "baseline_sha256": null,
+      "review_sha256": "9e08d16cd3131e0ead93bec3ed7031e351817738d5c351937fe6afe770d75890"
+    },
+    {
+      "path": "tests/e2e/provision-admin-fixture.py",
+      "baseline_sha256": null,
+      "review_sha256": "32796d59a61440c165f9dee6b59ba1a133008d62da3959657abf34a21e144795"
+    },
+    {
+      "path": "tests/e2e/totp-fixture.py",
+      "baseline_sha256": null,
+      "review_sha256": "24936bb9e9dcf28623810e9b6c9958b1318c0753af33351e520c56cee7ad3821"
+    }
+  ]
+}

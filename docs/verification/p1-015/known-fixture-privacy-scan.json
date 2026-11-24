@@ -1,0 +1,7 @@
+{
+  "utc": "2026-11-23T08:39:35.133812+00:00",
+  "known_private_values_scanned": 54,
+  "text_files_scanned": 134,
+  "matching_files": [],
+  "scope": "Known private synthetic fixture passwords/operator credentials/grants; no OCR, exhaustive ephemeral OTP/TOTP/token scan or general secrecy proof"
+}

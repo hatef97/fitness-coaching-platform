@@ -1,0 +1,47 @@
+{
+  "started_utc": "2026-11-23T19:41:02.673463+00:00",
+  "finished_utc": "2026-11-23T19:42:14.465436+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1017-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/public_auth/tests/test_requests.py",
+    "apps/public_auth/tests/test_login_requests.py",
+    "apps/public_auth/tests/test_delivery_faults.py",
+    "apps/public_auth/tests/test_limiter.py",
+    "-q",
+    "--tb=short",
+    "--maxfail=1",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/cp1-phone-request-outbox.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "...............................F\n=================================== FAILURES ===================================\n_ test_login_account_state_matrix_is_generic_and_binds_only_eligible_public_subjects[athlete] _\napps/public_auth/tests/test_login_requests.py:60: in test_login_account_state_matrix_is_generic_and_binds_only_eligible_public_subjects\n    call_command(\"deliver_auth_mail\", once=True, stdout=io.StringIO())\n                                                        ^^\nE   NameError: name 'io' is not defined. Did you forget to import 'io'?\n=========================== short test summary info ============================\nFAILED apps/public_auth/tests/test_login_requests.py::test_login_account_state_matrix_is_generic_and_binds_only_eligible_public_subjects[athlete]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 31 passed in 64.76s (0:01:04)\n",
+  "stderr": "Container fcp-p1002-tests-redis_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\nContainer fcp-p1002-tests-mailpit_test-1  Running\n",
+  "source_identity": {
+    "before": {
+      "sha256": "0534847824372617c7de073c1bcefb73264f68ae0fa30919802d2463e0dd1fdd",
+      "manifest": "docs/verification/source-identities/0534847824372617c7de073c1bcefb73264f68ae0fa30919802d2463e0dd1fdd.json",
+      "files": 441
+    },
+    "after": {
+      "sha256": "0534847824372617c7de073c1bcefb73264f68ae0fa30919802d2463e0dd1fdd",
+      "manifest": "docs/verification/source-identities/0534847824372617c7de073c1bcefb73264f68ae0fa30919802d2463e0dd1fdd.json",
+      "files": 441
+    },
+    "changed_during_command": false
+  }
+}

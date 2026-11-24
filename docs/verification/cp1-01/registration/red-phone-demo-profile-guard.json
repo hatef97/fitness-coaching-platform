@@ -1,0 +1,32 @@
+{
+  "started_utc": "2026-11-23T17:32:54.687806+00:00",
+  "finished_utc": "2026-11-23T17:32:57.400583+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pytest",
+    "backend/tests/test_phone_demo_profile.py",
+    "-q",
+    "--tb=short"
+  ],
+  "exit_code": 1,
+  "stdout": "FF                                                                       [100%]\n================================== FAILURES ===================================\n_ test_phone_demo_setup_is_separate_explicit_and_preserves_existing_allowlist_and_secrets _\nbackend\\tests\\test_phone_demo_profile.py:11: in test_phone_demo_setup_is_separate_explicit_and_preserves_existing_allowlist_and_secrets\n    assert first.returncode == 0, \"Phone demo preparation failed; private output omitted\"\nE   AssertionError: Phone demo preparation failed; private output omitted\nE   assert 1 == 0\nE    +  where 1 = CompletedProcess(args=['node', 'C:\\\\Users\\\\Asus\\\\Desktop\\\\my projects\\\\fitness-coaching-platform\\\\scripts\\\\prepare-loc...6)\\r\\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\\r\\n\\r\\nNode.js v22.22.0\\r\\n').returncode\n_ test_phone_demo_preparation_does_not_replace_an_invalid_existing_allowlist_path _\nbackend\\tests\\test_phone_demo_profile.py:35: in test_phone_demo_preparation_does_not_replace_an_invalid_existing_allowlist_path\n    assert b\"Existing phone demo allowlist must be a regular file\" in result.stderr\nE   AssertionError: assert b'Existing phone demo allowlist must be a regular file' in b'file:///C:/Users/Asus/Desktop/my%20projects/fitness-coaching-platform/scripts/prepare-local.mjs:16\\r\\n  throw new Er...26)\\r\\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\\r\\n\\r\\nNode.js v22.22.0\\r\\n'\nE    +  where b'file:///C:/Users/Asus/Desktop/my%20projects/fitness-coaching-platform/scripts/prepare-local.mjs:16\\r\\n  throw new Er...26)\\r\\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\\r\\n\\r\\nNode.js v22.22.0\\r\\n' = CompletedProcess(args=['node', 'C:\\\\Users\\\\Asus\\\\Desktop\\\\my projects\\\\fitness-coaching-platform\\\\scripts\\\\prepare-loc...6)\\r\\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\\r\\n\\r\\nNode.js v22.22.0\\r\\n').stderr\n=========================== short test summary info ===========================\nFAILED backend\\tests\\test_phone_demo_profile.py::test_phone_demo_setup_is_separate_explicit_and_preserves_existing_allowlist_and_secrets\nFAILED backend\\tests\\test_phone_demo_profile.py::test_phone_demo_preparation_does_not_replace_an_invalid_existing_allowlist_path\n2 failed in 0.45s\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "6d6ce43716227106873e63fd237a0602a8ba69ca2861e1d5cb6b7527e4ea3c8a",
+      "manifest": "docs/verification/source-identities/6d6ce43716227106873e63fd237a0602a8ba69ca2861e1d5cb6b7527e4ea3c8a.json",
+      "files": 428
+    },
+    "after": {
+      "sha256": "6d6ce43716227106873e63fd237a0602a8ba69ca2861e1d5cb6b7527e4ea3c8a",
+      "manifest": "docs/verification/source-identities/6d6ce43716227106873e63fd237a0602a8ba69ca2861e1d5cb6b7527e4ea3c8a.json",
+      "files": 428
+    },
+    "changed_during_command": false
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "started_utc": "2026-11-22T23:55:26.513653+00:00",
+  "finished_utc": "2026-11-22T23:55:27.133949+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "python",
+    "-c",
+    "import urllib.request,ssl,json; print(json.dumps([{'origin':o,'status':urllib.request.urlopen(o+'/api/v1/auth/csrf/',context=ssl._create_unverified_context() if o.startswith('https:') else None,timeout=20).status} for o in ['http://localhost:8084','https://localhost:8085']]))"
+  ],
+  "exit_code": 0,
+  "stdout": "[{\"origin\": \"http://localhost:8084\", \"status\": 200}, {\"origin\": \"https://localhost:8085\", \"status\": 200}]\n",
+  "stderr": ""
+}

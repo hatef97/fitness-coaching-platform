@@ -1,0 +1,27 @@
+{
+  "started_utc": "2026-11-23T17:36:10.024407+00:00",
+  "finished_utc": "2026-11-23T17:36:15.268439+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "test",
+    "--",
+    "tests/phone.test.ts"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 test\n> vitest run tests/phone.test.ts\n\n\n RUN  v5.1.1 C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/frontend\n\n ❯ tests/phone.test.ts (0 test)\n\n Test Files  1 failed (1)\n      Tests  no tests\n   Start at  21:06:14\n   Duration  784ms (worker 99%, environment 1%)\n\n",
+  "stderr": "\n⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  tests/phone.test.ts [ tests/phone.test.ts ]\nError: Cannot find module '../src/features/auth/phone' imported from C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/frontend/tests/phone.test.ts\n ❯ tests/phone.test.ts:2:1\n      1| import { describe, expect, it } from \"vitest\";\n      2| import { canonicalPhone, PhoneNumberError } from \"../src/features/auth…\n       | ^\n      3|\n      4| describe(\"Iranian phone identity\", () => {\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n",
+  "source_identity": {
+    "before": {
+      "sha256": "567a79acdde2bd313e7317a7c4b27648cefa54abd3f58bbaa0b83e23335b930a",
+      "manifest": "docs/verification/source-identities/567a79acdde2bd313e7317a7c4b27648cefa54abd3f58bbaa0b83e23335b930a.json",
+      "files": 431
+    },
+    "after": {
+      "sha256": "567a79acdde2bd313e7317a7c4b27648cefa54abd3f58bbaa0b83e23335b930a",
+      "manifest": "docs/verification/source-identities/567a79acdde2bd313e7317a7c4b27648cefa54abd3f58bbaa0b83e23335b930a.json",
+      "files": 431
+    },
+    "changed_during_command": false
+  }
+}

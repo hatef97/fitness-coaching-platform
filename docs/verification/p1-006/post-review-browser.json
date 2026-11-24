@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-22T12:12:20.382800+00:00",
+  "finished_utc": "2026-11-22T12:12:51.674775+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "registration-verification.spec.ts",
+    "registration-session-replacement.spec.ts",
+    "--workers=1",
+    "--timeout=30000"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test registration-verification.spec.ts registration-session-replacement.spec.ts --workers=1 --timeout=30000\n\n\nRunning 3 tests using 1 worker\n\n  x  1 [chromium] › ..\\tests\\e2e\\registration-session-replacement.spec.ts:27:1 › replacing a browser session revokes the previous JWT despite reload (13.9s)\n  ok 2 [chromium] › ..\\tests\\e2e\\registration-verification.spec.ts:4:3 › register ورزشکار through real email and reach restricted own account (3.3s)\n  ok 3 [chromium] › ..\\tests\\e2e\\registration-verification.spec.ts:4:3 › register مربی through real email and reach restricted own account (3.2s)\n\n\n  1) [chromium] › ..\\tests\\e2e\\registration-session-replacement.spec.ts:27:1 › replacing a browser session revokes the previous JWT despite reload \n\n    Error: expect(received).toBe(expected) // Object.is equality\n\n    Expected: 401\n    Received: 200\n\n      37 |   expect(previousCookieSent).toBe(false);\n      38 |   const oldSession = await request.get(\"/api/v1/me/\", { headers: { Authorization: `Bearer ${firstToken}` } });\n    > 39 |   expect(oldSession.status()).toBe(401);\n         |                               ^\n      40 | });\n      41 |\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\registration-session-replacement.spec.ts:39:31\n\n    Error Context: test-results\\registration-session-repla-78a64-previous-JWT-despite-reload-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\registration-session-replacement.spec.ts:27:1 › replacing a browser session revokes the previous JWT despite reload \n  2 passed (25.6s)\n",
+  "stderr": "(node:18636) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:3688) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

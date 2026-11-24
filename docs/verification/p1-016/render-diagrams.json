@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-11-23T08:53:21.842613+00:00",
+  "finished_utc": "2026-11-23T08:53:22.014187+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "scripts/render-phase1-diagrams.py"
+  ],
+  "exit_code": 0,
+  "stdout": "Rendered six self-contained SVG diagrams; Markdown remains the detailed semantic source.\n",
+  "stderr": ""
+}

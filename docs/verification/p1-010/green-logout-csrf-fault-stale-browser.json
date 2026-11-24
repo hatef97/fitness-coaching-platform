@@ -1,0 +1,16 @@
+{
+  "started_utc": "2026-11-22T22:37:50.826841+00:00",
+  "finished_utc": "2026-11-22T22:38:05.891891+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "public-logout.spec.ts",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test public-logout.spec.ts --workers=1\n\n\nRunning 4 tests using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\public-logout.spec.ts:4:1 › public logout revokes unexpired credentials and clears the scoped browser cookie (4.3s)\n  ok 2 [chromium] › ..\\tests\\e2e\\public-logout.spec.ts:39:1 › logout reacquires rotated CSRF proof once before confirming success (1.4s)\n  ok 3 [chromium] › ..\\tests\\e2e\\public-logout.spec.ts:52:1 › unconfirmed logout hides private content and allows an explicit safe retry (2.1s)\n  ok 4 [chromium] › ..\\tests\\e2e\\public-logout.spec.ts:75:1 › a refresh response held before confirmed logout cannot restore the ended identity (3.4s)\n\n  4 passed (13.1s)\n",
+  "stderr": "(node:46292) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

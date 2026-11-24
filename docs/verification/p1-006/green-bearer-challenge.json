@@ -1,0 +1,19 @@
+{
+  "started_utc": "2026-11-22T18:01:08.220755+00:00",
+  "finished_utc": "2026-11-22T18:01:27.637075+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pytest",
+    "backend/tests/test_public_contract.py",
+    "-q",
+    "--junitxml=docs/verification/p1-006/green-bearer-challenge.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "...                                                                      [100%]\n3 passed in 2.25s\n",
+  "stderr": ""
+}

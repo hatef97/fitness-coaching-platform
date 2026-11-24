@@ -1,0 +1,7 @@
+{
+  "utc": "2026-11-22T20:35:05.411004+00:00",
+  "files_checked": 114,
+  "unique_private_fixture_values_checked": 9,
+  "leaks": [],
+  "scope": "Known synthetic password/operator/grant plaintext only; does not claim OCR or all possible secrets"
+}

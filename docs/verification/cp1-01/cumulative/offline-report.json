@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-24T00:26:22.837297+00:00",
+  "finished_utc": "2026-11-24T00:26:28.365964+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "phase1-report\\.spec\\.ts$",
+    "--project",
+    "chromium",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\nRunning 1 test using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\phase1-report.spec.ts:8:1 › standalone Persian report remains readable with candidate servers stopped, network and scripts disabled, and prints (3.5s)\n\n  1 passed (4.5s)\n",
+  "stderr": "(node:268) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "source_identity": {
+    "before": {
+      "sha256": "ca69919c563f37ed6f86553bd0d90ff7ca976a50ad06899b1086c840435fa975",
+      "manifest": "docs/verification/source-identities/ca69919c563f37ed6f86553bd0d90ff7ca976a50ad06899b1086c840435fa975.json",
+      "files": 455
+    },
+    "after": {
+      "sha256": "ca69919c563f37ed6f86553bd0d90ff7ca976a50ad06899b1086c840435fa975",
+      "manifest": "docs/verification/source-identities/ca69919c563f37ed6f86553bd0d90ff7ca976a50ad06899b1086c840435fa975.json",
+      "files": 455
+    },
+    "changed_during_command": false
+  }
+}

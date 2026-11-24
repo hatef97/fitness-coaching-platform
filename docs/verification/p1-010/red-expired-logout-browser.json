@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-22T22:40:09.440785+00:00",
+  "finished_utc": "2026-11-22T22:40:19.319637+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "public-logout.spec.ts",
+    "--grep",
+    "expired access allows",
+    "--workers=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test public-logout.spec.ts --grep expired access allows --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [chromium] › ..\\tests\\e2e\\public-logout.spec.ts:122:1 › expired access allows one identity-bound refresh before logout (6.5s)\n\n\n  1) [chromium] › ..\\tests\\e2e\\public-logout.spec.ts:122:1 › expired access allows one identity-bound refresh before logout \n\n    Error: expect(page).toHaveURL(expected) failed\n\n    Expected pattern: /\\/sign-in$/\n    Received string:  \"http://localhost:8084/complete-profile\"\n    Timeout: 5000ms\n\n    Call log:\n      - Expect \"toHaveURL\" with timeout 5000ms\n        14 × locator resolved to <html lang=\"fa\" dir=\"rtl\" class=\"C2S6iq_variable\">…</html>\n           - unexpected value \"http://localhost:8084/complete-profile\"\n\n\n      131 |   });\n      132 |   await page.getByRole(\"button\", { name: \"خروج\", exact: true }).click();\n    > 133 |   await expect(page).toHaveURL(/\\/sign-in$/);\n          |                      ^\n      134 |   expect(attempts).toBe(2);\n      135 |   expect(refreshes).toBe(1);\n      136 | });\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\public-logout.spec.ts:133:22\n\n    Error Context: test-results\\public-logout-expired-acce-48b06-bound-refresh-before-logout-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\public-logout.spec.ts:122:1 › expired access allows one identity-bound refresh before logout \n",
+  "stderr": "(node:16092) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

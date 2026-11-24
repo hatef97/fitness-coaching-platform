@@ -1,0 +1,20 @@
+{
+  "started_utc": "2026-11-22T10:32:02.426430+00:00",
+  "finished_utc": "2026-11-22T10:32:11.626317+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pytest",
+    "backend/tests/test_public_contract.py",
+    "-v",
+    "--tb=short",
+    "--junitxml=docs/verification/p1-004/red-schema.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\\.venv\\Scripts\\python.exe\ncachedir: .pytest_cache\ndjango: version: 5.2.19, settings: config.settings.test (from ini)\nrootdir: C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\nconfigfile: pyproject.toml\nplugins: platformdirs-4.14.8, cov-7.1.0, django-4.14.0\ncollecting ... collected 1 item\n\nbackend\\tests\\test_public_contract.py::test_openapi_documents_actual_csrf_and_registration_request_contracts FAILED [100%]\n\n================================== FAILURES ===================================\n____ test_openapi_documents_actual_csrf_and_registration_request_contracts ____\nbackend\\tests\\test_public_contract.py:11: in test_openapi_documents_actual_csrf_and_registration_request_contracts\n    assert \"/api/v1/auth/csrf/\" in schema[\"paths\"]\nE   AssertionError: assert '/api/v1/auth/csrf/' in {'/api/v1/auth/registration/request/': {'post': {'operationId': 'v1_auth_registration_request_create', 'description': 'Request an email registration OTP. Same generic acceptance for every valid account state; never creates a User. 60-second email cooldown; 5/15m and 20/day per email, 20/15m and 100/day per trusted client IP. Django CSRF cookie and masked header required.', 'parameters': [{'in': 'header', 'name': 'X-CSRFToken', 'schema': {'type': 'string'}, 'required': True}], 'tags': ['v1'], ...}}}\n- generated xml file: C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\docs\\verification\\p1-004\\red-schema.xml -\n=========================== short test summary info ===========================\nFAILED backend\\tests\\test_public_contract.py::test_openapi_documents_actual_csrf_and_registration_request_contracts\n============================== 1 failed in 3.69s ==============================\n",
+  "stderr": ""
+}

@@ -1,0 +1,9 @@
+{
+  "utc": "2026-11-23T10:22:35.504257+00:00",
+  "source": ".local\\gateway-tests\\secrets\\public_jwt_key",
+  "preserved_empty_directory": ".local\\gateway-tests\\secrets\\preserved-empty-public-jwt-directory-p1017-de764d49de0b465585e43b61a46d769d",
+  "resolved_paths_within_gateway_test_secrets": true,
+  "empty_directory_preserved": true,
+  "previous_public_sessions": 0,
+  "no_existing_secret_file_or_account_overwritten": true
+}

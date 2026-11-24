@@ -1,0 +1,188 @@
+{
+  "note": "Captured final command outputs. Earlier red checks, transient infrastructure failures, and resolutions are described in README.md; this is not an exhaustive shell history.",
+  "commands": [
+    {
+      "key": "development-services",
+      "cmd": "Get-Content -LiteralPath 'scripts/check-foundation-services.py' -Raw | docker compose --env-file .local/development/compose.env -f infra/compose.yaml -f infra/compose.dev.yaml exec -T backend python -",
+      "startedAt": "2026-11-21T21:44:15.512Z",
+      "exit_code": 0,
+      "output": "{\"environment\": \"development\", \"database_role\": \"fcp_app\", \"superuser\": false, \"can_create_database\": false, \"public_table_count\": 0, \"postgres_version\": \"17.12 (Debian 17.12-1.pgdg12+1)\", \"redis_ping\": true, \"smtp_noop_status\": 250}\n"
+    },
+    {
+      "key": "demo-infrastructure-role-repair",
+      "cmd": "docker compose --env-file .local/demo/compose.env -f infra/compose.yaml exec -T postgres psql -v ON_ERROR_STOP=1 -U fcp_bootstrap -d fcp_demo -f /docker-entrypoint-initdb.d/01-application-role.sql",
+      "startedAt": "2026-11-21T21:44:18.986Z",
+      "exit_code": 0,
+      "output": "DO\nGRANT\n"
+    },
+    {
+      "key": "demo-services",
+      "cmd": "Get-Content -LiteralPath 'scripts/check-foundation-services.py' -Raw | docker compose --env-file .local/demo/compose.env -f infra/compose.yaml exec -T backend python -",
+      "startedAt": "2026-11-21T21:44:19.646Z",
+      "exit_code": 0,
+      "output": "{\"environment\": \"demo\", \"database_role\": \"fcp_app\", \"superuser\": false, \"can_create_database\": false, \"public_table_count\": 0, \"postgres_version\": \"17.12 (Debian 17.12-1.pgdg12+1)\", \"redis_ping\": true, \"smtp_noop_status\": 250}\n"
+    },
+    {
+      "key": "demo-health",
+      "cmd": "docker compose --env-file .local/demo/compose.env -f infra/compose.yaml ps",
+      "startedAt": "2026-11-21T21:44:22.787Z",
+      "exit_code": 0,
+      "output": "NAME                        COMMAND                  SERVICE             STATUS              PORTS\nfcp-p1001-demo-backend-1    \"uvicorn config.asgi…\"   backend             running (healthy)   \nfcp-p1001-demo-frontend-1   \"docker-entrypoint.s…\"   frontend            running (healthy)   \nfcp-p1001-demo-gateway-1    \"caddy run --config …\"   gateway             running (healthy)   80/tcp, 443/tcp, 2019/tcp, 443/udp, 127.0.0.1:8081->8080/tcp\nfcp-p1001-demo-mailpit-1    \"/mailpit\"               mailpit             running (healthy)   \nfcp-p1001-demo-postgres-1   \"docker-entrypoint.s…\"   postgres            running (healthy)   \nfcp-p1001-demo-redis-1      \"docker-entrypoint.s…\"   redis               running (healthy)   \n"
+    },
+    {
+      "key": "test-services-clean-init",
+      "cmd": "Get-Content -LiteralPath 'scripts/check-foundation-services.py' -Raw | docker compose --env-file .local/test/compose.env -f infra/compose.yaml exec -T backend python -",
+      "startedAt": "2026-11-21T21:47:10.630Z",
+      "exit_code": 0,
+      "output": "{\"environment\": \"test\", \"database_role\": \"fcp_app\", \"superuser\": false, \"can_create_database\": false, \"public_table_count\": 0, \"postgres_version\": \"17.12 (Debian 17.12-1.pgdg12+1)\", \"redis_ping\": true, \"smtp_noop_status\": 250}\n"
+    },
+    {
+      "key": "test-health",
+      "cmd": "docker compose --env-file .local/test/compose.env -f infra/compose.yaml ps",
+      "startedAt": "2026-11-21T21:47:14.264Z",
+      "exit_code": 0,
+      "output": "NAME                        COMMAND                  SERVICE             STATUS              PORTS\nfcp-p1001-test-backend-1    \"uvicorn config.asgi…\"   backend             running (healthy)   \nfcp-p1001-test-frontend-1   \"docker-entrypoint.s…\"   frontend            running (healthy)   \nfcp-p1001-test-gateway-1    \"caddy run --config …\"   gateway             running (healthy)   80/tcp, 443/tcp, 2019/tcp, 443/udp, 127.0.0.1:8082->8080/tcp\nfcp-p1001-test-mailpit-1    \"/mailpit\"               mailpit             running (healthy)   \nfcp-p1001-test-postgres-1   \"docker-entrypoint.s…\"   postgres            running (healthy)   \nfcp-p1001-test-redis-1      \"docker-entrypoint.s…\"   redis               running (healthy)   \n"
+    },
+    {
+      "key": "runtime-django-check",
+      "cmd": "docker compose --env-file .local/development/compose.env -f infra/compose.yaml -f infra/compose.dev.yaml exec -T backend python manage.py check",
+      "startedAt": "2026-11-21T21:47:14.987Z",
+      "exit_code": 0,
+      "output": "System check identified no issues (0 silenced).\n"
+    },
+    {
+      "key": "backend-final-suite",
+      "command": "uv run --project backend --frozen pytest backend/tests --junitxml=docs/verification/p1-001/backend-tests.xml",
+      "workdir": "repository root",
+      "startedAt": "2026-11-21T21:48:23.557Z",
+      "exit_code": 0,
+      "output": "============================= test session starts =============================\r\nplatform win32 -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0\r\ndjango: version: 5.2.19, settings: config.settings.test (from ini)\r\nrootdir: C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\r\nconfigfile: pyproject.toml\r\nplugins: platformdirs-4.14.8, cov-7.1.0, django-4.14.0\r\ncollected 28 items\r\n\r\nbackend\\tests\\test_bootstrap.py ..                                       [  7%]\r\nbackend\\tests\\test_infrastructure.py ...                                 [ 17%]\r\nbackend\\tests\\test_security.py .......................                   [100%]\r\n\r\n- generated xml file: C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\docs\\verification\\p1-001\\backend-tests.xml -\r\n============================= 28 passed in 6.10s ==============================\r\n"
+    },
+    {
+      "key": "frontend-final-unit",
+      "command": "npm.cmd test -- --reporter=json --outputFile=../docs/verification/p1-001/frontend-unit.json",
+      "workdir": "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/frontend",
+      "startedAt": "2026-11-21T21:48:31.265Z",
+      "exit_code": 0,
+      "output": "\n> fitness-coaching-frontend@0.0.0 test\n> vitest run --reporter=json --outputFile=../docs/verification/p1-001/frontend-unit.json\n\nJSON report written to C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/docs/verification/p1-001/frontend-unit.json\n"
+    },
+    {
+      "key": "frontend-final-types",
+      "command": "npm.cmd run typecheck",
+      "workdir": "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/frontend",
+      "startedAt": "2026-11-21T21:48:33.745Z",
+      "exit_code": 0,
+      "output": "\n> fitness-coaching-frontend@0.0.0 typecheck\n> next typegen && tsc --noEmit\n\nGenerating route types...\n✓ Types generated successfully\n"
+    },
+    {
+      "key": "runtime-versions",
+      "cmd": "docker compose --env-file .local/development/compose.env -f infra/compose.yaml -f infra/compose.dev.yaml exec -T frontend node -e \"console.log(JSON.stringify({node:process.version,next:require('next/package.json').version,react:require('react/package.json').version,typescript:require('typescript/package.json').version,npm:require('/usr/local/lib/node_modules/npm/package.json').version}))\"",
+      "startedAt": "2026-11-21T21:49:38.806Z",
+      "exit_code": 0,
+      "output": "{\"node\":\"v24.22.3\",\"next\":\"16.4.6\",\"react\":\"19.3.1\",\"typescript\":\"7.0.2\",\"npm\":\"11.19.1\"}\n"
+    },
+    {
+      "key": "browser-version",
+      "cmd": "node --input-type=module -e \"import { chromium } from '@playwright/test'; const browser=await chromium.launch();console.log(browser.version());await browser.close();\"",
+      "workdir": "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/frontend",
+      "startedAt": "2026-11-21T21:49:38.806Z",
+      "exit_code": 0,
+      "output": "159.0.8154.6\n"
+    },
+    {
+      "key": "production-settings-check",
+      "cmd": "@'\nimport os, sys, tempfile, pathlib, subprocess, runpy\nos.environ['DJANGO_SETTINGS_MODULE']='config.settings.test'\nsys.path.insert(0,'backend')\nimport django\ndjango.setup()\nfunctions=runpy.run_path('backend/tests/test_security.py')\nwith tempfile.TemporaryDirectory() as directory:\n    env=functions['production_environment'](pathlib.Path(directory))\n    result=subprocess.run([sys.executable,'manage.py','check','--deploy'],cwd='backend',env=env,capture_output=True,text=True)\n    print(result.stdout,end='')\n    print(result.stderr,end='',file=sys.stderr)\n    raise SystemExit(result.returncode)\n'@ | uv run --project backend --frozen python -",
+      "startedAt": "2026-11-21T21:49:38.806Z",
+      "exit_code": 0,
+      "output": "System check identified some issues:\r\n\r\nWARNINGS:\r\n?: (security.W021) You have not set the SECURE_HSTS_PRELOAD setting to True. Without this, your site cannot be submitted to the browser preload list.\r\n\r\nSystem check identified 1 issue (0 silenced).\r\n"
+    },
+    {
+      "key": "frontend-audit-final",
+      "command": "npm.cmd audit --json",
+      "workdir": "frontend",
+      "recordedAt": "2026-11-21T21:55:33.550Z",
+      "exit_code": 0,
+      "output": "{\n  \"auditReportVersion\": 2,\n  \"vulnerabilities\": {},\n  \"metadata\": {\n    \"vulnerabilities\": {\n      \"info\": 0,\n      \"low\": 0,\n      \"moderate\": 0,\n      \"high\": 0,\n      \"critical\": 0,\n      \"total\": 0\n    },\n    \"dependencies\": {\n      \"prod\": 20,\n      \"dev\": 88,\n      \"optional\": 91,\n      \"peer\": 39,\n      \"peerOptional\": 0,\n      \"total\": 145\n    }\n  }\n}\n"
+    },
+    {
+      "key": "development-browser",
+      "command": "npm.cmd run e2e",
+      "workdir": "frontend",
+      "environment": {
+        "FCP_BASE_URL": "http://localhost:8080"
+      },
+      "exit_code": 0,
+      "output": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test\n\n\nRunning 7 tests using 1 worker\n\n(node:48632) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ok 1 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:3:1 › Persian browser shell calls real same-origin Django CSRF (1.8s)\n  ok 2 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:19:1 › gateway rejects hostile Host before forwarding the local inbox (71ms)\n  ok 3 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:24:1 › unknown public pages remain Persian (1.3s)\n  ok 4 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:31:1 › real routing, cookies and CSRF safeguards hold through Caddy (94ms)\n  ok 5 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:48:3 › Persian shell fits 360px and captures real evidence (805ms)\n  ok 6 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:48:3 › Persian shell fits 768px and captures real evidence (766ms)\n  ok 7 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:48:3 › Persian shell fits 1440px and captures real evidence (838ms)\n\n  7 passed (7.6s)\n",
+      "rawReport": "development-e2e.json"
+    },
+    {
+      "key": "demo-browser",
+      "command": "npm.cmd run e2e",
+      "workdir": "frontend",
+      "environment": {
+        "FCP_BASE_URL": "http://localhost:8081"
+      },
+      "exit_code": 0,
+      "output": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test\n\n\nRunning 7 tests using 1 worker\n\n(node:13756) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ok 1 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:3:1 › Persian browser shell calls real same-origin Django CSRF (590ms)\n  ok 2 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:19:1 › gateway rejects hostile Host before forwarding the local inbox (45ms)\n  ok 3 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:24:1 › unknown public pages remain Persian (344ms)\n  ok 4 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:31:1 › real routing, cookies and CSRF safeguards hold through Caddy (106ms)\n  ok 5 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:48:3 › Persian shell fits 360px and captures real evidence (394ms)\n  ok 6 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:48:3 › Persian shell fits 768px and captures real evidence (362ms)\n  ok 7 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:48:3 › Persian shell fits 1440px and captures real evidence (447ms)\n\n  7 passed (3.6s)\n",
+      "rawReport": "demo-e2e.json"
+    },
+    {
+      "key": "test-browser",
+      "command": "npm.cmd run e2e",
+      "workdir": "frontend",
+      "environment": {
+        "FCP_BASE_URL": "http://localhost:8082"
+      },
+      "exit_code": 0,
+      "output": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test\n\n\nRunning 7 tests using 1 worker\n\n(node:47856) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ok 1 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:3:1 › Persian browser shell calls real same-origin Django CSRF (676ms)\n  ok 2 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:19:1 › gateway rejects hostile Host before forwarding the local inbox (44ms)\n  ok 3 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:24:1 › unknown public pages remain Persian (335ms)\n  ok 4 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:31:1 › real routing, cookies and CSRF safeguards hold through Caddy (89ms)\n  ok 5 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:48:3 › Persian shell fits 360px and captures real evidence (357ms)\n  ok 6 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:48:3 › Persian shell fits 768px and captures real evidence (369ms)\n  ok 7 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:48:3 › Persian shell fits 1440px and captures real evidence (450ms)\n\n  7 passed (3.7s)\n",
+      "rawReport": "test-e2e.json"
+    },
+    {
+      "command": "docker build --progress=plain --target build -t fcp-p1001-verification-build frontend",
+      "startedAt": "2026-11-21T21:53:50.403Z",
+      "exit_code": 0,
+      "output": "#1 [internal] load build definition from Dockerfile\n#1 sha256:fac2855a47c7bda13b0a10d76efd6ad84429a550293e0b60ca373dc4bdaa6984\n#1 transferring dockerfile: 807B 0.0s done\n#1 DONE 0.1s\n\n#2 [internal] load .dockerignore\n#2 sha256:82e568421dfc5c78edd71b64153895f0fa459dcbb83642640d7492cc01cee0a1\n#2 transferring context: 111B done\n#2 DONE 0.1s\n\n#3 [internal] load metadata for docker.io/library/node:24.22.3-bookworm-slim\n#3 sha256:38c53013fdc8cd24075a822b7e2ef6feb9b008e47e62e7fc8ac0c45e75a20203\n#3 DONE 0.0s\n\n#4 [dependencies 1/4] FROM docker.io/library/node:24.22.3-bookworm-slim\n#4 sha256:4659674837161bddeadf33f45de35c06e6827361bc90b3d25cd895cf5fb26f7f\n#4 DONE 0.0s\n\n#6 [internal] load build context\n#6 sha256:93622de1ab68f1e02f9f9fcd56edf48fc159bb664d67db87a8550079763840e8\n#6 transferring context: 211.49kB 0.0s done\n#6 DONE 0.0s\n\n#5 [dependencies 2/4] WORKDIR /app\n#5 sha256:2ec78b84e88967078359615c63e0f1b6405aa9638ead2e652876d2c4b0ed7306\n#5 CACHED\n\n#7 [dependencies 3/4] COPY package.json package-lock.json ./\n#7 sha256:c65817c87d5e274875a109c8f3250a9210a5e73bb755beb6c58b34359cd4c84f\n#7 CACHED\n\n#9 [build 1/2] COPY . .\n#9 sha256:c6cc1bfb182ca516c47e454722390af4b7c4c30c18f6fd3363a9b2c954b74912\n#9 CACHED\n\n#8 [dependencies 4/4] RUN --mount=type=cache,id=fcp-p1001-npm,target=/root/.npm npm ci --fetch-retries=3 --fetch-timeout=600000 --loglevel=info\n#8 sha256:51e5b897f9dc86f779f32d42c7302816e5eb1702816bea4f4891e5894caf0a4d\n#8 CACHED\n\n#10 [build 2/2] RUN npm run typecheck && npm run build\n#10 sha256:3089da4cb9cc5f1ef90a9ae38334bdc26c728e5b6c7c5673e6f0ed8684be545d\n#10 CACHED\n\n#11 exporting to image\n#11 sha256:e8c613e07b0b7ff33893b694f7759a10d42e180f2b4dc349fb57dc6b71dcab00\n#11 exporting layers\n#11 exporting layers 0.7s done\n#11 writing image sha256:1c07152442cf35fa3e80a71fb70d0d4726c29c15922268a8ee1a79efa352b862 done\n#11 naming to docker.io/library/fcp-p1001-verification-build done\n#11 DONE 0.7s\n\nUse 'docker scan' to run Snyk tests against images to find vulnerabilities and learn how to fix them\n"
+    },
+    {
+      "command": "docker run --rm --network none fcp-p1001-verification-build sh -c \"node --version && npm run typecheck && npm run build\"",
+      "startedAt": "2026-11-21T21:53:57.018Z",
+      "output": "v24.22.3\n\n> fitness-coaching-frontend@0.0.0 typecheck\n> next typegen && tsc --noEmit\n\nGenerating route types...\n✓ Types generated successfully\n\n> fitness-coaching-frontend@0.0.0 build\n> next build\n\n▲ Next.js 16.4.6 (Turbopack)\n✓ Running next.config.ts took 121ms\n\n  Creating an optimized production build ...\n✓ Compiled successfully in 2.1s\n  Running TypeScript ...\n  Finished TypeScript in 1353ms ...\n  Collecting page data using 3 workers ...\n  Generating static pages using 3 workers (0/3) ...\n✓ Generating static pages using 3 workers (3/3) in 246ms\n  Finalizing page optimization ...\n\nRoute (app)\n┌ ○ /\n└ ○ /_not-found\n\n\n○  (Static)  prerendered as static content\n\n",
+      "exit_code": 0
+    },
+    {
+      "key": "compose-development",
+      "command": "docker compose --env-file .local/development/compose.env -f infra/compose.yaml -f infra/compose.dev.yaml config --quiet",
+      "startedAt": "2026-11-21T21:58:53.492Z",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "key": "compose-demo",
+      "command": "docker compose --env-file .local/demo/compose.env -f infra/compose.yaml config --quiet",
+      "startedAt": "2026-11-21T21:58:53.492Z",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "key": "compose-test",
+      "command": "docker compose --env-file .local/test/compose.env -f infra/compose.yaml config --quiet",
+      "startedAt": "2026-11-21T21:58:53.492Z",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "key": "trusted-proxy-direct-rejection",
+      "command": "docker compose --env-file .local/development/compose.env -f infra/compose.yaml -f infra/compose.dev.yaml exec -T frontend node -e \"fetch('http://backend:8000/api/v1/auth/csrf/',{headers:{Host:'localhost:8080','X-FCP-Client-IP':'192.0.2.8','X-Forwarded-Proto':'http'}}).then(r=>{console.log('Non-gateway peer status: '+r.status);if(r.status!==400)process.exit(1)}).catch(()=>process.exit(1))\"",
+      "startedAt": "2026-11-21T21:58:53.492Z",
+      "exit_code": 0,
+      "output": "Non-gateway peer status: 400\n"
+    },
+    {
+      "key": "caddy-validate",
+      "command": "cmd /c \"docker run --rm -i caddy:2.11.9-alpine caddy validate --adapter caddyfile --config - < infra\\Caddyfile\"",
+      "startedAt": "2026-11-21T21:58:53.492Z",
+      "exit_code": 0,
+      "output": "{\"level\":\"info\",\"ts\":1795298335.9806154,\"msg\":\"using config from stdin\"}\n{\"level\":\"warn\",\"ts\":1795298335.9845164,\"logger\":\"caddyfile\",\"msg\":\"Unnecessary header_up X-Forwarded-For: the reverse proxy's default behavior is to pass headers to the upstream\"}\n{\"level\":\"warn\",\"ts\":1795298335.9846098,\"logger\":\"caddyfile\",\"msg\":\"Unnecessary header_up X-Forwarded-Proto: the reverse proxy's default behavior is to pass headers to the upstream\"}\n{\"level\":\"warn\",\"ts\":1795298335.9852738,\"logger\":\"caddyfile\",\"msg\":\"Unnecessary header_up X-Forwarded-For: the reverse proxy's default behavior is to pass headers to the upstream\"}\n{\"level\":\"warn\",\"ts\":1795298335.9853265,\"logger\":\"caddyfile\",\"msg\":\"Unnecessary header_up X-Forwarded-Proto: the reverse proxy's default behavior is to pass headers to the upstream\"}\n{\"level\":\"info\",\"ts\":1795298335.986939,\"msg\":\"adapted config to JSON\",\"adapter\":\"caddyfile\"}\n{\"level\":\"info\",\"ts\":1795298335.9877744,\"logger\":\"http.auto_https\",\"msg\":\"automatic HTTPS is completely disabled for server\",\"server_name\":\"srv0\"}\n{\"level\":\"info\",\"ts\":1795298335.9880233,\"logger\":\"tls.cache.maintenance\",\"msg\":\"started background certificate maintenance\",\"cache\":\"0x11caba9ccf80\"}\n{\"level\":\"info\",\"ts\":1795298335.989218,\"logger\":\"http\",\"msg\":\"servers shutting down with eternal grace period\"}\nValid configuration\n{\"level\":\"info\",\"ts\":1795298335.9893103,\"logger\":\"tls.cache.maintenance\",\"msg\":\"stopped background certificate maintenance\",\"cache\":\"0x11caba9ccf80\"}\n"
+    }
+  ]
+}

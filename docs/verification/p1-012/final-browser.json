@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-11-22T20:11:39.742655+00:00",
+  "finished_utc": "2026-11-22T20:11:52.685403+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "administrator-enrollment.spec.ts",
+    "profile-completion.spec.ts",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test administrator-enrollment.spec.ts profile-completion.spec.ts --workers=1\n\n\nRunning 3 tests using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\administrator-enrollment.spec.ts:7:1 › controlled Administrator enrollment requires password, grant and authenticator (3.1s)\n  ok 2 [chromium] › ..\\tests\\e2e\\profile-completion.spec.ts:4:1 › athlete completes and edits the owned profile through the real dashboard (3.0s)\n  ok 3 [chromium] › ..\\tests\\e2e\\profile-completion.spec.ts:4:1 › coach completes and edits the owned profile through the real dashboard (3.5s)\n\n  3 passed (11.1s)\n",
+  "stderr": "(node:19880) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

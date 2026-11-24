@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="4.350" timestamp="2026-11-23T17:25:12.733770+00:00" hostname="848c4f7bf433"><testcase classname="apps.public_auth.tests.test_phone_registration" name="test_nonallowlisted_phone_is_a_generic_decoy_without_code_disclosure_or_account" time="3.918"><failure message="assert (400 == 202)&#10; +  where 400 = &lt;Response status_code=400, &quot;application/json&quot;&gt;.status_code">apps/public_auth/tests/test_phone_registration.py:68: in test_nonallowlisted_phone_is_a_generic_decoy_without_code_disclosure_or_account
+    assert response.status_code == 202 and response.json().get("demo_otp") is None
+E   assert (400 == 202)
+E    +  where 400 = &lt;Response status_code=400, "application/json"&gt;.status_code</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="3.324" timestamp="2026-11-23T03:59:43.186070+00:00" hostname="c21ac0a307a9"><testcase classname="apps.admin_security.tests.test_operator_recovery" name="test_authorized_mfa_reset_ends_old_authority_and_requires_controlled_reenrollment" time="2.736"><failure message="django.core.management.base.CommandError: Unknown command: 'reset_admin_mfa'">/opt/venv/lib/python3.14/site-packages/django/core/management/__init__.py:110: in call_command
+    app_name = get_commands()[command_name]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'reset_admin_mfa'
+
+During handling of the above exception, another exception occurred:
+apps/admin_security/tests/test_operator_recovery.py:158: in test_authorized_mfa_reset_ends_old_authority_and_requires_controlled_reenrollment
+    call_command("reset_admin_mfa", operator="private-owner", target=bootstrap[1]["user_id"],
+/opt/venv/lib/python3.14/site-packages/django/core/management/__init__.py:112: in call_command
+    raise CommandError("Unknown command: %r" % command_name)
+E   django.core.management.base.CommandError: Unknown command: 'reset_admin_mfa'</failure></testcase></testsuite></testsuites>

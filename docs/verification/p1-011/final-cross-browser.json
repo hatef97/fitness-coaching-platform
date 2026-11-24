@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-22T23:57:46.565173+00:00",
+  "finished_utc": "2026-11-22T23:58:04.389703+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "restoration-identity.spec.ts",
+    "--grep",
+    "coach retains",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test restoration-identity.spec.ts --grep coach retains --workers=1\n\n\nRunning 2 tests using 1 worker\n\n  ok 1 [firefox] › ..\\tests\\e2e\\restoration-identity.spec.ts:5:3 › coach retains incomplete and completed gates after cookie restoration (6.5s)\n  ok 2 [webkit] › ..\\tests\\e2e\\restoration-identity.spec.ts:5:3 › coach retains incomplete and completed gates after cookie restoration (4.3s)\n\n  2 passed (16.7s)\n",
+  "stderr": "(node:38032) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:24996) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

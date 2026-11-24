@@ -1,0 +1,31 @@
+{
+  "started_utc": "2026-11-24T00:14:50.651120+00:00",
+  "finished_utc": "2026-11-24T00:14:55.419061+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "returning-login\\.spec\\.ts$",
+    "--project",
+    "chromium",
+    "--workers=1",
+    "--max-failures=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\nRunning 5 tests using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › athlete returns from a fresh browser with complete profile intact (2.1s)\nSafe HTTP status: registration request 429\n  x  2 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › athlete returns from a fresh browser with incomplete profile intact (624ms)\nTesting stopped early after 1 maximum allowed failures.\n\n\n  1) [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › athlete returns from a fresh browser with incomplete profile intact \n\n    Error: Private phone browser regression failed; action details omitted\n\n      16 |     // Playwright strict locator diagnostics can embed matching DOM, even with\n      17 |     // automatic page snapshots disabled. Never propagate the original error.\n    > 18 |     throw new Error(\"Private phone browser regression failed; action details omitted\");\n         |           ^\n      19 |   }\n      20 | }\n      21 |\n        at runPrivatePhoneFlow (C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts:18:11)\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts:24:5\n\n    Error: page.waitForResponse: Test ended.\n\n       at returning-login.spec.ts:15\n\n      13 | phoneTest(`${role} returns from a fresh browser with ${complete ? \"complete\" : \"incomplete\"} profile intact`, async ({ page, request, browser, baseURL, browserName }) => {\n      14 |   test.setTimeout(60_000);\n    > 15 |   const registeredResponse = page.waitForResponse(r => r.url().endsWith(\"/api/v1/auth/session/registration/verify/\") && r.request().method() === \"POST\");\n         |                                   ^\n      16 |   const phone = await registerPublic(page, request, role);\n      17 |   const registrationResponse = await registeredResponse;\n      18 |   expect(registrationResponse.status()).toBe(201);\n        at body (C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\returning-login.spec.ts:15:35)\n        at action (C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts:26:13)\n        at runPrivatePhoneFlow (C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts:12:18)\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts:24:11\n\n    Error Context: test-results\\returning-login-athlete-re-c78e1-h-incomplete-profile-intact-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › athlete returns from a fresh browser with incomplete profile intact \n  3 did not run\n  1 passed (3.8s)\n  1 error was not a part of any test, see above for details\n",
+  "stderr": "(node:4492) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "source_identity": {
+    "before": {
+      "sha256": "cea35ba28910e42ef920946af4ee99f83e9b88c3ebe43685af22a2e857f4361b",
+      "manifest": "docs/verification/source-identities/cea35ba28910e42ef920946af4ee99f83e9b88c3ebe43685af22a2e857f4361b.json",
+      "files": 453
+    },
+    "after": {
+      "sha256": "cea35ba28910e42ef920946af4ee99f83e9b88c3ebe43685af22a2e857f4361b",
+      "manifest": "docs/verification/source-identities/cea35ba28910e42ef920946af4ee99f83e9b88c3ebe43685af22a2e857f4361b.json",
+      "files": 453
+    },
+    "changed_during_command": false
+  }
+}

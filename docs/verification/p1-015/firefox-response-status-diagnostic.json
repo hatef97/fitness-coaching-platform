@@ -1,0 +1,181 @@
+{
+  "utc": "2026-11-23T04:29:29.241345+00:00",
+  "scope": "Recent method/route/status only; no body, headers, factor values or raw logs retained",
+  "responses": [
+    {
+      "method": "GET",
+      "route": "/admin/security/verify/?factor=recovery",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/admin/security/verify/?factor=recovery",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "route": "/admin/accounts/user/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/admin/accounts/user/",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "route": "/admin/accounts/user/",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "route": "/admin/security/verify/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/admin/security/verify/?factor=recovery",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/admin/security/verify/?factor=recovery",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/admin/accounts/user/",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "route": "/admin/security/enroll/",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/admin/security/enroll/",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/admin/security/enroll/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/admin/accounts/user/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/admin/security/enroll/",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "route": "/admin/security/verify/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/admin/security/enroll/",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/admin/security/enroll/",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/admin/security/enroll/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/admin/accounts/user/",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "route": "/admin/security/verify/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/admin/accounts/user/",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "route": "/admin/security/verify/?factor=recovery",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/admin/security/verify/?factor=recovery",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "route": "/admin/accounts/user/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/admin/accounts/user/",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "route": "/admin/accounts/user/",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "route": "/admin/security/verify/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/admin/security/verify/?factor=recovery",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/admin/security/verify/?factor=recovery",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/admin/accounts/user/",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "route": "/admin/security/enroll/",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/admin/security/enroll/",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/admin/security/enroll/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/admin/accounts/user/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/admin/security/enroll/",
+      "status": 403
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "started_utc": "2026-11-22T22:41:03.263055+00:00",
+  "finished_utc": "2026-11-22T22:41:33.329802+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/admin-tests/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.admin.yaml",
+    "build",
+    "frontend"
+  ],
+  "exit_code": 0,
+  "stdout": "#1 [internal] load build definition from Dockerfile\n#1 transferring dockerfile: 32B done\n#1 DONE 0.0s\n\n#2 [internal] load .dockerignore\n#2 transferring context: 34B done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/library/node:24.22.3-bookworm-slim\n#3 DONE 0.0s\n\n#4 [runtime 1/5] FROM docker.io/library/node:24.22.3-bookworm-slim\n#4 DONE 0.0s\n\n#5 [internal] load build context\n#5 transferring context: 14.59kB 0.0s done\n#5 DONE 0.1s\n\n#6 [runtime 2/5] WORKDIR /app\n#6 CACHED\n\n#7 [dependencies 3/4] COPY package.json package-lock.json ./\n#7 CACHED\n\n#8 [dependencies 4/4] RUN --mount=type=cache,id=fcp-p1001-npm,target=/root/.npm npm ci --fetch-retries=3 --fetch-timeout=600000 --loglevel=info\n#8 CACHED\n\n#9 [build 1/2] COPY . .\n#9 DONE 0.1s\n\n#10 [build 2/2] RUN npm run typecheck && npm run build\n#10 1.387 \n#10 1.387 > fitness-coaching-frontend@0.0.0 typecheck\n#10 1.387 > next typegen && tsc --noEmit\n#10 1.387 \n#10 2.054 Generating route types...\n#10 2.099 ✓ Types generated successfully\n#10 5.128 npm notice\n#10 5.128 npm notice New major version of npm available! 11.19.1 -> 12.2.3\n#10 5.128 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\n#10 5.128 npm notice To update run: npm install -g npm@12.2.3\n#10 5.128 npm notice\n#10 5.604 \n#10 5.604 > fitness-coaching-frontend@0.0.0 build\n#10 5.604 > next build\n#10 5.604 \n#10 6.380 ▲ Next.js 16.4.6 (Turbopack)\n#10 6.517 ✓ Running next.config.ts took 136ms\n#10 6.540 \n#10 6.582   Creating an optimized production build ...\n#10 15.00 ✓ Compiled successfully in 8.4s\n#10 15.00   Running TypeScript ...\n#10 19.76   Finished TypeScript in 4.8s ...\n#10 19.82   Collecting page data using 3 workers ...\n#10 21.99   Generating static pages using 3 workers (0/9) ...\n#10 22.42   Generating static pages using 3 workers (2/9) \n#10 22.45   Generating static pages using 3 workers (4/9) \n#10 22.46   Generating static pages using 3 workers (6/9) \n#10 22.50 ✓ Generating static pages using 3 workers (9/9) in 508ms\n#10 22.54   Finalizing page optimization ...\n#10 23.88 \n#10 23.89 Route (app)\n#10 23.89 ┌ ○ /\n#10 23.89 ├ ○ /_not-found\n#10 23.89 ├ ○ /account/profile\n#10 23.89 ├ ○ /athlete/dashboard\n#10 23.89 ├ ○ /coach/dashboard\n#10 23.89 ├ ○ /complete-profile\n#10 23.89 ├ ○ /register\n#10 23.89 └ ○ /sign-in\n#10 23.89 \n#10 23.89 \n#10 23.89 ○  (Static)  prerendered as static content\n#10 23.89 \n#10 DONE 24.9s\n\n#11 [runtime 3/5] COPY --from=build --chown=node:node /app/public ./public\n#11 CACHED\n\n#12 [runtime 4/5] COPY --from=build --chown=node:node /app/.next/standalone ./\n#12 DONE 1.0s\n\n#13 [runtime 5/5] COPY --from=build --chown=node:node /app/.next/static ./.next/static\n#13 DONE 0.1s\n\n#14 exporting to image\n#14 exporting layers\n#14 exporting layers 0.6s done\n#14 writing image sha256:e949cc3ba0b548ddb503e6c3f2532c1033f0422be3c42b02e98b932ca864e3b3 0.0s done\n#14 naming to docker.io/library/fcp-p1001-admin-tests_frontend done\n#14 DONE 0.6s\n",
+  "stderr": "\nUse 'docker scan' to run Snyk tests against images to find vulnerabilities and learn how to fix them\n"
+}

@@ -1,0 +1,66 @@
+{
+  "utc": "2026-11-23T09:26:21.853542+00:00",
+  "tools": {
+    "docker_engine": "20.10.17",
+    "compose": "2.7.0",
+    "host_node": "v22.22.0",
+    "uv": "uv 0.13.7 (316c827e0 2026-11-03 x86_64-pc-windows-msvc)"
+  },
+  "locks": {
+    "backend/uv.lock": "7cb10aebbe5d71c0d7f0b228510b34b34458e20d9b4691cf15a04c312fee3e5e",
+    "frontend/package-lock.json": "7c62a462319831770d7ff87853aa4e42171171da0ada77b136596cb2d12bf2b8"
+  },
+  "runtime_images": {
+    "backend": {
+      "container": "fcp-p1001-professor-demo-backend-1",
+      "image_id": "sha256:ee6ca8b220a8bb16d19d2d175fb1447c3e6583072505c2db8d4d966d82f44b3e",
+      "repo_digests": [],
+      "published_bindings": {}
+    },
+    "frontend": {
+      "container": "fcp-p1001-professor-demo-frontend-1",
+      "image_id": "sha256:6288984e196336634a047149d7f13f8dc6dd585cf574822710323358177fc59d",
+      "repo_digests": [],
+      "published_bindings": {}
+    },
+    "gateway": {
+      "container": "fcp-p1001-professor-demo-gateway-1",
+      "image_id": "sha256:5813f7eb9b94fac4970f9f576695fe1ed1d53d41586fd3eaa350caf7c4627d9c",
+      "repo_digests": [
+        "caddy@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0"
+      ],
+      "published_bindings": {
+        "8080/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8086"
+          }
+        ]
+      }
+    },
+    "postgres": {
+      "container": "fcp-p1001-professor-demo-postgres-1",
+      "image_id": "sha256:39d36505873241b90584a61078c0a3af0a226a363854fcc2d722a72ce7a00500",
+      "repo_digests": [
+        "postgres@sha256:837bed18782820fe967067cb5328b02b0d9992c1be9a37ee0c9c492cfc03af3b"
+      ],
+      "published_bindings": {}
+    },
+    "redis": {
+      "container": "fcp-p1001-professor-demo-redis-1",
+      "image_id": "sha256:d8642290c6a46f22d8ba0de16c5006b66a63b13412e5b8624912aaeecbc7f525",
+      "repo_digests": [
+        "redis@sha256:7958cfbb9d152f87dadfbc89f1b0b15938f0b81ff8982feb327476f4911935c3"
+      ],
+      "published_bindings": {}
+    },
+    "mailpit": {
+      "container": "fcp-p1001-professor-demo-mailpit-1",
+      "image_id": "sha256:6bee76be921b372f8b452c11321831372a65cab168b57773ee60ca70dc0f3b0e",
+      "repo_digests": [
+        "axllent/mailpit@sha256:23a2ef85bc50853ab3093645d1d64679afd8887e89da5e48a88940c172591a4e"
+      ],
+      "published_bindings": {}
+    }
+  }
+}

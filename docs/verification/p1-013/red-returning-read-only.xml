@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="7.670" timestamp="2026-11-22T20:16:43.704029+00:00" hostname="7e84ab50dd4d"><testcase classname="apps.admin_security.tests.test_returning_administration" name="test_returning_enrolled_administrator_can_only_read_approved_accounts" time="6.808"><failure message="assert None is not None">apps/admin_security/tests/test_returning_administration.py:20: in test_returning_enrolled_administrator_can_only_read_approved_accounts
+    assert post_form(client, "/admin/logout/", {}).status_code == 302
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/admin_security/tests/test_gate.py:50: in post_form
+    assert match is not None
+E   assert None is not None</failure></testcase></testsuite></testsuites>

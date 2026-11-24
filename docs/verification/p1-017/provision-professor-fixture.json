@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-23T09:13:25.077049+00:00",
+  "finished_utc": "2026-11-23T09:13:30.843931+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/professor-demo/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.admin.yaml",
+    "--profile",
+    "operations",
+    "run",
+    "--rm",
+    "--env",
+    "FCP_DEMO_FIXTURES_ENABLED=1",
+    "--volume",
+    "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/tests/e2e/provision-admin-fixture.py:/checks/provision-admin-fixture.py:ro",
+    "operations",
+    "python",
+    "/checks/provision-admin-fixture.py",
+    "dbd08460d13a4ae3ae80fa5c7440dc60-fixture.json"
+  ],
+  "exit_code": 0,
+  "stdout": "Synthetic Administrator provisioned through the real authorized command; private presentation retained outside evidence.\n",
+  "stderr": "Container fcp-p1001-professor-demo-postgres-1  Running\n"
+}

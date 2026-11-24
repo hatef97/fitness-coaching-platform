@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-23T05:28:38.946058+00:00",
+  "finished_utc": "2026-11-23T05:28:41.101458+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "administrator-cookie-enforcement.spec.ts",
+    "--project",
+    "webkit",
+    "--workers=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test administrator-cookie-enforcement.spec.ts --project webkit --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [webkit] › ..\\tests\\e2e\\administrator-cookie-enforcement.spec.ts:7:1 › Administrator Strict cookie is withheld on a real cross-site navigation (4ms)\n\n\n  1) [webkit] › ..\\tests\\e2e\\administrator-cookie-enforcement.spec.ts:7:1 › Administrator Strict cookie is withheld on a real cross-site navigation \n\n    Error: Local locked Linux WebKit connection unavailable; private endpoint omitted.\n\n       at browser-fixture.ts:23\n\n      21 |       remote = await playwright.webkit.connect(endpoint, { timeout: 30_000 });\n      22 |     } catch {\n    > 23 |       throw new Error(\"Local locked Linux WebKit connection unavailable; private endpoint omitted.\");\n         |             ^\n      24 |     }\n      25 |     try { await use(remote); }\n      26 |     finally {\n        at Object.exports.test._test.test.extend.browser.scope (C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\browser-fixture.ts:23:13)\n\n    Error Context: test-results\\administrator-cookie-enfor-1f7a8--real-cross-site-navigation-webkit\\error-context.md\n\n  1 failed\n    [webkit] › ..\\tests\\e2e\\administrator-cookie-enforcement.spec.ts:7:1 › Administrator Strict cookie is withheld on a real cross-site navigation \n",
+  "stderr": "(node:9436) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

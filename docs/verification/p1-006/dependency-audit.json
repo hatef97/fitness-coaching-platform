@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-22T11:58:14.762884+00:00",
+  "finished_utc": "2026-11-22T11:58:17.905493+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pip-audit",
+    "--local",
+    "--disable-pip"
+  ],
+  "exit_code": 2,
+  "stdout": "",
+  "stderr": "usage: pip-audit [-h] [-V] [-l] [--locked] [-f FORMAT] [-s SERVICE]\n                 [--osv-url OSV_URL] [-d] [-S] [--desc [{on,off,auto}]]\n                 [--aliases [{on,off,auto}]] [--cache-dir CACHE_DIR]\n                 [--progress-spinner {on,off}] [--timeout TIMEOUT] [-v]\n                 [--fix] [--require-hashes] [--index-url INDEX_URL]\n                 [--extra-index-url URL] [--skip-editable] [--no-deps]\n                 [-o FILE] [--ignore-vuln ID] [--disable-pip]\n                 [-r REQUIREMENT | --path PATH | project_path]\npip-audit: error: The --disable-pip flag can only be used with --requirement (-r)\n"
+}

@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-11-23T09:09:25.400044+00:00",
+  "finished_utc": "2026-11-23T09:09:25.556429+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "volume",
+    "ls",
+    "--filter",
+    "name=fcp-p1001-professor-demo",
+    "--format",
+    "{{.Name}}"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}

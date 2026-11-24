@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-23T09:08:34.732225+00:00",
+  "finished_utc": "2026-11-23T09:08:50.249707+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pip-audit",
+    "--progress-spinner",
+    "off"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "No known vulnerabilities found\n"
+}

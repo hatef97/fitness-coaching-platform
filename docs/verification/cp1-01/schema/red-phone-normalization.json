@@ -1,0 +1,19 @@
+{
+  "started_utc": "2026-11-23T16:49:05.147234+00:00",
+  "finished_utc": "2026-11-23T16:49:11.706414+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pytest",
+    "backend/apps/accounts/tests/test_phone.py",
+    "-q",
+    "--tb=short"
+  ],
+  "exit_code": 2,
+  "stdout": "\n=================================== ERRORS ====================================\n_____________ ERROR collecting apps/accounts/tests/test_phone.py ______________\nImportError while importing test module 'C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\\apps\\accounts\\tests\\test_phone.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n..\\..\\..\\AppData\\Roaming\\uv\\python\\cpython-3.14.10-windows-x86_64-none\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nbackend\\apps\\accounts\\tests\\test_phone.py:4: in <module>\n    from apps.accounts.validation import canonical_phone\nE   ImportError: cannot import name 'canonical_phone' from 'apps.accounts.validation' (C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\\apps\\accounts\\validation.py)\n=========================== short test summary info ===========================\nERROR backend\\apps\\accounts\\tests\\test_phone.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 1.12s\n",
+  "stderr": ""
+}

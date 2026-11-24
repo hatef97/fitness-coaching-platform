@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-22T22:42:25.824137+00:00",
+  "finished_utc": "2026-11-22T22:42:38.359449+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "public-logout.spec.ts",
+    "--grep",
+    "expired access allows|expired logout cannot|repeated logout",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test public-logout.spec.ts --grep expired access allows|expired logout cannot|repeated logout --workers=1\n\n\nRunning 3 tests using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\public-logout.spec.ts:122:1 › expired access allows one identity-bound refresh before logout (2.6s)\n  ok 2 [chromium] › ..\\tests\\e2e\\public-logout.spec.ts:138:1 › expired logout cannot revoke an independently switched cookie identity (3.6s)\n  ok 3 [chromium] › ..\\tests\\e2e\\public-logout.spec.ts:163:1 › repeated logout CSRF rejection stops after one reacquisition (1.4s)\n\n  3 passed (10.1s)\n",
+  "stderr": "(node:17884) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

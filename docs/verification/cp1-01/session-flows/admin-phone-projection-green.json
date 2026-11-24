@@ -1,0 +1,44 @@
+{
+  "started_utc": "2026-11-23T19:44:34.989139+00:00",
+  "finished_utc": "2026-11-23T19:44:59.162658+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1017-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/admin_security/tests/test_returning_administration.py",
+    "-q",
+    "--tb=short",
+    "--maxfail=1",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/cp1-admin-phone-green.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "..................                                                       [100%]\n18 passed in 14.34s\n",
+  "stderr": "Container fcp-p1002-tests-redis_test-1  Running\nContainer fcp-p1002-tests-mailpit_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\n",
+  "source_identity": {
+    "before": {
+      "sha256": "df08c2bf21dd3f22ff51dd12b92b60fb46728fc9811815a296ef8b1866c1fd7d",
+      "manifest": "docs/verification/source-identities/df08c2bf21dd3f22ff51dd12b92b60fb46728fc9811815a296ef8b1866c1fd7d.json",
+      "files": 441
+    },
+    "after": {
+      "sha256": "df08c2bf21dd3f22ff51dd12b92b60fb46728fc9811815a296ef8b1866c1fd7d",
+      "manifest": "docs/verification/source-identities/df08c2bf21dd3f22ff51dd12b92b60fb46728fc9811815a296ef8b1866c1fd7d.json",
+      "files": 441
+    },
+    "changed_during_command": false
+  }
+}

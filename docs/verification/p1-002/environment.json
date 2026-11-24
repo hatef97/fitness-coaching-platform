@@ -1,0 +1,318 @@
+{
+  "capturedAt": "2026-11-21T22:36:39.301Z",
+  "host": "Windows PowerShell / Docker Desktop 4.11.1, engine 20.10.17, Compose 2.7.0",
+  "python": "3.14.10",
+  "django": "5.2.19",
+  "postgresql": "17.12",
+  "pytest": "9.2.0",
+  "pytestDjango": "4.14.0",
+  "addedLockedDependencies": {
+    "argon2Cffi": "25.1.0",
+    "idna": "3.20"
+  },
+  "containers": [
+    {
+      "name": "fcp-p1001-development-gateway-1",
+      "image": "sha256:5813f7eb9b94fac4970f9f576695fe1ed1d53d41586fd3eaa350caf7c4627d9c",
+      "status": "running",
+      "health": "healthy",
+      "ports": {
+        "8080/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8080"
+          }
+        ]
+      },
+      "networks": {
+        "fcp-p1001-development_edge": {
+          "id": "fc7a7f4478398463317101c6f59c23d8adfbc8279ba1dfcad0d49ef3c26445ef",
+          "ip": "172.26.0.2"
+        },
+        "fcp-p1001-development_private": {
+          "id": "9ff1d3a1bb39ec26cec5e3b0d4db119b28ff1c1b7e2ed74af48b23cf6edd7483",
+          "ip": "172.29.187.2"
+        }
+      }
+    },
+    {
+      "name": "fcp-p1001-development-backend-1",
+      "image": "sha256:ae7aac0f4ca459bb24052910a206c130aab88a0d3aee2cc739d21f1df89a37f9",
+      "status": "running",
+      "health": "healthy",
+      "ports": {},
+      "networks": {
+        "fcp-p1001-development_private": {
+          "id": "9ff1d3a1bb39ec26cec5e3b0d4db119b28ff1c1b7e2ed74af48b23cf6edd7483",
+          "ip": "172.29.187.133"
+        }
+      }
+    },
+    {
+      "name": "fcp-p1001-development-frontend-1",
+      "image": "sha256:e05ef28ad9d2c30ec1ada250b3844844ee68183eb5b9ac95743d188cdf818751",
+      "status": "running",
+      "health": "healthy",
+      "ports": {},
+      "networks": {
+        "fcp-p1001-development_private": {
+          "id": "9ff1d3a1bb39ec26cec5e3b0d4db119b28ff1c1b7e2ed74af48b23cf6edd7483",
+          "ip": "172.29.187.132"
+        }
+      }
+    },
+    {
+      "name": "fcp-p1001-development-postgres-1",
+      "image": "sha256:39d36505873241b90584a61078c0a3af0a226a363854fcc2d722a72ce7a00500",
+      "status": "running",
+      "health": "healthy",
+      "ports": {},
+      "networks": {
+        "fcp-p1001-development_private": {
+          "id": "9ff1d3a1bb39ec26cec5e3b0d4db119b28ff1c1b7e2ed74af48b23cf6edd7483",
+          "ip": "172.29.187.131"
+        }
+      }
+    },
+    {
+      "name": "fcp-p1001-development-redis-1",
+      "image": "sha256:d8642290c6a46f22d8ba0de16c5006b66a63b13412e5b8624912aaeecbc7f525",
+      "status": "running",
+      "health": "healthy",
+      "ports": {},
+      "networks": {
+        "fcp-p1001-development_private": {
+          "id": "9ff1d3a1bb39ec26cec5e3b0d4db119b28ff1c1b7e2ed74af48b23cf6edd7483",
+          "ip": "172.29.187.129"
+        }
+      }
+    },
+    {
+      "name": "fcp-p1001-development-mailpit-1",
+      "image": "sha256:6bee76be921b372f8b452c11321831372a65cab168b57773ee60ca70dc0f3b0e",
+      "status": "running",
+      "health": "healthy",
+      "ports": {},
+      "networks": {
+        "fcp-p1001-development_private": {
+          "id": "9ff1d3a1bb39ec26cec5e3b0d4db119b28ff1c1b7e2ed74af48b23cf6edd7483",
+          "ip": "172.29.187.130"
+        }
+      }
+    },
+    {
+      "name": "fcp-p1001-demo-gateway-1",
+      "image": "sha256:5813f7eb9b94fac4970f9f576695fe1ed1d53d41586fd3eaa350caf7c4627d9c",
+      "status": "running",
+      "health": "healthy",
+      "ports": {
+        "8080/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8081"
+          }
+        ]
+      },
+      "networks": {
+        "fcp-p1001-demo_edge": {
+          "id": "df0812c487b7e6afe09ed54ae772e7b87b349a92d7c41c25bcf0f4b49bb41932",
+          "ip": "172.27.0.2"
+        },
+        "fcp-p1001-demo_private": {
+          "id": "5ff28e4e76178141a7e02a53acadf3e860c32bae62b6b27166b46ca172075fb2",
+          "ip": "172.29.188.2"
+        }
+      }
+    },
+    {
+      "name": "fcp-p1001-demo-backend-1",
+      "image": "sha256:ae7aac0f4ca459bb24052910a206c130aab88a0d3aee2cc739d21f1df89a37f9",
+      "status": "running",
+      "health": "healthy",
+      "ports": {},
+      "networks": {
+        "fcp-p1001-demo_private": {
+          "id": "5ff28e4e76178141a7e02a53acadf3e860c32bae62b6b27166b46ca172075fb2",
+          "ip": "172.29.188.133"
+        }
+      }
+    },
+    {
+      "name": "fcp-p1001-demo-frontend-1",
+      "image": "sha256:c0c7cba6f638afac30e9051a5d46fa0744d9711c2ac3578800daae4333907154",
+      "status": "running",
+      "health": "healthy",
+      "ports": {},
+      "networks": {
+        "fcp-p1001-demo_private": {
+          "id": "5ff28e4e76178141a7e02a53acadf3e860c32bae62b6b27166b46ca172075fb2",
+          "ip": "172.29.188.130"
+        }
+      }
+    },
+    {
+      "name": "fcp-p1001-demo-postgres-1",
+      "image": "sha256:39d36505873241b90584a61078c0a3af0a226a363854fcc2d722a72ce7a00500",
+      "status": "running",
+      "health": "healthy",
+      "ports": {},
+      "networks": {
+        "fcp-p1001-demo_private": {
+          "id": "5ff28e4e76178141a7e02a53acadf3e860c32bae62b6b27166b46ca172075fb2",
+          "ip": "172.29.188.132"
+        }
+      }
+    },
+    {
+      "name": "fcp-p1001-demo-redis-1",
+      "image": "sha256:d8642290c6a46f22d8ba0de16c5006b66a63b13412e5b8624912aaeecbc7f525",
+      "status": "running",
+      "health": "healthy",
+      "ports": {},
+      "networks": {
+        "fcp-p1001-demo_private": {
+          "id": "5ff28e4e76178141a7e02a53acadf3e860c32bae62b6b27166b46ca172075fb2",
+          "ip": "172.29.188.131"
+        }
+      }
+    },
+    {
+      "name": "fcp-p1001-demo-mailpit-1",
+      "image": "sha256:6bee76be921b372f8b452c11321831372a65cab168b57773ee60ca70dc0f3b0e",
+      "status": "running",
+      "health": "healthy",
+      "ports": {},
+      "networks": {
+        "fcp-p1001-demo_private": {
+          "id": "5ff28e4e76178141a7e02a53acadf3e860c32bae62b6b27166b46ca172075fb2",
+          "ip": "172.29.188.129"
+        }
+      }
+    },
+    {
+      "name": "fcp-p1001-test-gateway-1",
+      "image": "sha256:5813f7eb9b94fac4970f9f576695fe1ed1d53d41586fd3eaa350caf7c4627d9c",
+      "status": "running",
+      "health": "healthy",
+      "ports": {
+        "8080/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8082"
+          }
+        ]
+      },
+      "networks": {
+        "fcp-p1001-test_edge": {
+          "id": "5f98cd97945e37f382fd571c8bc9bf761310202c87d82bf3fddf6bf0256ef94c",
+          "ip": "192.168.0.2"
+        },
+        "fcp-p1001-test_private": {
+          "id": "17269d35b780e2713b823be6695683c89b92675d892de19f85211ae2e96107f8",
+          "ip": "172.29.189.2"
+        }
+      }
+    },
+    {
+      "name": "fcp-p1001-test-backend-1",
+      "image": "sha256:ae7aac0f4ca459bb24052910a206c130aab88a0d3aee2cc739d21f1df89a37f9",
+      "status": "running",
+      "health": "healthy",
+      "ports": {},
+      "networks": {
+        "fcp-p1001-test_private": {
+          "id": "17269d35b780e2713b823be6695683c89b92675d892de19f85211ae2e96107f8",
+          "ip": "172.29.189.133"
+        }
+      }
+    },
+    {
+      "name": "fcp-p1001-test-frontend-1",
+      "image": "sha256:0b0b17525444889779fd21c6077a1e2c862ce9ff7a2dbfe8ad29ad20808a6044",
+      "status": "running",
+      "health": "healthy",
+      "ports": {},
+      "networks": {
+        "fcp-p1001-test_private": {
+          "id": "17269d35b780e2713b823be6695683c89b92675d892de19f85211ae2e96107f8",
+          "ip": "172.29.189.129"
+        }
+      }
+    },
+    {
+      "name": "fcp-p1001-test-postgres-1",
+      "image": "sha256:39d36505873241b90584a61078c0a3af0a226a363854fcc2d722a72ce7a00500",
+      "status": "running",
+      "health": "healthy",
+      "ports": {},
+      "networks": {
+        "fcp-p1001-test_private": {
+          "id": "17269d35b780e2713b823be6695683c89b92675d892de19f85211ae2e96107f8",
+          "ip": "172.29.189.132"
+        }
+      }
+    },
+    {
+      "name": "fcp-p1001-test-redis-1",
+      "image": "sha256:d8642290c6a46f22d8ba0de16c5006b66a63b13412e5b8624912aaeecbc7f525",
+      "status": "running",
+      "health": "healthy",
+      "ports": {},
+      "networks": {
+        "fcp-p1001-test_private": {
+          "id": "17269d35b780e2713b823be6695683c89b92675d892de19f85211ae2e96107f8",
+          "ip": "172.29.189.131"
+        }
+      }
+    },
+    {
+      "name": "fcp-p1001-test-mailpit-1",
+      "image": "sha256:6bee76be921b372f8b452c11321831372a65cab168b57773ee60ca70dc0f3b0e",
+      "status": "running",
+      "health": "healthy",
+      "ports": {},
+      "networks": {
+        "fcp-p1001-test_private": {
+          "id": "17269d35b780e2713b823be6695683c89b92675d892de19f85211ae2e96107f8",
+          "ip": "172.29.189.130"
+        }
+      }
+    },
+    {
+      "name": "fcp-p1002-tests-postgres_test-1",
+      "image": "sha256:39d36505873241b90584a61078c0a3af0a226a363854fcc2d722a72ce7a00500",
+      "status": "running",
+      "health": "healthy",
+      "ports": {},
+      "networks": {
+        "fcp-p1002-tests_isolated_test": {
+          "id": "03ba0729bdce688ef7a42b2c05121051e471e90977954de080bacad6cd93cb67",
+          "ip": "192.168.16.2"
+        }
+      }
+    }
+  ],
+  "backendMounts": [
+    {
+      "name": "/fcp-p1001-development-backend-1",
+      "secretTargets": [
+        "/run/secrets/database_password",
+        "/run/secrets/django_secret"
+      ]
+    },
+    {
+      "name": "/fcp-p1001-demo-backend-1",
+      "secretTargets": [
+        "/run/secrets/database_password",
+        "/run/secrets/django_secret"
+      ]
+    },
+    {
+      "name": "/fcp-p1001-test-backend-1",
+      "secretTargets": [
+        "/run/secrets/django_secret",
+        "/run/secrets/database_password"
+      ]
+    }
+  ]
+}

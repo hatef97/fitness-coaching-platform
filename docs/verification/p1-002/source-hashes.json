@@ -1,0 +1,142 @@
+{
+  "algorithm": "SHA-256",
+  "purpose": "P1-002 verified source identity, not a release manifest",
+  "files": [
+    {
+      "path": "backend/apps/accounts/management/commands/makemigrations.py",
+      "sha256": "e64ceded129678b9c92974a0945d5c9d94a94e9a9e32379c31e9aa7df4c25d41"
+    },
+    {
+      "path": "backend/apps/accounts/management/commands/migrate.py",
+      "sha256": "856fd7a2cab743ed1bb1d0df44fb49ef8698cf84f8a8bbc08dcb7420fecceccb"
+    },
+    {
+      "path": "backend/apps/accounts/migrations/0001_initial.py",
+      "sha256": "6a9384605115123ef1cdf2bd83c00a0b12c347e8f1ddd041a7f30e54b4525a87"
+    },
+    {
+      "path": "backend/apps/accounts/migrations/0002_user_user_email_lowercase_and_more.py",
+      "sha256": "0c186138fb40f641f288061ae062f6158e4b0b1358855a44c0525101a118a899"
+    },
+    {
+      "path": "backend/apps/accounts/migrations/0003_user_user_category_valid_user_user_category_flags_and_more.py",
+      "sha256": "8c29819f03f90b879617b76ac5b39499d343ed02189bf39814f00ec4fa56c8b8"
+    },
+    {
+      "path": "backend/apps/accounts/migrations/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/apps/accounts/models.py",
+      "sha256": "0c0d37bc81fb623483dccde2c65fb160b5901445df1e0efb0b68c14749fed7c9"
+    },
+    {
+      "path": "backend/apps/accounts/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/apps/accounts/tests/test_email.py",
+      "sha256": "4b4832509fe8dab9ec896c5467412ad5f92699ef7e3cca21d61b3a2a469ae9fe"
+    },
+    {
+      "path": "backend/apps/accounts/tests/test_identity.py",
+      "sha256": "d7c985b34f2a81d77471a0adb92ea0dbb77f5fd0012283e37598548b779bd250"
+    },
+    {
+      "path": "backend/apps/accounts/tests/test_postgresql.py",
+      "sha256": "05d680baeb943d9300ff2703f03999abd803d2481860625bd17d169915f8ec0c"
+    },
+    {
+      "path": "backend/apps/accounts/validation.py",
+      "sha256": "ba7efdb0031af8557c0f2b4e09c209f9d5b07323d878cc25a061dc80e6463a67"
+    },
+    {
+      "path": "backend/config/asgi.py",
+      "sha256": "a2cf068dd7ec40f2b9145c9321a473c34093034d54bfe8a7025541fe4f48b552"
+    },
+    {
+      "path": "backend/config/database_safety.py",
+      "sha256": "5e7217c4e2387ef18bc8a03f7eefe60486a8ac2817eae48e49fedead78c9c76e"
+    },
+    {
+      "path": "backend/config/settings/base.py",
+      "sha256": "a2adef37ad4d26b165af9b9b5e7ca0b437b0d3675b2cc4e08ed5ba819cc3c1db"
+    },
+    {
+      "path": "backend/config/settings/migration.py",
+      "sha256": "c9cbcfeeec9ff118f8aaa29ac10614add2b6b9b020859fa4dd53c39d49d571e8"
+    },
+    {
+      "path": "backend/config/settings/test.py",
+      "sha256": "4874cbe5238abb1819172f752e5f3a602dc6f7626d2aa22433a61305961d808f"
+    },
+    {
+      "path": "backend/config/settings/test_database.py",
+      "sha256": "2d8b26b6a1e52bc9a65d9d2c0ccbdd4889dbdd1a20d5f9d3db6064b56ee622e5"
+    },
+    {
+      "path": "backend/config/testing.py",
+      "sha256": "082e188ef15b242cb8fa5e116a61db32e7648f67bcc94db8a1c788e52652e1bf"
+    },
+    {
+      "path": "backend/conftest.py",
+      "sha256": "68917fb04d2d0b93a6030f6946ccbcfedd5cc0fe4d8a65f265df26452f182ce0"
+    },
+    {
+      "path": "backend/pyproject.toml",
+      "sha256": "7bd25e832661211c3eb545735a3da9b4854acba08f4edcb528deab6d25735476"
+    },
+    {
+      "path": "backend/tests/test_database_safety.py",
+      "sha256": "6b471071d811f1a66ac4c724cb7c05c9f86994a67f9ebb6ea2683b08911ce654"
+    },
+    {
+      "path": "backend/tests/test_security.py",
+      "sha256": "4764feedaa36613f9c21188f1c8b0a34b0bb45ed94b55ae3f24139e505a3bdeb"
+    },
+    {
+      "path": "backend/uv.lock",
+      "sha256": "eb97193eade101155133c958a334e1749daf5d11f36a6ce119c58af0dbb8f9fb"
+    },
+    {
+      "path": "infra/compose.migrate.yaml",
+      "sha256": "f3fcf363d9e32bf4594bd0f729ab9019f7dfd156654c8ea824d847b94a4dc324"
+    },
+    {
+      "path": "infra/compose.test.yaml",
+      "sha256": "995da789024069d1b26174c43844e8991dc168dc1aa83ebf12d7d157225a40d1"
+    },
+    {
+      "path": "infra/compose.yaml",
+      "sha256": "942cf740f69296ab9561d02d118819e82c5980ed8dfc4d056013022dfa1c5d9b"
+    },
+    {
+      "path": "infra/postgres-init.sql",
+      "sha256": "6d7981008e093ec92965a34030f401eebd215f1482e9986f7c976c20f684d299"
+    },
+    {
+      "path": "infra/postgres-migration-test-init.sql",
+      "sha256": "95cebeb2866001f6b41f3948911a74e6f8df0ce47beed39e59e0e8111d534e93"
+    },
+    {
+      "path": "infra/postgres-test-init.sql",
+      "sha256": "ac3aeb1567d95ae75b8835e30703efd573f90a22c18cb616186be82bcee20e0b"
+    },
+    {
+      "path": "scripts/inspect-identity-schema.py",
+      "sha256": "81da71c47e0924e2e0f65558819f032e659421e35ce21b23b4686767073d27bd"
+    },
+    {
+      "path": "scripts/prepare-database-tests.mjs",
+      "sha256": "9ba678b28423b5c35a9a3c5b12af466aea28e25678388cbc613a9bacbc958299"
+    },
+    {
+      "path": "scripts/prepare-local.mjs",
+      "sha256": "028a5b684a6876c085ce5fc5b2b7e193a55971a6778c9975cee49fb5fd9ae686"
+    },
+    {
+      "path": "tests/e2e/foundation.spec.ts",
+      "sha256": "03c8adcfac0dc0bd4ec8de11d8f8b9554c645be41fbd8c36f61af42d58c7539c"
+    }
+  ]
+}

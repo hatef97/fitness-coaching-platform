@@ -1,0 +1,15 @@
+{
+  "started_utc": "2026-11-22T20:07:42.158076+00:00",
+  "finished_utc": "2026-11-22T20:07:50.618852+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "test",
+    "--",
+    "--reporter=json",
+    "--outputFile=../docs/verification/p1-012/frontend-unit-runner.json"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 test\n> vitest run --reporter=json --outputFile=../docs/verification/p1-012/frontend-unit-runner.json\n\nJSON report written to C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/docs/verification/p1-012/frontend-unit-runner.json\n",
+  "stderr": ""
+}

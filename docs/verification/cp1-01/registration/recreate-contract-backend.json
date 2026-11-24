@@ -1,0 +1,36 @@
+{
+  "started_utc": "2026-11-23T19:04:53.621306+00:00",
+  "finished_utc": "2026-11-23T19:05:04.369724+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phone-demo/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.phone-demo.yaml",
+    "up",
+    "-d",
+    "--no-deps",
+    "backend",
+    "mail-worker"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Container fcp-p1001-phone-demo-mail-worker-1  Recreate\nContainer fcp-p1001-phone-demo-backend-1  Recreate\nContainer fcp-p1001-phone-demo-backend-1  Recreated\nContainer fcp-p1001-phone-demo-mail-worker-1  Recreated\nno such service: mailpit\n",
+  "source_identity": {
+    "before": {
+      "sha256": "8032a11543558d7cbea4a3177930624cc80f012b85ca10d7510335a742af5469",
+      "manifest": "docs/verification/source-identities/8032a11543558d7cbea4a3177930624cc80f012b85ca10d7510335a742af5469.json",
+      "files": 439
+    },
+    "after": {
+      "sha256": "8032a11543558d7cbea4a3177930624cc80f012b85ca10d7510335a742af5469",
+      "manifest": "docs/verification/source-identities/8032a11543558d7cbea4a3177930624cc80f012b85ca10d7510335a742af5469.json",
+      "files": 439
+    },
+    "changed_during_command": false
+  }
+}

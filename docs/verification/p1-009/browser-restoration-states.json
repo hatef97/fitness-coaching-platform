@@ -1,0 +1,16 @@
+{
+  "started_utc": "2026-11-22T21:49:26.761315+00:00",
+  "finished_utc": "2026-11-22T21:49:40.750656+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "session-restoration.spec.ts",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test session-restoration.spec.ts --workers=1\n\n\nRunning 4 tests using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:3:1 › reload restores the edited owned dashboard through CSRF, refresh and me (7.0s)\n  ok 2 [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:73:1 › missing refresh returns an anonymous protected visit to sign-in (1.3s)\n  ok 3 [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:79:1 › refresh reacquires rotated CSRF proof once before reporting anonymous (1.2s)\n  ok 4 [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:94:1 › repeated CSRF rejection is bounded and exposes a retry without private content (927ms)\n\n  4 passed (12.0s)\n",
+  "stderr": "(node:42284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

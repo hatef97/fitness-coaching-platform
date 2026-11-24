@@ -1,0 +1,22 @@
+{
+  "started_utc": "2026-11-22T20:56:48.013600+00:00",
+  "command": [
+    "docker",
+    "start",
+    "fcp-p1001-test-backend-1",
+    "fcp-p1001-test-frontend-1",
+    "fcp-p1001-test-mail-worker-1",
+    "fcp-p1001-demo-backend-1",
+    "fcp-p1001-demo-frontend-1",
+    "fcp-p1001-demo-mail-worker-1",
+    "fcp-p1001-gateway-tests-backend-1",
+    "fcp-p1001-gateway-tests-frontend-1",
+    "fcp-p1001-gateway-tests-mail-worker-1",
+    "fcp-p1001-gateway-tests-probe_a-1",
+    "fcp-p1001-gateway-tests-probe_b-1",
+    "fcp-p1001-gateway-tests-probe_c-1",
+    "fcp-p1001-development-frontend-1"
+  ],
+  "result": "Engine did not complete app-process restoration within25seconds; restoration UNVERIFIED. Client timed out, no daemon/data process stopped.",
+  "finished_utc": "2026-11-22T20:57:13.027991+00:00"
+}

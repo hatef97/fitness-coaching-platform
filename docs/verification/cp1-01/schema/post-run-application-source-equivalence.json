@@ -1,0 +1,9 @@
+{
+  "observed_utc": "2026-11-23T17:12:30.843718+00:00",
+  "tested_source_sha256": "27f132b09fdbfc6b3aef836b79a71cb32a584f969e87f9b0fb0a99ff395add97",
+  "application_locks_runtime_test_source_unchanged": true,
+  "later_contract_document_only_changes": [
+    "docs/specifications/phase-1-specification.md"
+  ],
+  "note": "Specification problem/solution/status clarified after pinned run; approved18normative rows unchanged"
+}

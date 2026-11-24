@@ -1,0 +1,19 @@
+{
+  "started_utc": "2026-11-22T19:55:22.690613+00:00",
+  "finished_utc": "2026-11-22T19:55:35.061155+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1012-test.yaml",
+    "run",
+    "--rm",
+    "schema_migrate"
+  ],
+  "exit_code": 0,
+  "stdout": "Operations to perform:\n  Apply all migrations: accounts, admin, admin_security, auth, contenttypes, public_auth, security_audit, sessions\nRunning migrations:\n  Applying admin_security.0002_recoverycode_enrollmentgrant... OK\n  Applying security_audit.0001_initial... OK\n  Applying security_audit.0002_runtime_append_only... OK\n",
+  "stderr": "time=\"2026-11-22T23:25:22+03:30\" level=warning msg=\"Found orphan containers ([fcp-p1002-tests-mailpit_test-1 fcp-p1002-tests-redis_test-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"\nContainer fcp-p1002-tests-postgres_test-1  Running\n"
+}

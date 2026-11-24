@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="3" time="2.391" timestamp="2026-11-22T10:24:20.490790+00:00" hostname="3457b3b7aa00"><testcase classname="apps.public_auth.tests.test_requests" name="test_registration_request_returns_generic_acceptance_without_creating_a_user" time="1.740" /><testcase classname="apps.public_auth.tests.test_requests" name="test_worker_delivers_real_email_for_both_roles_and_erases_ciphertext[ATHLETE]" time="0.032"><failure message="django.core.management.base.CommandError: Unknown command: 'deliver_auth_mail'">/opt/venv/lib/python3.14/site-packages/django/core/management/__init__.py:110: in call_command
+    app_name = get_commands()[command_name]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'deliver_auth_mail'
+
+During handling of the above exception, another exception occurred:
+apps/public_auth/tests/test_requests.py:53: in test_worker_delivers_real_email_for_both_roles_and_erases_ciphertext
+    call_command("deliver_auth_mail", once=True, stdout=io.StringIO())
+/opt/venv/lib/python3.14/site-packages/django/core/management/__init__.py:112: in call_command
+    raise CommandError("Unknown command: %r" % command_name)
+E   django.core.management.base.CommandError: Unknown command: 'deliver_auth_mail'</failure></testcase><testcase classname="apps.public_auth.tests.test_requests" name="test_worker_delivers_real_email_for_both_roles_and_erases_ciphertext[COACH]" time="0.114"><failure message="django.core.management.base.CommandError: Unknown command: 'deliver_auth_mail'">/opt/venv/lib/python3.14/site-packages/django/core/management/__init__.py:110: in call_command
+    app_name = get_commands()[command_name]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'deliver_auth_mail'
+
+During handling of the above exception, another exception occurred:
+apps/public_auth/tests/test_requests.py:53: in test_worker_delivers_real_email_for_both_roles_and_erases_ciphertext
+    call_command("deliver_auth_mail", once=True, stdout=io.StringIO())
+/opt/venv/lib/python3.14/site-packages/django/core/management/__init__.py:112: in call_command
+    raise CommandError("Unknown command: %r" % command_name)
+E   django.core.management.base.CommandError: Unknown command: 'deliver_auth_mail'</failure></testcase></testsuite></testsuites>

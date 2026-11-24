@@ -1,0 +1,19 @@
+{
+  "started_utc": "2026-11-22T11:41:52.686044+00:00",
+  "finished_utc": "2026-11-22T11:42:05.445294+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/test/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "build",
+    "backend",
+    "mail-worker"
+  ],
+  "exit_code": 0,
+  "stdout": "#1 [fcp-p1001-test_mail-worker internal] load build definition from Dockerfile\n#1 transferring dockerfile:\n#1 transferring dockerfile: 32B 0.0s done\n#1 DONE 0.1s\n\n#2 [fcp-p1001-test_backend internal] load build definition from Dockerfile\n#2 transferring dockerfile: 32B 0.0s done\n#2 DONE 0.1s\n\n#3 [fcp-p1001-test_mail-worker internal] load .dockerignore\n#3 transferring context: 34B done\n#3 DONE 0.1s\n\n#4 [fcp-p1001-test_backend internal] load .dockerignore\n#4 transferring context: 34B 0.0s done\n#4 DONE 0.1s\n\n#5 [fcp-p1001-test_mail-worker internal] load metadata for docker.io/library/python:3.14.10-slim-bookworm\n#5 DONE 0.0s\n\n#6 [fcp-p1001-test_mail-worker base 1/7] FROM docker.io/library/python:3.14.10-slim-bookworm\n#6 DONE 0.0s\n\n#7 [fcp-p1001-test_mail-worker internal] load build context\n#7 transferring context: 29.17kB 0.0s done\n#7 DONE 0.1s\n\n#8 [fcp-p1001-test_mail-worker base 3/7] RUN pip install --no-cache-dir uv==0.13.7\n#8 CACHED\n\n#9 [fcp-p1001-test_mail-worker base 4/7] COPY pyproject.toml uv.lock ./\n#9 CACHED\n\n#10 [fcp-p1001-test_mail-worker base 2/7] WORKDIR /app\n#10 CACHED\n\n#11 [fcp-p1001-test_mail-worker base 5/7] RUN uv sync --frozen --no-dev\n#11 CACHED\n\n#12 [fcp-p1001-test_mail-worker base 6/7] COPY . .\n#12 ...\n\n#5 [fcp-p1001-test_backend internal] load metadata for docker.io/library/python:3.14.10-slim-bookworm\n#5 DONE 0.0s\n\n#6 [fcp-p1001-test_backend base 1/7] FROM docker.io/library/python:3.14.10-slim-bookworm\n#6 DONE 0.0s\n\n#13 [fcp-p1001-test_backend internal] load build context\n#13 transferring context: 29.17kB 0.1s done\n#13 DONE 0.2s\n\n#12 [fcp-p1001-test_mail-worker base 6/7] COPY . .\n#12 DONE 0.5s\n\n#14 [fcp-p1001-test_mail-worker base 7/7] RUN DJANGO_SETTINGS_MODULE=config.settings.assets /opt/venv/bin/python manage.py collectstatic --noinput\n#14 5.455 \n#14 5.455 170 static files copied to '/app/static-collected'.\n#14 DONE 5.9s\n\n#15 [fcp-p1001-test_mail-worker runtime 1/1] RUN useradd --uid 10001 --create-home app\n#15 DONE 0.6s\n\n#16 [fcp-p1001-test_mail-worker] exporting to image\n#16 exporting layers\n#16 exporting layers 0.4s done\n#16 exporting layers 0.4s done\n#16 writing image sha256:2df8220ed6e703e66e3aa0f89e3e98a4dc0ab32ae78cea28ede2157ebaef4f05 0.0s done\n#16 naming to docker.io/library/fcp-p1001-test_backend 0.0s done\n#16 writing image sha256:2df8220ed6e703e66e3aa0f89e3e98a4dc0ab32ae78cea28ede2157ebaef4f05 done\n#16 naming to docker.io/library/fcp-p1001-test_mail-worker done\n#16 DONE 0.8s\n",
+  "stderr": "\nUse 'docker scan' to run Snyk tests against images to find vulnerabilities and learn how to fix them\n"
+}

@@ -1,0 +1,41 @@
+{
+  "started_utc": "2026-11-23T20:19:46.888992+00:00",
+  "finished_utc": "2026-11-23T20:20:04.150164+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phone-demo/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.phone-demo.yaml",
+    "-f",
+    "infra/compose.admin.yaml",
+    "-f",
+    "infra/compose.phone-admin.yaml",
+    "up",
+    "-d",
+    "backend",
+    "frontend",
+    "mail-worker",
+    "gateway"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "Container fcp-p1001-phone-demo-redis-1  Running\nContainer fcp-p1001-phone-demo-postgres-1  Running\nContainer fcp-p1001-phone-demo-mailpit-1  Running\nContainer fcp-p1001-phone-demo-frontend-1  Running\nContainer fcp-p1001-phone-demo-mail-worker-1  Running\nContainer fcp-p1001-phone-demo-mail-worker-1  Running\nContainer fcp-p1001-phone-demo-backend-1  Recreate\nContainer fcp-p1001-phone-demo-backend-1  Recreated\nContainer fcp-p1001-phone-demo-gateway-1  Recreate\nContainer fcp-p1001-phone-demo-gateway-1  Recreated\nContainer fcp-p1001-phone-demo-redis-1  Waiting\nContainer fcp-p1001-phone-demo-postgres-1  Waiting\nContainer fcp-p1001-phone-demo-postgres-1  Waiting\nContainer fcp-p1001-phone-demo-mailpit-1  Waiting\nContainer fcp-p1001-phone-demo-postgres-1  Healthy\nContainer fcp-p1001-phone-demo-mailpit-1  Healthy\nContainer fcp-p1001-phone-demo-redis-1  Healthy\nContainer fcp-p1001-phone-demo-postgres-1  Healthy\nContainer fcp-p1001-phone-demo-backend-1  Starting\nContainer fcp-p1001-phone-demo-backend-1  Started\nContainer fcp-p1001-phone-demo-mailpit-1  Waiting\nContainer fcp-p1001-phone-demo-backend-1  Waiting\nContainer fcp-p1001-phone-demo-frontend-1  Waiting\nContainer fcp-p1001-phone-demo-frontend-1  Healthy\nContainer fcp-p1001-phone-demo-mailpit-1  Healthy\nContainer fcp-p1001-phone-demo-backend-1  Healthy\nContainer fcp-p1001-phone-demo-gateway-1  Starting\nContainer fcp-p1001-phone-demo-gateway-1  Started\n",
+  "source_identity": {
+    "before": {
+      "sha256": "b512965fb4098005b59af26a769481693d7beeb37da7dc396ca6d86c30cd1b2a",
+      "manifest": "docs/verification/source-identities/b512965fb4098005b59af26a769481693d7beeb37da7dc396ca6d86c30cd1b2a.json",
+      "files": 445
+    },
+    "after": {
+      "sha256": "b512965fb4098005b59af26a769481693d7beeb37da7dc396ca6d86c30cd1b2a",
+      "manifest": "docs/verification/source-identities/b512965fb4098005b59af26a769481693d7beeb37da7dc396ca6d86c30cd1b2a.json",
+      "files": 445
+    },
+    "changed_during_command": false
+  }
+}

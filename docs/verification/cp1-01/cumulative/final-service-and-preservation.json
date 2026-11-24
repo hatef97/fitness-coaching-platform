@@ -1,0 +1,111 @@
+{
+  "utc": "2026-11-24T00:37:18.691549+00:00",
+  "docker_engine_version": "20.10.17",
+  "services": [
+    {
+      "name": "fcp-p1001-phone-demo-backend-1",
+      "running": true,
+      "health": "healthy",
+      "oom_killed": false,
+      "restarts": 0,
+      "image": "sha256:070353b141eb48603a524e98371ccfea5a77daceb20a010cdbb10e9df26567c4"
+    },
+    {
+      "name": "fcp-p1001-phone-demo-frontend-1",
+      "running": true,
+      "health": "healthy",
+      "oom_killed": false,
+      "restarts": 0,
+      "image": "sha256:ae53287fa8cb6efbf4c98fd43ff9a0a42b1811610a2083fde12447d649710c26"
+    },
+    {
+      "name": "fcp-p1001-phone-demo-mail-worker-1",
+      "running": true,
+      "health": null,
+      "oom_killed": false,
+      "restarts": 0,
+      "image": "sha256:070353b141eb48603a524e98371ccfea5a77daceb20a010cdbb10e9df26567c4"
+    },
+    {
+      "name": "fcp-p1001-phone-demo-gateway-1",
+      "running": true,
+      "health": "healthy",
+      "oom_killed": false,
+      "restarts": 0,
+      "image": "sha256:5813f7eb9b94fac4970f9f576695fe1ed1d53d41586fd3eaa350caf7c4627d9c"
+    },
+    {
+      "name": "fcp-p1001-phone-demo-postgres-1",
+      "running": true,
+      "health": "healthy",
+      "oom_killed": false,
+      "restarts": 0,
+      "image": "sha256:39d36505873241b90584a61078c0a3af0a226a363854fcc2d722a72ce7a00500"
+    },
+    {
+      "name": "fcp-p1001-phone-demo-redis-1",
+      "running": true,
+      "health": "healthy",
+      "oom_killed": false,
+      "restarts": 0,
+      "image": "sha256:d8642290c6a46f22d8ba0de16c5006b66a63b13412e5b8624912aaeecbc7f525"
+    },
+    {
+      "name": "fcp-p1001-phone-demo-mailpit-1",
+      "running": true,
+      "health": "healthy",
+      "oom_killed": false,
+      "restarts": 0,
+      "image": "sha256:6bee76be921b372f8b452c11321831372a65cab168b57773ee60ca70dc0f3b0e"
+    }
+  ],
+  "legacy_aggregate": [
+    {
+      "profile": "development",
+      "accounts": 73,
+      "matches_legacy_baseline": true,
+      "selected_for_phone_cutover": false
+    },
+    {
+      "profile": "demo",
+      "accounts": 0,
+      "matches_legacy_baseline": true,
+      "selected_for_phone_cutover": false
+    },
+    {
+      "profile": "test",
+      "accounts": 0,
+      "matches_legacy_baseline": true,
+      "selected_for_phone_cutover": false
+    },
+    {
+      "profile": "gateway-tests",
+      "accounts": 67,
+      "matches_legacy_baseline": true,
+      "selected_for_phone_cutover": false
+    },
+    {
+      "profile": "admin-tests",
+      "accounts": 106,
+      "matches_legacy_baseline": true,
+      "selected_for_phone_cutover": false
+    },
+    {
+      "profile": "tls-tests",
+      "accounts": 54,
+      "matches_legacy_baseline": true,
+      "selected_for_phone_cutover": false
+    },
+    {
+      "profile": "professor-demo",
+      "accounts": 33,
+      "matches_legacy_baseline": true,
+      "selected_for_phone_cutover": false
+    }
+  ],
+  "preserved_legacy_accounts": 333,
+  "csrf_status": 200,
+  "csrf_no_store": true,
+  "no_database_writes_or_secret_values_recorded": true,
+  "limitations": "Aggregate counts do not prove every byte; no data reset/destructive operation performed. Original16apps/probes remain paused, only candidate apps running. Docker timeout exact cause remains inconclusive; globalOOM supports memory pressure contributor."
+}

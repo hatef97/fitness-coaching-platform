@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ title }}</title></head>
+<body><main><h1>{{ title }}</h1>{% if error %}<p id="access-error" role="alert">{{ error }}</p>{% endif %}
+<form method="post">{% csrf_token %}
+{% if password_form %}<label>ایمیل <input type="email" name="username" dir="ltr" required autocomplete="username"></label><label>گذرواژه <input type="password" name="password" dir="ltr" required autocomplete="current-password"></label>
+{% elif recovery_mode %}<input type="hidden" name="factor" value="recovery"><p>گذرواژهٔ شما تأیید شده است. یک کد بازیابی ۳۲ نویسه‌ای ذخیره‌شده از راه‌اندازی اولیه را وارد کنید. هر کد فقط یک بار قابل استفاده است؛ این صفحه کدهای قبلی را نمایش نمی‌دهد.</p><label>کد بازیابی <input type="password" name="code" dir="ltr" pattern="[a-f0-9]{32}" minlength="32" maxlength="32" required autocomplete="off"{% if error %} aria-describedby="access-error" aria-invalid="true"{% endif %}></label>
+{% else %}<label>کد تأیید <input type="text" name="code" dir="ltr" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="one-time-code"{% if error %} aria-describedby="access-error" aria-invalid="true"{% endif %}></label>{% endif %}
+<button type="submit">ادامه</button></form>
+{% if enrollment_available %}<p><a href="/admin/security/enroll/">راه‌اندازی برنامهٔ رمزساز با مجوز اپراتور</a></p>{% endif %}
+{% if not password_form and not enrollment_available %}{% if recovery_mode %}<p><a href="/admin/security/verify/">استفاده از برنامهٔ رمزساز</a></p>{% else %}<p><a href="/admin/security/verify/?factor=recovery">استفاده از کد بازیابی اضطراری</a></p>{% endif %}{% endif %}
+</main></body></html>

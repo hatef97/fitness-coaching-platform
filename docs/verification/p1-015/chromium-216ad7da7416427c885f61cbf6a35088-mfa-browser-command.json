@@ -1,0 +1,31 @@
+{
+  "started_utc": "2026-11-23T04:26:49.050794+00:00",
+  "finished_utc": "2026-11-23T04:26:54.641708+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/admin-tests/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.admin.yaml",
+    "-f",
+    "infra/compose.operator-store.yaml",
+    "--profile",
+    "operations",
+    "run",
+    "--rm",
+    "--volume",
+    "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/tests/e2e/reset-admin-fixture.py:/checks/reset-admin-fixture.py:ro",
+    "operations",
+    "python",
+    "/checks/reset-admin-fixture.py",
+    "216ad7da7416427c885f61cbf6a35088-fixture.json",
+    "mfa"
+  ],
+  "exit_code": 0,
+  "stdout": "New synthetic fixture reset through the real authorized command; secrets remain private.\n",
+  "stderr": "Container fcp-p1001-admin-tests-postgres-1  Running\n"
+}

@@ -1,0 +1,22 @@
+{
+  "started_utc": "2026-11-23T04:07:36.434978+00:00",
+  "finished_utc": "2026-11-23T04:07:38.616693+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pytest",
+    "backend/tests/test_operations_configuration.py",
+    "-k",
+    "new_operator_store",
+    "-q",
+    "--tb=short",
+    "--junitxml=docs/verification/p1-015/red-operator-store-setup.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n_ test_new_operator_store_has_explicit_permissions_and_never_overwrites_existing _\nbackend\\tests\\test_operations_configuration.py:17: in test_new_operator_store_has_explicit_permissions_and_never_overwrites_existing\n    spec.loader.exec_module(setup)\n<frozen importlib._bootstrap_external>:759: in exec_module\n    ???\n<frozen importlib._bootstrap_external>:896: in get_code\n    ???\n<frozen importlib._bootstrap_external>:954: in get_data\n    ???\nE   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\Asus\\\\Desktop\\\\my projects\\\\fitness-coaching-platform\\\\scripts\\\\prepare-operator.py'\n=========================== short test summary info ===========================\nFAILED backend\\tests\\test_operations_configuration.py::test_new_operator_store_has_explicit_permissions_and_never_overwrites_existing\n1 failed, 1 deselected in 0.35s\n",
+  "stderr": ""
+}

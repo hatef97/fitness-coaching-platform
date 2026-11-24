@@ -1,0 +1,31 @@
+{
+  "started_utc": "2026-11-24T00:16:30.333979+00:00",
+  "finished_utc": "2026-11-24T00:16:33.193885+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "returning-login\\.spec\\.ts$",
+    "--project",
+    "chromium",
+    "--workers=1",
+    "--max-failures=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\nRunning 5 tests using 1 worker\n\nSafe HTTP status: registration request 429\n  x  1 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › athlete returns from a fresh browser with complete profile intact (751ms)\nTesting stopped early after 1 maximum allowed failures.\n\n\n  1) [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › athlete returns from a fresh browser with complete profile intact \n\n    Error: Private phone browser regression failed; action details omitted\n\n      16 |     // Playwright strict locator diagnostics can embed matching DOM, even with\n      17 |     // automatic page snapshots disabled. Never propagate the original error.\n    > 18 |     throw new Error(\"Private phone browser regression failed; action details omitted\");\n         |           ^\n      19 |   }\n      20 | }\n      21 |\n        at runPrivatePhoneFlow (C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts:18:11)\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts:24:5\n\n    Error Context: test-results\\returning-login-athlete-re-57586-ith-complete-profile-intact-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › athlete returns from a fresh browser with complete profile intact \n  4 did not run\n  1 error was not a part of any test, see above for details\n",
+  "stderr": "(node:20096) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "source_identity": {
+    "before": {
+      "sha256": "7c323f115d0e253db0dcb84544ecf68586cd646dd91665b61a8896751ae297fb",
+      "manifest": "docs/verification/source-identities/7c323f115d0e253db0dcb84544ecf68586cd646dd91665b61a8896751ae297fb.json",
+      "files": 453
+    },
+    "after": {
+      "sha256": "7c323f115d0e253db0dcb84544ecf68586cd646dd91665b61a8896751ae297fb",
+      "manifest": "docs/verification/source-identities/7c323f115d0e253db0dcb84544ecf68586cd646dd91665b61a8896751ae297fb.json",
+      "files": 453
+    },
+    "changed_during_command": false
+  }
+}

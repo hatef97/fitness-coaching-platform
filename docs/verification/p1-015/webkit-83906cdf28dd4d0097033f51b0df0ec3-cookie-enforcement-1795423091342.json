@@ -1,0 +1,26 @@
+{
+  "browser": "webkit",
+  "stage": "cross-site script navigation",
+  "loginGetStatus": 200,
+  "sameSiteStatus": 200,
+  "cookies": [
+    {
+      "name": "fcp_csrf",
+      "path": "/",
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Strict"
+    },
+    {
+      "name": "fcp_admin_session",
+      "path": "/admin/",
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Strict"
+    }
+  ],
+  "scriptCanSeeAdminCookie": false,
+  "sourceGetStatus": 200,
+  "errorType": "Error",
+  "navigationError": "page.waitForResponse: Target page, context or browser has been closed"
+}

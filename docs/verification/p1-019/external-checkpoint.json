@@ -1,0 +1,36 @@
+{
+  "utc": "2026-11-24T09:04:00.692989+00:00",
+  "archive": "C:\\Users\\Asus\\fitness-coaching-checkpoints\\fitness-phase1-p1019-technical-delivery-uncommitted-20261124T090349Z.zip",
+  "sha256": "35bb1446b3ab9bd1141b693831f3c9d8f4cc700f4462dfd4d17de16815e0918c",
+  "entries": 3188,
+  "all_entries_byte_verified_against_workspace": true,
+  "crc_all_entries_passed": true,
+  "hidden_permanent_tickets_and_untracked_work_included": true,
+  "private_local_excluded_and_preserved_on_host": true,
+  "excluded_directories": [
+    ".git",
+    ".local",
+    ".mypy_cache",
+    ".next",
+    ".next-prod",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".uv-cache",
+    ".venv",
+    "__pycache__",
+    "node_modules",
+    "test-results"
+  ],
+  "excluded_files": [
+    ".env*",
+    "*.pyc",
+    "*.pyo",
+    "*.tsbuildinfo",
+    "symlinks"
+  ],
+  "prior_external_files_preserved": 18,
+  "prior_final023_archive_sha256_reverified": "d92071fdde960692401a4673bb2e6a143a5304dd3383b024b5a17ca38f1db4f7",
+  "includes_final018approval_019closure_manifest_and_evidence": true,
+  "release_manifest_sha256": "8221317c813bc1e614a410ae430b958f28d4b03e5ab725c93c9226c1db8b68e7",
+  "scope": "Local uncommitted Phase1 technical delivery. EXT-01/02 unresolved; no professor/academic acceptance or Phase2. Private host configuration and live databases are preserved separately and are not claimed to be in this public source/evidence archive. This metadata is written after archive creation and is the sole postarchive-added file; no self-reference."
+}

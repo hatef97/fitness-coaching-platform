@@ -1,0 +1,13 @@
+{
+  "started_utc": "2026-11-23T05:12:59.654726+00:00",
+  "finished_utc": "2026-11-23T05:13:00.115813+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "python",
+    "-c",
+    "import urllib.request,ssl,json; r=urllib.request.urlopen('https://localhost:8085/api/v1/auth/csrf/',context=ssl._create_unverified_context(),timeout=20); print(json.dumps({'status':r.status,'cache_control':r.headers.get('Cache-Control')})); assert r.status==200"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"status\": 200, \"cache_control\": \"no-store, private\"}\n",
+  "stderr": ""
+}

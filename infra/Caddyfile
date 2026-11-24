@@ -1,0 +1,50 @@
+# Local/demo/test HTTP only. Production TLS deployment is not configured here.
+{
+	admin off
+	auto_https off
+}
+(backend_headers) {
+	header_up -Forwarded
+	header_up -X-Real-IP
+	header_up X-Forwarded-For {remote_host}
+	header_up X-FCP-Client-IP {remote_host}
+	header_up X-Forwarded-Proto {scheme}
+}
+:8080 {
+	route {
+		@untrusted_host not host localhost 127.0.0.1
+		respond @untrusted_host "Invalid host" 400
+		header {
+			X-Content-Type-Options nosniff
+			X-Frame-Options DENY
+			Referrer-Policy strict-origin-when-cross-origin
+			Permissions-Policy "camera=(), microphone=(), geolocation=()"
+			-Server
+		}
+		@private path /api/* /admin /admin/*
+		header @private Cache-Control "no-store, private"
+		handle /django-static/* {
+			uri strip_prefix /django-static
+			root * /srv/django-static
+			file_server
+		}
+		handle /api/* {
+			reverse_proxy backend:8000 {
+				import backend_headers
+			}
+		}
+		handle /admin* {
+			reverse_proxy backend:8000 {
+				import backend_headers
+			}
+		}
+		redir /_dev/mail /_dev/mail/ 308
+		handle /_dev/mail/* {
+			header Cache-Control no-store
+			reverse_proxy mailpit:8025
+		}
+		handle {
+			reverse_proxy frontend:3000
+		}
+	}
+}

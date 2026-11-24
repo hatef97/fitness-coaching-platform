@@ -1,0 +1,24 @@
+{
+  "started_utc": "2026-11-23T08:47:52.054177+00:00",
+  "finished_utc": "2026-11-23T08:48:13.632459+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1016-test.yaml",
+    "run",
+    "--rm",
+    "schema_migrate",
+    "python",
+    "manage.py",
+    "makemigrations",
+    "--check",
+    "--dry-run"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "time=\"2026-11-23T12:17:52+03:30\" level=warning msg=\"Found orphan containers ([fcp-p1002-tests-mailpit_test-1 fcp-p1002-tests-redis_test-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"\nContainer fcp-p1002-tests-postgres_test-1  Running\nCommandError: P1-002: makemigrations requires the isolated-test environment.\n"
+}

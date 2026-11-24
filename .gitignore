@@ -1,0 +1,17 @@
+# Permanent .scratch ticket records are intentionally not ignored.
+.local/
+.tools/
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+**/.coverage*
+**/htmlcov/
+frontend/node_modules/
+frontend/.next/
+frontend/tsconfig.tsbuildinfo
+frontend/playwright-report/
+frontend/test-results/
+backend/static-collected/
+.env
+.env.*
+!.env.example

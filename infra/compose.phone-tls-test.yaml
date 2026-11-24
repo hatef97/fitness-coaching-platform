@@ -1,0 +1,13 @@
+# Temporary local HTTPS rehearsal of the same synthetic DB. Not deployment.
+# Use after compose.yaml/compose.phone-demo.yaml/compose.admin.yaml/compose.phone-admin.yaml.
+services:
+  backend:
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.phone_demo_tls
+      FCP_LOCAL_TLS_TEST: "1"
+      DJANGO_CSRF_TRUSTED_ORIGINS: https://localhost:8087,https://127.0.0.1:8087
+  gateway:
+    volumes:
+      - ./Caddyfile.phone-tls-test:/etc/caddy/Caddyfile:ro
+    healthcheck:
+      test: ["CMD", "wget", "--no-check-certificate", "-q", "-O", "/dev/null", "https://localhost:8080/"]

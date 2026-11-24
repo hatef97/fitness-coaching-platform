@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-11-23T04:33:31.319502+00:00",
+  "finished_utc": "2026-11-23T04:33:34.595909+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "exec",
+    "fcp-p1001-admin-tests-backend-1",
+    "python",
+    "-c",
+    "import django,json,sys; django.setup(); from django.conf import settings; assert settings.DATABASES['default']['NAME']=='fcp_admin_tests'; from apps.accounts.models import User; from apps.admin_security.models import AdminTOTPDevice,EnrollmentGrant; from apps.security_audit.models import Event; u=User.objects.get(email=sys.argv[1]); print(json.dumps({'security_version':u.admin_security_version,'mfa_version':u.mfa_version,'devices':list(AdminTOTPDevice.objects.filter(user=u).values('confirmed','issued_mfa_version')),'grants':[{'version':g.issued_mfa_version,'used':g.used_at is not None,'revoked':g.revoked_at is not None} for g in EnrollmentGrant.objects.filter(user=u)],'events':list(Event.objects.filter(target_reference=u.pk).order_by('occurred_at').values('action','outcome'))}))",
+    "admin-7b5c69b3a12a42c5bfb9c551c9158c0d@example.test"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"security_version\": 0, \"mfa_version\": 0, \"devices\": [{\"confirmed\": true, \"issued_mfa_version\": 0}], \"grants\": [{\"version\": 0, \"used\": true, \"revoked\": false}], \"events\": [{\"action\": \"PROVISION_ADMIN\", \"outcome\": \"SUCCESS\"}, {\"action\": \"BEGIN_ENROLLMENT\", \"outcome\": \"SUCCESS\"}, {\"action\": \"ENROLL_ADMIN\", \"outcome\": \"SUCCESS\"}]}\n",
+  "stderr": ""
+}

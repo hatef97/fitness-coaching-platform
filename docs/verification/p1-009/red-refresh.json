@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-22T21:28:47.225998+00:00",
+  "finished_utc": "2026-11-22T21:29:11.107820+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1009-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/public_auth/tests/test_refresh.py",
+    "-q",
+    "--tb=short",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/red-refresh.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "FF                                                                       [100%]\n=================================== FAILURES ===================================\n_ test_cookie_restores_same_account_without_rotation_or_expiry_extension[ATHLETE] _\napps/public_auth/tests/test_refresh.py:31: in test_cookie_restores_same_account_without_rotation_or_expiry_extension\n    assert restored.status_code == 200\nE   assert 404 == 200\nE    +  where 404 = <HttpResponseNotFound status_code=404, \"text/html; charset=utf-8\">.status_code\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Not Found: /api/v1/auth/session/refresh/\n_ test_cookie_restores_same_account_without_rotation_or_expiry_extension[COACH] _\napps/public_auth/tests/test_refresh.py:31: in test_cookie_restores_same_account_without_rotation_or_expiry_extension\n    assert restored.status_code == 200\nE   assert 404 == 200\nE    +  where 404 = <HttpResponseNotFound status_code=404, \"text/html; charset=utf-8\">.status_code\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Not Found: /api/v1/auth/session/refresh/\n=========================== short test summary info ============================\nFAILED apps/public_auth/tests/test_refresh.py::test_cookie_restores_same_account_without_rotation_or_expiry_extension[ATHLETE]\nFAILED apps/public_auth/tests/test_refresh.py::test_cookie_restores_same_account_without_rotation_or_expiry_extension[COACH]\n2 failed in 6.23s\n",
+  "stderr": "Container fcp-p1002-tests-redis_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\nContainer fcp-p1002-tests-mailpit_test-1  Running\n"
+}

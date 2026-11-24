@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-11-22T19:55:48.954923+00:00",
+  "finished_utc": "2026-11-22T19:55:57.107001+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1012-test.yaml",
+    "run",
+    "--rm",
+    "schema_migrate",
+    "python",
+    "/checks/inspect-identity-schema.py"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "time=\"2026-11-22T23:25:49+03:30\" level=warning msg=\"Found orphan containers ([fcp-p1002-tests-mailpit_test-1 fcp-p1002-tests-redis_test-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"\nContainer fcp-p1002-tests-postgres_test-1  Running\nTraceback (most recent call last):\n  File \"/checks/inspect-identity-schema.py\", line 11, in <module>\n    django.setup()\n    ~~~~~~~~~~~~^^\n  File \"/opt/venv/lib/python3.14/site-packages/django/__init__.py\", line 19, in setup\n    configure_logging(settings.LOGGING_CONFIG, settings.LOGGING)\n                      ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/venv/lib/python3.14/site-packages/django/conf/__init__.py\", line 81, in __getattr__\n    self._setup(name)\n    ~~~~~~~~~~~^^^^^^\n  File \"/opt/venv/lib/python3.14/site-packages/django/conf/__init__.py\", line 68, in _setup\n    self._wrapped = Settings(settings_module)\n                    ~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/opt/venv/lib/python3.14/site-packages/django/conf/__init__.py\", line 166, in __init__\n    mod = importlib.import_module(self.SETTINGS_MODULE)\n  File \"/usr/local/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1314, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1314, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1335, in _find_and_load_unlocked\nModuleNotFoundError: No module named 'config'\n"
+}

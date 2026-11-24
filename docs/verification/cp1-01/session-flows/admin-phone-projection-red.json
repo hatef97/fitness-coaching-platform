@@ -1,0 +1,43 @@
+{
+  "started_utc": "2026-11-23T19:43:51.812801+00:00",
+  "finished_utc": "2026-11-23T19:44:01.699586+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1017-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/admin_security/tests/test_returning_administration.py::test_read_only_admin_displays_phone_identity_without_claiming_ownership",
+    "-q",
+    "--tb=short",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/cp1-admin-phone-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n___ test_read_only_admin_displays_phone_identity_without_claiming_ownership ____\napps/admin_security/tests/test_returning_administration.py:27: in test_read_only_admin_displays_phone_identity_without_claiming_ownership\n    assert \"نمایش دانشگاهی؛ مالکیت شماره تأیید نشده\" in html\nE   assert 'نمایش دانشگاهی؛ مالکیت شماره تأیید نشده' in '<!DOCTYPE html>\\n\\n<html lang=\"fa\" dir=\"rtl\">\\n<head>\\n<title>مشاهده user | مدیریت وب\\u200cگاه Django</title>\\n<link ...-1.414-1.414 2.121-2.121zM23 11v2h-3v-2h3zM4 11v2H1v-2h3z\"/></symbol>\\n</svg>\\n<!-- END SVGs -->\\n\\n</body>\\n</html>\\n'\n=========================== short test summary info ============================\nFAILED apps/admin_security/tests/test_returning_administration.py::test_read_only_admin_displays_phone_identity_without_claiming_ownership\n1 failed in 2.74s\n",
+  "stderr": "Container fcp-p1002-tests-postgres_test-1  Running\nContainer fcp-p1002-tests-redis_test-1  Running\nContainer fcp-p1002-tests-mailpit_test-1  Running\n",
+  "source_identity": {
+    "before": {
+      "sha256": "dd033308b67e5e20fc7dababfd53ddbe10a572cec1f2cafeebe6fc3bbae03898",
+      "manifest": "docs/verification/source-identities/dd033308b67e5e20fc7dababfd53ddbe10a572cec1f2cafeebe6fc3bbae03898.json",
+      "files": 441
+    },
+    "after": {
+      "sha256": "dd033308b67e5e20fc7dababfd53ddbe10a572cec1f2cafeebe6fc3bbae03898",
+      "manifest": "docs/verification/source-identities/dd033308b67e5e20fc7dababfd53ddbe10a572cec1f2cafeebe6fc3bbae03898.json",
+      "files": 441
+    },
+    "changed_during_command": false
+  }
+}

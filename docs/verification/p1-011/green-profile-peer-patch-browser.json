@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-22T23:33:37.153174+00:00",
+  "finished_utc": "2026-11-22T23:34:08.802047+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "public-session-coordination.spec.ts",
+    "--grep",
+    "profile CSRF bootstrap|peer logout|profile write committed",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test public-session-coordination.spec.ts --grep profile CSRF bootstrap|peer logout|profile write committed --workers=1\n\n\nRunning 3 tests using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:89:1 › a stalled profile CSRF bootstrap releases the form without sending a mutation (17.7s)\n  ok 2 [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:107:1 › peer logout clears private state through non-secret notifications while an independent session survives (5.2s)\n  ok 3 [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:140:1 › a profile write committed before logout may persist but its held response cannot restore the private view (4.5s)\n\n  3 passed (29.5s)\n",
+  "stderr": "(node:48952) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

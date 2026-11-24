@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-22T21:41:06.031263+00:00",
+  "finished_utc": "2026-11-22T21:41:13.947643+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "session-restoration.spec.ts",
+    "--grep",
+    "missing refresh",
+    "--workers=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test session-restoration.spec.ts --grep missing refresh --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:54:1 › missing refresh returns an anonymous protected visit to sign-in (5.7s)\n\n\n  1) [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:54:1 › missing refresh returns an anonymous protected visit to sign-in \n\n    Error: expect(page).toHaveURL(expected) failed\n\n    Expected pattern: /\\/sign-in$/\n    Received string:  \"http://localhost:8080/account/profile\"\n    Timeout: 5000ms\n\n    Call log:\n      - Expect \"toHaveURL\" with timeout 5000ms\n        14 × locator resolved to <html lang=\"fa\" dir=\"rtl\" class=\"vazirmatn_a477ad87-module__C2S6iq__variable\">…</html>\n           - unexpected value \"http://localhost:8080/account/profile\"\n\n\n      54 | test(\"missing refresh returns an anonymous protected visit to sign-in\", async ({ page }) => {\n      55 |   await page.goto(\"/account/profile\");\n    > 56 |   await expect(page).toHaveURL(/\\/sign-in$/);\n         |                      ^\n      57 |   await expect(page.getByTestId(\"own-email\")).toHaveCount(0);\n      58 | });\n      59 |\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\session-restoration.spec.ts:56:22\n\n    Error Context: test-results\\session-restoration-missin-a74a6--protected-visit-to-sign-in-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:54:1 › missing refresh returns an anonymous protected visit to sign-in \n",
+  "stderr": "(node:8268) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

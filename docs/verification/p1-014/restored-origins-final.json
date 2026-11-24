@@ -1,0 +1,28 @@
+{
+  "utc": "2026-11-23T03:49:44.560999+00:00",
+  "procedure": "GET /api/v1/auth/csrf/ on each preserved shared origin; 25-second timeout; no credentials/output body",
+  "origins": [
+    {
+      "origin": "http://localhost:8080",
+      "failure": "TimeoutError"
+    },
+    {
+      "origin": "http://localhost:8081",
+      "status": 200,
+      "cache_control": "no-store, private"
+    },
+    {
+      "origin": "http://localhost:8082",
+      "failure": "TimeoutError"
+    },
+    {
+      "origin": "http://localhost:8083",
+      "failure": "TimeoutError"
+    },
+    {
+      "origin": "http://localhost:8084",
+      "status": 200,
+      "cache_control": "no-store, private"
+    }
+  ]
+}

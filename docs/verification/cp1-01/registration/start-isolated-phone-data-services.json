@@ -1,0 +1,36 @@
+{
+  "started_utc": "2026-11-23T17:34:51.262912+00:00",
+  "finished_utc": "2026-11-23T17:35:00.502491+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phone-demo/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.phone-demo.yaml",
+    "up",
+    "-d",
+    "postgres",
+    "redis",
+    "mailpit"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "Network fcp-p1001-phone-demo_private  Creating\nNetwork fcp-p1001-phone-demo_private  Created\nNetwork fcp-p1001-phone-demo_edge  Creating\nNetwork fcp-p1001-phone-demo_edge  Created\nVolume \"fcp-p1001-phone-demo_mailpit_data\"  Creating\nVolume \"fcp-p1001-phone-demo_mailpit_data\"  Created\nVolume \"fcp-p1001-phone-demo_postgres_data\"  Creating\nVolume \"fcp-p1001-phone-demo_postgres_data\"  Created\nVolume \"fcp-p1001-phone-demo_redis_data\"  Creating\nVolume \"fcp-p1001-phone-demo_redis_data\"  Created\nVolume \"fcp-p1001-phone-demo_django_static\"  Creating\nVolume \"fcp-p1001-phone-demo_django_static\"  Created\nContainer fcp-p1001-phone-demo-redis-1  Creating\nContainer fcp-p1001-phone-demo-postgres-1  Creating\nContainer fcp-p1001-phone-demo-mailpit-1  Creating\nContainer fcp-p1001-phone-demo-mailpit-1  Created\nContainer fcp-p1001-phone-demo-postgres-1  Created\nContainer fcp-p1001-phone-demo-redis-1  Created\nContainer fcp-p1001-phone-demo-mailpit-1  Starting\nContainer fcp-p1001-phone-demo-redis-1  Starting\nContainer fcp-p1001-phone-demo-postgres-1  Starting\nContainer fcp-p1001-phone-demo-redis-1  Started\nContainer fcp-p1001-phone-demo-postgres-1  Started\nContainer fcp-p1001-phone-demo-mailpit-1  Started\n",
+  "source_identity": {
+    "before": {
+      "sha256": "c74ae1e60b17b9de9162f2e8952d2852391c2f741d8f932dc2f8dc7135a1775b",
+      "manifest": "docs/verification/source-identities/c74ae1e60b17b9de9162f2e8952d2852391c2f741d8f932dc2f8dc7135a1775b.json",
+      "files": 430
+    },
+    "after": {
+      "sha256": "c74ae1e60b17b9de9162f2e8952d2852391c2f741d8f932dc2f8dc7135a1775b",
+      "manifest": "docs/verification/source-identities/c74ae1e60b17b9de9162f2e8952d2852391c2f741d8f932dc2f8dc7135a1775b.json",
+      "files": 430
+    },
+    "changed_during_command": false
+  }
+}

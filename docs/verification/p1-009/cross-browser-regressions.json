@@ -1,0 +1,19 @@
+{
+  "started_utc": "2026-11-22T22:01:19.396505+00:00",
+  "finished_utc": "2026-11-22T22:02:10.940417+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "session-restoration.spec.ts",
+    "restoration-identity.spec.ts",
+    "--grep",
+    "reload restores|retains incomplete|missing refresh|reacquires|repeated CSRF",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test session-restoration.spec.ts restoration-identity.spec.ts --grep reload restores|retains incomplete|missing refresh|reacquires|repeated CSRF --workers=1\n\n\nRunning 12 tests using 1 worker\n\n  ok  1 [firefox] › ..\\tests\\e2e\\restoration-identity.spec.ts:5:3 › athlete retains incomplete and completed gates after cookie restoration (7.2s)\n  ok  2 [firefox] › ..\\tests\\e2e\\restoration-identity.spec.ts:5:3 › coach retains incomplete and completed gates after cookie restoration (4.3s)\n  ok  3 [firefox] › ..\\tests\\e2e\\session-restoration.spec.ts:3:1 › reload restores the edited owned dashboard through CSRF, refresh and me (8.4s)\n  ok  4 [firefox] › ..\\tests\\e2e\\session-restoration.spec.ts:120:1 › missing refresh returns an anonymous protected visit to sign-in (1.6s)\n  ok  5 [firefox] › ..\\tests\\e2e\\session-restoration.spec.ts:126:1 › refresh reacquires rotated CSRF proof once before reporting anonymous (1.5s)\n  ok  6 [firefox] › ..\\tests\\e2e\\session-restoration.spec.ts:141:1 › repeated CSRF rejection is bounded and exposes a retry without private content (1.1s)\n  ok  7 [webkit] › ..\\tests\\e2e\\restoration-identity.spec.ts:5:3 › athlete retains incomplete and completed gates after cookie restoration (4.2s)\n  ok  8 [webkit] › ..\\tests\\e2e\\restoration-identity.spec.ts:5:3 › coach retains incomplete and completed gates after cookie restoration (4.3s)\n  ok  9 [webkit] › ..\\tests\\e2e\\session-restoration.spec.ts:3:1 › reload restores the edited owned dashboard through CSRF, refresh and me (7.5s)\n  ok 10 [webkit] › ..\\tests\\e2e\\session-restoration.spec.ts:120:1 › missing refresh returns an anonymous protected visit to sign-in (951ms)\n  ok 11 [webkit] › ..\\tests\\e2e\\session-restoration.spec.ts:126:1 › refresh reacquires rotated CSRF proof once before reporting anonymous (864ms)\n  ok 12 [webkit] › ..\\tests\\e2e\\session-restoration.spec.ts:141:1 › repeated CSRF rejection is bounded and exposes a retry without private content (736ms)\n\n  12 passed (50.0s)\n",
+  "stderr": "(node:40764) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:13864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

@@ -1,0 +1,48 @@
+# Apply only after additive migrations and private Administrator setup.
+services:
+  backend:
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.administration
+      ADMIN_MFA_KEY_FILE: /run/secrets/admin_mfa_key
+      ADMIN_ENROLLMENT_PEPPER_FILE: /run/secrets/admin_enrollment_pepper
+      ADMIN_RECOVERY_PEPPER_FILE: /run/secrets/admin_recovery_pepper
+    secrets: [admin_mfa_key, admin_enrollment_pepper, admin_recovery_pepper]
+  operations:
+    profiles: [operations]
+    build:
+      context: ../backend
+      target: runtime
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.operations
+      FCP_ENVIRONMENT: ${FCP_ENVIRONMENT:?}
+      DJANGO_SECRET_KEY_FILE: /run/secrets/django_secret
+      DATABASE_HOST: postgres
+      DATABASE_PORT: "5432"
+      DATABASE_NAME: ${FCP_DATABASE_NAME:?}
+      DATABASE_USER: fcp_app
+      DATABASE_PASSWORD_FILE: /run/secrets/database_password
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+      DJANGO_CSRF_TRUSTED_ORIGINS: http://localhost:${FCP_PORT},http://127.0.0.1:${FCP_PORT}
+      FCP_TRUSTED_PROXY_IPS: ${FCP_GATEWAY_IP:?}
+      OPERATOR_AUTHORIZATION_STORE_FILE: /run/secrets/operator_authorization_store
+      ADMIN_ENROLLMENT_PEPPER_FILE: /run/secrets/admin_enrollment_pepper
+    secrets: [django_secret, database_password, operator_authorization_store, admin_enrollment_pepper]
+    volumes:
+      - ${FCP_STATE_DIR:?}/admin-output:/private-output
+    networks: [private]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["python", "manage.py", "help", "provision_admin"]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+secrets:
+  admin_mfa_key:
+    file: ${FCP_STATE_DIR:?}/secrets/admin_mfa_key
+  admin_enrollment_pepper:
+    file: ${FCP_STATE_DIR:?}/secrets/admin_enrollment_pepper
+  admin_recovery_pepper:
+    file: ${FCP_STATE_DIR:?}/secrets/admin_recovery_pepper
+  operator_authorization_store:
+    file: ${FCP_STATE_DIR:?}/secrets/operator_authorization_store.json

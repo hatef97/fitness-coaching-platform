@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-11-23T04:29:25.142490+00:00",
+  "finished_utc": "2026-11-23T04:29:28.564805+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "exec",
+    "fcp-p1001-admin-tests-backend-1",
+    "python",
+    "-c",
+    "import django,json,sys; django.setup(); from django.conf import settings; assert settings.DATABASES['default']['NAME']=='fcp_admin_tests'; from apps.accounts.models import User; from apps.admin_security.models import AdminTOTPDevice,RecoveryCode,EnrollmentGrant; from apps.security_audit.models import Event; u=User.objects.get(email=sys.argv[1]); print(json.dumps({'security_version':u.admin_security_version,'mfa_version':u.mfa_version,'devices':list(AdminTOTPDevice.objects.filter(user=u).values('confirmed','issued_mfa_version')),'codes':RecoveryCode.objects.filter(user=u,issued_mfa_version=u.mfa_version).count(),'grants':[{'version':g.issued_mfa_version,'used':g.used_at is not None,'revoked':g.revoked_at is not None} for g in EnrollmentGrant.objects.filter(user=u)],'events':list(Event.objects.filter(target_reference=u.pk).order_by('occurred_at').values('action','outcome'))}))",
+    "admin-4b27f2aac2e547c1b07a86a8c84c50f6@example.test"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"security_version\": 2, \"mfa_version\": 1, \"devices\": [{\"confirmed\": true, \"issued_mfa_version\": 1}], \"codes\": 10, \"grants\": [{\"version\": 0, \"used\": true, \"revoked\": true}, {\"version\": 1, \"used\": true, \"revoked\": false}], \"events\": [{\"action\": \"PROVISION_ADMIN\", \"outcome\": \"SUCCESS\"}, {\"action\": \"BEGIN_ENROLLMENT\", \"outcome\": \"SUCCESS\"}, {\"action\": \"ENROLL_ADMIN\", \"outcome\": \"SUCCESS\"}, {\"action\": \"RESET_ADMIN_PASSWORD\", \"outcome\": \"SUCCESS\"}, {\"action\": \"ADMIN_RECOVERY_LOGIN\", \"outcome\": \"SUCCESS\"}, {\"action\": \"RESET_ADMIN_MFA\", \"outcome\": \"SUCCESS\"}, {\"action\": \"ADMIN_RECOVERY_LOGIN\", \"outcome\": \"DENIED\"}, {\"action\": \"BEGIN_ENROLLMENT\", \"outcome\": \"SUCCESS\"}, {\"action\": \"ENROLL_ADMIN\", \"outcome\": \"SUCCESS\"}]}\n",
+  "stderr": ""
+}

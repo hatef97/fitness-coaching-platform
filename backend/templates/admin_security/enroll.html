@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ title }}</title></head>
+<body><main><h1>{{ title }}</h1>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<form method="post">{% csrf_token %}
+{% if manual_secret %}
+<p>این رمز را فقط در برنامهٔ رمزساز خود ذخیره کنید. پس از تأیید دوباره نمایش داده نمی‌شود.</p>
+<img src="{{ qr_uri }}" alt="رمز راه‌اندازی برنامهٔ رمزساز" width="280" height="280" data-private-qr>
+<p dir="ltr" data-private-secret>{{ manual_secret }}</p>
+<label>کد تأیید <input type="text" name="code" dir="ltr" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="one-time-code"></label>
+{% else %}
+<p>مجوز خصوصی صادرشده توسط اپراتور مجاز را وارد کنید. گذرواژه به‌تنهایی اجازهٔ راه‌اندازی نمی‌دهد.</p>
+<label>مجوز راه‌اندازی <input type="password" name="grant" dir="ltr" required autocomplete="off" maxlength="43"></label>
+{% endif %}
+<button type="submit">ادامه</button></form>
+</main></body></html>

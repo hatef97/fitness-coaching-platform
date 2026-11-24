@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="3.936" timestamp="2026-11-21T23:06:39.542031+00:00" hostname="b83954ed5110"><testcase classname="apps.admin_security.tests.test_gate" name="test_real_password_login_screen_is_available_without_granting_privilege" time="2.185" /><testcase classname="apps.admin_security.tests.test_gate" name="test_password_plus_confirmed_encrypted_device_unlocks_real_admin" time="0.726"><failure message="django.urls.exceptions.NoReverseMatch: Reverse for 'password_change' not found. 'password_change' is not a valid view function or pattern name.">apps/admin_security/tests/test_gate.py:75: in test_password_plus_confirmed_encrypted_device_unlocks_real_admin
+    assert client.get("/admin/").status_code == 200
+           ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/test/client.py:1127: in get
+    response = super().get(
+/opt/venv/lib/python3.14/site-packages/django/test/client.py:475: in get
+    return self.generic(
+/opt/venv/lib/python3.14/site-packages/django/test/client.py:671: in generic
+    return self.request(**r)
+           ^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/test/client.py:1090: in request
+    self.check_exception(response)
+/opt/venv/lib/python3.14/site-packages/django/test/client.py:805: in check_exception
+    raise exc_value
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/base.py:220: in _get_response
+    response = response.render()
+               ^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/template/response.py:114: in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/template/response.py:92: in rendered_content
+    return template.render(context, self._request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/template/backends/django.py:107: in render
+    return self.template.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/template/base.py:172: in render
+    return self._render(context)
+           ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/test/utils.py:114: in instrumented_test_render
+    return self.nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/template/base.py:1018: in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/template/base.py:979: in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/template/loader_tags.py:159: in render
+    return compiled_parent._render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/test/utils.py:114: in instrumented_test_render
+    return self.nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/template/base.py:1018: in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/template/base.py:979: in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/template/loader_tags.py:159: in render
+    return compiled_parent._render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/test/utils.py:114: in instrumented_test_render
+    return self.nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/template/base.py:1018: in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/template/base.py:979: in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/template/defaulttags.py:327: in render
+    return nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/template/base.py:1018: in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/template/base.py:979: in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/template/loader_tags.py:65: in render
+    result = block.nodelist.render(context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/template/base.py:1018: in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/template/base.py:979: in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/template/loader_tags.py:65: in render
+    result = block.nodelist.render(context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/template/base.py:1018: in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/template/base.py:979: in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/template/defaulttags.py:327: in render
+    return nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/template/base.py:1018: in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/template/base.py:979: in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/template/loader_tags.py:65: in render
+    result = block.nodelist.render(context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/template/base.py:1018: in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/template/base.py:979: in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/template/defaulttags.py:327: in render
+    return nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/template/base.py:1018: in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/template/base.py:979: in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/template/defaulttags.py:480: in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/base.py:98: in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:831: in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+E   django.urls.exceptions.NoReverseMatch: Reverse for 'password_change' not found. 'password_change' is not a valid view function or pattern name.</failure></testcase></testsuite></testsuites>

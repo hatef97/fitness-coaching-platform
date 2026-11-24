@@ -1,0 +1,27 @@
+{
+  "observed_utc": "2026-11-23T19:08:54.410458+00:00",
+  "previously_running": [
+    "fcp-p1001-test-backend-1",
+    "fcp-p1001-test-frontend-1",
+    "fcp-p1001-test-mail-worker-1",
+    "fcp-p1001-demo-backend-1",
+    "fcp-p1001-demo-frontend-1",
+    "fcp-p1001-demo-mail-worker-1",
+    "fcp-p1001-gateway-tests-backend-1",
+    "fcp-p1001-gateway-tests-frontend-1",
+    "fcp-p1001-gateway-tests-mail-worker-1",
+    "fcp-p1001-admin-tests-backend-1",
+    "fcp-p1001-admin-tests-frontend-1",
+    "fcp-p1001-admin-tests-mail-worker-1",
+    "fcp-p1001-gateway-tests-probe_a-1",
+    "fcp-p1001-gateway-tests-probe_b-1",
+    "fcp-p1001-gateway-tests-probe_c-1",
+    "fcp-p1001-development-frontend-1",
+    "fcp-p1001-phone-demo-backend-1",
+    "fcp-p1001-phone-demo-frontend-1",
+    "fcp-p1001-phone-demo-mail-worker-1"
+  ],
+  "reason": "Serialized P1-022 PostgreSQL regression on1.94GiB Docker VM; restore exact names at exit. No data/unrelated services.",
+  "status": "stop request submitted but CLI hung and was terminated; final container state UNKNOWN",
+  "no_data_or_unrelated_service_targeted": true
+}

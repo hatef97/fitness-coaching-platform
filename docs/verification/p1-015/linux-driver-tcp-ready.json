@@ -1,0 +1,28 @@
+{
+  "utc": "2026-11-23T05:26:13.329362+00:00",
+  "container": "fcp-p1015-linux-webkit-62b3bb83",
+  "server_platform": "linux",
+  "server_sdk": "1.65.1",
+  "bindings": [
+    {
+      "host": "127.0.0.1",
+      "port": 8084
+    },
+    {
+      "host": "127.0.0.1",
+      "port": 8085
+    }
+  ],
+  "private_endpoint_omitted": true,
+  "command": [
+    "docker",
+    "exec",
+    "fcp-p1015-linux-webkit-62b3bb83",
+    "node",
+    "-e",
+    "const h=require('node:http');const r=h.get('http://localhost:8084/admin/login/',s=>{console.log(JSON.stringify({status:s.statusCode}));s.resume();r.destroy();process.exit(s.statusCode===200?0:1);});r.setTimeout(8000,()=>{r.destroy();process.exit(1);});r.on('error',()=>{console.log('local bridge unavailable');process.exit(1);});"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"status\":200}\n",
+  "stderr": ""
+}

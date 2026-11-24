@@ -1,0 +1,47 @@
+{
+  "started_utc": "2026-11-24T00:06:24.730858+00:00",
+  "finished_utc": "2026-11-24T00:10:36.005622+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1017-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps",
+    "tests/test_security.py",
+    "tests/test_public_contract.py",
+    "tests/test_database_safety.py",
+    "-q",
+    "--tb=short",
+    "--maxfail=1",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/cp1-final-application-regression.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "........................................................................ [ 13%]\n........................................................................ [ 27%]\n........................................................................ [ 41%]\n........................................................................ [ 55%]\n........................................................................ [ 68%]\n........................................................................ [ 82%]\n........................................................................ [ 96%]\n...................                                                      [100%]\n523 passed in 244.23s (0:04:04)\n",
+  "stderr": "Container fcp-p1002-tests-redis_test-1  Running\nContainer fcp-p1002-tests-mailpit_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\n",
+  "source_identity": {
+    "before": {
+      "sha256": "d4e750c86896adc87b5e1ad18f885faf363d9e23a9a305801c338af46b44c912",
+      "manifest": "docs/verification/source-identities/d4e750c86896adc87b5e1ad18f885faf363d9e23a9a305801c338af46b44c912.json",
+      "files": 453
+    },
+    "after": {
+      "sha256": "d4e750c86896adc87b5e1ad18f885faf363d9e23a9a305801c338af46b44c912",
+      "manifest": "docs/verification/source-identities/d4e750c86896adc87b5e1ad18f885faf363d9e23a9a305801c338af46b44c912.json",
+      "files": 453
+    },
+    "changed_during_command": false
+  }
+}

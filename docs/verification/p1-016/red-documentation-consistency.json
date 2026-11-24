@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-11-23T08:44:01.264995+00:00",
+  "finished_utc": "2026-11-23T08:44:01.454235+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "scripts/verify-phase1-documentation.py"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\scripts\\verify-phase1-documentation.py\", line 58, in <module>\n    check()\n    ~~~~~^^\n  File \"C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\scripts\\verify-phase1-documentation.py\", line 22, in check\n    assert not missing, \"Missing delivery artifacts: \" + \", \".join(missing)\n           ^^^^^^^^^^^\nAssertionError: Missing delivery artifacts: docs/specifications/phase-1-srs-v1.0.md, docs/architecture/phase-1-delivered-architecture.md, docs/architecture/phase-1-use-cases.md, docs/architecture/phase-1-activities.md, docs/database/phase-1-planned-conceptual-erd.md, docs/database/phase-1-migrations.md, docs/api/phase-1-contract.md, docs/verification/p1-016/schema.json\n"
+}

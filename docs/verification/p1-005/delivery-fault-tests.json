@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-22T10:53:49.634159+00:00",
+  "finished_utc": "2026-11-22T10:54:15.121910+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1005-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/public_auth/tests/test_delivery_faults.py",
+    "-v",
+    "--tb=short",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/delivery-fault-tests.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- /opt/venv/bin/python\ncachedir: /tmp/pytest-cache\ndjango: version: 5.2.19, settings: config.settings.test_database (from env)\nrootdir: /app\nconfigfile: pyproject.toml\nplugins: platformdirs-4.14.8, cov-7.1.0, django-4.14.0\ncollecting ... collected 3 items\n\napps/public_auth/tests/test_delivery_faults.py::test_approved_temporary_metadata_retention_cleans_only_expired_challenges PASSED [ 33%]\napps/public_auth/tests/test_delivery_faults.py::test_slow_real_smtp_holds_no_database_lock_and_does_not_block_http_requests PASSED [ 66%]\napps/public_auth/tests/test_delivery_faults.py::test_killed_worker_lease_recovers_and_can_duplicate_accepted_smtp_delivery FAILED [100%]\n\n=================================== FAILURES ===================================\n__ test_killed_worker_lease_recovers_and_can_duplicate_accepted_smtp_delivery __\napps/public_auth/tests/test_delivery_faults.py:71: in test_killed_worker_lease_recovers_and_can_duplicate_accepted_smtp_delivery\n    assert receiver.received.wait(timeout=10)\nE   assert False\nE    +  where False = wait(timeout=10)\nE    +    where wait = <threading.Event at 0x7fb4ab1e8050: unset>.wait\nE    +      where <threading.Event at 0x7fb4ab1e8050: unset> = <tests.smtp_probe.SMTPProbe object at 0x7fb4ab1cbed0>.received\n----------------------------- Captured stderr call -----------------------------\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=14, pipe_handle=16)\n                                                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.14/multiprocessing/spawn.py\", line 122, in spawn_main\n    exitcode = _main(fd, parent_sentinel)\n  File \"/usr/local/lib/python3.14/multiprocessing/spawn.py\", line 132, in _main\n    self = reduction.pickle.load(from_parent)\n  File \"/app/apps/public_auth/tests/test_delivery_faults.py\", line 10, in <module>\n    from .test_requests import private_request_configuration, request_code\n  File \"/app/apps/public_auth/tests/test_requests.py\", line 14, in <module>\n    from apps.accounts.models import User\n  File \"/app/apps/accounts/models.py\", line 3, in <module>\n    from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager\n  File \"/opt/venv/lib/python3.14/site-packages/django/contrib/auth/base_user.py\", line 43, in <module>\n    class AbstractBaseUser(models.Model):\n    ...<123 lines>...\n            )\n  File \"/opt/venv/lib/python3.14/site-packages/django/db/models/base.py\", line 131, in __new__\n    app_config = apps.get_containing_app_config(module)\n  File \"/opt/venv/lib/python3.14/site-packages/django/apps/registry.py\", line 260, in get_containing_app_config\n    self.check_apps_ready()\n    ~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/opt/venv/lib/python3.14/site-packages/django/apps/registry.py\", line 138, in check_apps_ready\n    raise AppRegistryNotReady(\"Apps aren't loaded yet.\")\ndjango.core.exceptions.AppRegistryNotReady: Apps aren't loaded yet.\n--------------------------- Captured stderr teardown ---------------------------\nDestroying test database for alias 'default'...\n------------ generated xml file: /evidence/delivery-fault-tests.xml ------------\n=========================== short test summary info ============================\nFAILED apps/public_auth/tests/test_delivery_faults.py::test_killed_worker_lease_recovers_and_can_duplicate_accepted_smtp_delivery\n========================= 1 failed, 2 passed in 15.88s =========================\n",
+  "stderr": "Container fcp-p1002-tests-mailpit_test-1  Running\nContainer fcp-p1002-tests-redis_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\n"
+}

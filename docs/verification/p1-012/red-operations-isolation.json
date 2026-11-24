@@ -1,0 +1,19 @@
+{
+  "started_utc": "2026-11-22T19:54:07.118246+00:00",
+  "finished_utc": "2026-11-22T19:54:11.527703+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pytest",
+    "backend/tests/test_operations_configuration.py",
+    "-q",
+    "--tb=short"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n_ test_operator_authorization_store_is_mounted_only_in_explicit_operations_profile _\nbackend\\tests\\test_operations_configuration.py:9: in test_operator_authorization_store_is_mounted_only_in_explicit_operations_profile\n    configuration = yaml.safe_load((root / \"infra/compose.admin.yaml\").read_text())\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\..\\AppData\\Roaming\\uv\\python\\cpython-3.14.10-windows-x86_64-none\\Lib\\pathlib\\__init__.py:787: in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\..\\AppData\\Roaming\\uv\\python\\cpython-3.14.10-windows-x86_64-none\\Lib\\pathlib\\__init__.py:771: in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\Asus\\\\Desktop\\\\my projects\\\\fitness-coaching-platform\\\\infra\\\\compose.admin.yaml'\n=========================== short test summary info ===========================\nFAILED backend\\tests\\test_operations_configuration.py::test_operator_authorization_store_is_mounted_only_in_explicit_operations_profile\n1 failed in 0.35s\n",
+  "stderr": ""
+}

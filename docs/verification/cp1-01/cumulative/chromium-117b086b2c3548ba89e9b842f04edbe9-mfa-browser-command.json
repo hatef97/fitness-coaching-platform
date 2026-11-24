@@ -1,0 +1,48 @@
+{
+  "started_utc": "2026-11-24T00:21:16.058036+00:00",
+  "finished_utc": "2026-11-24T00:21:21.348102+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phone-demo/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.phone-demo.yaml",
+    "-f",
+    "infra/compose.admin.yaml",
+    "-f",
+    "infra/compose.phone-admin.yaml",
+    "-f",
+    "infra/compose.operator-store.yaml",
+    "--profile",
+    "operations",
+    "run",
+    "--rm",
+    "--volume",
+    "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/tests/e2e/reset-admin-fixture.py:/checks/reset-admin-fixture.py:ro",
+    "operations",
+    "python",
+    "/checks/reset-admin-fixture.py",
+    "117b086b2c3548ba89e9b842f04edbe9-fixture.json",
+    "mfa"
+  ],
+  "exit_code": 0,
+  "stdout": "New synthetic fixture reset through the real authorized command; secrets remain private.\n",
+  "stderr": "Container fcp-p1001-phone-demo-postgres-1  Running\n",
+  "source_identity": {
+    "before": {
+      "sha256": "2a728dd9c13b9cb8d9bf13d89be67a9893055c5c92803a0d2a24c13fa29d6c09",
+      "manifest": "docs/verification/source-identities/2a728dd9c13b9cb8d9bf13d89be67a9893055c5c92803a0d2a24c13fa29d6c09.json",
+      "files": 454
+    },
+    "after": {
+      "sha256": "2a728dd9c13b9cb8d9bf13d89be67a9893055c5c92803a0d2a24c13fa29d6c09",
+      "manifest": "docs/verification/source-identities/2a728dd9c13b9cb8d9bf13d89be67a9893055c5c92803a0d2a24c13fa29d6c09.json",
+      "files": 454
+    },
+    "changed_during_command": false
+  }
+}

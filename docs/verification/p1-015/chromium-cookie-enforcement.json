@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-23T08:38:26.969303+00:00",
+  "finished_utc": "2026-11-23T08:38:30.178499+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "administrator-cookie-enforcement.spec.ts",
+    "--project",
+    "chromium",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test administrator-cookie-enforcement.spec.ts --project chromium --workers=1\n\n\nRunning 1 test using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\administrator-cookie-enforcement.spec.ts:7:1 › Administrator Strict cookie is withheld on a real cross-site navigation (1.1s)\n\n  1 passed (2.0s)\n",
+  "stderr": "(node:28992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

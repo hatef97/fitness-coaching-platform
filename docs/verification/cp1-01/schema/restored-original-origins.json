@@ -1,0 +1,35 @@
+{
+  "observed_utc": "2026-11-23T17:12:37.676466+00:00",
+  "origins": [
+    {
+      "port": 8080,
+      "status": 200,
+      "cache_control": "no-store, private",
+      "body_or_cookie_values_recorded": false
+    },
+    {
+      "port": 8081,
+      "status": 200,
+      "cache_control": "no-store, private",
+      "body_or_cookie_values_recorded": false
+    },
+    {
+      "port": 8082,
+      "status": 200,
+      "cache_control": "no-store, private",
+      "body_or_cookie_values_recorded": false
+    },
+    {
+      "port": 8083,
+      "status": 200,
+      "cache_control": "no-store, private",
+      "body_or_cookie_values_recorded": false
+    },
+    {
+      "port": 8084,
+      "status": 200,
+      "cache_control": "no-store, private",
+      "body_or_cookie_values_recorded": false
+    }
+  ]
+}

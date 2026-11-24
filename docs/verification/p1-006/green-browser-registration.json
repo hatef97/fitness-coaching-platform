@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-11-22T12:05:32.925211+00:00",
+  "finished_utc": "2026-11-22T12:05:48.462424+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "registration-verification.spec.ts",
+    "--workers=1",
+    "--timeout=30000"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test registration-verification.spec.ts --workers=1 --timeout=30000\n\n\nRunning 2 tests using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\registration-verification.spec.ts:4:3 › register ورزشکار through real email and reach restricted own account (5.7s)\n  x  2 [chromium] › ..\\tests\\e2e\\registration-verification.spec.ts:4:3 › register مربی through real email and reach restricted own account (6.7s)\n\n\n  1) [chromium] › ..\\tests\\e2e\\registration-verification.spec.ts:4:3 › register مربی through real email and reach restricted own account \n\n    Error: expect(page).toHaveURL(expected) failed\n\n    Expected pattern: /\\/complete-profile$/\n    Received string:  \"http://localhost:8080/register\"\n    Timeout: 5000ms\n\n    Call log:\n      - Expect \"toHaveURL\" with timeout 5000ms\n        14 × locator resolved to <html lang=\"fa\" dir=\"rtl\" class=\"vazirmatn_a477ad87-module__C2S6iq__variable\">…</html>\n           - unexpected value \"http://localhost:8080/register\"\n\n\n      20 |     await page.getByLabel(\"کد تأیید\", { exact: true }).fill(code.replace(/[0-9]/g, (digit: string) => \"۰۱۲۳۴۵۶۷۸۹\"[Number(digit)]));\n      21 |     await page.getByRole(\"button\", { name: \"تأیید و ساخت حساب\" }).click();\n    > 22 |     await expect(page).toHaveURL(/\\/complete-profile$/);\n         |                        ^\n      23 |     await expect(page.getByRole(\"heading\", { name: \"تکمیل حساب\" })).toBeVisible();\n      24 |     await expect(page.getByTestId(\"own-email\")).toHaveText(email);\n      25 |     await expect(page.getByTestId(\"own-role\")).toHaveText(role);\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\registration-verification.spec.ts:22:24\n\n    Error Context: test-results\\registration-verification--b6b89-each-restricted-own-account-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\registration-verification.spec.ts:4:3 › register مربی through real email and reach restricted own account \n  1 passed (13.7s)\n",
+  "stderr": "(node:29148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

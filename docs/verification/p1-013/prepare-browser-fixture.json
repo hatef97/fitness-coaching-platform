@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-11-22T20:24:12.418918+00:00",
+  "finished_utc": "2026-11-22T20:24:15.425612+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "tests/e2e/prepare-admin-fixture.py"
+  ],
+  "exit_code": 0,
+  "stdout": "Existing operator store preserved; no credential or permission change performed.\nAdministrator keys/output directory prepared; existing values preserved; no secrets printed.\nSynthetic fixture prepared: 3ca11ea600dc4b31a591bb0e8ef37f3d (no secrets printed)\n",
+  "stderr": ""
+}

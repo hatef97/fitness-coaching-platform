@@ -1,0 +1,10 @@
+# Operator-only one-shot overlay. Never start an HTTP service with these credentials.
+services:
+  backend:
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.migration
+      MIGRATION_DATABASE_PASSWORD_FILE: /run/secrets/migration_password
+    secrets: [migration_password]
+    command: ["python", "manage.py", "migrate", "--noinput"]
+    healthcheck:
+      disable: true

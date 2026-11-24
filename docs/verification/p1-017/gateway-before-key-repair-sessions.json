@@ -1,0 +1,26 @@
+{
+  "started_utc": "2026-11-23T10:22:05.911566+00:00",
+  "finished_utc": "2026-11-23T10:22:06.168118+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "exec",
+    "-e",
+    "PGOPTIONS=-c default_transaction_read_only=on",
+    "fcp-p1001-gateway-tests-postgres-1",
+    "psql",
+    "-X",
+    "-q",
+    "-t",
+    "-A",
+    "-U",
+    "fcp_app",
+    "-d",
+    "fcp_gateway_tests",
+    "-c",
+    "SELECT json_build_object('database',current_database(),'public_sessions',count(*)) FROM public_auth_publicsession"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"database\" : \"fcp_gateway_tests\", \"public_sessions\" : 0}\n",
+  "stderr": ""
+}

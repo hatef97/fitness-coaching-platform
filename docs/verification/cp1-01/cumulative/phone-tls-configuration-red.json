@@ -1,0 +1,33 @@
+{
+  "started_utc": "2026-11-23T20:31:36.654338+00:00",
+  "finished_utc": "2026-11-23T20:31:39.949022+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pytest",
+    "backend/tests/test_phone_demo_tls.py",
+    "-q",
+    "--tb=short",
+    "--maxfail=1"
+  ],
+  "exit_code": 2,
+  "stdout": "\n=================================== ERRORS ====================================\n________________ ERROR collecting tests/test_phone_demo_tls.py ________________\nImportError while importing test module 'C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\\tests\\test_phone_demo_tls.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n..\\..\\..\\AppData\\Roaming\\uv\\python\\cpython-3.14.10-windows-x86_64-none\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nbackend\\tests\\test_phone_demo_tls.py:9: in <module>\n    from .test_phone_demo_configuration import demo_environment\nE   ImportError: attempted relative import with no known parent package\n=========================== short test summary info ===========================\nERROR backend\\tests\\test_phone_demo_tls.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.35s\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "ce6568974de134a1a12dd65c717437f803ea4f1bac49cc2592a656b6cc2cfd13",
+      "manifest": "docs/verification/source-identities/ce6568974de134a1a12dd65c717437f803ea4f1bac49cc2592a656b6cc2cfd13.json",
+      "files": 447
+    },
+    "after": {
+      "sha256": "ce6568974de134a1a12dd65c717437f803ea4f1bac49cc2592a656b6cc2cfd13",
+      "manifest": "docs/verification/source-identities/ce6568974de134a1a12dd65c717437f803ea4f1bac49cc2592a656b6cc2cfd13.json",
+      "files": 447
+    },
+    "changed_during_command": false
+  }
+}

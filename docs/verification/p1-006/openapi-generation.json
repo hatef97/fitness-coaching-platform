@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-11-22T12:13:44.993788+00:00",
+  "finished_utc": "2026-11-22T12:14:06.220381+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "exec",
+    "fcp-p1001-development-backend-1",
+    "python",
+    "manage.py",
+    "spectacular",
+    "--validate",
+    "--format",
+    "openapi-json",
+    "--file",
+    "/tmp/p1006-openapi.json"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "/app/apps/public_auth/api.py:140: Warning [DashboardView]: could not resolve authenticator <class 'apps.public_auth.authentication.PublicJWTAuthentication'>. There was no OpenApiAuthenticationExtension registered for that class. Try creating one by subclassing it. Ignoring for now.\n/app/apps/public_auth/api.py:129: Warning [OwnAccountView]: could not resolve authenticator <class 'apps.public_auth.authentication.PublicJWTAuthentication'>. There was no OpenApiAuthenticationExtension registered for that class. Try creating one by subclassing it. Ignoring for now.\n\nSchema generation summary:\nWarnings: 3 (2 unique)\nErrors:   0 (0 unique)\n\n"
+}

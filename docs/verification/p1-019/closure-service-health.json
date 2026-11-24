@@ -1,0 +1,51 @@
+{
+  "utc": "2026-11-24T08:55:09.163450+00:00",
+  "services": [
+    {
+      "service": "fcp-p1001-phone-demo-gateway-1",
+      "running": true,
+      "health": "healthy",
+      "image": "sha256:5813f7eb9b94fac4970f9f576695fe1ed1d53d41586fd3eaa350caf7c4627d9c"
+    },
+    {
+      "service": "fcp-p1001-phone-demo-backend-1",
+      "running": true,
+      "health": "healthy",
+      "image": "sha256:070353b141eb48603a524e98371ccfea5a77daceb20a010cdbb10e9df26567c4"
+    },
+    {
+      "service": "fcp-p1001-phone-demo-frontend-1",
+      "running": true,
+      "health": "healthy",
+      "image": "sha256:e1422f5cc2ea2bfd4b1231f0bcec83e87cb0a5c10adafa993ed2d0bc10674353"
+    },
+    {
+      "service": "fcp-p1001-phone-demo-mail-worker-1",
+      "running": true,
+      "health": null,
+      "image": "sha256:070353b141eb48603a524e98371ccfea5a77daceb20a010cdbb10e9df26567c4"
+    },
+    {
+      "service": "fcp-p1001-phone-demo-postgres-1",
+      "running": true,
+      "health": "healthy",
+      "image": "sha256:39d36505873241b90584a61078c0a3af0a226a363854fcc2d722a72ce7a00500"
+    },
+    {
+      "service": "fcp-p1001-phone-demo-redis-1",
+      "running": true,
+      "health": "healthy",
+      "image": "sha256:d8642290c6a46f22d8ba0de16c5006b66a63b13412e5b8624912aaeecbc7f525"
+    },
+    {
+      "service": "fcp-p1001-phone-demo-mailpit-1",
+      "running": true,
+      "health": "healthy",
+      "image": "sha256:6bee76be921b372f8b452c11321831372a65cab168b57773ee60ca70dc0f3b0e"
+    }
+  ],
+  "csrf_status": 200,
+  "csrf_no_store": true,
+  "data_services_not_reset": true,
+  "quota_note": "Unchanged100/daythreshold reached; priorread-onlyobservation records four-requestnaturalcapacity18:49:33UTC2026-11-24; no freshOTPcall attempted here."
+}

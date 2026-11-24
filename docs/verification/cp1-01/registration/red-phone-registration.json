@@ -1,0 +1,44 @@
+{
+  "started_utc": "2026-11-23T17:25:00.174076+00:00",
+  "finished_utc": "2026-11-23T17:25:17.889438+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1017-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/public_auth/tests/test_phone_registration.py",
+    "-q",
+    "--tb=short",
+    "--maxfail=1",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/cp1-phone-registration-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F\n=================================== FAILURES ===================================\n_ test_nonallowlisted_phone_is_a_generic_decoy_without_code_disclosure_or_account _\napps/public_auth/tests/test_phone_registration.py:68: in test_nonallowlisted_phone_is_a_generic_decoy_without_code_disclosure_or_account\n    assert response.status_code == 202 and response.json().get(\"demo_otp\") is None\nE   assert (400 == 202)\nE    +  where 400 = <Response status_code=400, \"application/json\">.status_code\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Bad Request: /api/v1/auth/registration/request/\n=========================== short test summary info ============================\nFAILED apps/public_auth/tests/test_phone_registration.py::test_nonallowlisted_phone_is_a_generic_decoy_without_code_disclosure_or_account\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 4.34s\n",
+  "stderr": "Container fcp-p1002-tests-mailpit_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\nContainer fcp-p1002-tests-redis_test-1  Running\n",
+  "source_identity": {
+    "before": {
+      "sha256": "1eabedd7dbf02f13c4e8601e30b92de066ce6de9269a4cb89948f07acfa0d7e3",
+      "manifest": "docs/verification/source-identities/1eabedd7dbf02f13c4e8601e30b92de066ce6de9269a4cb89948f07acfa0d7e3.json",
+      "files": 427
+    },
+    "after": {
+      "sha256": "1eabedd7dbf02f13c4e8601e30b92de066ce6de9269a4cb89948f07acfa0d7e3",
+      "manifest": "docs/verification/source-identities/1eabedd7dbf02f13c4e8601e30b92de066ce6de9269a4cb89948f07acfa0d7e3.json",
+      "files": 427
+    },
+    "changed_during_command": false
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "started_utc": "2026-11-24T00:03:16.068221+00:00",
+  "finished_utc": "2026-11-24T00:03:24.559444+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "session-restoration\\.spec\\.ts$",
+    "restoration-identity\\.spec\\.ts$",
+    "--project",
+    "chromium",
+    "--workers=1",
+    "--max-failures=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\nRunning 8 tests using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › athlete retains incomplete and completed gates after cookie restoration (2.1s)\n  ok 2 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › coach retains incomplete and completed gates after cookie restoration (1.9s)\n  x  3 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › a held refresh response cannot adopt identity after a peer replacement (2.2s)\nTesting stopped early after 1 maximum allowed failures.\n\n\n  1) [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › a held refresh response cannot adopt identity after a peer replacement \n\n    Error: Private phone browser regression failed; action details omitted\n\n      16 |     // Playwright strict locator diagnostics can embed matching DOM, even with\n      17 |     // automatic page snapshots disabled. Never propagate the original error.\n    > 18 |     throw new Error(\"Private phone browser regression failed; action details omitted\");\n         |           ^\n      19 |   }\n      20 | }\n      21 |\n        at runPrivatePhoneFlow (C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts:18:11)\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts:24:5\n\n    Error Context: test-results\\restoration-identity-a-hel-4c7ac-ty-after-a-peer-replacement-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › a held refresh response cannot adopt identity after a peer replacement \n  5 did not run\n  2 passed (7.3s)\n  1 error was not a part of any test, see above for details\n",
+  "stderr": "(node:5284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "source_identity": {
+    "before": {
+      "sha256": "b63f1010632a2eedb81e3cc859712861070afb19f7c2b7983d4f5f2ba809edaa",
+      "manifest": "docs/verification/source-identities/b63f1010632a2eedb81e3cc859712861070afb19f7c2b7983d4f5f2ba809edaa.json",
+      "files": 453
+    },
+    "after": {
+      "sha256": "b63f1010632a2eedb81e3cc859712861070afb19f7c2b7983d4f5f2ba809edaa",
+      "manifest": "docs/verification/source-identities/b63f1010632a2eedb81e3cc859712861070afb19f7c2b7983d4f5f2ba809edaa.json",
+      "files": 453
+    },
+    "changed_during_command": false
+  }
+}

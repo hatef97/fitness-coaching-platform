@@ -1,0 +1,44 @@
+{
+  "started_utc": "2026-11-23T19:37:29.849818+00:00",
+  "finished_utc": "2026-11-23T19:37:51.536710+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1017-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/public_auth/tests/test_registration_verification.py",
+    "-q",
+    "--tb=short",
+    "--maxfail=1",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/cp1-registration-conversion.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "....................................................                     [100%]\n52 passed in 12.60s\n",
+  "stderr": "Container fcp-p1002-tests-mailpit_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\nContainer fcp-p1002-tests-redis_test-1  Running\n",
+  "source_identity": {
+    "before": {
+      "sha256": "69ed6749965fa5a1dae23967f95723af96c32f99101d13b6286df1a82d8da84f",
+      "manifest": "docs/verification/source-identities/69ed6749965fa5a1dae23967f95723af96c32f99101d13b6286df1a82d8da84f.json",
+      "files": 440
+    },
+    "after": {
+      "sha256": "69ed6749965fa5a1dae23967f95723af96c32f99101d13b6286df1a82d8da84f",
+      "manifest": "docs/verification/source-identities/69ed6749965fa5a1dae23967f95723af96c32f99101d13b6286df1a82d8da84f.json",
+      "files": 440
+    },
+    "changed_during_command": false
+  }
+}

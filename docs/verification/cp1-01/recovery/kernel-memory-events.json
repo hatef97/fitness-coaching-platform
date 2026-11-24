@@ -1,0 +1,9 @@
+{
+  "source": "Docker VM kernel log; system diagnostics only",
+  "events": [
+    "[2026-11-23T19:12:39.683850200Z][kmsg][I] (6987) - 2026-11-23T21:15:50.2914577Z: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=restricted,mems_allowed=0,global_oom,task_memcg=/docker/324ebab857192046eda7efc41b6f5f811ce1513cdc37fd0d4c009559e01e7503,task=mysqld,pid=70038,uid=999",
+    "[2026-11-23T19:12:39.683859900Z][kmsg][I] (6988) - 2026-11-23T21:15:50.2927587Z: Out of memory: Killed process 70038 (mysqld) total-vm:2331780kB, anon-rss:4548kB, file-rss:0kB, shmem-rss:0kB, UID:999 pgtables:1116kB oom_score_adj:0",
+    "[2026-11-23T19:12:39.690964900Z][kmsg][I] (6989) - 2026-11-23T21:15:50.3558327Z: oom_reaper: reaped process 70038 (mysqld), now anon-rss:0kB, file-rss:0kB, shmem-rss:0kB"
+  ],
+  "note": "Observed kernel events; attribution to API timeout still needs chronology, not a fabricated exact trigger."
+}

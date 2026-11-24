@@ -1,0 +1,25 @@
+{
+  "started_utc": "2026-11-22T21:56:15.871972+00:00",
+  "finished_utc": "2026-11-22T21:56:20.119769+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "backend/manage.py",
+    "spectacular",
+    "--settings=config.settings.test",
+    "--validate",
+    "--fail-on-warn",
+    "--format",
+    "openapi-json",
+    "--file",
+    "docs/api/phase-1-openapi.json"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}

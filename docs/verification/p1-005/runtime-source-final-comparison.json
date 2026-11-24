@@ -1,0 +1,37 @@
+﻿{
+    "executed_utc":  "2026-11-22T11:54:03.9927572Z",
+    "runtimes":  [
+                     {
+                         "profile":  "development",
+                         "files":  59,
+                         "mismatches":  [
+
+                                        ],
+                         "image":  "sha256:2df8220ed6e703e66e3aa0f89e3e98a4dc0ab32ae78cea28ede2157ebaef4f05"
+                     },
+                     {
+                         "profile":  "demo",
+                         "files":  59,
+                         "mismatches":  [
+
+                                        ],
+                         "image":  "sha256:2df8220ed6e703e66e3aa0f89e3e98a4dc0ab32ae78cea28ede2157ebaef4f05"
+                     },
+                     {
+                         "profile":  "test",
+                         "files":  59,
+                         "mismatches":  [
+
+                                        ],
+                         "image":  "sha256:2df8220ed6e703e66e3aa0f89e3e98a4dc0ab32ae78cea28ede2157ebaef4f05"
+                     },
+                     {
+                         "profile":  "gateway-tests",
+                         "files":  59,
+                         "mismatches":  [
+
+                                        ],
+                         "image":  "sha256:2df8220ed6e703e66e3aa0f89e3e98a4dc0ab32ae78cea28ede2157ebaef4f05"
+                     }
+                 ]
+}

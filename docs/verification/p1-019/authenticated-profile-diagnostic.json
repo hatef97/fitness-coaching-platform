@@ -1,0 +1,33 @@
+{
+  "started_utc": "2026-11-24T08:21:24.176433+00:00",
+  "finished_utc": "2026-11-24T08:21:28.996282+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "authenticated-surface-observations\\.spec\\.ts$",
+    "--grep",
+    "athlete authenticated",
+    "--project",
+    "chromium",
+    "--workers=1",
+    "--max-failures=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\nRunning 1 test using 1 worker\n\nSafe layout failure stage: session setup\n  x  1 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › athlete authenticated completion/profile/dashboard states satisfy rendered accessibility checks (2.8s)\nTesting stopped early after 1 maximum allowed failures.\n\n\n  1) [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › athlete authenticated completion/profile/dashboard states satisfy rendered accessibility checks \n\n    Error: Private phone browser regression failed; action details omitted\n\n      16 |     // Playwright strict locator diagnostics can embed matching DOM, even with\n      17 |     // automatic page snapshots disabled. Never propagate the original error.\n    > 18 |     throw new Error(\"Private phone browser regression failed; action details omitted\");\n         |           ^\n      19 |   }\n      20 | }\n      21 |\n        at runPrivatePhoneFlow (C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts:18:11)\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts:24:5\n\n    Error Context: test-results\\authenticated-surface-obse-c9425-ndered-accessibility-checks-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › athlete authenticated completion/profile/dashboard states satisfy rendered accessibility checks \n  1 error was not a part of any test, see above for details\n",
+  "stderr": "(node:18136) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "source_identity": {
+    "before": {
+      "sha256": "f06a2289989136a96bac1d4d88191dd615b2762dcd5d32ef21767e0d962084db",
+      "manifest": "docs/verification/source-identities/f06a2289989136a96bac1d4d88191dd615b2762dcd5d32ef21767e0d962084db.json",
+      "files": 458
+    },
+    "after": {
+      "sha256": "f06a2289989136a96bac1d4d88191dd615b2762dcd5d32ef21767e0d962084db",
+      "manifest": "docs/verification/source-identities/f06a2289989136a96bac1d4d88191dd615b2762dcd5d32ef21767e0d962084db.json",
+      "files": 458
+    },
+    "changed_during_command": false
+  }
+}

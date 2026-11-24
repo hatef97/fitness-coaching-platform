@@ -1,0 +1,32 @@
+{
+  "utc": "2026-11-22T22:05:26.365012+00:00",
+  "local_tls_ca_verification_disabled_only_for_8085": true,
+  "origins": [
+    {
+      "origin": "http://localhost:8080",
+      "failure_type": "TimeoutError"
+    },
+    {
+      "origin": "http://localhost:8081",
+      "failure_type": "TimeoutError"
+    },
+    {
+      "origin": "http://localhost:8082",
+      "failure_type": "TimeoutError"
+    },
+    {
+      "origin": "http://localhost:8083",
+      "status": 200,
+      "cache_control": "no-store, private"
+    },
+    {
+      "origin": "http://localhost:8084",
+      "status": 200,
+      "cache_control": "no-store, private"
+    },
+    {
+      "origin": "https://localhost:8085",
+      "failure_type": "URLError"
+    }
+  ]
+}

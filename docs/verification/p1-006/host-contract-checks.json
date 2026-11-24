@@ -1,0 +1,22 @@
+{
+  "started_utc": "2026-11-22T17:58:52.827299+00:00",
+  "finished_utc": "2026-11-22T18:02:11.741243+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pytest",
+    "backend/tests/test_public_contract.py",
+    "backend/tests/test_security.py",
+    "backend/apps/accounts/tests/test_email.py",
+    "backend/apps/accounts/tests/test_identity.py",
+    "-q",
+    "--junitxml=docs/verification/p1-006/host-contract-checks.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "....................................................                     [100%]\n52 passed in 165.77s (0:02:45)\n",
+  "stderr": ""
+}

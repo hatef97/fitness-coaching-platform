@@ -1,0 +1,16 @@
+{
+  "started_utc": "2026-11-22T20:02:44.209922+00:00",
+  "finished_utc": "2026-11-22T20:02:53.610972+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "administrator-enrollment.spec.ts",
+    "--workers=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test administrator-enrollment.spec.ts --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [chromium] › ..\\tests\\e2e\\administrator-enrollment.spec.ts:7:1 › controlled Administrator enrollment requires password, grant and authenticator (781ms)\n\n\n  1) [chromium] › ..\\tests\\e2e\\administrator-enrollment.spec.ts:7:1 › controlled Administrator enrollment requires password, grant and authenticator \n\n    Error: Administrator enrollment failed at safe stage: password screen\n\n      59 |     // Locator call logs can contain fill values. Do not attach private DOM or\n      60 |     // propagate those errors into ordinary test/report artifacts.\n    > 61 |     throw new Error(\"Administrator enrollment failed at safe stage: \" + stage);\n         |           ^\n      62 |   } finally {\n      63 |     await page.goto(\"about:blank\");\n      64 |   }\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\administrator-enrollment.spec.ts:61:11\n\n    Error Context: test-results\\administrator-enrollment-c-85896-ord-grant-and-authenticator-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\administrator-enrollment.spec.ts:7:1 › controlled Administrator enrollment requires password, grant and authenticator \n",
+  "stderr": "(node:42676) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

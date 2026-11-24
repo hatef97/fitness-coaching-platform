@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="0" skipped="0" tests="1" time="1.175" timestamp="2026-11-21T23:05:25.327855+00:00" hostname="2b6b4b3456c1"><testcase classname="apps.admin_security.tests.test_gate" name="test_real_password_login_screen_is_available_without_granting_privilege" time="0.420"><error message="failed on setup with &quot;django.db.utils.ProgrammingError: relation &quot;accounts_user&quot; does not exist&quot;">self = &lt;django.db.backends.utils.CursorWrapper object at 0x7fa29389d550&gt;
+sql = 'ALTER TABLE "admin_security_admintotpdevice" ADD CONSTRAINT "admin_security_admin_user_id_6b1741ff_fk_accounts_" FOREIGN KEY ("user_id") REFERENCES "accounts_user" ("id") DEFERRABLE INITIALLY DEFERRED'
+params = None
+ignored_wrapper_args = (False, {'connection': &lt;DatabaseWrapper vendor='postgresql' alias='default'&gt;, 'cursor': &lt;django.db.backends.utils.CursorWrapper object at 0x7fa29389d550&gt;})
+
+    def _execute(self, sql, params, *ignored_wrapper_args):
+        # Raise a warning during app initialization (stored_app_configs is only
+        # ever set during testing).
+        if not apps.ready and not apps.stored_app_configs:
+            warnings.warn(self.APPS_NOT_READY_WARNING_MSG, category=RuntimeWarning)
+        self.db.validate_no_broken_transaction()
+        with self.db.wrap_database_errors:
+            if params is None:
+                # params default might be backend specific.
+&gt;               return self.cursor.execute(sql)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;django.db.backends.postgresql.base.Cursor [closed] [INERROR] (host=postgres_test user=fcp_test_runner database=test_fcp_identity) at 0x7fa294603950&gt;
+query = 'ALTER TABLE "admin_security_admintotpdevice" ADD CONSTRAINT "admin_security_admin_user_id_6b1741ff_fk_accounts_" FOREIGN KEY ("user_id") REFERENCES "accounts_user" ("id") DEFERRABLE INITIALLY DEFERRED'
+params = None, prepare = None, binary = None
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool | None = None,
+    ) -&gt; Self:
+        """
+        Execute a query or command to the database.
+        """
+        try:
+            with self._conn.lock:
+                self._conn.wait(
+                    self._execute_gen(query, params, prepare=prepare, binary=binary)
+                )
+        except e._NO_TRACEBACK as ex:
+&gt;           raise ex.with_traceback(None)
+E           psycopg.errors.UndefinedTable: relation "accounts_user" does not exist
+
+/opt/venv/lib/python3.14/site-packages/psycopg/cursor.py:117: UndefinedTable
+
+The above exception was the direct cause of the following exception:
+
+request = &lt;SubRequest '_django_db_marker' for &lt;Function test_real_password_login_screen_is_available_without_granting_privilege&gt;&gt;
+
+    @pytest.fixture(autouse=True)
+    def _django_db_marker(request: pytest.FixtureRequest) -&gt; None:
+        """Implement the django_db marker, internal to pytest-django."""
+        marker = request.node.get_closest_marker("django_db")
+        if marker:
+&gt;           request.getfixturevalue("_django_db_helper")
+
+/opt/venv/lib/python3.14/site-packages/pytest_django/plugin.py:593: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.14/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+/opt/venv/lib/python3.14/site-packages/django/test/utils.py:204: in setup_databases
+    connection.creation.create_test_db(
+/opt/venv/lib/python3.14/site-packages/django/db/backends/base/creation.py:78: in create_test_db
+    call_command(
+/opt/venv/lib/python3.14/site-packages/django/core/management/__init__.py:194: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/accounts/management/commands/migrate.py:19: in handle
+    return super().handle(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/management/commands/migrate.py:318: in handle
+    self.sync_apps(connection, executor.loader.unmigrated_apps)
+/opt/venv/lib/python3.14/site-packages/django/core/management/commands/migrate.py:465: in sync_apps
+    with connection.schema_editor() as editor:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/backends/base/schema.py:169: in __exit__
+    self.execute(sql, None)
+/opt/venv/lib/python3.14/site-packages/django/db/backends/postgresql/schema.py:45: in execute
+    return super().execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/backends/base/schema.py:204: in execute
+    cursor.execute(sql, params)
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:79: in execute
+    return self._execute_with_wrappers(
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:92: in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:100: in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/utils.py:91: in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:103: in _execute
+    return self.cursor.execute(sql)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;django.db.backends.postgresql.base.Cursor [closed] [INERROR] (host=postgres_test user=fcp_test_runner database=test_fcp_identity) at 0x7fa294603950&gt;
+query = 'ALTER TABLE "admin_security_admintotpdevice" ADD CONSTRAINT "admin_security_admin_user_id_6b1741ff_fk_accounts_" FOREIGN KEY ("user_id") REFERENCES "accounts_user" ("id") DEFERRABLE INITIALLY DEFERRED'
+params = None, prepare = None, binary = None
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool | None = None,
+    ) -&gt; Self:
+        """
+        Execute a query or command to the database.
+        """
+        try:
+            with self._conn.lock:
+                self._conn.wait(
+                    self._execute_gen(query, params, prepare=prepare, binary=binary)
+                )
+        except e._NO_TRACEBACK as ex:
+&gt;           raise ex.with_traceback(None)
+E           django.db.utils.ProgrammingError: relation "accounts_user" does not exist
+
+/opt/venv/lib/python3.14/site-packages/psycopg/cursor.py:117: ProgrammingError</error></testcase></testsuite></testsuites>

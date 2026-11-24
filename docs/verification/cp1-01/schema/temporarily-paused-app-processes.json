@@ -1,0 +1,22 @@
+{
+  "observed_utc": "2026-11-23T17:07:10.281539+00:00",
+  "previously_running": [
+    "fcp-p1001-test-backend-1",
+    "fcp-p1001-test-frontend-1",
+    "fcp-p1001-test-mail-worker-1",
+    "fcp-p1001-demo-backend-1",
+    "fcp-p1001-demo-frontend-1",
+    "fcp-p1001-demo-mail-worker-1",
+    "fcp-p1001-gateway-tests-backend-1",
+    "fcp-p1001-gateway-tests-frontend-1",
+    "fcp-p1001-gateway-tests-mail-worker-1",
+    "fcp-p1001-admin-tests-backend-1",
+    "fcp-p1001-admin-tests-frontend-1",
+    "fcp-p1001-admin-tests-mail-worker-1",
+    "fcp-p1001-gateway-tests-probe_a-1",
+    "fcp-p1001-gateway-tests-probe_b-1",
+    "fcp-p1001-gateway-tests-probe_c-1",
+    "fcp-p1001-development-frontend-1"
+  ],
+  "reason": "Serialize broad Argon2/PostgreSQL verification on1.94GiB VM; preserve data services/unrelated workloads; restore these names at exit"
+}

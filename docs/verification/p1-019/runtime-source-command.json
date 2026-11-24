@@ -1,0 +1,34 @@
+{
+  "started_utc": "2026-11-24T08:25:06.778787+00:00",
+  "finished_utc": "2026-11-24T08:25:08.819188+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "scripts/inspect-admin-runtime.py",
+    "--environment",
+    "phone-demo",
+    "--record",
+    "docs/verification/p1-019/runtime-source.json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"matched_product_python_files\": 97, \"mismatches\": [], \"operator_store_absent_from_web_and_worker\": true, \"evidence\": \"docs\\\\verification\\\\p1-019\\\\runtime-source.json\"}\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "b57a475cdb052a14213e2a8afdb62ae32a10fe19e4a87a66885d18de11646984",
+      "manifest": "docs/verification/source-identities/b57a475cdb052a14213e2a8afdb62ae32a10fe19e4a87a66885d18de11646984.json",
+      "files": 458
+    },
+    "after": {
+      "sha256": "b57a475cdb052a14213e2a8afdb62ae32a10fe19e4a87a66885d18de11646984",
+      "manifest": "docs/verification/source-identities/b57a475cdb052a14213e2a8afdb62ae32a10fe19e4a87a66885d18de11646984.json",
+      "files": 458
+    },
+    "changed_during_command": false
+  }
+}

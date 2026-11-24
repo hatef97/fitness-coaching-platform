@@ -1,0 +1,10 @@
+{
+  "utc": "2026-11-23T05:08:55.457968+00:00",
+  "container": "fcp-p1015-linux-webkit-93651bcf",
+  "private_directory": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\.local\\browser-tests\\p1015-93651bcfbd7344f39d41db045a1f3c3c",
+  "endpoint_file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\.local\\browser-tests\\p1015-93651bcfbd7344f39d41db045a1f3c3c\\endpoint.json",
+  "published_bind": "127.0.0.1:9345",
+  "sdk_version": "1.65.1",
+  "image": "mcr.microsoft.com/playwright:v1.65.1-noble",
+  "scope": "Local test-browser driver only; app/data services unchanged; endpoint capability remains private"
+}

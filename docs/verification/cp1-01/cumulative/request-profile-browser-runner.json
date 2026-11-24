@@ -1,0 +1,516 @@
+{
+  "config": {
+    "argv": [
+      "C:\\nvm4w\\nodejs\\node.exe",
+      "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "registration-request\\.spec\\.ts$",
+      "login-request\\.spec\\.ts$",
+      "registration-verification\\.spec\\.ts$",
+      "profile-completion\\.spec\\.ts$",
+      "--project",
+      "chromium",
+      "--workers=1",
+      "--max-failures=1"
+    ],
+    "configFile": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\playwright.config.ts",
+    "rootDir": "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 1,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e",
+        "snapshotDir": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:8087",
+          "trace": "off",
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../docs/verification/cp1-01/cumulative/request-profile-browser-runner.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "login-request.spec.ts",
+      "file": "login-request.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "existing athlete requests a real synthetic phone challenge through the Persian form",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2022,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"اگر درخواست واجد شرایط باشد\"\u001b[39m\nError: strict mode violation: getByRole('status') resolved to 2 elements:\n    1) <p role=\"status\" aria-live=\"polite\" class=\"SUv9sW_requestStatus\">اگر درخواست واجد شرایط باشد، می‌توانید مرحلهٔ تأی…</p> aka getByText('اگر درخواست واجد شرایط باشد، می‌توانید مرحلهٔ تأیید را ادامه دهید')\n    2) <output dir=\"ltr\" data-demo-otp=\"true\" aria-label=\"کد نمایشی\" class=\"SUv9sW_demoCode\"><REDACTED_OTP></output> aka getByRole('status', { name: 'کد نمایشی' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('status') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"اگر درخواست واجد شرایط باشد\"\u001b[39m\nError: strict mode violation: getByRole('status') resolved to 2 elements:\n    1) <p role=\"status\" aria-live=\"polite\" class=\"SUv9sW_requestStatus\">اگر درخواست واجد شرایط باشد، می‌توانید مرحلهٔ تأی…</p> aka getByText('اگر درخواست واجد شرایط باشد، می‌توانید مرحلهٔ تأیید را ادامه دهید')\n    2) <output dir=\"ltr\" data-demo-otp=\"true\" aria-label=\"کد نمایشی\" class=\"SUv9sW_demoCode\"><REDACTED_OTP></output> aka getByRole('status', { name: 'کد نمایشی' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('status') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\n    at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\login-request.spec.ts:13:44",
+                    "location": {
+                      "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\login-request.spec.ts",
+                      "column": 44,
+                      "line": 13
+                    },
+                    "snippet": " \u001b[90m 11 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m\"html\"\u001b[39m))\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m\"dir\"\u001b[39m\u001b[33m,\u001b[39m \u001b[32m\"rtl\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 12 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"radio\"\u001b[39m))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 13 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"status\"\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m\"اگر درخواست واجد شرایط باشد\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 14 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m\"[data-demo-otp]\"\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 15 |\u001b[39m     expect(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m \u001b[33mObject\u001b[39m\u001b[33m.\u001b[39mkeys(localStorage)))\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m 16 |\u001b[39m     expect(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m \u001b[33mObject\u001b[39m\u001b[33m.\u001b[39mkeys(sessionStorage)))\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\login-request.spec.ts",
+                        "column": 44,
+                        "line": 13
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"اگر درخواست واجد شرایط باشد\"\u001b[39m\nError: strict mode violation: getByRole('status') resolved to 2 elements:\n    1) <p role=\"status\" aria-live=\"polite\" class=\"SUv9sW_requestStatus\">اگر درخواست واجد شرایط باشد، می‌توانید مرحلهٔ تأی…</p> aka getByText('اگر درخواست واجد شرایط باشد، می‌توانید مرحلهٔ تأیید را ادامه دهید')\n    2) <output dir=\"ltr\" data-demo-otp=\"true\" aria-label=\"کد نمایشی\" class=\"SUv9sW_demoCode\"><REDACTED_OTP></output> aka getByRole('status', { name: 'کد نمایشی' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('status') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\n\n  11 |     await expect(page.locator(\"html\")).toHaveAttribute(\"dir\", \"rtl\");\n  12 |     await expect(page.getByRole(\"radio\")).toHaveCount(0);\n> 13 |     await expect(page.getByRole(\"status\")).toContainText(\"اگر درخواست واجد شرایط باشد\");\n     |                                            ^\n  14 |     await expect(page.locator(\"[data-demo-otp]\")).toBeVisible();\n  15 |     expect(await page.evaluate(() => Object.keys(localStorage))).toEqual([]);\n  16 |     expect(await page.evaluate(() => Object.keys(sessionStorage))).toEqual([]);\n    at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\login-request.spec.ts:13:44"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T23:54:58.246Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\test-results\\login-request-existing-ath-4bdd2-ge-through-the-Persian-form-chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\login-request.spec.ts",
+                    "column": 44,
+                    "line": 13
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e89a63632f301de4bd38-491e28c2689f64b60ea8",
+          "file": "login-request.spec.ts",
+          "line": 8,
+          "column": 3
+        },
+        {
+          "title": "existing coach requests a real synthetic phone challenge through the Persian form",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e89a63632f301de4bd38-b11de83152145f48e09f",
+          "file": "login-request.spec.ts",
+          "line": 8,
+          "column": 3
+        },
+        {
+          "title": "login request form is Persian RTL and fits 360px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e89a63632f301de4bd38-c11fd7fd7816fddf997b",
+          "file": "login-request.spec.ts",
+          "line": 21,
+          "column": 3
+        },
+        {
+          "title": "login request form is Persian RTL and fits 768px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e89a63632f301de4bd38-e3b35e2d1a408c896ae3",
+          "file": "login-request.spec.ts",
+          "line": 21,
+          "column": 3
+        },
+        {
+          "title": "login request form is Persian RTL and fits 1440px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e89a63632f301de4bd38-c5a3a906daf5177f219f",
+          "file": "login-request.spec.ts",
+          "line": 21,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "profile-completion.spec.ts",
+      "file": "profile-completion.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "athlete completes and edits the owned profile through the real dashboard",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "eacb7519902e62e49241-dcd749d67cf21749a805",
+          "file": "profile-completion.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "coach completes and edits the owned profile through the real dashboard",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "eacb7519902e62e49241-1a7147ebe8c326ff9638",
+          "file": "profile-completion.spec.ts",
+          "line": 5,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "registration-request.spec.ts",
+      "file": "registration-request.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "registration request displays a real synthetic challenge for athlete before account creation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "c612ff0b5117d3627247-fdb5d06685e48e0709c6",
+          "file": "registration-request.spec.ts",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "registration request displays a real synthetic challenge for coach before account creation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "c612ff0b5117d3627247-d29b560f29f9e255ad02",
+          "file": "registration-request.spec.ts",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "registration form fits 360px with real Persian RTL controls",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "c612ff0b5117d3627247-3a84c9ceb99d1e9c425d",
+          "file": "registration-request.spec.ts",
+          "line": 21,
+          "column": 3
+        },
+        {
+          "title": "registration form fits 768px with real Persian RTL controls",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "c612ff0b5117d3627247-deefd1eeecb373d08d51",
+          "file": "registration-request.spec.ts",
+          "line": 21,
+          "column": 3
+        },
+        {
+          "title": "registration form fits 1440px with real Persian RTL controls",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "c612ff0b5117d3627247-b7230d53a3166661a7bf",
+          "file": "registration-request.spec.ts",
+          "line": 21,
+          "column": 3
+        },
+        {
+          "title": "phone format feedback is Persian and leaves the request form usable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "c612ff0b5117d3627247-3c5a3d0820eb974d3e8a",
+          "file": "registration-request.spec.ts",
+          "line": 33,
+          "column": 1
+        },
+        {
+          "title": "local Swagger loads its actual schema and assets through the shared origin",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "c612ff0b5117d3627247-09393850b8e6625ed54a",
+          "file": "registration-request.spec.ts",
+          "line": 41,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "registration-verification.spec.ts",
+      "file": "registration-verification.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "register athlete through real synthetic phone OTP and reach restricted own account",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "227366339efe41be60a3-cd50c468dce7995cfd23",
+          "file": "registration-verification.spec.ts",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "register coach through real synthetic phone OTP and reach restricted own account",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "227366339efe41be60a3-ff3197280fce8e393200",
+          "file": "registration-verification.spec.ts",
+          "line": 5,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "message": "\u001b[31mTesting stopped early after 1 maximum allowed failures.\u001b[39m"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-11-23T23:54:57.380Z",
+    "duration": 3568.1769999999997,
+    "expected": 0,
+    "skipped": 15,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "privacy_redaction": {
+    "utc": "2026-11-23T23:56:29.447598+00:00",
+    "reason": "Strict locator diagnostic included transient OTP; original quarantined privately, outcome unchanged",
+    "values_redacted": 1
+  }
+}

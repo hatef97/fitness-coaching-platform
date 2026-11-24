@@ -1,0 +1,7 @@
+{
+  "utc": "2026-11-23T10:27:36.755022+00:00",
+  "known_new_synthetic_values": 49,
+  "text_artifacts_scanned": 148,
+  "matching_files": [],
+  "limits": "Known new professor fixture passwords/operator credentials/grants/TOTP/recovery codes only; no OCR or exhaustive ephemeral JWT/OTP scan; private files remain excluded"
+}

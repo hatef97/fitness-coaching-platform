@@ -1,0 +1,19 @@
+{
+  "started_utc": "2026-11-22T22:02:29.118533+00:00",
+  "finished_utc": "2026-11-22T22:03:28.464623+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "returning-login.spec.ts",
+    "administrator-returning.spec.ts",
+    "--grep",
+    "coach returns from a fresh browser with incomplete|returning Administrator",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test returning-login.spec.ts administrator-returning.spec.ts --grep coach returns from a fresh browser with incomplete|returning Administrator --workers=1\n\n\nRunning 2 tests using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\administrator-returning.spec.ts:7:1 › returning Administrator uses password and a fresh authenticator step for read-only access (40.0s)\n  ok 2 [chromium] › ..\\tests\\e2e\\returning-login.spec.ts:18:1 › coach returns from a fresh browser with incomplete profile intact (16.0s)\n\n  2 passed (57.5s)\n",
+  "stderr": "(node:30132) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

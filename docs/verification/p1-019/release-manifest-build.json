@@ -1,0 +1,32 @@
+{
+  "started_utc": "2026-11-24T08:57:13.567210+00:00",
+  "finished_utc": "2026-11-24T08:57:14.887142+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "scripts/build-phase1-release.py",
+    "--source-record",
+    "docs/verification/p1-019/final-documentation.json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"release_identifier\": \"FCP-P1-CP1-01-TECHNICAL-20261124\", \"hashed_files\": 575, \"manifest_sha256\": \"8221317c813bc1e614a410ae430b958f28d4b03e5ab725c93c9226c1db8b68e7\", \"technical_obligations\": 8, \"unqualified_academic_acceptance\": false, \"phase2_started\": false}\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "bc8bb9ed57581ccc6ffeb52e3e9400c159b2fca6957acaa1f0706ccdc1e1d6c6",
+      "manifest": "docs/verification/source-identities/bc8bb9ed57581ccc6ffeb52e3e9400c159b2fca6957acaa1f0706ccdc1e1d6c6.json",
+      "files": 461
+    },
+    "after": {
+      "sha256": "bc8bb9ed57581ccc6ffeb52e3e9400c159b2fca6957acaa1f0706ccdc1e1d6c6",
+      "manifest": "docs/verification/source-identities/bc8bb9ed57581ccc6ffeb52e3e9400c159b2fca6957acaa1f0706ccdc1e1d6c6.json",
+      "files": 461
+    },
+    "changed_during_command": false
+  }
+}

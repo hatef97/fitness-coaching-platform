@@ -1,0 +1,30 @@
+{
+  "baselineFiles": 331,
+  "protectedFilesCompared": 317,
+  "protectedChanges": [],
+  "deletedOriginalFiles": [],
+  "otherTicketsUnchanged": 18,
+  "runnerCounts": {
+    "native-tests.xml": {
+      "tests": 49,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "postgresql-tests.xml": {
+      "tests": 87,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "physicalTables": 8,
+  "businessTables": 1,
+  "frameworkIntegrationTables": 7,
+  "appliedMigrations": 17,
+  "changedFiles": 56,
+  "createdFiles": 42,
+  "modifiedFiles": 14,
+  "note": "Approved specification/checklist/technical plan, all 44 mappings, installed skills and other tickets are byte-identical to the pre-task baseline. No Git checkpoint created.",
+  "brokenMarkdownLinks": []
+}

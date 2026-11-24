@@ -1,0 +1,9 @@
+{
+  "observed_utc": "2026-11-23T20:04:43.868385+00:00",
+  "archive": "C:\\Users\\Asus\\fitness-coaching-checkpoints\\fitness-phase1-p1022-complete-uncommitted-20261123T200440Z.zip",
+  "sha256": "020839e867ad35e0add310f9d4615cbf9229a9fdc7e6e6e3f5bc0cafe83b34f2",
+  "files": 2720,
+  "all_entries_verified_against_workspace": true,
+  "private_local_data_excluded": true,
+  "state": "020/021/022scopedcomplete;023active;018/019Phase1incomplete;Dockerrecoveredwithoutrestart;original16appsstopped,newcandidatehealthy;noGitrelease"
+}

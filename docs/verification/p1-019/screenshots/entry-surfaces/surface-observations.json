@@ -1,0 +1,78 @@
+{
+  "observations": [
+    {
+      "path": "/",
+      "width": 360,
+      "noHorizontalOverflow": true
+    },
+    {
+      "path": "/",
+      "width": 768,
+      "noHorizontalOverflow": true
+    },
+    {
+      "path": "/",
+      "width": 1440,
+      "noHorizontalOverflow": true
+    },
+    {
+      "path": "/register",
+      "width": 360,
+      "noHorizontalOverflow": true
+    },
+    {
+      "path": "/register",
+      "width": 768,
+      "noHorizontalOverflow": true
+    },
+    {
+      "path": "/register",
+      "width": 1440,
+      "noHorizontalOverflow": true
+    },
+    {
+      "path": "/register",
+      "keyboardFocus": {
+        "active": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px"
+      },
+      "measuredContrast": {
+        "button": 7.244735042742039,
+        "guidance": 6.301192622698509,
+        "heading": 13.478600770292813
+      }
+    },
+    {
+      "path": "/sign-in",
+      "width": 360,
+      "noHorizontalOverflow": true
+    },
+    {
+      "path": "/sign-in",
+      "width": 768,
+      "noHorizontalOverflow": true
+    },
+    {
+      "path": "/sign-in",
+      "width": 1440,
+      "noHorizontalOverflow": true
+    },
+    {
+      "path": "/sign-in",
+      "keyboardFocus": {
+        "active": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px"
+      },
+      "measuredContrast": {
+        "button": 7.244735042742039,
+        "guidance": 6.301192622698509,
+        "heading": 13.478600770292813
+      }
+    }
+  ],
+  "actualNetworkPhoneChallengesRequested": 0,
+  "scope": "Entry pages only; authenticated layouts tested separately; text/button samples, not comprehensive WCAG certification",
+  "observedUTC": "2026-11-24T08:32:04.272Z"
+}

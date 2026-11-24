@@ -1,0 +1,35 @@
+{
+  "started_utc": "2026-11-23T19:05:23.340895+00:00",
+  "finished_utc": "2026-11-23T19:05:25.004069+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phone-demo/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.phone-demo.yaml",
+    "up",
+    "-d",
+    "backend",
+    "mail-worker"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "Container fcp-p1001-phone-demo-postgres-1  Running\nContainer fcp-p1001-phone-demo-redis-1  Running\nContainer fcp-p1001-phone-demo-mailpit-1  Running\nContainer fcp-p1001-phone-demo-mailpit-1  Waiting\nContainer fcp-p1001-phone-demo-postgres-1  Waiting\nContainer fcp-p1001-phone-demo-redis-1  Waiting\nContainer fcp-p1001-phone-demo-postgres-1  Waiting\nContainer fcp-p1001-phone-demo-mailpit-1  Healthy\nContainer fcp-p1001-phone-demo-postgres-1  Healthy\nContainer fcp-p1001-phone-demo-mail-worker-1  Starting\nContainer fcp-p1001-phone-demo-postgres-1  Healthy\nContainer fcp-p1001-phone-demo-redis-1  Healthy\nContainer fcp-p1001-phone-demo-backend-1  Starting\nContainer fcp-p1001-phone-demo-mail-worker-1  Started\nContainer fcp-p1001-phone-demo-backend-1  Started\n",
+  "source_identity": {
+    "before": {
+      "sha256": "8032a11543558d7cbea4a3177930624cc80f012b85ca10d7510335a742af5469",
+      "manifest": "docs/verification/source-identities/8032a11543558d7cbea4a3177930624cc80f012b85ca10d7510335a742af5469.json",
+      "files": 439
+    },
+    "after": {
+      "sha256": "8032a11543558d7cbea4a3177930624cc80f012b85ca10d7510335a742af5469",
+      "manifest": "docs/verification/source-identities/8032a11543558d7cbea4a3177930624cc80f012b85ca10d7510335a742af5469.json",
+      "files": 439
+    },
+    "changed_during_command": false
+  }
+}

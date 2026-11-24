@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-11-23T10:33:17.251118+00:00",
+  "finished_utc": "2026-11-23T10:33:17.673093+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "scripts/verify-professor-accounts.py"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"selected_public_accounts\": 2, \"identities_roles_names_match_postgresql\": true, \"database_read_only\": true, \"documentation_names_refreshed\": false}\n",
+  "stderr": ""
+}

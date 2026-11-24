@@ -1,0 +1,11 @@
+{
+  "utc": "2026-11-23T09:33:38.828495+00:00",
+  "procedure": "Read-only Redis TIME/SCAN/ZCOUNT/TTL; no key/subject/pepper exposed and no counter mutation",
+  "live_ip_buckets": [
+    {
+      "requests_in_live_15m_window": 16,
+      "ttl_seconds": 870
+    }
+  ],
+  "request_ceiling_15m": 20
+}

@@ -1,0 +1,41 @@
+{
+  "status": "passed-human-review",
+  "reviewer": "Project owner (user)",
+  "reviewed_utc": null,
+  "authority": ".scratch/phase-1/issues/P1-018-self-contained-persian-professor-report.md: Perform recorded human readability/content/screenshot-secret review; user CP1-01 approval requires human review before019.",
+  "artifacts": [
+    {
+      "path": "docs/reports/phase-1-professor-report.html",
+      "sha256": "55173f3aa18c916c2bc921af5847d3bbc390d795b8a2864070c571618bac03b5",
+      "approved_immutable_copy": "docs/reports/archive/cp1-01-human-approved-20261124/phase-1-professor-report.html"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/offline-report-final/phase-1-professor-report-print.pdf",
+      "sha256": "c5300c568aee09064ef858a35edf27851b1f03617f0292f824ebdf9c4cddaaab",
+      "approved_immutable_copy": "docs/reports/archive/cp1-01-human-approved-20261124/phase-1-professor-report-print.pdf"
+    }
+  ],
+  "questions": [
+    "Persian RTL and mixed LTR technical text readable?",
+    "Diagrams and real screenshots readable?",
+    "A4 print layout readable without clipping?",
+    "Setup and evaluation steps understandable?",
+    "Any usable OTP/password/TOTP/recovery/session/signing secret visible?"
+  ],
+  "automated_and_ai_checks": "Passed separately; cannot substitute for human participation. Finite33known synthetic values /138textartifacts0matches, not OCR/exhaustive guarantee. Prior transient OTP diagnostic incident invalidated/redacted and documented.",
+  "acceptance_limits": "Report-scope human018approval only. Not professor/academic acceptance; EXT-01/02 unresolved. Owner explicitly authorizes019final technical reconciliation and report status updates, stop beforePhase2.",
+  "reviewed_utc_note": "Exact inspection time not supplied; approval is the current explicit user message. Recording time below is not invented review timing.",
+  "approval_recorded_utc": "2026-11-24T07:51:27.010006+00:00",
+  "approval_source": "Owner message: PASS - Human review approved. I have inspected the updated CP1-01 Persian HTML report and its matching 46-page print PDF.",
+  "accepted_scope": [
+    "Persian RTL and English LTR readability",
+    "Architecture, Use Case, Activity and ERD diagrams",
+    "Redesigned Hamghadam UI screenshots",
+    "Desktop, tablet and mobile presentation",
+    "Print layout and readability",
+    "Setup and demonstration instructions",
+    "Technical evidence and documented limitations",
+    "No visible usable authentication secrets identified during human review"
+  ],
+  "accepted_minor_issues": "Minor whitespace and print-density issues acceptable; no further redesign required."
+}

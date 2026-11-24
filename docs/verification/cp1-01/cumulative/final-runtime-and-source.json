@@ -1,0 +1,416 @@
+{
+  "utc": "2026-11-24T00:22:16.211676+00:00",
+  "container_checks": [
+    {
+      "container": "fcp-p1001-phone-demo-backend-1",
+      "image_id": "sha256:070353b141eb48603a524e98371ccfea5a77daceb20a010cdbb10e9df26567c4",
+      "operator_store_environment_absent": true,
+      "operator_store_mount_absent": true
+    },
+    {
+      "container": "fcp-p1001-phone-demo-mail-worker-1",
+      "image_id": "sha256:070353b141eb48603a524e98371ccfea5a77daceb20a010cdbb10e9df26567c4",
+      "operator_store_environment_absent": true,
+      "operator_store_mount_absent": true
+    }
+  ],
+  "database": "fcp_phone_demo",
+  "matched_product_python_files": 97,
+  "mismatches": [],
+  "files": [
+    {
+      "path": "apps/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apps/accounts/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apps/accounts/api.py",
+      "sha256": "1f4222925bba868c24cf87f03849ac1cfd4f7d4fdf18cd382ecc0e6d115919ab"
+    },
+    {
+      "path": "apps/accounts/apps.py",
+      "sha256": "7c662c06ffb5368690043ae4fa522d376f0fe202bff3f7a26ea6052facd8d863"
+    },
+    {
+      "path": "apps/accounts/management/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apps/accounts/management/commands/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apps/accounts/management/commands/makemigrations.py",
+      "sha256": "e64ceded129678b9c92974a0945d5c9d94a94e9a9e32379c31e9aa7df4c25d41"
+    },
+    {
+      "path": "apps/accounts/management/commands/migrate.py",
+      "sha256": "856fd7a2cab743ed1bb1d0df44fb49ef8698cf84f8a8bbc08dcb7420fecceccb"
+    },
+    {
+      "path": "apps/accounts/migrations/0001_initial.py",
+      "sha256": "6a9384605115123ef1cdf2bd83c00a0b12c347e8f1ddd041a7f30e54b4525a87"
+    },
+    {
+      "path": "apps/accounts/migrations/0002_user_user_email_lowercase_and_more.py",
+      "sha256": "0c186138fb40f641f288061ae062f6158e4b0b1358855a44c0525101a118a899"
+    },
+    {
+      "path": "apps/accounts/migrations/0003_user_user_category_valid_user_user_category_flags_and_more.py",
+      "sha256": "8c29819f03f90b879617b76ac5b39499d343ed02189bf39814f00ec4fa56c8b8"
+    },
+    {
+      "path": "apps/accounts/migrations/0004_athleteprofile_coachprofile.py",
+      "sha256": "0c50e0486d6a2e7f3101186836a6ff271db893ab7222eecef72b77de8c961b61"
+    },
+    {
+      "path": "apps/accounts/migrations/0005_expand_phone_identity.py",
+      "sha256": "cc5a729f0bf9f64a31a5d54e25e93bfad1a96c8510b1ed668a7a0f797080dfc9"
+    },
+    {
+      "path": "apps/accounts/migrations/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apps/accounts/models.py",
+      "sha256": "996afc69cc7039d9db449a8ca090e3c6196e0d75ad516fe698a2e33262fff88f"
+    },
+    {
+      "path": "apps/accounts/services.py",
+      "sha256": "13ed693ea7337562af91a95aa754be002c8a785ce31d73e26a8d05f1e0ef35aa"
+    },
+    {
+      "path": "apps/accounts/validation.py",
+      "sha256": "73c7ec778b6b1c0c8bb7b68872efbb4a669d90ad699b1508233a9f335b5ccf70"
+    },
+    {
+      "path": "apps/admin_security/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apps/admin_security/admin_site.py",
+      "sha256": "e005eda01250746e947d36e5a756d2a97b118003fb7dbcc13d67dfdfe10af829"
+    },
+    {
+      "path": "apps/admin_security/apps.py",
+      "sha256": "938580e4dd9597ffc0492e149c94a986242b06048b01b7b5f784a6b815ec054f"
+    },
+    {
+      "path": "apps/admin_security/authentication.py",
+      "sha256": "ca7185e9a5f37d01689460ddab7a3be1634a65cc59a0fb8b557da15b335da750"
+    },
+    {
+      "path": "apps/admin_security/backends.py",
+      "sha256": "a54102e7d45bdc9ca4dd4822e5dc8bd080dad1750848bea75aa96efa12a6fd7c"
+    },
+    {
+      "path": "apps/admin_security/enrollment.py",
+      "sha256": "08a24212ed0cd813c84f26cf14383b8e43cef9f1bea55b5f3bda43f858a9f876"
+    },
+    {
+      "path": "apps/admin_security/gate.py",
+      "sha256": "7e81cce9c8c02d9c9fe7d67740ba28de20342cd94e61fcb7f717d79adf946905"
+    },
+    {
+      "path": "apps/admin_security/grants.py",
+      "sha256": "26a6b731eb550094c702bc24487acb36924c96711ead48124d7c30ce0220cda0"
+    },
+    {
+      "path": "apps/admin_security/management/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apps/admin_security/management/commands/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apps/admin_security/management/commands/changepassword.py",
+      "sha256": "8f2c5096e56edf7c6fe6c825ffe74911b0dc593ed67a75c2045c06e3375f1b24"
+    },
+    {
+      "path": "apps/admin_security/management/commands/createsuperuser.py",
+      "sha256": "fc75cce55f9f1e7ca949fe856ca61b5111551d6574a9a8e5d8d270bca19b8901"
+    },
+    {
+      "path": "apps/admin_security/management/commands/provision_admin.py",
+      "sha256": "f756cbddd503b7dc5b5ca851e7fad1440e356d8bf8a881a9ab809ffb02ebb870"
+    },
+    {
+      "path": "apps/admin_security/management/commands/reset_admin_mfa.py",
+      "sha256": "6b6f7ddca071072dc73e55d3d192cfbd154e7e3199aba810a3a4a7bc48c1922a"
+    },
+    {
+      "path": "apps/admin_security/management/commands/reset_admin_password.py",
+      "sha256": "24150f4ab0d7bc0f44cb30c671f364e21e71c1d5ef18c77c1f78b1007a2befd4"
+    },
+    {
+      "path": "apps/admin_security/management/recovery_command.py",
+      "sha256": "6ce7dd983b49f6bdff607e8dfb5b1e1cbe475ed4ef937863c080f9538c54455d"
+    },
+    {
+      "path": "apps/admin_security/middleware.py",
+      "sha256": "d935755e4f3d8c7c0547c65990a38a5afe17a138f976a03b1f7daa156b479784"
+    },
+    {
+      "path": "apps/admin_security/migrations/0001_initial.py",
+      "sha256": "3c127b091325fc0356c9cf1c86ebf546ba822fc627f4f3dfff03a512e72c67cf"
+    },
+    {
+      "path": "apps/admin_security/migrations/0002_recoverycode_enrollmentgrant.py",
+      "sha256": "f27957879c97b9a874be13c8154a65abf6777e80873a9d32f6f2f827740c60b7"
+    },
+    {
+      "path": "apps/admin_security/migrations/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apps/admin_security/models.py",
+      "sha256": "1332a8de67904f214fff2d7aec6e10cf5614fc9f069d061dad41190b88d287e3"
+    },
+    {
+      "path": "apps/admin_security/operators.py",
+      "sha256": "97dc3c2d4e03acb932ef461258d0bda3008c0a22bf15cd9c658e3bf76220531a"
+    },
+    {
+      "path": "apps/admin_security/otp_middleware.py",
+      "sha256": "f3aff1c44d8bcd64656c659e3a9a2b6ba90dc56b80655a502be5baabdefaa88f"
+    },
+    {
+      "path": "apps/admin_security/provisioning.py",
+      "sha256": "8656307c55b1aea80607cc501789854e8397b5b19098a8e2a396ce22228111fd"
+    },
+    {
+      "path": "apps/admin_security/read_only.py",
+      "sha256": "c9a34e216a3a43f498cb8e874172b93f412096fdc52f451d37d160700d93b87b"
+    },
+    {
+      "path": "apps/admin_security/recovery.py",
+      "sha256": "0b44469138d81720d702358fd84cc988176233e0aeb3dfa68df05f635e9303ff"
+    },
+    {
+      "path": "apps/admin_security/urls.py",
+      "sha256": "7a13f31b8657cd2e1f85dd75f69a41bb8604ba87a7d2e0c8b761b67b3c3af730"
+    },
+    {
+      "path": "apps/admin_security/views.py",
+      "sha256": "74faa957960809d79374a7c8d3cc2874fc405e27abd5be5c66bf7f387ff5f1a1"
+    },
+    {
+      "path": "apps/public_auth/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apps/public_auth/api.py",
+      "sha256": "10843e636d89c8d1ee1e58da59cf1ab18c7afb36a0f02475f08e2590df8c36ef"
+    },
+    {
+      "path": "apps/public_auth/apps.py",
+      "sha256": "5b0bc9a1cb0a79317e544dd22f8e8c1cb790bdc6d98e41df12ec23b407ee57cf"
+    },
+    {
+      "path": "apps/public_auth/authentication.py",
+      "sha256": "5918627ebc809e597bd0560241b96c1bb8cfff915214441f0f6e1788f6daf54a"
+    },
+    {
+      "path": "apps/public_auth/delivery.py",
+      "sha256": "64586c714c1e3891c92f467b2844131f29bdeca7bd0e705fd1f513abac4bf88c"
+    },
+    {
+      "path": "apps/public_auth/management/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apps/public_auth/management/commands/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apps/public_auth/management/commands/deliver_auth_mail.py",
+      "sha256": "7986ba66391b650a8652f6238a02da843fddf50dd6bf7478990137f1728a8bc0"
+    },
+    {
+      "path": "apps/public_auth/migrations/0001_initial.py",
+      "sha256": "d3c19a114a432b6f099fd81bbebba888ed278e24b86b9615144d49dbbd8d660a"
+    },
+    {
+      "path": "apps/public_auth/migrations/0002_publicsession.py",
+      "sha256": "486ffd7abdeb0156258329336f42cd9e66cb6af09717da208bb440bcd1204d6f"
+    },
+    {
+      "path": "apps/public_auth/migrations/0003_expand_phone_challenge.py",
+      "sha256": "de121087b8c708589cd67e39da7b6c794c7230c44633363679555d8ec25f54cf"
+    },
+    {
+      "path": "apps/public_auth/migrations/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apps/public_auth/models.py",
+      "sha256": "835d30f369264967333357abf0551eec0ebd2241c547ad4fa8b904a1ca990bfd"
+    },
+    {
+      "path": "apps/public_auth/otp.py",
+      "sha256": "a07e992cd174188dbeffd563008b4f693555c86a1008fe82fd7b8e82df02e154"
+    },
+    {
+      "path": "apps/public_auth/schema.py",
+      "sha256": "9e7e2bb6473984c1ca9a6674508586eddda3f5e7586a5f68d21949179ae5e931"
+    },
+    {
+      "path": "apps/public_auth/serializers.py",
+      "sha256": "e22e4334a4d9b9c3b351a1f5aa2cdba85539e3e02f9e2b669f12df90e84325ed"
+    },
+    {
+      "path": "apps/public_auth/sessions.py",
+      "sha256": "508cb821eeb6735a75a512ee332dc95dc9972ee2216f10f421dd0d87cbd71844"
+    },
+    {
+      "path": "apps/public_auth/verification.py",
+      "sha256": "f6192922a8d4aacf542ec49ba51c11102ab9f3ab7decb87797f63a4e08c63ce0"
+    },
+    {
+      "path": "apps/security_audit/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apps/security_audit/apps.py",
+      "sha256": "71ecf6ef01cfdc17fcbcd163fe4f29ff1cf55a9ba2f3ee3dd65820125ed62183"
+    },
+    {
+      "path": "apps/security_audit/migrations/0001_initial.py",
+      "sha256": "e47c88ef471b519550349839cac2fecf27a2ed7868cf83a6c1802f203e9f992f"
+    },
+    {
+      "path": "apps/security_audit/migrations/0002_runtime_append_only.py",
+      "sha256": "e27a0e14aff40a2b9dfce7cc7aef863a8afc543e866b295c5771a7c9355be67c"
+    },
+    {
+      "path": "apps/security_audit/migrations/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apps/security_audit/models.py",
+      "sha256": "a0c1009112d54e82accaf976c518f72c5e325f78a31037adfe8dc1f2becfa0c8"
+    },
+    {
+      "path": "apps/security_audit/services.py",
+      "sha256": "a65bd9663d0e86fffa8c9ebf792db49850ab6055a300b85a8efd854d8ffe2f9c"
+    },
+    {
+      "path": "config/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "config/asgi.py",
+      "sha256": "a2cf068dd7ec40f2b9145c9321a473c34093034d54bfe8a7025541fe4f48b552"
+    },
+    {
+      "path": "config/database_safety.py",
+      "sha256": "5e7217c4e2387ef18bc8a03f7eefe60486a8ac2817eae48e49fedead78c9c76e"
+    },
+    {
+      "path": "config/phone_demo.py",
+      "sha256": "a30b449bf82ebb6d06caf20d781b54504edd2ac47fd4e86a8ed3ea7cc66320e1"
+    },
+    {
+      "path": "config/settings/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "config/settings/administration.py",
+      "sha256": "fb62847a33732f5bf9ea7db0e5eda368629c13ddf46fc02c4c24f6382a6da441"
+    },
+    {
+      "path": "config/settings/assets.py",
+      "sha256": "1119a63b1cfff6652422e71c35bcd46b963a8152cb543772738702c5b08251b6"
+    },
+    {
+      "path": "config/settings/base.py",
+      "sha256": "763ccb46ed078f6caaf8efe1b9122e7b628d54bbfad93bc3d08d4f9bec5e1832"
+    },
+    {
+      "path": "config/settings/environment.py",
+      "sha256": "cfc8a64bb8c0f56deb21d0a23d8abf861f7abe9d24b8dc3573fb974d63899434"
+    },
+    {
+      "path": "config/settings/local.py",
+      "sha256": "1460c114c13f7bfe839c66d2c7b64e37e6f1f2276ffc95bbf1615d42ac2d56ad"
+    },
+    {
+      "path": "config/settings/migration.py",
+      "sha256": "c9cbcfeeec9ff118f8aaa29ac10614add2b6b9b020859fa4dd53c39d49d571e8"
+    },
+    {
+      "path": "config/settings/operations.py",
+      "sha256": "005d8f368a879b1dfbd2db9f7a76f5b72b05bf473774ed28bd5b6ec64813ac75"
+    },
+    {
+      "path": "config/settings/phone_demo_tls.py",
+      "sha256": "43fad63be522520d6cc5271c269631ba78e687657caa2d4eec79ce4d17a7a277"
+    },
+    {
+      "path": "config/settings/production.py",
+      "sha256": "42e8160558007891051ef5f2db35f88a0266877cd6213435c12c1e7dae9e457b"
+    },
+    {
+      "path": "config/settings/test.py",
+      "sha256": "07b18120ea0de8fdf88f3a7e18d2977e534f9201e1c61f27c9b4c2494cc1e357"
+    },
+    {
+      "path": "config/settings/test_database.py",
+      "sha256": "2d8b26b6a1e52bc9a65d9d2c0ccbdd4889dbdd1a20d5f9d3db6064b56ee622e5"
+    },
+    {
+      "path": "config/settings/tls_test.py",
+      "sha256": "404c21518cfd78ee75f32a57a23d8b58f597e97a8e15da781402c43f29e7d6d4"
+    },
+    {
+      "path": "config/testing.py",
+      "sha256": "082e188ef15b242cb8fa5e116a61db32e7648f67bcc94db8a1c788e52652e1bf"
+    },
+    {
+      "path": "config/urls.py",
+      "sha256": "93e492570d51a4d6ff72c2ca4daeb9254dd37884d5f6630585dfc076f3df8911"
+    },
+    {
+      "path": "shared/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shared/api.py",
+      "sha256": "491591ad3ad8fd910eccf20b5ecfbfe7b13e4cab5753d2562294640339a5012d"
+    },
+    {
+      "path": "shared/exception_reports.py",
+      "sha256": "d16b74444e4fa7b81c0a398bda5b12b249468545f6287f4b6be8761336523bf1"
+    },
+    {
+      "path": "shared/hidden_input.py",
+      "sha256": "1f6470ae7093ce94caf5b4c288bc22cdb70f12b24367629cc172085d960f1710"
+    },
+    {
+      "path": "shared/middleware.py",
+      "sha256": "dabac3eb1a11dc593a574ca178044e91928f875a9d36642f1a52a0e7e7852749"
+    },
+    {
+      "path": "shared/network.py",
+      "sha256": "6e9a74614e30f8e7863e3705534ab1d1f07616c762f8b68433d994963d8f5ca9"
+    },
+    {
+      "path": "shared/rate_limits.py",
+      "sha256": "ac2f8bb670cb1ebad5dab90822b7365514982177ae3958c8c6b8f0da81927942"
+    },
+    {
+      "path": "shared/secrets.py",
+      "sha256": "232175a1b1568117299d75f12899f114c88080159edcacac65545e3864c28889"
+    }
+  ],
+  "images": {
+    "fcp-p1001-phone-demo-backend-1": "sha256:070353b141eb48603a524e98371ccfea5a77daceb20a010cdbb10e9df26567c4",
+    "fcp-p1001-phone-demo-mail-worker-1": "sha256:070353b141eb48603a524e98371ccfea5a77daceb20a010cdbb10e9df26567c4",
+    "fcp-p1001-phone-demo-frontend-1": "sha256:ae53287fa8cb6efbf4c98fd43ff9a0a42b1811610a2083fde12447d649710c26",
+    "fcp-p1001-phone-demo-gateway-1": "sha256:5813f7eb9b94fac4970f9f576695fe1ed1d53d41586fd3eaa350caf7c4627d9c"
+  }
+}

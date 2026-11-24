@@ -1,0 +1,15 @@
+{
+  "started_utc": "2026-11-23T04:22:32.450776+00:00",
+  "finished_utc": "2026-11-23T04:22:32.853850+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "run",
+    "-it",
+    "--help"
+  ],
+  "exit_code": 0,
+  "stdout": "\nUsage:  docker compose run [options] [-v VOLUME...] [-p PORT...] [-e KEY=VAL...] [-l KEY=VALUE...] SERVICE [COMMAND] [ARGS...]\n\nRun a one-off command on a service.\n\nOptions:\n  -d, --detach                Run container in background and print\n                              container ID\n      --entrypoint string     Override the entrypoint of the image\n  -e, --env stringArray       Set environment variables\n  -i, --interactive           Keep STDIN open even if not attached.\n                              (default true)\n  -l, --label stringArray     Add or override a label\n      --name string            Assign a name to the container\n  -T, --no-TTY                Disable pseudo-TTY allocation (default:\n                              auto-detected). (default true)\n      --no-deps               Don't start linked services.\n  -p, --publish stringArray   Publish a container's port(s) to the host.\n      --quiet-pull            Pull without printing progress information.\n      --rm                    Automatically remove the container when it exits\n      --service-ports         Run command with the service's ports\n                              enabled and mapped to the host.\n      --use-aliases           Use the service's network useAliases in the\n                              network(s) the container connects to.\n  -u, --user string           Run as specified username or uid\n  -v, --volume stringArray    Bind mount a volume.\n  -w, --workdir string        Working directory inside the container\n",
+  "stderr": ""
+}

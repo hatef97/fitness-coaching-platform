@@ -1,0 +1,26 @@
+{
+  "started_utc": "2026-11-22T19:28:30.526196+00:00",
+  "finished_utc": "2026-11-22T19:28:34.491169+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "stop",
+    "-t",
+    "1",
+    "fcp-p1001-demo-frontend-1",
+    "fcp-p1001-demo-backend-1",
+    "fcp-p1001-demo-mail-worker-1",
+    "fcp-p1001-test-frontend-1",
+    "fcp-p1001-test-backend-1",
+    "fcp-p1001-test-mail-worker-1",
+    "fcp-p1001-gateway-tests-frontend-1",
+    "fcp-p1001-gateway-tests-backend-1",
+    "fcp-p1001-gateway-tests-mail-worker-1",
+    "fcp-p1001-gateway-tests-probe_a-1",
+    "fcp-p1001-gateway-tests-probe_b-1",
+    "fcp-p1001-gateway-tests-probe_c-1"
+  ],
+  "exit_code": 0,
+  "stdout": "fcp-p1001-demo-frontend-1\nfcp-p1001-demo-backend-1\nfcp-p1001-demo-mail-worker-1\nfcp-p1001-test-frontend-1\nfcp-p1001-test-backend-1\nfcp-p1001-test-mail-worker-1\nfcp-p1001-gateway-tests-frontend-1\nfcp-p1001-gateway-tests-backend-1\nfcp-p1001-gateway-tests-mail-worker-1\nfcp-p1001-gateway-tests-probe_a-1\nfcp-p1001-gateway-tests-probe_b-1\nfcp-p1001-gateway-tests-probe_c-1\n",
+  "stderr": ""
+}

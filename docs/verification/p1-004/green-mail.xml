@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="3" time="3.499" timestamp="2026-11-22T10:25:19.125059+00:00" hostname="356af2ad760d"><testcase classname="apps.public_auth.tests.test_requests" name="test_registration_request_returns_generic_acceptance_without_creating_a_user" time="2.514" /><testcase classname="apps.public_auth.tests.test_requests" name="test_worker_delivers_real_email_for_both_roles_and_erases_ciphertext[ATHLETE]" time="0.280"><failure message="assert 0 == 1&#10; +  where 0 = len([])">apps/public_auth/tests/test_requests.py:56: in test_worker_delivers_real_email_for_both_roles_and_erases_ciphertext
+    assert len(messages["messages"]) == 1
+E   assert 0 == 1
+E    +  where 0 = len([])</failure></testcase><testcase classname="apps.public_auth.tests.test_requests" name="test_worker_delivers_real_email_for_both_roles_and_erases_ciphertext[COACH]" time="0.117"><failure message="assert 0 == 1&#10; +  where 0 = len([])">apps/public_auth/tests/test_requests.py:56: in test_worker_delivers_real_email_for_both_roles_and_erases_ciphertext
+    assert len(messages["messages"]) == 1
+E   assert 0 == 1
+E    +  where 0 = len([])</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,88 @@
+{
+  "candidate_id": "FCP-P1-CP1-01-CANDIDATE-20261124",
+  "generated_utc": "2026-11-24T00:39:18.504199+00:00",
+  "scope_amendment": "CP1-01v1.0",
+  "type": "local-candidate-delivery-inventory-not-final-release-or-acceptance",
+  "source_identity": {
+    "sha256": "732d4011cc54748d286c2495ad7919c18503335feef6c643ad3df08d9d8411a8",
+    "manifest": "docs/verification/source-identities/732d4011cc54748d286c2495ad7919c18503335feef6c643ad3df08d9d8411a8.json",
+    "files": 455
+  },
+  "artifacts": [
+    {
+      "path": "docs/reports/phase-1-professor-report.html",
+      "sha256": "55173f3aa18c916c2bc921af5847d3bbc390d795b8a2864070c571618bac03b5"
+    },
+    {
+      "path": "docs/reports/phase-1-report-inputs.json",
+      "sha256": "0f9092bd4aaf82f8f3734b0f8d32b6e4999d318b39641836917758b72c255518"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/offline-report-final/phase-1-professor-report-print.pdf",
+      "sha256": "c5300c568aee09064ef858a35edf27851b1f03617f0292f824ebdf9c4cddaaab"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/human-review.json",
+      "sha256": "b98858b8719c0324bd0e9c05257f2a9c8c61eb2e04d1be69a56f8fd7b325bf58"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/scenario-evidence.json",
+      "sha256": "4860f699b31e28a4b1b95a6d1bdf8d072d186539ce13b5a9035867bdcbba7c79"
+    },
+    {
+      "path": "docs/specifications/phase-1-srs-v1.1.md",
+      "sha256": "080ab7e530daeed38f3b1a39ebe3fac4060137f65c0ffd913402d91811a02848"
+    },
+    {
+      "path": "docs/database/phase-1-physical-erd.md",
+      "sha256": "a997303dbe1d6b5438755bcdcdbcb1130e2524f14fa02fb50919d97e299c47a6"
+    },
+    {
+      "path": "docs/database/phase-1-planned-conceptual-erd.md",
+      "sha256": "8c72b5085be07a163e0146c3e1d7dac64f4cdf3f8705c36cbbb6d25a2019496b"
+    },
+    {
+      "path": "docs/api/phase-1-openapi.json",
+      "sha256": "bfcb8a63ceb783630f00fa88b486fcbd43cbe913a703d21046c304b79761cd02"
+    },
+    {
+      "path": "docs/demo/phase-1-phone-professor-demonstration.md",
+      "sha256": "b8e207217036a3730adcea166af93cdddac5f260e53be97264f6f61674b6f822"
+    },
+    {
+      "path": "docs/demo/phase-1-phone-demo-accounts.json",
+      "sha256": "63f9ea3de655f11a204b76598499c2706a0a87aa8076dba8882674b65e7d7a39"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/final-source-applicability.json",
+      "sha256": "8a5c4ac891f971fc6dc7ca34dc7fffa9d6d010ef7e17bf830fdd62cd0c769612"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/reviews.md",
+      "sha256": "530e4850b9655ac5e148619214e4e4252ac70286b469f9f73b22502a6c93e55f"
+    },
+    {
+      "path": "docs/reports/phase-1-cp1-01-ui-review.html",
+      "sha256": "3ab0bfcd6e81867bfac4466a484481f52e7f2fb5d401084ebba22a37d1e627d1"
+    }
+  ],
+  "eight_obligations": {
+    "integrated_application": "Implemented, current localphone candidate seven services healthy/running; no deployedSMS",
+    "preserved_functionality": "Current regression plus untouchedsevenlegacyDBs/333aggregate verified; not an emailcutover",
+    "technical_academic_docs": "CurrentSRSv1.1/API/diagrams/physicalandplannedERD/migration/runbook",
+    "actual_verification": "523PG/165host/62unit/build/type/currentbrowser/security/independentreproduction; finitecoverage/failuresdisclosed",
+    "persian_report": "59hashedinputs,18embeddedimages/diagrams,44traces; finaloffline/printpassed, humanreviewpending",
+    "reproducible_demo": "NewsyntheticAdmin/publicroles independentlyreproduced on existinghost; notcleanhostproof",
+    "acceptance_checklist": "44stablecontributionmappings18amended26regressed; final019pending",
+    "identified_checkpoint": "Localcandidate/sourceidentities; external023archive metadata recorded separately aftercreation; noGit action"
+  },
+  "gates": {
+    "P1-018_human_review": "pending",
+    "P1-019_final_acceptance_and_release_manifest": "not-started-awaiting018",
+    "EXT-01_12_table_academic_interpretation": "unresolved",
+    "EXT-02_academic_deadline": "unresolved"
+  },
+  "academic_acceptance": false,
+  "phase1_complete": false,
+  "git_or_deployment_actions": []
+}

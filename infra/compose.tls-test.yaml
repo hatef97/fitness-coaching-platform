@@ -1,0 +1,15 @@
+# New local test volumes and a local Caddy CA. No production service or secrets.
+services:
+  gateway:
+    volumes:
+      - ./Caddyfile.tls-test:/etc/caddy/Caddyfile:ro
+    healthcheck:
+      test: ["CMD", "wget", "--no-check-certificate", "-q", "-O", "/dev/null", "https://localhost:8080/"]
+  backend:
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.tls_test
+      DJANGO_CSRF_TRUSTED_ORIGINS: https://localhost:${FCP_PORT}
+  mail-worker:
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.tls_test
+      DJANGO_CSRF_TRUSTED_ORIGINS: https://localhost:${FCP_PORT}

@@ -1,0 +1,8 @@
+{
+  "utc": "2026-11-23T09:15:38.332402+00:00",
+  "container": "fcp-p1017-linux-webkit-9d208db8",
+  "endpoint_file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\.local\\browser-tests\\p1017-9d208db80ebe4d24b59e613396b3acb9\\endpoint.json",
+  "private_directory": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\.local\\browser-tests\\p1017-9d208db80ebe4d24b59e613396b3acb9",
+  "published_bind": "127.0.0.1:9345",
+  "image": "mcr.microsoft.com/playwright:v1.65.1-noble"
+}

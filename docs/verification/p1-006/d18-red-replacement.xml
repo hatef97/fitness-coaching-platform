@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="3.847" timestamp="2026-11-22T19:01:35.603357+00:00" hostname="b3a7694cf988"><testcase classname="apps.public_auth.tests.test_registration_verification" name="test_browser_cookie_replacement_revokes_previous_access_and_preserves_independent_session" time="3.342"><failure message="assert 200 == 401&#10; +  where 200 = &lt;Response status_code=200, &quot;application/json&quot;&gt;.status_code">apps/public_auth/tests/test_registration_verification.py:96: in test_browser_cookie_replacement_revokes_previous_access_and_preserves_independent_session
+    assert old_access.status_code == 401
+E   assert 200 == 401
+E    +  where 200 = &lt;Response status_code=200, "application/json"&gt;.status_code</failure></testcase></testsuite></testsuites>

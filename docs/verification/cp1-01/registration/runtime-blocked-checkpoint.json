@@ -1,0 +1,9 @@
+{
+  "observed_utc": "2026-11-23T19:13:03.876067+00:00",
+  "archive": "C:\\Users\\Asus\\fitness-coaching-checkpoints\\fitness-phase1-cp1-runtime-blocked-20261123T191300Z.zip",
+  "sha256": "368e1089d713e4a80803d241cea033e474eeb9f3f57b0a9a3ede0506a5165131",
+  "files": 2660,
+  "all_entries_verified_against_workspace": true,
+  "private_local_data_excluded": true,
+  "state": "020/021scopedcomplete;022blockedDockercontroliotimeout;019/018andPhase1incomplete;appstoprequestfinalstateunknown;nosourceconversion022;noGitrelease"
+}

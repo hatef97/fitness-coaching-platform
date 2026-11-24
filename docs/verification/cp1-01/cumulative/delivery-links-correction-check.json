@@ -1,0 +1,9 @@
+{
+  "files": [
+    "README.md",
+    "docs/api/phase-1-contract.md"
+  ],
+  "current_phone_setup_srs_report_pair_and_evidence_links": true,
+  "historical_references_explicitly_qualified": true,
+  "scope": "Implementer focused regression for independentSpecP2; finalPDFexistence verified after actual print generation; not independent retest"
+}

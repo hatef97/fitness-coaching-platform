@@ -1,0 +1,206 @@
+{
+  "role": "athlete",
+  "observedUTC": "2026-11-24T08:21:59.725Z",
+  "observations": [
+    {
+      "view": "profile",
+      "width": 360,
+      "zoomScale": 1,
+      "effectiveCssWidth": 360,
+      "noOverflow": true,
+      "sampledText": 25,
+      "lowestContrast": 5.740132789039606,
+      "reducedMotionViolations": 0,
+      "unlabeledInputs": 0
+    },
+    {
+      "view": "profile",
+      "width": 360,
+      "zoomScale": 2,
+      "effectiveCssWidth": 180,
+      "noOverflow": true,
+      "sampledText": 25,
+      "lowestContrast": 5.740132789039606,
+      "reducedMotionViolations": 0,
+      "unlabeledInputs": 0
+    },
+    {
+      "view": "profile",
+      "width": 768,
+      "zoomScale": 1,
+      "effectiveCssWidth": 768,
+      "noOverflow": true,
+      "sampledText": 25,
+      "lowestContrast": 5.740132789039606,
+      "reducedMotionViolations": 0,
+      "unlabeledInputs": 0
+    },
+    {
+      "view": "profile",
+      "width": 768,
+      "zoomScale": 2,
+      "effectiveCssWidth": 384,
+      "noOverflow": true,
+      "sampledText": 25,
+      "lowestContrast": 5.740132789039606,
+      "reducedMotionViolations": 0,
+      "unlabeledInputs": 0
+    },
+    {
+      "view": "profile",
+      "width": 1440,
+      "zoomScale": 1,
+      "effectiveCssWidth": 1440,
+      "noOverflow": true,
+      "sampledText": 25,
+      "lowestContrast": 5.740132789039606,
+      "reducedMotionViolations": 0,
+      "unlabeledInputs": 0
+    },
+    {
+      "view": "profile",
+      "width": 1440,
+      "zoomScale": 2,
+      "effectiveCssWidth": 720,
+      "noOverflow": true,
+      "sampledText": 25,
+      "lowestContrast": 5.740132789039606,
+      "reducedMotionViolations": 0,
+      "unlabeledInputs": 0
+    },
+    {
+      "view": "profile-saving",
+      "width": 360,
+      "zoomScale": 1,
+      "effectiveCssWidth": 360,
+      "noOverflow": true,
+      "sampledText": 24,
+      "lowestContrast": 5.740132789039606,
+      "reducedMotionViolations": 0,
+      "unlabeledInputs": 0
+    },
+    {
+      "view": "profile-saving",
+      "width": 360,
+      "zoomScale": 2,
+      "effectiveCssWidth": 180,
+      "noOverflow": true,
+      "sampledText": 24,
+      "lowestContrast": 5.740132789039606,
+      "reducedMotionViolations": 0,
+      "unlabeledInputs": 0
+    },
+    {
+      "view": "profile-saving",
+      "width": 768,
+      "zoomScale": 1,
+      "effectiveCssWidth": 768,
+      "noOverflow": true,
+      "sampledText": 24,
+      "lowestContrast": 5.740132789039606,
+      "reducedMotionViolations": 0,
+      "unlabeledInputs": 0
+    },
+    {
+      "view": "profile-saving",
+      "width": 768,
+      "zoomScale": 2,
+      "effectiveCssWidth": 384,
+      "noOverflow": true,
+      "sampledText": 24,
+      "lowestContrast": 5.740132789039606,
+      "reducedMotionViolations": 0,
+      "unlabeledInputs": 0
+    },
+    {
+      "view": "profile-saving",
+      "width": 1440,
+      "zoomScale": 1,
+      "effectiveCssWidth": 1440,
+      "noOverflow": true,
+      "sampledText": 24,
+      "lowestContrast": 5.740132789039606,
+      "reducedMotionViolations": 0,
+      "unlabeledInputs": 0
+    },
+    {
+      "view": "profile-saving",
+      "width": 1440,
+      "zoomScale": 2,
+      "effectiveCssWidth": 720,
+      "noOverflow": true,
+      "sampledText": 24,
+      "lowestContrast": 5.740132789039606,
+      "reducedMotionViolations": 0,
+      "unlabeledInputs": 0
+    },
+    {
+      "view": "profile-saved",
+      "width": 360,
+      "zoomScale": 1,
+      "effectiveCssWidth": 360,
+      "noOverflow": true,
+      "sampledText": 26,
+      "lowestContrast": 5.740132789039606,
+      "reducedMotionViolations": 0,
+      "unlabeledInputs": 0
+    },
+    {
+      "view": "profile-saved",
+      "width": 360,
+      "zoomScale": 2,
+      "effectiveCssWidth": 180,
+      "noOverflow": true,
+      "sampledText": 26,
+      "lowestContrast": 5.740132789039606,
+      "reducedMotionViolations": 0,
+      "unlabeledInputs": 0
+    },
+    {
+      "view": "profile-saved",
+      "width": 768,
+      "zoomScale": 1,
+      "effectiveCssWidth": 768,
+      "noOverflow": true,
+      "sampledText": 26,
+      "lowestContrast": 5.740132789039606,
+      "reducedMotionViolations": 0,
+      "unlabeledInputs": 0
+    },
+    {
+      "view": "profile-saved",
+      "width": 768,
+      "zoomScale": 2,
+      "effectiveCssWidth": 384,
+      "noOverflow": true,
+      "sampledText": 26,
+      "lowestContrast": 5.740132789039606,
+      "reducedMotionViolations": 0,
+      "unlabeledInputs": 0
+    },
+    {
+      "view": "profile-saved",
+      "width": 1440,
+      "zoomScale": 1,
+      "effectiveCssWidth": 1440,
+      "noOverflow": true,
+      "sampledText": 26,
+      "lowestContrast": 5.740132789039606,
+      "reducedMotionViolations": 0,
+      "unlabeledInputs": 0
+    },
+    {
+      "view": "profile-saved",
+      "width": 1440,
+      "zoomScale": 2,
+      "effectiveCssWidth": 720,
+      "noOverflow": true,
+      "sampledText": 26,
+      "lowestContrast": 5.740132789039606,
+      "reducedMotionViolations": 0,
+      "unlabeledInputs": 0
+    }
+  ],
+  "sessionSetup": "Privileged local fixture for an alreadyOTP-confirmed synthetic account created in019; layout-only, NOTOTP/login evidence; noaccountcreate/reset or ratelimit mutation",
+  "scope": "Actual authenticated pages and empty/validation/saving/saved states; full-page200%zoom-equivalent reflow with half CSSviewport/doublepixel scale, computed contrast and keyboard/reducedmotion. Stable enabled controls receive keyboard checks; saving form controls are correctly disabled. Not literalChromeUIzoom, pixel/OCR, assistive-technology or exhaustiveWCAGcertification. OTP/credentials never retained."
+}

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="3.358" timestamp="2026-11-22T19:15:46.917681+00:00" hostname="4e978d5f24f7"><testcase classname="apps.accounts.tests.test_profile_api" name="test_owned_name_completion_persists_and_opens_only_matching_dashboard" time="2.869"><failure message="assert 404 == 200&#10; +  where 404 = &lt;HttpResponseNotFound status_code=404, &quot;text/html; charset=utf-8&quot;&gt;.status_code">apps/accounts/tests/test_profile_api.py:16: in test_owned_name_completion_persists_and_opens_only_matching_dashboard
+    assert response.status_code == 200
+E   assert 404 == 200
+E    +  where 404 = &lt;HttpResponseNotFound status_code=404, "text/html; charset=utf-8"&gt;.status_code</failure></testcase></testsuite></testsuites>

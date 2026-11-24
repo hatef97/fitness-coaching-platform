@@ -1,0 +1,32 @@
+{
+  "started_utc": "2026-11-24T08:50:43.634584+00:00",
+  "finished_utc": "2026-11-24T08:50:47.018139+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--no-project",
+    "--with",
+    "pymupdf==1.27.2",
+    "python",
+    "docs/verification/p1-019/inspect-report-artifacts.py",
+    "--directory",
+    "final-offline-report"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"utc\": \"2026-11-24T08:50:46.721094+00:00\", \"report_sha256\": \"5e37d8dd3a4094c87a7478e9ae5ce43ec05f1dc4539f1bd542fd260ad32331b1\", \"pdf_sha256\": \"251779a7a1e6906d74f9ee9e67d574c1cee9e2b8cab36da3efedf2bd0aadea76\", \"pages\": 47, \"rendered_pages_1_based\": [1, 2, 5, 10, 15, 20, 25, 30, 35, 40, 47], \"page_sizes_pt\": [[595.92, 842.88]], \"pages_without_text\": [], \"text_blocks_outside_page\": [], \"synthetic_json_files_read\": 22, \"known_private_synthetic_values\": 33, \"text_artifacts_scanned\": 58, \"matching_artifacts\": [], \"limits\": \"Finite known synthetic values; not OCR, exhaustive secret detection, human review or academic acceptance. Historical transient OTP diagnostic incident remains documented; the code was invalidated/redacted.\"}\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "31f9e16d7897a05b6a7a98058f1ae724534e20fe5ac7711cb071e488e589d45b",
+      "manifest": "docs/verification/source-identities/31f9e16d7897a05b6a7a98058f1ae724534e20fe5ac7711cb071e488e589d45b.json",
+      "files": 461
+    },
+    "after": {
+      "sha256": "31f9e16d7897a05b6a7a98058f1ae724534e20fe5ac7711cb071e488e589d45b",
+      "manifest": "docs/verification/source-identities/31f9e16d7897a05b6a7a98058f1ae724534e20fe5ac7711cb071e488e589d45b.json",
+      "files": 461
+    },
+    "changed_during_command": false
+  }
+}

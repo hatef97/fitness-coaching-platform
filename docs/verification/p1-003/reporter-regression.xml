@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="3.500" timestamp="2026-11-21T23:11:33.567692+00:00" hostname="f08e38ee3c08"><testcase classname="apps.admin_security.tests.test_gate" name="test_exception_reporter_redacts_factor_post_and_decrypted_secret" time="2.652"><failure message="TypeError: Value after * must be an iterable, not NoneType">apps/admin_security/tests/test_gate.py:325: in test_exception_reporter_redacts_factor_post_and_decrypted_secret
+    report = ExceptionReporter(response.wsgi_request, *client.exc_info).get_traceback_text()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Value after * must be an iterable, not NoneType</failure></testcase></testsuite></testsuites>

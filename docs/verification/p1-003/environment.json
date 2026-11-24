@@ -1,0 +1,18 @@
+﻿{
+    "recorded_utc":  "2026-11-21T23:18:09.6300264Z",
+    "python":  "3.14.10",
+    "django":  "5.2.19",
+    "django_otp":  "1.7.5",
+    "cryptography":  "50.0.2",
+    "uv":  "0.13.7",
+    "compose":  "2.7.0",
+    "host_node":  "22.22.0",
+    "test_database":  "test_fcp_identity",
+    "rehearsal_database":  "test_fcp_migrations",
+    "runtime_image":  "sha256:f028755162ffeee8d81ef41bec0996e1eb23c3cd32ddd208ac6cc913cbef10a1",
+    "test_runner_image":  "sha256:04a119a6be736d44cc0281541139d569ee31e8de9a62b95a68ccc009899d6e69",
+    "postgres_digest":  "sha256:837bed18782820fe967067cb5328b02b0d9992c1be9a37ee0c9c492cfc03af3b",
+    "redis_digest":  "sha256:7958cfbb9d152f87dadfbc89f1b0b15938f0b81ff8982feb327476f4911935c3",
+    "git_head":  "unborn; no commit exists",
+    "application_migrations_executed":  false
+}

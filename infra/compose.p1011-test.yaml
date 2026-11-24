@@ -1,0 +1,4 @@
+services:
+  test_runner:
+    volumes:
+      - ../docs/verification/p1-011:/evidence

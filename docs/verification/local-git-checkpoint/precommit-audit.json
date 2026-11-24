@@ -1,0 +1,109 @@
+{
+  "utc": "2026-11-24T09:29:48.395658+00:00",
+  "scope": "Pre-stage audit for explicitly authorized local main commit and annotated v0.1.0. No push/deploy/Phase2. Original evidence and manifest unchanged.",
+  "repository_before": {
+    "branch": "main",
+    "unborn": true,
+    "tracked_files": 0,
+    "untracked_nonignored_files": 3035,
+    "staged_files": 0,
+    "remotes": 0,
+    "tags": 0,
+    "author_identity_configured": true
+  },
+  "tickets": {
+    "count": 23,
+    "stable_ids": [
+      "P1-001",
+      "P1-002",
+      "P1-003",
+      "P1-004",
+      "P1-005",
+      "P1-006",
+      "P1-007",
+      "P1-008",
+      "P1-009",
+      "P1-010",
+      "P1-011",
+      "P1-012",
+      "P1-013",
+      "P1-014",
+      "P1-015",
+      "P1-016",
+      "P1-017",
+      "P1-018",
+      "P1-019",
+      "P1-020",
+      "P1-021",
+      "P1-022",
+      "P1-023"
+    ],
+    "all_read_and_implementation_scope_complete": true
+  },
+  "known_value_scan": {
+    "private_values_compared": 226,
+    "initial_text_files": 2392,
+    "matching_artifacts": [],
+    "secrets_never_printed": true
+  },
+  "credential_pattern_review": {
+    "hits": 14,
+    "usable_credentials_detected": false,
+    "classification": "Validation messages/field-name literals, isolated disposable-test fixture inputs and negative URL cases, or dynamically composed enrollment URI; no concrete usable URI, JWT, signing key or provider key found."
+  },
+  "pdf_scan": {
+    "files": 8,
+    "pages": 287,
+    "known_value_or_credential_pattern_findings": []
+  },
+  "image_scan": {
+    "pngs": 635,
+    "english_ocr_completed": 635,
+    "ocr_failures": 0,
+    "ocr_findings": [],
+    "barcode_checks": "PNG and PDF/HTML embedded image decoding attempted; zero barcodes decoded. Not proof that no small/obscured QR exists.",
+    "initial_ocr_attempt": "Incorrect array pipeline processed no images; corrected and independently counted635successful image results. No initial OCR pass inferred.",
+    "recognized_text_not_saved_or_printed": true
+  },
+  "manifest": {
+    "files": 575,
+    "verification_passed": true,
+    "sha256": "8221317c813bc1e614a410ae430b958f28d4b03e5ab725c93c9226c1db8b68e7",
+    "required_ignored_static_assets": 154,
+    "static_asset_bytes": 2964506,
+    "other_manifest_files_missing": 0,
+    "static_secret_findings": []
+  },
+  "acceptance": {
+    "stable_pairs": 44,
+    "passed_technical": 42,
+    "technically_verified_academic_qualifications": 2,
+    "technical_delivery_obligations": 8,
+    "professor_acceptance": false,
+    "external_dependencies_unresolved": [
+      "EXT-01",
+      "EXT-02"
+    ]
+  },
+  "preservation": {
+    "external_checkpoint_archives_rehashed": 19,
+    "all_existing_archive_hashes_match": true,
+    "private_local_file_baseline_count": 531,
+    "read_only_database_profiles": 8,
+    "legacy_accounts": 333,
+    "phone_demo_accounts": 69,
+    "database_writes": 0,
+    "otp_requests": 0,
+    "legacy_schema_difference": "An initial aggregate referenced profile tables absent from an older schema and failed read-only; corrected to existing account aggregates. No schema/data changed."
+  },
+  "hygiene": {
+    "gitignore_changed": false,
+    "gitattributes_added": "* -text preserves bytes instead of host newline normalization",
+    "third_party_notices_added": true,
+    "installed_skill_instructions_modified": false,
+    "large_file_threshold_bytes": 2000000,
+    "initial_intended_files_above_threshold": 0,
+    "private_runtime_dependency_build_cache_backup_files_excluded": true
+  },
+  "limits": "Finite local-secret comparison, bounded patterns, English OCR and barcode decoding are not exhaustive absence proof or new human review. Existing privacy incident remains documented after invalidation/redaction. No old evidence rewritten, no application/OTP test rerun, no real production access. Commit/tag success and actual tree identity must be verified through Git after this precommit record."
+}

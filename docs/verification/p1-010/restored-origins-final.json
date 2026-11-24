@@ -1,0 +1,30 @@
+{
+  "utc": "2026-11-22T23:06:08.846091+00:00",
+  "extra_tls_app_processes_stopped_data_preserved": true,
+  "origins": [
+    {
+      "port": 8080,
+      "failure_type": "TimeoutError"
+    },
+    {
+      "port": 8081,
+      "status": 200,
+      "cache_control": "no-store, private"
+    },
+    {
+      "port": 8082,
+      "status": 200,
+      "cache_control": "no-store, private"
+    },
+    {
+      "port": 8083,
+      "status": 200,
+      "cache_control": "no-store, private"
+    },
+    {
+      "port": 8084,
+      "status": 200,
+      "cache_control": "no-store, private"
+    }
+  ]
+}

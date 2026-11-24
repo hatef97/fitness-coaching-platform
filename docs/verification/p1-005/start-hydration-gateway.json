@@ -1,0 +1,22 @@
+{
+  "started_utc": "2026-11-22T11:28:01.767710+00:00",
+  "finished_utc": "2026-11-22T11:28:05.726341+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/gateway-tests/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.gateway-test.yaml",
+    "up",
+    "-d",
+    "--no-deps",
+    "frontend"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "Container fcp-p1001-gateway-tests-frontend-1  Recreate\nContainer fcp-p1001-gateway-tests-frontend-1  Recreated\nContainer fcp-p1001-gateway-tests-frontend-1  Starting\nContainer fcp-p1001-gateway-tests-frontend-1  Started\n"
+}

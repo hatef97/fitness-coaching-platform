@@ -1,0 +1,41 @@
+{
+  "started_utc": "2026-11-24T08:50:43.648769+00:00",
+  "finished_utc": "2026-11-24T08:51:00.443712+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phone-demo/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.phone-demo.yaml",
+    "-f",
+    "infra/compose.admin.yaml",
+    "-f",
+    "infra/compose.phone-admin.yaml",
+    "up",
+    "-d",
+    "backend",
+    "frontend",
+    "mail-worker",
+    "gateway"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "Container fcp-p1001-phone-demo-redis-1  Running\nContainer fcp-p1001-phone-demo-postgres-1  Running\nContainer fcp-p1001-phone-demo-mailpit-1  Running\nContainer fcp-p1001-phone-demo-frontend-1  Created\nContainer fcp-p1001-phone-demo-mail-worker-1  Created\nContainer fcp-p1001-phone-demo-backend-1  Created\nContainer fcp-p1001-phone-demo-gateway-1  Created\nContainer fcp-p1001-phone-demo-frontend-1  Starting\nContainer fcp-p1001-phone-demo-mailpit-1  Waiting\nContainer fcp-p1001-phone-demo-postgres-1  Waiting\nContainer fcp-p1001-phone-demo-redis-1  Waiting\nContainer fcp-p1001-phone-demo-frontend-1  Started\nContainer fcp-p1001-phone-demo-postgres-1  Waiting\nContainer fcp-p1001-phone-demo-postgres-1  Healthy\nContainer fcp-p1001-phone-demo-redis-1  Healthy\nContainer fcp-p1001-phone-demo-backend-1  Starting\nContainer fcp-p1001-phone-demo-mailpit-1  Healthy\nContainer fcp-p1001-phone-demo-postgres-1  Healthy\nContainer fcp-p1001-phone-demo-mail-worker-1  Starting\nContainer fcp-p1001-phone-demo-mail-worker-1  Started\nContainer fcp-p1001-phone-demo-backend-1  Started\nContainer fcp-p1001-phone-demo-frontend-1  Waiting\nContainer fcp-p1001-phone-demo-mailpit-1  Waiting\nContainer fcp-p1001-phone-demo-backend-1  Waiting\nContainer fcp-p1001-phone-demo-mailpit-1  Healthy\nContainer fcp-p1001-phone-demo-frontend-1  Healthy\nContainer fcp-p1001-phone-demo-backend-1  Healthy\nContainer fcp-p1001-phone-demo-gateway-1  Starting\nContainer fcp-p1001-phone-demo-gateway-1  Started\n",
+  "source_identity": {
+    "before": {
+      "sha256": "31f9e16d7897a05b6a7a98058f1ae724534e20fe5ac7711cb071e488e589d45b",
+      "manifest": "docs/verification/source-identities/31f9e16d7897a05b6a7a98058f1ae724534e20fe5ac7711cb071e488e589d45b.json",
+      "files": 461
+    },
+    "after": {
+      "sha256": "31f9e16d7897a05b6a7a98058f1ae724534e20fe5ac7711cb071e488e589d45b",
+      "manifest": "docs/verification/source-identities/31f9e16d7897a05b6a7a98058f1ae724534e20fe5ac7711cb071e488e589d45b.json",
+      "files": 461
+    },
+    "changed_during_command": false
+  }
+}

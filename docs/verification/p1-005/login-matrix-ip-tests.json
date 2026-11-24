@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-22T10:56:39.631210+00:00",
+  "finished_utc": "2026-11-22T10:56:58.862431+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1005-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/public_auth/tests/test_login_requests.py",
+    "-v",
+    "--tb=short",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/login-matrix-ip-tests.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- /opt/venv/bin/python\ncachedir: /tmp/pytest-cache\ndjango: version: 5.2.19, settings: config.settings.test_database (from env)\nrootdir: /app\nconfigfile: pyproject.toml\nplugins: platformdirs-4.14.8, cov-7.1.0, django-4.14.0\ncollecting ... collected 11 items\n\napps/public_auth/tests/test_login_requests.py::test_eligible_public_user_receives_real_login_email_without_new_identity[ATHLETE] PASSED [  9%]\napps/public_auth/tests/test_login_requests.py::test_eligible_public_user_receives_real_login_email_without_new_identity[COACH] PASSED [ 18%]\napps/public_auth/tests/test_login_requests.py::test_login_account_state_matrix_is_generic_and_binds_only_eligible_public_subjects[athlete] PASSED [ 27%]\napps/public_auth/tests/test_login_requests.py::test_login_account_state_matrix_is_generic_and_binds_only_eligible_public_subjects[coach] PASSED [ 36%]\napps/public_auth/tests/test_login_requests.py::test_login_account_state_matrix_is_generic_and_binds_only_eligible_public_subjects[missing] PASSED [ 45%]\napps/public_auth/tests/test_login_requests.py::test_login_account_state_matrix_is_generic_and_binds_only_eligible_public_subjects[administrator] PASSED [ 54%]\napps/public_auth/tests/test_login_requests.py::test_login_account_state_matrix_is_generic_and_binds_only_eligible_public_subjects[inactive_athlete] PASSED [ 63%]\napps/public_auth/tests/test_login_requests.py::test_login_account_state_matrix_is_generic_and_binds_only_eligible_public_subjects[inactive_coach] PASSED [ 72%]\napps/public_auth/tests/test_login_requests.py::test_login_rejects_role_override_and_requires_csrf PASSED [ 81%]\napps/public_auth/tests/test_login_requests.py::test_registration_and_login_have_distinct_bound_purposes_and_cooldowns PASSED [ 90%]\napps/public_auth/tests/test_login_requests.py::test_mapped_ipv4_and_ipv4_gateway_representations_share_one_real_limiter_subject PASSED [100%]\n\n----------- generated xml file: /evidence/login-matrix-ip-tests.xml ------------\n============================== 11 passed in 6.92s ==============================\n",
+  "stderr": "Container fcp-p1002-tests-redis_test-1  Running\nContainer fcp-p1002-tests-mailpit_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\n"
+}

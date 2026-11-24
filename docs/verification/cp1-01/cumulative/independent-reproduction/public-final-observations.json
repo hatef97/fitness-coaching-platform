@@ -1,0 +1,26 @@
+{
+  "observed_utc": "2026-11-24T00:30:25.221053+00:00",
+  "record": "public-final.json",
+  "exit_code": 0,
+  "started_utc": "2026-11-24T00:29:56.748106+00:00",
+  "finished_utc": "2026-11-24T00:30:07.054713+00:00",
+  "runner_stats": {
+    "startTime": "2026-11-24T00:29:57.569Z",
+    "duration": 9342.025,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "source_before": "ca69919c563f37ed6f86553bd0d90ff7ca976a50ad06899b1086c840435fa975",
+  "source_after": "ca69919c563f37ed6f86553bd0d90ff7ca976a50ad06899b1086c840435fa975",
+  "source_changed_during_command": false,
+  "changed_paths": [],
+  "known_private_values_checked": 18,
+  "textual_output_files_checked": 2,
+  "matches": 0,
+  "screenshots_ocr_not_performed": true,
+  "previous_failure_preserved": "public-demonstration.json",
+  "no_admin_reset_or_limiter_mutation": true,
+  "human_academic_acceptance": false
+}

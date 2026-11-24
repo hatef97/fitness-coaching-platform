@@ -1,0 +1,18 @@
+{
+  "utc": "2026-11-22T21:04:36.980903+00:00",
+  "checks": [
+    {
+      "path": "docs/specifications/phase-1-specification.md",
+      "unchanged_from_013": true
+    },
+    {
+      "path": "docs/specifications/phase-1-acceptance-checklist.md",
+      "unchanged_from_013": true
+    },
+    {
+      "path": "docs/specifications/phase-1-technical-plan.md",
+      "unchanged_from_013": true
+    }
+  ],
+  "all44_requirements_and_acceptance_mappings_unchanged": true
+}

@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-23T10:25:07.446299+00:00",
+  "finished_utc": "2026-11-23T10:25:18.104555+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "registration-verification\\.spec\\.ts$",
+    "[\\\\/]session-restoration\\.spec\\.ts$",
+    "--project",
+    "chromium",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\nRunning 6 tests using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\registration-verification.spec.ts:4:3 › register ورزشکار through real email and reach restricted own account (1.9s)\n  ok 2 [chromium] › ..\\tests\\e2e\\registration-verification.spec.ts:4:3 › register مربی through real email and reach restricted own account (2.6s)\n  ok 3 [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:3:1 › reload restores the edited owned dashboard through CSRF, refresh and me (3.6s)\n  ok 4 [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:120:1 › missing refresh returns an anonymous protected visit to sign-in (341ms)\n  ok 5 [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:126:1 › refresh reacquires rotated CSRF proof once before reporting anonymous (314ms)\n  ok 6 [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:141:1 › repeated CSRF rejection is bounded and exposes a retry without private content (252ms)\n\n  6 passed (9.9s)\n",
+  "stderr": "(node:36448) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

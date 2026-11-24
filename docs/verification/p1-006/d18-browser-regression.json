@@ -1,0 +1,22 @@
+{
+  "started_utc": "2026-11-22T19:11:42.227200+00:00",
+  "finished_utc": "2026-11-22T19:12:00.097875+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "foundation.spec.ts",
+    "hydration.spec.ts",
+    "registration-request.spec.ts",
+    "login-request.spec.ts",
+    "--grep-invert",
+    "existing (ATHLETE|COACH)",
+    "--workers=1",
+    "--timeout=40000"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test foundation.spec.ts hydration.spec.ts registration-request.spec.ts login-request.spec.ts --grep-invert existing (ATHLETE|COACH) --workers=1 --timeout=40000\n\n\nRunning 20 tests using 1 worker\n\n  ok  1 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:3:1 › Persian browser shell calls real same-origin Django CSRF (984ms)\n  ok  2 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:19:1 › gateway rejects hostile Host before forwarding the local inbox (32ms)\n  ok  3 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:24:1 › unknown public pages remain Persian (586ms)\n  ok  4 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:31:1 › real routing, cookies and CSRF safeguards hold through Caddy (72ms)\n  ok  5 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:48:3 › Persian shell fits 360px and captures real evidence (790ms)\n  ok  6 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:48:3 › Persian shell fits 768px and captures real evidence (616ms)\n  ok  7 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:48:3 › Persian shell fits 1440px and captures real evidence (735ms)\n  ok  8 [chromium] › ..\\tests\\e2e\\hydration.spec.ts:8:3 › / keeps its action unavailable until delayed JavaScript can handle it (608ms)\n  ok  9 [chromium] › ..\\tests\\e2e\\hydration.spec.ts:8:3 › /register keeps its action unavailable until delayed JavaScript can handle it (603ms)\n  ok 10 [chromium] › ..\\tests\\e2e\\hydration.spec.ts:8:3 › /sign-in keeps its action unavailable until delayed JavaScript can handle it (1.3s)\n  ok 11 [chromium] › ..\\tests\\e2e\\login-request.spec.ts:30:3 › login request form is Persian RTL and fits 360px (616ms)\n  ok 12 [chromium] › ..\\tests\\e2e\\login-request.spec.ts:30:3 › login request form is Persian RTL and fits 768px (563ms)\n  ok 13 [chromium] › ..\\tests\\e2e\\login-request.spec.ts:30:3 › login request form is Persian RTL and fits 1440px (820ms)\n  ok 14 [chromium] › ..\\tests\\e2e\\registration-request.spec.ts:4:1 › registration request sends real email for ورزشکار without claiming account creation (1.2s)\n  ok 15 [chromium] › ..\\tests\\e2e\\registration-request.spec.ts:4:1 › registration request sends real email for مربی without claiming account creation (1.1s)\n  ok 16 [chromium] › ..\\tests\\e2e\\registration-request.spec.ts:26:3 › registration form fits 360px with real Persian RTL controls (512ms)\n  ok 17 [chromium] › ..\\tests\\e2e\\registration-request.spec.ts:26:3 › registration form fits 768px with real Persian RTL controls (894ms)\n  ok 18 [chromium] › ..\\tests\\e2e\\registration-request.spec.ts:26:3 › registration form fits 1440px with real Persian RTL controls (1.1s)\n  ok 19 [chromium] › ..\\tests\\e2e\\registration-request.spec.ts:38:1 › backend format feedback is Persian and leaves the request form usable (1.1s)\n  ok 20 [chromium] › ..\\tests\\e2e\\registration-request.spec.ts:46:1 › local Swagger loads its actual schema and assets through the shared origin (1.2s)\n\n  20 passed (16.7s)\n",
+  "stderr": "(node:25440) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

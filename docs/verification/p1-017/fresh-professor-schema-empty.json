@@ -1,0 +1,20 @@
+{
+  "started_utc": "2026-11-23T09:11:18.472954+00:00",
+  "finished_utc": "2026-11-23T09:11:18.735273+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "exec",
+    "fcp-p1001-professor-demo-postgres-1",
+    "psql",
+    "-U",
+    "fcp_bootstrap",
+    "-d",
+    "fcp_professor_demo",
+    "-tAc",
+    "SELECT count(*) FROM pg_tables WHERE schemaname='public'"
+  ],
+  "exit_code": 0,
+  "stdout": "0\n",
+  "stderr": ""
+}

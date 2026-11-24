@@ -1,0 +1,24 @@
+{
+  "started_utc": "2026-11-23T05:11:22.928157+00:00",
+  "finished_utc": "2026-11-23T05:11:53.273801+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/tls-tests/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.tls-test.yaml",
+    "up",
+    "-d",
+    "backend",
+    "mail-worker",
+    "frontend",
+    "gateway"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "Container fcp-p1001-tls-tests-redis-1  Running\nContainer fcp-p1001-tls-tests-postgres-1  Running\nContainer fcp-p1001-tls-tests-frontend-1  Created\nContainer fcp-p1001-tls-tests-mailpit-1  Running\nContainer fcp-p1001-tls-tests-mail-worker-1  Recreate\nContainer fcp-p1001-tls-tests-backend-1  Recreate\nContainer fcp-p1001-tls-tests-mail-worker-1  Recreated\nContainer fcp-p1001-tls-tests-backend-1  Recreated\nContainer fcp-p1001-tls-tests-gateway-1  Recreate\nContainer fcp-p1001-tls-tests-gateway-1  Recreated\nContainer fcp-p1001-tls-tests-frontend-1  Starting\nContainer fcp-p1001-tls-tests-postgres-1  Waiting\nContainer fcp-p1001-tls-tests-postgres-1  Waiting\nContainer fcp-p1001-tls-tests-mailpit-1  Waiting\nContainer fcp-p1001-tls-tests-redis-1  Waiting\nContainer fcp-p1001-tls-tests-postgres-1  Healthy\nContainer fcp-p1001-tls-tests-postgres-1  Healthy\nContainer fcp-p1001-tls-tests-redis-1  Healthy\nContainer fcp-p1001-tls-tests-backend-1  Starting\nContainer fcp-p1001-tls-tests-mailpit-1  Healthy\nContainer fcp-p1001-tls-tests-mail-worker-1  Starting\nContainer fcp-p1001-tls-tests-frontend-1  Started\nContainer fcp-p1001-tls-tests-mail-worker-1  Started\nContainer fcp-p1001-tls-tests-backend-1  Started\nContainer fcp-p1001-tls-tests-frontend-1  Waiting\nContainer fcp-p1001-tls-tests-mailpit-1  Waiting\nContainer fcp-p1001-tls-tests-backend-1  Waiting\nContainer fcp-p1001-tls-tests-mailpit-1  Healthy\nContainer fcp-p1001-tls-tests-frontend-1  Healthy\nContainer fcp-p1001-tls-tests-backend-1  Healthy\nContainer fcp-p1001-tls-tests-gateway-1  Starting\nContainer fcp-p1001-tls-tests-gateway-1  Started\n"
+}

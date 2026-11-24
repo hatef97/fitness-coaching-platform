@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-22T22:55:06.928369+00:00",
+  "finished_utc": "2026-11-22T22:55:18.801854+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "public-logout.spec.ts",
+    "--grep",
+    "same account",
+    "--workers=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test public-logout.spec.ts --grep same account --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [chromium] › ..\\tests\\e2e\\public-logout.spec.ts:210:1 › expired logout and its retry preserve an independent session for the same account (9.4s)\n\n\n  1) [chromium] › ..\\tests\\e2e\\public-logout.spec.ts:210:1 › expired logout and its retry preserve an independent session for the same account \n\n    Error: expect(locator).toContainText(expected) failed\n\n    Locator: getByRole('main').getByRole('alert')\n    Expected substring: \"خروج از نشست در سرور تأیید نشد\"\n    Received string:    \"\"\n    Timeout: 5000ms\n\n    Call log:\n      - Expect \"toContainText\" getByRole('main').getByRole('alert') with timeout 5000ms\n      - waiting for getByRole('main').getByRole('alert')\n        11 × locator resolved to <p role=\"alert\" id=\"request-error\"></p>\n           - unexpected value \"\"\n\n\n      224 |     });\n      225 |     await page.getByRole(\"button\", { name: \"خروج\", exact: true }).click();\n    > 226 |     await expect(page.getByRole(\"main\").getByRole(\"alert\")).toContainText(\"خروج از نشست در سرور تأیید نشد\");\n          |                                                             ^\n      227 |     expect(attempts).toBe(1);\n      228 |     await page.unroute(\"**/api/v1/auth/session/logout/\");\n      229 |     const retry = page.waitForResponse(r => r.url().endsWith(\"/api/v1/auth/session/refresh/\") || r.url().endsWith(\"/api/v1/auth/session/logout/\"));\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\public-logout.spec.ts:226:61\n\n    Error Context: test-results\\public-logout-expired-logo-6c3d6-ession-for-the-same-account-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\public-logout.spec.ts:210:1 › expired logout and its retry preserve an independent session for the same account \n",
+  "stderr": "(node:48228) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

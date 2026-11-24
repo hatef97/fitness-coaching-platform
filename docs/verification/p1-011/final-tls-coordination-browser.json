@@ -1,0 +1,19 @@
+{
+  "started_utc": "2026-11-22T23:55:51.521080+00:00",
+  "finished_utc": "2026-11-22T23:57:04.077255+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "public-session-coordination.spec.ts",
+    "tls-session-restoration.spec.ts",
+    "--grep-invert",
+    "unconfirmed login transport|known rejected OTP",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test public-session-coordination.spec.ts tls-session-restoration.spec.ts --grep-invert unconfirmed login transport|known rejected OTP --workers=1\n\n\nRunning 9 tests using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:7:1 › an unresponsive OTP request becomes retryable without an automatic resend loop (16.0s)\n  ok 2 [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:28:1 › an unresponsive OTP verification releases its pending form without retrying the mutation (16.0s)\n  ok 3 [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:55:1 › fresh peer identity restoration does not join a held refresh from an older generation (4.1s)\n  ok 4 [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:89:1 › a stalled profile CSRF bootstrap releases the form without sending a mutation (16.2s)\n  ok 5 [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:107:1 › peer logout clears private state through non-secret notifications while an independent session survives (3.4s)\n  ok 6 [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:141:1 › an authorized read response held before logout cannot restore the private view (3.7s)\n  ok 7 [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:141:1 › an authorized write response held before logout cannot restore the private view (4.3s)\n  ok 8 [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:178:1 › a completed login response arriving after a peer logout intent cannot adopt a stale identity (3.6s)\n  ok 9 [chromium] › ..\\tests\\e2e\\tls-session-restoration.spec.ts:9:1 › local TLS delivers narrowly scoped Secure cookies and restores without rotation (3.1s)\n\n  9 passed (1.2m)\n",
+  "stderr": "(node:40804) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

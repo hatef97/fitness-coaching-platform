@@ -1,0 +1,10 @@
+{
+  "observed_utc": "2026-11-23T19:06:04.756520+00:00",
+  "origin": "http://localhost:8087",
+  "operations": 11,
+  "phone_inputs_without_email": true,
+  "demo_fields_documented": true,
+  "D18_routes_and_obsolete_404": true,
+  "openapi_sha256": "7098df4a64a2709da2a898cbd005a27e40c94250aec039fcfe3ea064ce2327dc",
+  "secrets_recorded": false
+}

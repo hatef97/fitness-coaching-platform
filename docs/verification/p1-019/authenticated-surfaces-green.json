@@ -1,0 +1,31 @@
+{
+  "started_utc": "2026-11-24T08:07:43.365420+00:00",
+  "finished_utc": "2026-11-24T08:07:47.429505+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "authenticated-surface-observations\\.spec\\.ts$",
+    "--project",
+    "chromium",
+    "--workers=1",
+    "--max-failures=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\nRunning 2 tests using 1 worker\n\nSafe rendered surface metrics: {\"view\":\"profile\",\"width\":360,\"zoomScale\":2,\"noOverflow\":false,\"viewport\":180,\"documentWidth\":186,\"overflowElements\":[{\"tag\":\"A\",\"className\":\"\",\"width\":82}],\"sampledText\":25,\"lowestContrast\":5.740132789039606,\"lowContrast\":0,\"reducedMotionViolations\":0,\"unlabeledInputs\":0}\n  x  1 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › athlete authenticated completion/profile/dashboard states satisfy rendered accessibility checks (2.0s)\nTesting stopped early after 1 maximum allowed failures.\n\n\n  1) [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › athlete authenticated completion/profile/dashboard states satisfy rendered accessibility checks \n\n    Error: Private phone browser regression failed; action details omitted\n\n      16 |     // Playwright strict locator diagnostics can embed matching DOM, even with\n      17 |     // automatic page snapshots disabled. Never propagate the original error.\n    > 18 |     throw new Error(\"Private phone browser regression failed; action details omitted\");\n         |           ^\n      19 |   }\n      20 | }\n      21 |\n        at runPrivatePhoneFlow (C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts:18:11)\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts:24:5\n\n    Error Context: test-results\\authenticated-surface-obse-c9425-ndered-accessibility-checks-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › athlete authenticated completion/profile/dashboard states satisfy rendered accessibility checks \n  1 did not run\n  1 error was not a part of any test, see above for details\n",
+  "stderr": "(node:19664) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "source_identity": {
+    "before": {
+      "sha256": "d1f05ada2c07b6dd71a6e383ba70e1f8d4a6cada3bd548bdf8dc4e25e2e5816a",
+      "manifest": "docs/verification/source-identities/d1f05ada2c07b6dd71a6e383ba70e1f8d4a6cada3bd548bdf8dc4e25e2e5816a.json",
+      "files": 457
+    },
+    "after": {
+      "sha256": "d1f05ada2c07b6dd71a6e383ba70e1f8d4a6cada3bd548bdf8dc4e25e2e5816a",
+      "manifest": "docs/verification/source-identities/d1f05ada2c07b6dd71a6e383ba70e1f8d4a6cada3bd548bdf8dc4e25e2e5816a.json",
+      "files": 457
+    },
+    "changed_during_command": false
+  }
+}

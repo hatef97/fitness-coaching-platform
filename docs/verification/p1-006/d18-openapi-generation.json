@@ -1,0 +1,22 @@
+{
+  "started_utc": "2026-11-22T19:09:39.535049+00:00",
+  "finished_utc": "2026-11-22T19:09:45.610513+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "exec",
+    "fcp-p1001-development-backend-1",
+    "python",
+    "manage.py",
+    "spectacular",
+    "--validate",
+    "--fail-on-warn",
+    "--format",
+    "openapi-json",
+    "--file",
+    "/tmp/p1006-d18-openapi.json"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}

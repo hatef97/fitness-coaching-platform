@@ -1,0 +1,15 @@
+{
+  "utc": "2026-11-24T08:46:40.855053+00:00",
+  "observed_versions": {
+    "host_node": "v22.22.0",
+    "host_uv": "uv 0.13.7 (316c827e0 2026-11-03 x86_64-pc-windows-msvc)",
+    "host_python": "Python 3.14.10",
+    "docker_engine": "20.10.17",
+    "docker_compose": "2.7.0",
+    "runtime_python": "Python 3.14.10",
+    "runtime_django": "5.2.19",
+    "runtime_node": "v24.22.3",
+    "runtime_next": "16.4.6"
+  },
+  "no_secrets_read_or_recorded": true
+}

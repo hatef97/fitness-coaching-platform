@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-22T21:44:30.431854+00:00",
+  "finished_utc": "2026-11-22T21:44:45.110280+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "session-restoration.spec.ts",
+    "--grep",
+    "reload restores",
+    "--workers=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test session-restoration.spec.ts --grep reload restores --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:3:1 › reload restores the edited owned dashboard through CSRF, refresh and me (10.9s)\n\n\n  1) [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:3:1 › reload restores the edited owned dashboard through CSRF, refresh and me \n\n    Error: expect(page).toHaveURL(expected) failed\n\n    Expected pattern: /\\/sign-in$/\n    Received string:  \"http://localhost:8080/athlete/dashboard\"\n    Timeout: 5000ms\n\n    Call log:\n      - Expect \"toHaveURL\" with timeout 5000ms\n        2 × locator resolved to <html lang=\"fa\" dir=\"rtl\" class=\"vazirmatn_a477ad87-module__C2S6iq__variable\">…</html>\n          - unexpected value \"http://localhost:8080/account/profile\"\n        12 × locator resolved to <html lang=\"fa\" dir=\"rtl\" class=\"vazirmatn_a477ad87-module__C2S6iq__variable\">…</html>\n           - unexpected value \"http://localhost:8080/athlete/dashboard\"\n\n\n      66 |     body: JSON.stringify({ code: \"ACCESS_TOKEN_EXPIRED\", message: \"زمان دسترسی پایان یافته است.\" }) }));\n      67 |   await page.getByRole(\"link\", { name: \"بازگشت به داشبورد\" }).click();\n    > 68 |   await expect(page).toHaveURL(/\\/sign-in$/);\n         |                      ^\n      69 |   expect(calls.filter(x => x === \"refresh\")).toHaveLength(beforeDeniedRefreshes + 1);\n      70 |   await expect(page.getByTestId(\"own-email\")).toHaveCount(0);\n      71 | });\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\session-restoration.spec.ts:68:22\n\n    Error Context: test-results\\session-restoration-reload-e85ac-through-CSRF-refresh-and-me-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:3:1 › reload restores the edited owned dashboard through CSRF, refresh and me \n",
+  "stderr": "(node:41172) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

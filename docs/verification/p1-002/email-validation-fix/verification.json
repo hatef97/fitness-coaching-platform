@@ -1,0 +1,105 @@
+{
+  "purpose": "Focused verified correction of the single Medium email validator finding; not a release checkpoint",
+  "results": {
+    "native-tests.xml": {
+      "counts": {
+        "tests": 53,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "runnerTimestamp": "2026-11-22T02:24:46.521742+03:30"
+    },
+    "postgresql-tests.xml": {
+      "counts": {
+        "tests": 93,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "runnerTimestamp": "2026-11-21T22:55:02.653445+00:00"
+    }
+  },
+  "databaseBackedCases": 43,
+  "protectedFilesUnchanged": 368,
+  "protectedDigestSha256": "7d99d404ce6a8138c5a1f7fafd89e1962c772597251d46703d51e4dd8a1bb087",
+  "scopePreserved": "Approved requirements, all 44 mappings, technical decisions, installed skills, other tickets, models, migrations and dependency locks unchanged. No runtime-image rebuild, frontend/browser rerun or deployment.",
+  "sourceHashes": [
+    {
+      "path": "backend/apps/accounts/validation.py",
+      "sha256": "c2857805ff34028eefd55a0222856ca08bea0be866b23e3a16ab8f506a561b18"
+    },
+    {
+      "path": "backend/apps/accounts/tests/test_email.py",
+      "sha256": "c0b3241dd3f12128559db179c95351120a71ffe5a582d1a5ec821f0c51345867"
+    },
+    {
+      "path": "backend/apps/accounts/tests/test_postgresql.py",
+      "sha256": "0038957893522241f8093c9f439a43533c099cbf8788ef51aa5048bee5f55a6f"
+    }
+  ],
+  "unchangedSchemaHashes": [
+    {
+      "path": "backend/apps/accounts/migrations/0001_initial.py",
+      "sha256": "6a9384605115123ef1cdf2bd83c00a0b12c347e8f1ddd041a7f30e54b4525a87"
+    },
+    {
+      "path": "backend/apps/accounts/migrations/0002_user_user_email_lowercase_and_more.py",
+      "sha256": "0c186138fb40f641f288061ae062f6158e4b0b1358855a44c0525101a118a899"
+    },
+    {
+      "path": "backend/apps/accounts/migrations/0003_user_user_category_valid_user_user_category_flags_and_more.py",
+      "sha256": "8c29819f03f90b879617b76ac5b39499d343ed02189bf39814f00ec4fa56c8b8"
+    },
+    {
+      "path": "backend/apps/accounts/migrations/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/apps/accounts/models.py",
+      "sha256": "0c0d37bc81fb623483dccde2c65fb160b5901445df1e0efb0b68c14749fed7c9"
+    }
+  ],
+  "changedFiles": [
+    {
+      "path": ".scratch/phase-1/issues/P1-002-isolated-postgresql-and-identity-schema.md",
+      "change": "modified"
+    },
+    {
+      "path": "backend/apps/accounts/tests/test_email.py",
+      "change": "modified"
+    },
+    {
+      "path": "backend/apps/accounts/tests/test_postgresql.py",
+      "change": "modified"
+    },
+    {
+      "path": "backend/apps/accounts/validation.py",
+      "change": "modified"
+    },
+    {
+      "path": "docs/verification/p1-002/README.md",
+      "change": "modified"
+    },
+    {
+      "path": "docs/verification/p1-002/email-validation-fix/README.md",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-002/email-validation-fix/commands.json",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-002/email-validation-fix/native-tests.xml",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-002/email-validation-fix/postgresql-tests.xml",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-002/email-validation-fix/verification.json",
+      "change": "created"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "utc": "2026-11-24T00:28:59.871407+00:00",
+  "report_sha256": "cd4f48c83a2f8b4bb20bf724ca291fbf7caefb76e9af4fc9903f39a1920c30b5",
+  "pdf_sha256": "dd0cb781a1fa019d9fb4e8e76aadeae97a09944ba6db03739ba669e175d06e81",
+  "pages": 46,
+  "rendered_pages_1_based": [
+    1,
+    2,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    46
+  ],
+  "page_sizes_pt": [
+    [
+      595.92,
+      842.88
+    ]
+  ],
+  "pages_without_text": [],
+  "text_blocks_outside_page": [],
+  "synthetic_json_files_read": 20,
+  "known_private_synthetic_values": 33,
+  "text_artifacts_scanned": 116,
+  "matching_artifacts": [],
+  "limits": "Finite known synthetic values; not OCR, exhaustive secret detection, human review or academic acceptance. Historical transient OTP diagnostic incident remains documented; the code was invalidated/redacted."
+}

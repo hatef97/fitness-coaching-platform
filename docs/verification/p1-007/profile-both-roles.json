@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-11-22T19:23:14.946726+00:00",
+  "finished_utc": "2026-11-22T19:23:26.791244+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "profile-completion.spec.ts",
+    "--workers=1",
+    "--timeout=40000"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test profile-completion.spec.ts --workers=1 --timeout=40000\n\n\nRunning 2 tests using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\profile-completion.spec.ts:4:1 › athlete completes and edits the owned profile through the real dashboard (4.3s)\n  ok 2 [chromium] › ..\\tests\\e2e\\profile-completion.spec.ts:4:1 › coach completes and edits the owned profile through the real dashboard (5.4s)\n\n  2 passed (10.7s)\n",
+  "stderr": "(node:39568) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

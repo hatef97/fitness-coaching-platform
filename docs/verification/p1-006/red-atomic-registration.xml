@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="8.681" timestamp="2026-11-22T11:56:33.199484+00:00" hostname="e4a83a04e9de"><testcase classname="apps.public_auth.tests.test_registration_verification" name="test_verification_atomically_creates_one_restricted_account_and_session[ATHLETE]" time="6.699"><failure message="assert 404 == 200&#10; +  where 404 = &lt;HttpResponseNotFound status_code=404, &quot;text/html; charset=utf-8&quot;&gt;.status_code">apps/public_auth/tests/test_registration_verification.py:54: in test_verification_atomically_creates_one_restricted_account_and_session
+    assert response.status_code == 200
+E   assert 404 == 200
+E    +  where 404 = &lt;HttpResponseNotFound status_code=404, "text/html; charset=utf-8"&gt;.status_code</failure></testcase><testcase classname="apps.public_auth.tests.test_registration_verification" name="test_verification_atomically_creates_one_restricted_account_and_session[COACH]" time="0.643"><failure message="assert 404 == 200&#10; +  where 404 = &lt;HttpResponseNotFound status_code=404, &quot;text/html; charset=utf-8&quot;&gt;.status_code">apps/public_auth/tests/test_registration_verification.py:54: in test_verification_atomically_creates_one_restricted_account_and_session
+    assert response.status_code == 200
+E   assert 404 == 200
+E    +  where 404 = &lt;HttpResponseNotFound status_code=404, "text/html; charset=utf-8"&gt;.status_code</failure></testcase></testsuite></testsuites>

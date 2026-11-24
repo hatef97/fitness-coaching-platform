@@ -1,0 +1,71 @@
+{
+  "observed_utc": "2026-11-23T16:53:16.364720+00:00",
+  "read_only": true,
+  "profiles": [
+    {
+      "database": "fcp_development",
+      "accounts": 73,
+      "public_accounts": 73,
+      "reserved_example_test_accounts": 73,
+      "selected_for_cutover": false,
+      "provenance": "Reserved test-domain counts alone do not certify every row; legacy runtime/data remain untouched"
+    },
+    {
+      "database": "fcp_demo",
+      "accounts": 0,
+      "public_accounts": 0,
+      "reserved_example_test_accounts": 0,
+      "selected_for_cutover": false,
+      "provenance": "Reserved test-domain counts alone do not certify every row; legacy runtime/data remain untouched"
+    },
+    {
+      "database": "fcp_test",
+      "accounts": 0,
+      "public_accounts": 0,
+      "reserved_example_test_accounts": 0,
+      "selected_for_cutover": false,
+      "provenance": "Reserved test-domain counts alone do not certify every row; legacy runtime/data remain untouched"
+    },
+    {
+      "database": "fcp_gateway_tests",
+      "accounts": 67,
+      "public_accounts": 55,
+      "reserved_example_test_accounts": 67,
+      "selected_for_cutover": false,
+      "provenance": "Reserved test-domain counts alone do not certify every row; legacy runtime/data remain untouched"
+    },
+    {
+      "database": "fcp_admin_tests",
+      "accounts": 106,
+      "public_accounts": 88,
+      "reserved_example_test_accounts": 106,
+      "selected_for_cutover": false,
+      "provenance": "Reserved test-domain counts alone do not certify every row; legacy runtime/data remain untouched"
+    },
+    {
+      "database": "fcp_tls_tests",
+      "accounts": 54,
+      "public_accounts": 54,
+      "reserved_example_test_accounts": 54,
+      "selected_for_cutover": false,
+      "provenance": "Reserved test-domain counts alone do not certify every row; legacy runtime/data remain untouched"
+    },
+    {
+      "database": "fcp_professor_demo",
+      "accounts": 33,
+      "public_accounts": 30,
+      "reserved_example_test_accounts": 33,
+      "selected_for_cutover": false,
+      "provenance": "Reserved test-domain counts alone do not certify every row; legacy runtime/data remain untouched",
+      "confirmed_selected_synthetic_manifest_identities": 3,
+      "provenance_sources": [
+        "docs/demo/phase-1-synthetic-accounts.json",
+        "tests/e2e/public-account.ts",
+        "tests/e2e/prepare-admin-fixture.py"
+      ]
+    }
+  ],
+  "personal_identifiers_or_credentials_emitted": false,
+  "cutover_policy": "Only a new empty isolated phone-demo target is selected. Existing stacks/data remain unchanged. Real or unconfirmed affected identities block any future legacy cutover.",
+  "legacy_relogin_limit": "Confirmed synthetic legacy users retain original valid sessions/data, but cannot initiate new email login on an approved phone-only candidate; no guessed phone/linking/reassignment."
+}

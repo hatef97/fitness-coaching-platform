@@ -1,0 +1,230 @@
+{
+  "scope": "P1-002; compared against pre-task source snapshot, not an invented Git commit",
+  "files": [
+    {
+      "path": ".scratch/phase-1/issues/P1-002-isolated-postgresql-and-identity-schema.md",
+      "change": "modified"
+    },
+    {
+      "path": "README.md",
+      "change": "modified"
+    },
+    {
+      "path": "backend/apps/accounts/management/commands/makemigrations.py",
+      "change": "modified"
+    },
+    {
+      "path": "backend/apps/accounts/management/commands/migrate.py",
+      "change": "modified"
+    },
+    {
+      "path": "backend/apps/accounts/migrations/0001_initial.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/apps/accounts/migrations/0002_user_user_email_lowercase_and_more.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/apps/accounts/migrations/0003_user_user_category_valid_user_user_category_flags_and_more.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/apps/accounts/migrations/__init__.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/apps/accounts/models.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/apps/accounts/tests/__init__.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/apps/accounts/tests/test_email.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/apps/accounts/tests/test_identity.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/apps/accounts/tests/test_postgresql.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/apps/accounts/validation.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/config/asgi.py",
+      "change": "modified"
+    },
+    {
+      "path": "backend/config/database_safety.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/config/settings/base.py",
+      "change": "modified"
+    },
+    {
+      "path": "backend/config/settings/migration.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/config/settings/test.py",
+      "change": "modified"
+    },
+    {
+      "path": "backend/config/settings/test_database.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/config/testing.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/conftest.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/pyproject.toml",
+      "change": "modified"
+    },
+    {
+      "path": "backend/tests/test_database_safety.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/tests/test_security.py",
+      "change": "modified"
+    },
+    {
+      "path": "backend/uv.lock",
+      "change": "modified"
+    },
+    {
+      "path": "docs/database/phase-1-identity.md",
+      "change": "created"
+    },
+    {
+      "path": "docs/database/phase-1-physical-erd.md",
+      "change": "created"
+    },
+    {
+      "path": "docs/setup/p1-002.md",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-002/README.md",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-002/backend-audit.json",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-002/commands.json",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-002/demo-e2e.json",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-002/development-e2e.json",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-002/environment.json",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-002/files-changed.json",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-002/frontend-unit.json",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-002/native-tests.xml",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-002/postgresql-tests.xml",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-002/protected-input-check.json",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-002/schema.json",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-002/screenshots/foundation-1440.png",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-002/screenshots/foundation-360.png",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-002/screenshots/foundation-768.png",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-002/source-hashes.json",
+      "change": "created"
+    },
+    {
+      "path": "docs/verification/p1-002/test-e2e.json",
+      "change": "created"
+    },
+    {
+      "path": "infra/compose.migrate.yaml",
+      "change": "created"
+    },
+    {
+      "path": "infra/compose.test.yaml",
+      "change": "created"
+    },
+    {
+      "path": "infra/compose.yaml",
+      "change": "modified"
+    },
+    {
+      "path": "infra/postgres-init.sql",
+      "change": "modified"
+    },
+    {
+      "path": "infra/postgres-migration-test-init.sql",
+      "change": "created"
+    },
+    {
+      "path": "infra/postgres-test-init.sql",
+      "change": "created"
+    },
+    {
+      "path": "scripts/inspect-identity-schema.py",
+      "change": "created"
+    },
+    {
+      "path": "scripts/prepare-database-tests.mjs",
+      "change": "created"
+    },
+    {
+      "path": "scripts/prepare-local.mjs",
+      "change": "modified"
+    },
+    {
+      "path": "tests/e2e/foundation.spec.ts",
+      "change": "modified"
+    }
+  ],
+  "excluded": "Ignored .local secrets/snapshots, installed dependencies, caches and generated build output."
+}

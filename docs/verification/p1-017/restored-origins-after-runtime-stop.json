@@ -1,0 +1,31 @@
+{
+  "utc": "2026-11-23T13:48:09.424348+00:00",
+  "procedure": "Real shared-origin CSRF readiness after restoring owned existing containers; no credentials/body retained",
+  "origins": [
+    {
+      "origin": "http://localhost:8080",
+      "status": 200,
+      "cache_control": "no-store, private"
+    },
+    {
+      "origin": "http://localhost:8081",
+      "status": 200,
+      "cache_control": "no-store, private"
+    },
+    {
+      "origin": "http://localhost:8082",
+      "status": 200,
+      "cache_control": "no-store, private"
+    },
+    {
+      "origin": "http://localhost:8083",
+      "status": 200,
+      "cache_control": "no-store, private"
+    },
+    {
+      "origin": "http://localhost:8084",
+      "status": 200,
+      "cache_control": "no-store, private"
+    }
+  ]
+}

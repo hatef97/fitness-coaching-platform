@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-11-22T19:56:50.986857+00:00",
+  "finished_utc": "2026-11-22T19:56:53.600750+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "tests/e2e/prepare-admin-fixture.py"
+  ],
+  "exit_code": 0,
+  "stdout": "Private operator store created with provisioning permission only.\nAdministrator keys/output directory prepared; existing values preserved; no secrets printed.\nSynthetic fixture prepared: 3b22dff06285481db292b2ac54e18f2e (no secrets printed)\n",
+  "stderr": ""
+}

@@ -1,0 +1,13 @@
+{
+  "started_utc": "2026-11-22T20:55:39.848063+00:00",
+  "finished_utc": "2026-11-22T20:56:15.807639+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "build"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 build\n> next build\n\n▲ Next.js 16.4.6 (Turbopack)\n✓ Running next.config.ts took 216ms\n\n  Creating an optimized production build ...\n✓ Compiled successfully in 14.6s\n  Running TypeScript ...\n  Finished TypeScript in 1690ms ...\n  Collecting page data using 7 workers ...\n  Generating static pages using 7 workers (0/9) ...\n  Generating static pages using 7 workers (2/9) \n  Generating static pages using 7 workers (4/9) \n  Generating static pages using 7 workers (6/9) \n✓ Generating static pages using 7 workers (9/9) in 869ms\n  Finalizing page optimization ...\n\nRoute (app)\n┌ ○ /\n├ ○ /_not-found\n├ ○ /account/profile\n├ ○ /athlete/dashboard\n├ ○ /coach/dashboard\n├ ○ /complete-profile\n├ ○ /register\n└ ○ /sign-in\n\n\n○  (Static)  prerendered as static content\n\n",
+  "stderr": ""
+}

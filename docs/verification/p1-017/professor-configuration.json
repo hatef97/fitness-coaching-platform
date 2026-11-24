@@ -1,0 +1,20 @@
+{
+  "started_utc": "2026-11-23T09:09:25.827236+00:00",
+  "finished_utc": "2026-11-23T09:09:26.190622+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/professor-demo/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.admin.yaml",
+    "config",
+    "--quiet"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}

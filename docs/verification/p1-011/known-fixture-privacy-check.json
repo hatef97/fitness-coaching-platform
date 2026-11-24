@@ -1,0 +1,7 @@
+{
+  "utc": "2026-11-22T23:59:19.243907+00:00",
+  "known_private_synthetic_values_checked": 14,
+  "text_artifacts_scanned": 70,
+  "matching_paths": [],
+  "scope": "Known private synthetic fixture password/secret/grant string values; not exhaustive OTP/TOTP or recovery list scanning; no screenshot OCR"
+}

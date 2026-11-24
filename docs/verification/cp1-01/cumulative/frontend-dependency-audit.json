@@ -1,0 +1,27 @@
+{
+  "started_utc": "2026-11-23T20:34:34.422937+00:00",
+  "finished_utc": "2026-11-23T20:34:42.341469+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "audit",
+    "--audit-level=moderate",
+    "--json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"auditReportVersion\": 2,\n  \"vulnerabilities\": {},\n  \"metadata\": {\n    \"vulnerabilities\": {\n      \"info\": 0,\n      \"low\": 0,\n      \"moderate\": 0,\n      \"high\": 0,\n      \"critical\": 0,\n      \"total\": 0\n    },\n    \"dependencies\": {\n      \"prod\": 20,\n      \"dev\": 88,\n      \"optional\": 91,\n      \"peer\": 39,\n      \"peerOptional\": 0,\n      \"total\": 145\n    }\n  }\n}\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "1d99a6b93d313e8b9d12a1c420efb8e48442551f1548c699aa545028d2a31daf",
+      "manifest": "docs/verification/source-identities/1d99a6b93d313e8b9d12a1c420efb8e48442551f1548c699aa545028d2a31daf.json",
+      "files": 450
+    },
+    "after": {
+      "sha256": "1d99a6b93d313e8b9d12a1c420efb8e48442551f1548c699aa545028d2a31daf",
+      "manifest": "docs/verification/source-identities/1d99a6b93d313e8b9d12a1c420efb8e48442551f1548c699aa545028d2a31daf.json",
+      "files": 450
+    },
+    "changed_during_command": false
+  }
+}

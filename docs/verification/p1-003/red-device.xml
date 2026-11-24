@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="2" failures="0" skipped="0" tests="2" time="1.774" timestamp="2026-11-21T23:06:14.116380+00:00" hostname="1317d9e5db85"><testcase classname="apps.admin_security.tests.test_gate" name="test_real_password_login_screen_is_available_without_granting_privilege" time="0.529"><error message="failed on setup with &quot;django.db.utils.ProgrammingError: relation &quot;accounts_user&quot; does not exist&quot;">/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:103: in _execute
+    return self.cursor.execute(sql)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/psycopg/cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.UndefinedTable: relation "accounts_user" does not exist
+
+The above exception was the direct cause of the following exception:
+/opt/venv/lib/python3.14/site-packages/pytest_django/plugin.py:593: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+/opt/venv/lib/python3.14/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+/opt/venv/lib/python3.14/site-packages/django/test/utils.py:204: in setup_databases
+    connection.creation.create_test_db(
+/opt/venv/lib/python3.14/site-packages/django/db/backends/base/creation.py:78: in create_test_db
+    call_command(
+/opt/venv/lib/python3.14/site-packages/django/core/management/__init__.py:194: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/accounts/management/commands/migrate.py:19: in handle
+    return super().handle(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/management/commands/migrate.py:318: in handle
+    self.sync_apps(connection, executor.loader.unmigrated_apps)
+/opt/venv/lib/python3.14/site-packages/django/core/management/commands/migrate.py:465: in sync_apps
+    with connection.schema_editor() as editor:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/backends/base/schema.py:169: in __exit__
+    self.execute(sql, None)
+/opt/venv/lib/python3.14/site-packages/django/db/backends/postgresql/schema.py:45: in execute
+    return super().execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/backends/base/schema.py:204: in execute
+    cursor.execute(sql, params)
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:79: in execute
+    return self._execute_with_wrappers(
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:92: in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:100: in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/utils.py:91: in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:103: in _execute
+    return self.cursor.execute(sql)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/psycopg/cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   django.db.utils.ProgrammingError: relation "accounts_user" does not exist</error></testcase><testcase classname="apps.admin_security.tests.test_gate" name="test_password_plus_confirmed_encrypted_device_unlocks_real_admin" time="0.003"><error message="failed on setup with &quot;django.db.utils.ProgrammingError: relation &quot;accounts_user&quot; does not exist&quot;">/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:103: in _execute
+    return self.cursor.execute(sql)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/psycopg/cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.UndefinedTable: relation "accounts_user" does not exist
+
+The above exception was the direct cause of the following exception:
+/opt/venv/lib/python3.14/site-packages/pytest_django/plugin.py:593: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+/opt/venv/lib/python3.14/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+/opt/venv/lib/python3.14/site-packages/django/test/utils.py:204: in setup_databases
+    connection.creation.create_test_db(
+/opt/venv/lib/python3.14/site-packages/django/db/backends/base/creation.py:78: in create_test_db
+    call_command(
+/opt/venv/lib/python3.14/site-packages/django/core/management/__init__.py:194: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/accounts/management/commands/migrate.py:19: in handle
+    return super().handle(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/management/commands/migrate.py:318: in handle
+    self.sync_apps(connection, executor.loader.unmigrated_apps)
+/opt/venv/lib/python3.14/site-packages/django/core/management/commands/migrate.py:465: in sync_apps
+    with connection.schema_editor() as editor:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/backends/base/schema.py:169: in __exit__
+    self.execute(sql, None)
+/opt/venv/lib/python3.14/site-packages/django/db/backends/postgresql/schema.py:45: in execute
+    return super().execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/backends/base/schema.py:204: in execute
+    cursor.execute(sql, params)
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:79: in execute
+    return self._execute_with_wrappers(
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:92: in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:100: in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/utils.py:91: in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:103: in _execute
+    return self.cursor.execute(sql)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/psycopg/cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   django.db.utils.ProgrammingError: relation "accounts_user" does not exist</error></testcase></testsuite></testsuites>

@@ -1,0 +1,13 @@
+{
+  "started_utc": "2026-11-23T09:34:54.166805+00:00",
+  "finished_utc": "2026-11-23T09:34:54.243562+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "node",
+    "scripts/prepare-local.mjs",
+    "professor-demo"
+  ],
+  "exit_code": 0,
+  "stdout": "Existing local configuration preserved: C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\.local\\professor-demo\\compose.env\n",
+  "stderr": ""
+}

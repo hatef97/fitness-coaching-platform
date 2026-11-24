@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-11-23T09:30:58.425325+00:00",
+  "finished_utc": "2026-11-23T09:30:58.861314+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "scripts/verify-professor-accounts.py"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\scripts\\verify-professor-accounts.py\", line 45, in <module>\n    main()\n    ~~~~^^\n  File \"C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\scripts\\verify-professor-accounts.py\", line 37, in main\n    assert item[\"display_name\"] == actual[\"display_name\"], \"Nonsecret demo display name differs from observed PostgreSQL\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Nonsecret demo display name differs from observed PostgreSQL\n"
+}

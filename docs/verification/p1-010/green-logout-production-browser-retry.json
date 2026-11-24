@@ -1,0 +1,16 @@
+{
+  "started_utc": "2026-11-22T22:33:31.906383+00:00",
+  "finished_utc": "2026-11-22T22:33:40.467675+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "public-logout.spec.ts",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test public-logout.spec.ts --workers=1\n\n\nRunning 1 test using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\public-logout.spec.ts:4:1 › public logout revokes unexpired credentials and clears the scoped browser cookie (5.4s)\n\n  1 passed (6.8s)\n",
+  "stderr": "(node:44740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

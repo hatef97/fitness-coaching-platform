@@ -1,0 +1,12 @@
+{
+  "utc": "2026-11-23T10:11:41.297128+00:00",
+  "isolated_environment": "admin-tests",
+  "read_only": true,
+  "ip_buckets_without_subject_identifiers": [
+    {
+      "window_seconds": 86400,
+      "ceiling": 100,
+      "live_requests": 100
+    }
+  ]
+}

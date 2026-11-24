@@ -1,0 +1,19 @@
+# Dedicated loopback-only synthetic phone demonstration. Never use for deployment.
+services:
+  backend:
+    environment:
+      FCP_LOCAL_PROFILE: phone-demo
+      FCP_PHONE_DEMO_ENABLED: ${FCP_PHONE_DEMO_ENABLED:?Explicit phone demo enablement required}
+      FCP_PHONE_DEMO_NUMBERS_FILE: /run/secrets/phone_demo_numbers
+    secrets: [phone_demo_numbers]
+  gateway:
+    volumes:
+      - ./Caddyfile.phone-demo:/etc/caddy/Caddyfile:ro
+networks:
+  edge:
+    ipam:
+      config:
+        - subnet: 172.29.195.0/24
+secrets:
+  phone_demo_numbers:
+    file: ${FCP_STATE_DIR:?}/synthetic-phones.json

@@ -1,0 +1,7 @@
+{
+  "utc": "2026-11-22T23:06:03.921680+00:00",
+  "known_private_synthetic_values_checked": 15,
+  "text_artifacts_scanned": 94,
+  "matching_paths": [],
+  "scope": "Known private synthetic Administrator fixture/grant text values only; not exhaustive OTP/TOTP disclosure analysis and no screenshot OCR"
+}

@@ -1,0 +1,32 @@
+{
+  "started_utc": "2026-11-23T19:56:07.655782+00:00",
+  "finished_utc": "2026-11-23T19:57:18.408817+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "public-session-coordination\\.spec\\.ts$",
+    "registration-session-replacement\\.spec\\.ts$",
+    "--project",
+    "chromium",
+    "--workers=1",
+    "--max-failures=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\nRunning 12 tests using 1 worker\n\n  ok  1 [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:10:1 › an unresponsive OTP request becomes retryable without an automatic resend loop (16.4s)\n  ok  2 [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:31:1 › an unresponsive OTP verification releases its pending form without retrying the mutation (16.3s)\n  ok  3 [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:58:1 › fresh peer identity restoration does not join a held refresh from an older generation (2.2s)\n  ok  4 [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:92:1 › a stalled profile CSRF bootstrap releases the form without sending a mutation (16.4s)\n  ok  5 [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:110:1 › peer logout clears private state through non-secret notifications while an independent session survives (2.2s)\n  ok  6 [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:144:1 › an authorized read response held before logout cannot restore the private view (1.9s)\n  ok  7 [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:144:1 › an authorized write response held before logout cannot restore the private view (2.1s)\n  ok  8 [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:181:1 › a completed login response arriving after a peer logout intent cannot adopt a stale identity (2.2s)\n  ok  9 [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:224:1 › an unconfirmed login transport result clears peer private state without claiming server logout (2.4s)\n  ok 10 [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:248:1 › a known rejected OTP preserves the existing peer session and private view (2.3s)\n  ok 11 [chromium] › ..\\tests\\e2e\\registration-session-replacement.spec.ts:18:1 › replacing a browser session revokes the previous JWT despite reload (1.7s)\n  ok 12 [chromium] › ..\\tests\\e2e\\registration-session-replacement.spec.ts:33:1 › a peer identity change discards a delayed own-account response (1.9s)\n\n  12 passed (1.2m)\n",
+  "stderr": "(node:18236) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "source_identity": {
+    "before": {
+      "sha256": "80b759a5d1f73c9af2df44d1c2d1a8db8a45194c058d6395758adcabd31cfab6",
+      "manifest": "docs/verification/source-identities/80b759a5d1f73c9af2df44d1c2d1a8db8a45194c058d6395758adcabd31cfab6.json",
+      "files": 442
+    },
+    "after": {
+      "sha256": "80b759a5d1f73c9af2df44d1c2d1a8db8a45194c058d6395758adcabd31cfab6",
+      "manifest": "docs/verification/source-identities/80b759a5d1f73c9af2df44d1c2d1a8db8a45194c058d6395758adcabd31cfab6.json",
+      "files": 442
+    },
+    "changed_during_command": false
+  }
+}

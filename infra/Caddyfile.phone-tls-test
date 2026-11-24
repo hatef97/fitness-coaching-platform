@@ -1,0 +1,53 @@
+# Local private-CA rehearsal only; exact synthetic phone-demo ingress retained.
+{
+	admin off
+	auto_https disable_redirects
+}
+(backend_headers) {
+	header_up -Forwarded
+	header_up -X-Real-IP
+	header_up X-Forwarded-For {remote_host}
+	header_up X-FCP-Client-IP {remote_host}
+	header_up X-Forwarded-Proto {scheme}
+}
+https://localhost:8080 {
+	tls internal
+	route {
+		@untrusted_host not host localhost 127.0.0.1
+		respond @untrusted_host "Invalid host" 400
+		# Host-published loopback traffic arrives through this exact edge bridge.
+		# Other containers/remote peers cannot assert loopback with HTTP headers.
+		@nonlocal not remote_ip 127.0.0.1 ::1 172.29.195.1
+		respond @nonlocal "Local university demonstration only" 403
+		header {
+			X-Content-Type-Options nosniff
+			X-Frame-Options DENY
+			Referrer-Policy strict-origin-when-cross-origin
+			Permissions-Policy "camera=(), microphone=(), geolocation=()"
+			-Server
+		}
+		@private path /api/* /admin /admin/*
+		header @private Cache-Control "no-store, private"
+		handle /django-static/* {
+			uri strip_prefix /django-static
+			root * /srv/django-static
+			file_server
+		}
+		handle /api/* {
+			reverse_proxy backend:8000 {
+				import backend_headers
+			}
+		}
+		handle /admin* {
+			reverse_proxy backend:8000 {
+				import backend_headers
+			}
+		}
+		handle /_dev/mail* {
+			respond "Not part of the phone demo" 404
+		}
+		handle {
+			reverse_proxy frontend:3000
+		}
+	}
+}

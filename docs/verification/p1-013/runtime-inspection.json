@@ -1,0 +1,19 @@
+{
+  "started_utc": "2026-11-22T20:31:08.715378+00:00",
+  "finished_utc": "2026-11-22T20:31:14.802793+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "scripts/inspect-admin-runtime.py",
+    "--record",
+    "docs/verification/p1-013/runtime-source-and-isolation.json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"matched_product_python_files\": 87, \"mismatches\": [], \"operator_store_absent_from_web_and_worker\": true, \"evidence\": \"docs\\\\verification\\\\p1-013\\\\runtime-source-and-isolation.json\"}\n",
+  "stderr": ""
+}

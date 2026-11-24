@@ -1,0 +1,25 @@
+{
+  "observed_utc": "2026-11-23T17:10:55.908094+00:00",
+  "start_exit": 0,
+  "recorded_original_names": [
+    "fcp-p1001-test-backend-1",
+    "fcp-p1001-test-frontend-1",
+    "fcp-p1001-test-mail-worker-1",
+    "fcp-p1001-demo-backend-1",
+    "fcp-p1001-demo-frontend-1",
+    "fcp-p1001-demo-mail-worker-1",
+    "fcp-p1001-gateway-tests-backend-1",
+    "fcp-p1001-gateway-tests-frontend-1",
+    "fcp-p1001-gateway-tests-mail-worker-1",
+    "fcp-p1001-admin-tests-backend-1",
+    "fcp-p1001-admin-tests-frontend-1",
+    "fcp-p1001-admin-tests-mail-worker-1",
+    "fcp-p1001-gateway-tests-probe_a-1",
+    "fcp-p1001-gateway-tests-probe_b-1",
+    "fcp-p1001-gateway-tests-probe_c-1",
+    "fcp-p1001-development-frontend-1"
+  ],
+  "all_original_running": true,
+  "data_services_reset_or_deleted": false,
+  "unrelated_workloads_touched": false
+}

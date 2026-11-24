@@ -1,0 +1,25 @@
+{
+  "started_utc": "2026-11-22T18:15:48.333600+00:00",
+  "finished_utc": "2026-11-22T18:15:49.424988+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "curl.exe",
+    "--fail",
+    "--silent",
+    "--show-error",
+    "--output",
+    "NUL",
+    "--write-out",
+    "%{http_code}",
+    "--max-time",
+    "15",
+    "--retry",
+    "2",
+    "--retry-delay",
+    "2",
+    "http://localhost:8081/api/v1/auth/csrf/"
+  ],
+  "exit_code": 0,
+  "stdout": "200",
+  "stderr": ""
+}

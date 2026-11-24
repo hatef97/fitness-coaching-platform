@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-11-22T10:37:04.279477+00:00",
+  "finished_utc": "2026-11-22T10:37:11.848720+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "run",
+    "--rm",
+    "schema_migrate"
+  ],
+  "exit_code": 0,
+  "stdout": "Operations to perform:\n  Apply all migrations: accounts, admin, admin_security, auth, contenttypes, public_auth, sessions\nRunning migrations:\n  Applying public_auth.0001_initial... OK\n",
+  "stderr": "Container fcp-p1002-tests-postgres_test-1  Running\n"
+}

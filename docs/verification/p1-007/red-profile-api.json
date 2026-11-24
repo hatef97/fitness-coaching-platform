@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-22T19:15:39.477607+00:00",
+  "finished_utc": "2026-11-22T19:15:51.018181+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1007-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/accounts/tests/test_profile_api.py",
+    "-q",
+    "--tb=short",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/red-profile-api.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n____ test_owned_name_completion_persists_and_opens_only_matching_dashboard _____\napps/accounts/tests/test_profile_api.py:16: in test_owned_name_completion_persists_and_opens_only_matching_dashboard\n    assert response.status_code == 200\nE   assert 404 == 200\nE    +  where 404 = <HttpResponseNotFound status_code=404, \"text/html; charset=utf-8\">.status_code\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Not Found: /api/v1/me/profile/\n=========================== short test summary info ============================\nFAILED apps/accounts/tests/test_profile_api.py::test_owned_name_completion_persists_and_opens_only_matching_dashboard\n1 failed in 3.35s\n",
+  "stderr": "Container fcp-p1002-tests-redis_test-1  Running\nContainer fcp-p1002-tests-mailpit_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\n"
+}

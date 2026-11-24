@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-22T19:05:04.366439+00:00",
+  "finished_utc": "2026-11-22T19:05:18.238012+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "registration-verification.spec.ts",
+    "registration-session-replacement.spec.ts",
+    "--workers=1",
+    "--timeout=40000"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test registration-verification.spec.ts registration-session-replacement.spec.ts --workers=1 --timeout=40000\n\n\nRunning 4 tests using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\registration-session-replacement.spec.ts:27:1 › replacing a browser session revokes the previous JWT despite reload (3.1s)\n  x  2 [chromium] › ..\\tests\\e2e\\registration-session-replacement.spec.ts:42:1 › a peer identity change discards a delayed own-account response (2.8s)\n  ok 3 [chromium] › ..\\tests\\e2e\\registration-verification.spec.ts:4:3 › register ورزشکار through real email and reach restricted own account (1.4s)\n  ok 4 [chromium] › ..\\tests\\e2e\\registration-verification.spec.ts:4:3 › register مربی through real email and reach restricted own account (2.0s)\n\n\n  1) [chromium] › ..\\tests\\e2e\\registration-session-replacement.spec.ts:42:1 › a peer identity change discards a delayed own-account response \n\n    Error: expect(locator).toBeVisible() failed\n\n    Locator: getByRole('alert')\n    Expected: visible\n    Error: strict mode violation: getByRole('alert') resolved to 2 elements:\n        1) <p role=\"alert\">…</p> aka getByText('هویت نشست تغییر کرده است. دوباره وارد شوید. ورود')\n        2) <div role=\"alert\" aria-live=\"assertive\" id=\"__next-route-announcer__\"></div> aka locator('[id=\"__next-route-announcer__\"]')\n\n    Call log:\n      - Expect \"toBeVisible\" getByRole('alert') with timeout 5000ms\n      - waiting for getByRole('alert')\n\n\n      57 |     await register(peer, request);\n      58 |     release();\n    > 59 |     await expect(page.getByRole(\"alert\")).toBeVisible();\n         |                                           ^\n      60 |     await expect(page.getByTestId(\"own-email\")).toHaveCount(0);\n      61 |     expect((await request.get(\"/api/v1/me/\", { headers: { Authorization: `Bearer ${firstToken}` } })).status()).toBe(401);\n      62 |   } finally { release(); await peer.close(); }\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\registration-session-replacement.spec.ts:59:43\n\n    Error Context: test-results\\registration-session-repla-8a5ea-elayed-own-account-response-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\registration-session-replacement.spec.ts:42:1 › a peer identity change discards a delayed own-account response \n  3 passed (11.2s)\n",
+  "stderr": "(node:41244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:9988) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

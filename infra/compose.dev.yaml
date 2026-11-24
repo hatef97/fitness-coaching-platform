@@ -1,0 +1,21 @@
+services:
+  frontend:
+    build:
+      target: development
+    environment:
+      NODE_ENV: development
+    volumes:
+      - ../frontend/src:/app/src:ro
+      - ../frontend/public:/app/public:ro
+  backend:
+    command: ["uvicorn", "config.asgi:application", "--host", "0.0.0.0", "--port", "8000", "--no-proxy-headers", "--reload", "--reload-dir", "/app/config", "--reload-dir", "/app/apps", "--reload-dir", "/app/shared"]
+    volumes:
+      - ../backend/config:/app/config:ro
+      - ../backend/apps:/app/apps:ro
+      - ../backend/shared:/app/shared:ro
+      - ../backend/templates:/app/templates:ro
+  mail-worker:
+    volumes:
+      - ../backend/config:/app/config:ro
+      - ../backend/apps:/app/apps:ro
+      - ../backend/shared:/app/shared:ro

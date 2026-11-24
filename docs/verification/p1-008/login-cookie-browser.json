@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-22T20:50:02.468614+00:00",
+  "finished_utc": "2026-11-22T20:50:16.808544+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "returning-login.spec.ts",
+    "--grep",
+    "scoped browser cookie",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test returning-login.spec.ts --grep scoped browser cookie --workers=1\n\n\nRunning 1 test using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\returning-login.spec.ts:66:1 › login receives the scoped browser cookie and revokes the replaced JWT (11.4s)\n\n  1 passed (12.7s)\n",
+  "stderr": "(node:8120) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

@@ -1,0 +1,32 @@
+{
+  "started_utc": "2026-11-24T08:31:57.141279+00:00",
+  "finished_utc": "2026-11-24T08:32:04.489458+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "foundation\\.spec\\.ts$",
+    "phone-demo-surfaces\\.spec\\.ts$",
+    "--project",
+    "chromium",
+    "--workers=1",
+    "--max-failures=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\nRunning 8 tests using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:3:1 › Persian browser shell calls real same-origin Django CSRF (457ms)\n  ok 2 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:20:1 › gateway rejects hostile Host before forwarding the local inbox (45ms)\n  ok 3 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:25:1 › unknown public pages remain Persian (256ms)\n  ok 4 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:32:1 › real routing, cookies and CSRF safeguards hold through Caddy (92ms)\n  ok 5 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:51:3 › Persian shell fits 360px and captures real evidence (312ms)\n  ok 6 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:51:3 › Persian shell fits 768px and captures real evidence (382ms)\n  ok 7 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:51:3 › Persian shell fits 1440px and captures real evidence (344ms)\n  ok 8 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › redesigned entry pages are responsive, keyboard usable and contrast-readable without a disclosed code (2.2s)\n\n  8 passed (6.3s)\n",
+  "stderr": "(node:18808) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:16308) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "source_identity": {
+    "before": {
+      "sha256": "e6aa2cebd76348b3866c24672a9f1307e0b23fa5dac13e0376743d091ceba363",
+      "manifest": "docs/verification/source-identities/e6aa2cebd76348b3866c24672a9f1307e0b23fa5dac13e0376743d091ceba363.json",
+      "files": 460
+    },
+    "after": {
+      "sha256": "e6aa2cebd76348b3866c24672a9f1307e0b23fa5dac13e0376743d091ceba363",
+      "manifest": "docs/verification/source-identities/e6aa2cebd76348b3866c24672a9f1307e0b23fa5dac13e0376743d091ceba363.json",
+      "files": 460
+    },
+    "changed_during_command": false
+  }
+}

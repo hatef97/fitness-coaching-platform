@@ -1,0 +1,31 @@
+{
+  "utc": "2026-11-23T23:56:29.470725+00:00",
+  "incident": "Strict Playwright status locator diagnostic disclosed a transient synthetic code",
+  "raw_values_not_repeated": true,
+  "redacted_public_files": [
+    {
+      "path": "docs/verification/cp1-01/cumulative/request-profile-browser.json",
+      "original_sha256": "4a8a6c982633e1ee1b313020bf784c653bc2c8dec6807e154486f9cb27ab2c79",
+      "redacted_sha256": "098508d2b4fd56ea179d1f08e91c700f4f1f56853d9e1bc3073e9dd679735841"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/request-profile-browser-runner.json",
+      "original_sha256": "b18825ead524bc75b625c2a83b351a9be7fd7f7a7c9e4f4e20f4f85355c0dd8f",
+      "redacted_sha256": "1edb5acc0916b27254f5239baeece475d1dc559e8b17d13d20755ab2ee006c3c"
+    },
+    {
+      "path": "frontend/test-results/login-request-existing-ath-4bdd2-ge-through-the-Persian-form-chromium/error-context.md",
+      "original_sha256": "662a72ec0bf69ce5c914efd56fe67f7e56a6fcf5f2045cafb6c188c6620b4a38",
+      "redacted_sha256": "b9fb6197f4b2c3a048217b98b6fee7286d38ebbc04b847c70ece32b5898da63b"
+    }
+  ],
+  "quarantine_private_directory": ".local\\verification-quarantine\\20261123T235629Z",
+  "failure_outcome_preserved": true,
+  "no_database_or_limiter_reset": true,
+  "private_quarantine_also_redacted_after_containment": {
+    "utc": "2026-11-24T00:01:40.222209+00:00",
+    "files": 3,
+    "raw_otp_values_not_retained": true,
+    "original_hashes_preserved_without_raw_secret_bytes": true
+  }
+}

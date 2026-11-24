@@ -1,0 +1,10 @@
+{
+  "utc": "2026-11-24T00:23:51.735814+00:00",
+  "origin": "http://localhost:8087",
+  "operations": 11,
+  "runtime_schema_semantically_identical": true,
+  "delivered_sha256": "bfcb8a63ceb783630f00fa88b486fcbd43cbe913a703d21046c304b79761cd02",
+  "previous_sha256": "7098df4a64a2709da2a898cbd005a27e40c94250aec039fcfe3ea064ce2327dc",
+  "difference_before_export": "HTTP generator tags/operationIds include api prefix, unlike earlier CLI export; all paths, schemas and security contract otherwise equal. Current actual HTTP schema re-exported. Initial default content negotiation returned YAML; explicit application/json used.",
+  "no_credentials_retained": true
+}

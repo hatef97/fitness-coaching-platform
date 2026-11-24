@@ -1,0 +1,31 @@
+﻿fcp-p1001-development-mail-worker-1 Up 59 seconds
+fcp-p1001-development-backend-1 Up About a minute (health: starting)
+fcp-p1001-test-mail-worker-1 Up 35 seconds
+fcp-p1001-test-backend-1 Up 38 seconds (health: starting)
+fcp-p1001-demo-mail-worker-1 Up 43 seconds
+fcp-p1001-demo-backend-1 Up 47 seconds (health: starting)
+fcp-p1001-gateway-tests-mail-worker-1 Up 26 seconds
+fcp-p1001-gateway-tests-backend-1 Up 29 seconds (health: starting)
+fcp-p1001-demo-frontend-1 Up 51 seconds (health: starting)
+fcp-p1001-test-frontend-1 Up 40 seconds (health: starting)
+fcp-p1001-gateway-tests-frontend-1 Up 32 seconds (health: starting)
+fcp-p1001-development-frontend-1 Up 56 seconds (health: starting)
+fcp-p1001-gateway-tests-gateway-1 Up 7 hours (unhealthy)
+fcp-p1001-gateway-tests-probe_b-1 Up 20 seconds
+fcp-p1001-gateway-tests-probe_c-1 Up 18 seconds
+fcp-p1001-gateway-tests-probe_a-1 Up 23 seconds
+fcp-p1001-gateway-tests-postgres-1 Up 7 hours (healthy)
+fcp-p1001-gateway-tests-redis-1 Up 7 hours (healthy)
+fcp-p1001-gateway-tests-mailpit-1 Up 7 hours (healthy)
+fcp-p1001-demo-postgres-1 Up 8 hours (healthy)
+fcp-p1001-development-postgres-1 Up 8 hours (healthy)
+fcp-p1001-test-postgres-1 Up 8 hours (healthy)
+fcp-p1001-test-gateway-1 Up 20 hours (healthy)
+fcp-p1001-test-redis-1 Up 20 hours (healthy)
+fcp-p1001-test-mailpit-1 Up 20 hours (healthy)
+fcp-p1001-demo-gateway-1 Up 21 hours (healthy)
+fcp-p1001-demo-redis-1 Up 21 hours (healthy)
+fcp-p1001-demo-mailpit-1 Up 21 hours (healthy)
+fcp-p1001-development-gateway-1 Up 21 hours (unhealthy)
+fcp-p1001-development-mailpit-1 Up 21 hours (healthy)
+fcp-p1001-development-redis-1 Up 21 hours (healthy)

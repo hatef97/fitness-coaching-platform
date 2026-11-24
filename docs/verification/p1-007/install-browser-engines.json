@@ -1,0 +1,16 @@
+{
+  "started_utc": "2026-11-22T19:24:27.635905+00:00",
+  "finished_utc": "2026-11-22T19:26:45.423020+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "exec",
+    "playwright",
+    "install",
+    "firefox",
+    "webkit"
+  ],
+  "exit_code": 0,
+  "stdout": "Downloading Firefox 159.0 (playwright firefox v1572)\u001b[2m from https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1572/firefox-win64.zip\u001b[22m\n|                                                                                |   0% of 126.1 MiB\n|■■■■■■■■                                                                        |  10% of 126.1 MiB\n|■■■■■■■■■■■■■■■■                                                                |  20% of 126.1 MiB\n|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 126.1 MiB\n|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 126.1 MiB\n|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 126.1 MiB\n|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 126.1 MiB\n|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 126.1 MiB\n|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 126.1 MiB\n|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 126.1 MiB\n|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 126.1 MiB\nFirefox 159.0 (playwright firefox v1572) downloaded to C:\\Users\\Asus\\AppData\\Local\\ms-playwright\\firefox-1572\nDownloading WebKit 27.2 (playwright webkit v2388)\u001b[2m from https://cdn.playwright.dev/dbazure/download/playwright/builds/webkit/2388/webkit-win64.zip\u001b[22m\n|                                                                                |   0% of 62.4 MiB\n|■■■■■■■■                                                                        |  10% of 62.4 MiB\n|■■■■■■■■■■■■■■■■                                                                |  20% of 62.4 MiB\n|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 62.4 MiB\n|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 62.4 MiB\n|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 62.4 MiB\n|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 62.4 MiB\n|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 62.4 MiB\n|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 62.4 MiB\n|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 62.4 MiB\n|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 62.4 MiB\nWebKit 27.2 (playwright webkit v2388) downloaded to C:\\Users\\Asus\\AppData\\Local\\ms-playwright\\webkit-2388\n",
+  "stderr": ""
+}

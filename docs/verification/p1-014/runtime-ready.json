@@ -1,0 +1,13 @@
+{
+  "started_utc": "2026-11-23T03:44:34.436439+00:00",
+  "finished_utc": "2026-11-23T03:44:34.994924+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "python",
+    "-c",
+    "import urllib.request,json; print(json.dumps([{'route':p,'status':urllib.request.urlopen('http://localhost:8084'+p,timeout=20).status} for p in ['/admin/login/','/api/v1/auth/csrf/']]))"
+  ],
+  "exit_code": 0,
+  "stdout": "[{\"route\": \"/admin/login/\", \"status\": 200}, {\"route\": \"/api/v1/auth/csrf/\", \"status\": 200}]\n",
+  "stderr": ""
+}

@@ -1,0 +1,22 @@
+{
+  "started_utc": "2026-11-22T10:29:12.325131+00:00",
+  "finished_utc": "2026-11-22T10:29:13.811677+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/development/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.dev.yaml",
+    "up",
+    "-d",
+    "--no-deps",
+    "postgres"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "Container fcp-p1001-development-postgres-1  Recreate\nContainer fcp-p1001-development-postgres-1  Recreated\nContainer fcp-p1001-development-postgres-1  Starting\nContainer fcp-p1001-development-postgres-1  Started\n"
+}

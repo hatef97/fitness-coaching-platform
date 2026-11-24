@@ -1,0 +1,79 @@
+{
+  "utc": "2026-11-24T00:05:30.901571+00:00",
+  "read_only_redis_time_zrangebyscore_only": true,
+  "rows": [
+    {
+      "client": "172.29.195.1",
+      "scope": "otp-request-ip",
+      "window_seconds": 900,
+      "count": 20,
+      "ceiling": 20,
+      "earliest_capacity_seconds": 75
+    },
+    {
+      "client": "172.29.195.1",
+      "scope": "otp-request-ip",
+      "window_seconds": 86400,
+      "count": 70,
+      "ceiling": 100,
+      "earliest_capacity_seconds": 0
+    },
+    {
+      "client": "172.29.195.1",
+      "scope": "otp-verify-ip",
+      "window_seconds": 900,
+      "count": 15,
+      "ceiling": 30,
+      "earliest_capacity_seconds": 0
+    },
+    {
+      "client": "127.0.0.1",
+      "scope": "otp-request-ip",
+      "window_seconds": 900,
+      "count": 0,
+      "ceiling": 20,
+      "earliest_capacity_seconds": 0
+    },
+    {
+      "client": "127.0.0.1",
+      "scope": "otp-request-ip",
+      "window_seconds": 86400,
+      "count": 0,
+      "ceiling": 100,
+      "earliest_capacity_seconds": 0
+    },
+    {
+      "client": "127.0.0.1",
+      "scope": "otp-verify-ip",
+      "window_seconds": 900,
+      "count": 0,
+      "ceiling": 30,
+      "earliest_capacity_seconds": 0
+    },
+    {
+      "client": "::1",
+      "scope": "otp-request-ip",
+      "window_seconds": 900,
+      "count": 0,
+      "ceiling": 20,
+      "earliest_capacity_seconds": 0
+    },
+    {
+      "client": "::1",
+      "scope": "otp-request-ip",
+      "window_seconds": 86400,
+      "count": 0,
+      "ceiling": 100,
+      "earliest_capacity_seconds": 0
+    },
+    {
+      "client": "::1",
+      "scope": "otp-verify-ip",
+      "window_seconds": 900,
+      "count": 0,
+      "ceiling": 30,
+      "earliest_capacity_seconds": 0
+    }
+  ],
+  "no_keys_subject_digests_members_or_secrets_recorded": true
+}

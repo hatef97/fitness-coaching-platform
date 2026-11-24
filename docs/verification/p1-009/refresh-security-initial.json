@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-22T21:44:48.942295+00:00",
+  "finished_utc": "2026-11-22T21:45:28.121236+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1009-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/public_auth/tests/test_refresh.py",
+    "-q",
+    "--tb=short",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/refresh-security-initial.xml"
+  ],
+  "exit_code": 1,
+  "stdout": ".........F...                                                            [100%]\n=================================== FAILURES ===================================\n________ test_invalid_cookie_or_current_identity_never_restores[admin] _________\n/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:105: in _execute\n    return self.cursor.execute(sql, params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/venv/lib/python3.14/site-packages/psycopg/cursor.py:117: in execute\n    raise ex.with_traceback(None)\nE   psycopg.errors.CheckViolation: new row for relation \"accounts_user\" violates check constraint \"user_category_flags\"\nE   DETAIL:  Failing row contains (null, f, 0a539ee0-ed16-4934-adce-d7d58fcd8567, verify-c3bf17a31fa94a9e8259c6f5d993c2fc@example.test, ADMINISTRATOR, , !4ZGTlDp8yYNyxTY5FLBGMR1H3MOaan70HWZlC7gd, t, f, 2026-11-22 21:45:20.75807+00, 0, 0, 2026-11-22 21:45:20.758958+00, 2026-11-22 21:45:20.758973+00).\n\nThe above exception was the direct cause of the following exception:\napps/public_auth/tests/test_refresh.py:63: in test_invalid_cookie_or_current_identity_never_restores\n    elif state == \"admin\": User.objects.filter(pk=user.pk).update(account_category=\"ADMINISTRATOR\")\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/venv/lib/python3.14/site-packages/django/db/models/query.py:1263: in update\n    rows = query.get_compiler(self.db).execute_sql(ROW_COUNT)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/venv/lib/python3.14/site-packages/django/db/models/sql/compiler.py:2060: in execute_sql\n    row_count = super().execute_sql(result_type)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/venv/lib/python3.14/site-packages/django/db/models/sql/compiler.py:1623: in execute_sql\n    cursor.execute(sql, params)\n/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:79: in execute\n    return self._execute_with_wrappers(\n/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:92: in _execute_with_wrappers\n    return executor(sql, params, many, context)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:100: in _execute\n    with self.db.wrap_database_errors:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/venv/lib/python3.14/site-packages/django/db/utils.py:91: in __exit__\n    raise dj_exc_value.with_traceback(traceback) from exc_value\n/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:105: in _execute\n    return self.cursor.execute(sql, params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/venv/lib/python3.14/site-packages/psycopg/cursor.py:117: in execute\n    raise ex.with_traceback(None)\nE   django.db.utils.IntegrityError: new row for relation \"accounts_user\" violates check constraint \"user_category_flags\"\nE   DETAIL:  Failing row contains (null, f, 0a539ee0-ed16-4934-adce-d7d58fcd8567, verify-c3bf17a31fa94a9e8259c6f5d993c2fc@example.test, ADMINISTRATOR, , !4ZGTlDp8yYNyxTY5FLBGMR1H3MOaan70HWZlC7gd, t, f, 2026-11-22 21:45:20.75807+00, 0, 0, 2026-11-22 21:45:20.758958+00, 2026-11-22 21:45:20.758973+00).\n=========================== short test summary info ============================\nFAILED apps/public_auth/tests/test_refresh.py::test_invalid_cookie_or_current_identity_never_restores[admin]\n1 failed, 12 passed in 18.30s\n",
+  "stderr": "Container fcp-p1002-tests-postgres_test-1  Running\nContainer fcp-p1002-tests-redis_test-1  Running\nContainer fcp-p1002-tests-mailpit_test-1  Running\n"
+}

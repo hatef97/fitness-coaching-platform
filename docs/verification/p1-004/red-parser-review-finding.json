@@ -1,0 +1,20 @@
+{
+  "started_utc": "2026-11-22T10:32:37.552279+00:00",
+  "finished_utc": "2026-11-22T10:32:41.340173+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pytest",
+    "backend/tests/test_public_contract.py::test_malformed_json_does_not_disclose_parser_exception_details",
+    "-v",
+    "--tb=short",
+    "--junitxml=docs/verification/p1-004/red-parser-review-finding.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\\.venv\\Scripts\\python.exe\ncachedir: .pytest_cache\ndjango: version: 5.2.19, settings: config.settings.test (from ini)\nrootdir: C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\nconfigfile: pyproject.toml\nplugins: platformdirs-4.14.8, cov-7.1.0, django-4.14.0\ncollecting ... collected 1 item\n\nbackend\\tests\\test_public_contract.py::test_malformed_json_does_not_disclose_parser_exception_details FAILED [100%]\n\n================================== FAILURES ===================================\n_______ test_malformed_json_does_not_disclose_parser_exception_details ________\nbackend\\tests\\test_public_contract.py:22: in test_malformed_json_does_not_disclose_parser_exception_details\n    assert \"field_errors\" not in response.json()\nE   assert 'field_errors' not in {'code': 'VALIDATION_FAILED', 'message': '\\u062f\\u0631\\u062e\\u0648\\u0627\\u0633\\u062a \\u0645\\u0639\\u062a\\u0628\\u0631 \\u0646\\u06cc\\u0633\\u062a.', 'request_id': '039608d3-5139-41be-a5bc-96c124086dff', 'field_errors': {'detail': 'JSON parse error - Expecting property name enclosed in double quotes: line 1 column 2 (char 1)'}}\nE    +  where {'code': 'VALIDATION_FAILED', 'message': '\\u062f\\u0631\\u062e\\u0648\\u0627\\u0633\\u062a \\u0645\\u0639\\u062a\\u0628\\u0631 \\u0646\\u06cc\\u0633\\u062a.', 'request_id': '039608d3-5139-41be-a5bc-96c124086dff', 'field_errors': {'detail': 'JSON parse error - Expecting property name enclosed in double quotes: line 1 column 2 (char 1)'}} = functools.partial(<bound method ClientMixin._parse_json of <django.test.client.Client object at 0x00000201DC444830>>, <Response status_code=400, \"application/json\">)()\nE    +    where functools.partial(<bound method ClientMixin._parse_json of <django.test.client.Client object at 0x00000201DC444830>>, <Response status_code=400, \"application/json\">) = <Response status_code=400, \"application/json\">.json\n------------------------------ Captured log call ------------------------------\nWARNING  django.request:log.py:293 Bad Request: /api/v1/auth/registration/request/\n- generated xml file: C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\docs\\verification\\p1-004\\red-parser-review-finding.xml -\n=========================== short test summary info ===========================\nFAILED backend\\tests\\test_public_contract.py::test_malformed_json_does_not_disclose_parser_exception_details\n============================== 1 failed in 1.14s ==============================\n",
+  "stderr": ""
+}

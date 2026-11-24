@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-11-23T08:55:23.314664+00:00",
+  "finished_utc": "2026-11-23T08:55:23.488778+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "scripts/verify-phase1-documentation.py"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\scripts\\verify-phase1-documentation.py\", line 75, in <module>\n    check()\n    ~~~~~^^\n  File \"C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\scripts\\verify-phase1-documentation.py\", line 51, in check\n    assert annotations[column[\"name\"]] == expected, \"Incorrect physical key annotation: \" + table[\"table\"] + \".\" + column[\"name\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Incorrect physical key annotation: accounts_athleteprofile.id\n"
+}

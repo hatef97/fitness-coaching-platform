@@ -1,0 +1,32 @@
+{
+  "started_utc": "2026-11-23T03:59:37.379171+00:00",
+  "finished_utc": "2026-11-23T03:59:47.040621+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1015-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/admin_security/tests/test_operator_recovery.py",
+    "-k",
+    "authorized_mfa_reset",
+    "-q",
+    "--tb=short",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/red-mfa-reset.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_authorized_mfa_reset_ends_old_authority_and_requires_controlled_reenrollment _\n/opt/venv/lib/python3.14/site-packages/django/core/management/__init__.py:110: in call_command\n    app_name = get_commands()[command_name]\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   KeyError: 'reset_admin_mfa'\n\nDuring handling of the above exception, another exception occurred:\napps/admin_security/tests/test_operator_recovery.py:158: in test_authorized_mfa_reset_ends_old_authority_and_requires_controlled_reenrollment\n    call_command(\"reset_admin_mfa\", operator=\"private-owner\", target=bootstrap[1][\"user_id\"],\n/opt/venv/lib/python3.14/site-packages/django/core/management/__init__.py:112: in call_command\n    raise CommandError(\"Unknown command: %r\" % command_name)\nE   django.core.management.base.CommandError: Unknown command: 'reset_admin_mfa'\n=========================== short test summary info ============================\nFAILED apps/admin_security/tests/test_operator_recovery.py::test_authorized_mfa_reset_ends_old_authority_and_requires_controlled_reenrollment\n1 failed, 14 deselected in 3.32s\n",
+  "stderr": "Container fcp-p1002-tests-mailpit_test-1  Running\nContainer fcp-p1002-tests-redis_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\n"
+}

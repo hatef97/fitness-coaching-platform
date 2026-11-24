@@ -1,0 +1,43 @@
+{
+  "started_utc": "2026-11-23T20:07:50.631316+00:00",
+  "finished_utc": "2026-11-23T20:07:59.129957+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phone-demo/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.phone-demo.yaml",
+    "-f",
+    "infra/compose.admin.yaml",
+    "-f",
+    "infra/compose.phone-admin.yaml",
+    "run",
+    "--rm",
+    "-v",
+    "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/tests/e2e/provision-admin-fixture.py:/checks/provision-admin-fixture.py:ro",
+    "operations",
+    "python",
+    "/checks/provision-admin-fixture.py",
+    "bb54d6dad2264bbdbf0c87741506bb64-fixture.json"
+  ],
+  "exit_code": 0,
+  "stdout": "Synthetic Administrator provisioned through the real authorized command; private presentation retained outside evidence.\n",
+  "stderr": "Container fcp-p1001-phone-demo-postgres-1  Running\n",
+  "source_identity": {
+    "before": {
+      "sha256": "f198d73a5241afe28824df64033c6109d8f9bba5c14ab7ae949c04d25d532425",
+      "manifest": "docs/verification/source-identities/f198d73a5241afe28824df64033c6109d8f9bba5c14ab7ae949c04d25d532425.json",
+      "files": 445
+    },
+    "after": {
+      "sha256": "f198d73a5241afe28824df64033c6109d8f9bba5c14ab7ae949c04d25d532425",
+      "manifest": "docs/verification/source-identities/f198d73a5241afe28824df64033c6109d8f9bba5c14ab7ae949c04d25d532425.json",
+      "files": 445
+    },
+    "changed_during_command": false
+  }
+}

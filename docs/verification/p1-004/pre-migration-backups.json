@@ -1,0 +1,29 @@
+﻿[
+    {
+        "environment":  "test",
+        "database":  "fcp_test",
+        "backup":  "C:\\Users\\Asus\\fcp-local-db-backups\\p1-004\\test-before-migration.dump",
+        "sha256":  "2f6997366a663f474d376916634ad8e6b641e8da368f91e5842f60e9d17e8d18",
+        "archive_listing":  ";\n; Archive created at 2026-11-22 10:27:00 UTC\n;     dbname: fcp_test\n;     TOC Entries: 6\n;     Compression: gzip\n;     Dump Version: 1.16-0\n;     Format: CUSTOM\n;     Integer: 4 bytes\n;     Offset: 8 bytes\n;     Dumped from database version: 17.12 (Debian 17.12-1.pgdg12+1)\n;     Dumped by pg_dump version: 17.12 (Debian 17.12-1.pgdg12+1)\n;\n;\n; Selected TOC Entries:\n;\n3357; 0 0 ACL - SCHEMA public pg_database_owner",
+        "metadata_preflight":  "No public tables; fcp_app present; fcp_migrator absent",
+        "recorded_utc":  "2026-11-22T10:27:01.6709395Z"
+    },
+    {
+        "environment":  "development",
+        "database":  "fcp_development",
+        "backup":  "C:\\Users\\Asus\\fcp-local-db-backups\\p1-004\\development-before-migration.dump",
+        "sha256":  "0fd06cbc2f58216ff476c1cf666f3142dcc9c3d8fd6b17c139ec2f878d140cdd",
+        "archive_listing":  ";\n; Archive created at 2026-11-22 10:27:01 UTC\n;     dbname: fcp_development\n;     TOC Entries: 6\n;     Compression: gzip\n;     Dump Version: 1.16-0\n;     Format: CUSTOM\n;     Integer: 4 bytes\n;     Offset: 8 bytes\n;     Dumped from database version: 17.12 (Debian 17.12-1.pgdg12+1)\n;     Dumped by pg_dump version: 17.12 (Debian 17.12-1.pgdg12+1)\n;\n;\n; Selected TOC Entries:\n;\n3357; 0 0 ACL - SCHEMA public pg_database_owner",
+        "metadata_preflight":  "No public tables; fcp_app present; fcp_migrator absent",
+        "recorded_utc":  "2026-11-22T10:27:02.8697057Z"
+    },
+    {
+        "environment":  "demo",
+        "database":  "fcp_demo",
+        "backup":  "C:\\Users\\Asus\\fcp-local-db-backups\\p1-004\\demo-before-migration.dump",
+        "sha256":  "e82c7baeedd36b4d661175ed5954fa8cbe76571ce21376f1004b073b6fadde3a",
+        "archive_listing":  ";\n; Archive created at 2026-11-22 10:27:03 UTC\n;     dbname: fcp_demo\n;     TOC Entries: 6\n;     Compression: gzip\n;     Dump Version: 1.16-0\n;     Format: CUSTOM\n;     Integer: 4 bytes\n;     Offset: 8 bytes\n;     Dumped from database version: 17.12 (Debian 17.12-1.pgdg12+1)\n;     Dumped by pg_dump version: 17.12 (Debian 17.12-1.pgdg12+1)\n;\n;\n; Selected TOC Entries:\n;\n3357; 0 0 ACL - SCHEMA public pg_database_owner",
+        "metadata_preflight":  "No public tables; fcp_app present; fcp_migrator absent",
+        "recorded_utc":  "2026-11-22T10:27:04.1137411Z"
+    }
+]

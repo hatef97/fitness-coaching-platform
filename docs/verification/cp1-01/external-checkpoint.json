@@ -1,0 +1,9 @@
+{
+  "observed_utc": "2026-11-23T16:41:46.074681+00:00",
+  "archive": "C:\\Users\\Asus\\fitness-coaching-checkpoints\\fitness-phase1-cp1-01-proposal-uncommitted-20261123T164146Z.zip",
+  "sha256": "a60f99684b723975cff05a868f1f69cd01e157fed5787abb0a4cd1667794ca3d",
+  "files": 2472,
+  "all_entries_verified_against_workspace": true,
+  "private_local_data_excluded": true,
+  "state": "CP1-01v0.1 assessment/proposal only; review pending; no application change/migration/Git release;Phase1incomplete"
+}

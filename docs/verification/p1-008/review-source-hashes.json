@@ -1,0 +1,54 @@
+{
+  "utc": "2026-11-22T20:50:30.566063+00:00",
+  "baseline": "baseline-source-hashes.json (013 uncommitted)",
+  "mode": "Source-level review; no Git content diff or commits",
+  "deleted": [
+    "frontend/src/features/auth/RegistrationVerification.tsx"
+  ],
+  "files": [
+    {
+      "path": "backend/apps/public_auth/verification.py",
+      "sha256": "407395f03b15a4b60bf4a1f0789e31a8a2dc8831e6692036fa2a3bc5ae24f4c9"
+    },
+    {
+      "path": "backend/apps/public_auth/api.py",
+      "sha256": "31f2e4e109016fca50b483c30e5e254350711973c315c5dfccafa1abc0ccc5e9"
+    },
+    {
+      "path": "backend/apps/accounts/services.py",
+      "sha256": "de0c4da254604071add7047d2a200a979fedc71cee0a7e5e3e6d30539afc45e5"
+    },
+    {
+      "path": "backend/config/urls.py",
+      "sha256": "2d93c1244e9d08be83f2bbfef2f9caac63d74761bd75c454de851b5a1b6f4af1"
+    },
+    {
+      "path": "backend/tests/test_public_contract.py",
+      "sha256": "df7d21425c90454b7f1d741a03321676e1c88d94610bb1a9f0e9899f6f501644"
+    },
+    {
+      "path": "backend/apps/public_auth/tests/test_login_verification.py",
+      "sha256": "ca4e44078d4967b8a887766fb85c8f97fabea1cca8c46ce6f81f79954b7640ce"
+    },
+    {
+      "path": "frontend/src/features/auth/publicSession.ts",
+      "sha256": "7d46b08c6f36840620c3435253bb315490dd3fdbf2cfaeae20e92663fbfb167a"
+    },
+    {
+      "path": "frontend/src/features/auth/OTPVerification.tsx",
+      "sha256": "856ad6c4b021c3434bc4d0b0322c6ef1fdd8690889ced6dab8c4f8662efc7c0a"
+    },
+    {
+      "path": "frontend/src/features/auth/OTPRequestForm.tsx",
+      "sha256": "22021c1c2f4ccf42c5a0387647e8e26e14c75906dcea3e281c56f3eb4ef8c90b"
+    },
+    {
+      "path": "tests/e2e/returning-login.spec.ts",
+      "sha256": "e9d4efb4e2890f4148fbd3f6fac529a9a5bb51f9053f27b4fbc23bbd543524f4"
+    },
+    {
+      "path": "infra/compose.p1008-test.yaml",
+      "sha256": "1193631e1f7295f10cc082075540f37da1df7d4c7c5fadf3f0b31bcaff89b309"
+    }
+  ]
+}

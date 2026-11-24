@@ -1,0 +1,16 @@
+{
+  "started_utc": "2026-11-22T22:17:59.371656+00:00",
+  "finished_utc": "2026-11-22T22:18:04.123128+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "public-logout.spec.ts",
+    "--workers=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test public-logout.spec.ts --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [chromium] › ..\\tests\\e2e\\public-logout.spec.ts:4:1 › public logout revokes unexpired credentials and clears the scoped browser cookie (1.2s)\n\n\n  1) [chromium] › ..\\tests\\e2e\\public-logout.spec.ts:4:1 › public logout revokes unexpired credentials and clears the scoped browser cookie \n\n    Error: expect(received).toBe(expected) // Object.is equality\n\n    Expected: 202\n    Received: 429\n\n       at public-account.ts:12\n\n      10 |   const accepted = page.waitForResponse(r => r.url().endsWith(\"/api/v1/auth/registration/request/\"));\n      11 |   await page.getByRole(\"button\", { name: \"دریافت کد ثبت‌نام\" }).click();\n    > 12 |   expect((await accepted).status()).toBe(202);\n         |                                     ^\n      13 |   let messageId = \"\";\n      14 |   await expect.poll(async () => {\n      15 |     const mail = await request.get(`/_dev/mail/api/v1/search?query=${encodeURIComponent(`to:${email}`)}`);\n        at registerPublic (C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\public-account.ts:12:37)\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\public-logout.spec.ts:7:3\n\n    Error: page.waitForResponse: Test ended.\n\n      4 | test(\"public logout revokes unexpired credentials and clears the scoped browser cookie\", async ({ page, request, browser, baseURL }) => {\n      5 |   test.setTimeout(60_000);\n    > 6 |   const authenticated = page.waitForResponse(r => r.url().endsWith(\"/api/v1/auth/session/registration/verify/\"));\n        |                              ^\n      7 |   await registerPublic(page, request, \"athlete\");\n      8 |   const oldAccess = (await (await authenticated).json()).access_token;\n      9 |   const oldCookie = (await page.context().cookies()).find(c => c.name === \"fcp_refresh\");\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\public-logout.spec.ts:6:30\n\n    Error Context: test-results\\public-logout-public-logou-951a9-s-the-scoped-browser-cookie-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\public-logout.spec.ts:4:1 › public logout revokes unexpired credentials and clears the scoped browser cookie \n",
+  "stderr": "(node:7560) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

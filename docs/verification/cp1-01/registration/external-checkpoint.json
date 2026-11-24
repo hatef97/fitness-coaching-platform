@@ -1,0 +1,9 @@
+{
+  "observed_utc": "2026-11-23T19:09:55.160736+00:00",
+  "archive": "C:\\Users\\Asus\\fitness-coaching-checkpoints\\fitness-phase1-p1021-complete-uncommitted-20261123T190949Z.zip",
+  "sha256": "df159bf96cd094abff8064016bc76dc967f3f1ee8f3903f38f3526d762dbf9c1",
+  "files": 2657,
+  "all_entries_verified_against_workspace": true,
+  "private_local_data_excluded": true,
+  "state": "P1-021scoped complete;022active;fullamendment/Phase1incomplete;uncommittednoGitrelease;exactapp-processpauseincheckpoint"
+}

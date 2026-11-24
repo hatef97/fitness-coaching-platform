@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-11-22T10:34:23.676974+00:00",
+  "finished_utc": "2026-11-22T10:34:26.902585+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/test/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "up",
+    "-d",
+    "--no-deps",
+    "backend",
+    "mail-worker"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Error response from daemon: i/o timeout\n"
+}

@@ -1,0 +1,12 @@
+{
+  "started_utc": "2026-11-23T05:07:06.449104+00:00",
+  "finished_utc": "2026-11-23T05:12:06.697212+00:00",
+  "command": [
+    "docker",
+    "pull",
+    "mcr.microsoft.com/playwright:v1.65.1-noble"
+  ],
+  "exit_code": 0,
+  "stdout_stderr_file": "docs/verification/p1-015/pull-linux-playwright-retry.log",
+  "scope": "Public pinned test-browser image; no application data/credentials"
+}

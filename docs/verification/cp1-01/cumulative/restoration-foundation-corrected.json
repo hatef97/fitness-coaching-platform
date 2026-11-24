@@ -1,0 +1,33 @@
+{
+  "started_utc": "2026-11-24T00:13:58.066547+00:00",
+  "finished_utc": "2026-11-24T00:14:00.980807+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "[\\\\/]session-restoration\\.spec\\.ts$",
+    "restoration-identity\\.spec\\.ts$",
+    "foundation\\.spec\\.ts$",
+    "--project",
+    "chromium",
+    "--workers=1",
+    "--max-failures=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\nRunning 14 tests using 1 worker\n\n  ok  1 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:3:1 › Persian browser shell calls real same-origin Django CSRF (549ms)\n  ok  2 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:20:1 › gateway rejects hostile Host before forwarding the local inbox (29ms)\n  ok  3 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:25:1 › unknown public pages remain Persian (224ms)\n  x   4 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:32:1 › real routing, cookies and CSRF safeguards hold through Caddy (72ms)\nTesting stopped early after 1 maximum allowed failures.\n\n\n  1) [chromium] › ..\\tests\\e2e\\foundation.spec.ts:32:1 › real routing, cookies and CSRF safeguards hold through Caddy \n\n    Error: expect(received).toBe(expected) // Object.is equality\n\n    Expected: 302\n    Received: 403\n\n      42 |   expect((await request.post(\"/api/v1/auth/csrf/\", { data: {} })).status()).toBe(403);\n      43 |   expect((await request.get(\"/admin/login/\")).status()).toBe(200);\n    > 44 |   expect((await request.get(\"/admin/accounts/user/\", { maxRedirects: 0 })).status()).toBe(302);\n         |                                                                                      ^\n      45 |   expect((await request.get(\"/django-static/admin/css/base.css\")).status()).toBe(200);\n      46 |   // CP1-01 deliberately removes inbox access from the phone-demo gateway.\n      47 |   expect((await request.get(\"/_dev/mail/\" )).status()).toBe(404);\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\foundation.spec.ts:44:86\n\n    Error Context: test-results\\foundation-real-routing-co-ed07a-feguards-hold-through-Caddy-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\foundation.spec.ts:32:1 › real routing, cookies and CSRF safeguards hold through Caddy \n  10 did not run\n  3 passed (1.9s)\n  1 error was not a part of any test, see above for details\n",
+  "stderr": "(node:17720) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "source_identity": {
+    "before": {
+      "sha256": "e0ca3dd810128bad0a8412694ab6918040b25467624234b2c3f164b6b2d9527b",
+      "manifest": "docs/verification/source-identities/e0ca3dd810128bad0a8412694ab6918040b25467624234b2c3f164b6b2d9527b.json",
+      "files": 453
+    },
+    "after": {
+      "sha256": "e0ca3dd810128bad0a8412694ab6918040b25467624234b2c3f164b6b2d9527b",
+      "manifest": "docs/verification/source-identities/e0ca3dd810128bad0a8412694ab6918040b25467624234b2c3f164b6b2d9527b.json",
+      "files": 453
+    },
+    "changed_during_command": false
+  }
+}

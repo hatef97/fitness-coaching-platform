@@ -1,0 +1,36 @@
+import os
+
+from django.urls import include, path, re_path
+from apps.public_auth.api import csrf_bootstrap
+from apps.admin_security.views import administration_unavailable
+from apps.public_auth.api import RegistrationRequestView, LoginRequestView
+from apps.public_auth.api import RegistrationVerifyView, LoginVerifyView, RefreshView, LogoutView, OwnAccountView, DashboardView
+from apps.accounts.api import OwnProfileView
+from django.conf import settings
+from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
+
+urlpatterns = [
+    path("api/v1/auth/csrf/", csrf_bootstrap, name="csrf-bootstrap"),
+    path("api/v1/auth/registration/request/", RegistrationRequestView.as_view(), name="registration-request"),
+    path("api/v1/auth/login/request/", LoginRequestView.as_view(), name="login-request"),
+    path("api/v1/auth/session/registration/verify/", RegistrationVerifyView.as_view(), name="registration-verify"),
+    path("api/v1/auth/session/login/verify/", LoginVerifyView.as_view(), name="login-verify"),
+    path("api/v1/auth/session/refresh/", RefreshView.as_view(), name="session-refresh"),
+    path("api/v1/auth/session/logout/", LogoutView.as_view(), name="session-logout"),
+    path("api/v1/me/", OwnAccountView.as_view(), name="own-account"),
+    path("api/v1/me/profile/", OwnProfileView.as_view(), name="own-profile"),
+    path("api/v1/dashboards/athlete/", DashboardView.as_view(role="ATHLETE"), name="athlete-dashboard"),
+    path("api/v1/dashboards/coach/", DashboardView.as_view(role="COACH"), name="coach-dashboard"),
+]
+
+if settings.FCP_ADMIN_LOGIN_ENABLED:
+    urlpatterns += [path("", include("apps.admin_security.urls"))]
+else:
+    urlpatterns += [re_path(r"^admin(?:/.*)?$", administration_unavailable, name="administration-unavailable")]
+
+# Wrapper settings (administration/migration/operations) retain deployed privacy.
+if os.environ.get("FCP_ENVIRONMENT") != "production":
+    urlpatterns += [
+        path("api/schema/", SpectacularAPIView.as_view(authentication_classes=[], permission_classes=[]), name="schema"),
+        path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema", authentication_classes=[], permission_classes=[]), name="swagger-ui"),
+    ]

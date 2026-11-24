@@ -1,0 +1,26 @@
+{
+  "started_utc": "2026-11-22T20:07:42.126588+00:00",
+  "finished_utc": "2026-11-22T20:08:29.145854+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pytest",
+    "backend/tests/test_public_contract.py",
+    "backend/tests/test_security.py",
+    "backend/tests/test_bootstrap.py",
+    "backend/tests/test_database_safety.py",
+    "backend/tests/test_infrastructure.py",
+    "backend/tests/test_operations_configuration.py",
+    "backend/apps/accounts/tests/test_display_name.py",
+    "-q",
+    "--tb=short",
+    "--junitxml=docs/verification/p1-012/host-contract-security.xml"
+  ],
+  "exit_code": 1,
+  "stdout": ".............................................F.......................... [ 82%]\n...............                                                          [100%]\n================================== FAILURES ===================================\n_ test_runtime_receives_only_necessary_mounted_secrets_and_no_migration_startup _\nbackend\\tests\\test_infrastructure.py:40: in test_runtime_receives_only_necessary_mounted_secrets_and_no_migration_startup\n    assert set(backend[\"secrets\"]) == {\"django_secret\", \"database_password\", \"otp_pepper\", \"limiter_pepper\", \"otp_mail_key\"}\nE   AssertionError: assert {'database_pa...blic_jwt_key'} == {'database_pa... 'otp_pepper'}\nE     \nE     Extra items in the left set:\nE     'public_jwt_key'\nE     Use -v to get more diff\n=========================== short test summary info ===========================\nFAILED backend\\tests\\test_infrastructure.py::test_runtime_receives_only_necessary_mounted_secrets_and_no_migration_startup\n1 failed, 86 passed in 43.40s\n",
+  "stderr": ""
+}

@@ -1,0 +1,244 @@
+{
+  "generated_utc": "2026-11-24T00:35:12.781569+00:00",
+  "release_identifier": "FCP-P1-CP1-01-CANDIDATE-20261124",
+  "report_sha256": "55173f3aa18c916c2bc921af5847d3bbc390d795b8a2864070c571618bac03b5",
+  "files": [
+    {
+      "path": "docs/api/phase-1-contract.md",
+      "sha256": "7bff7a3097cc14f73ac5d0005564fc46361829e4c900dbb3cecdd70086a0af03"
+    },
+    {
+      "path": "docs/api/phase-1-openapi.json",
+      "sha256": "bfcb8a63ceb783630f00fa88b486fcbd43cbe913a703d21046c304b79761cd02"
+    },
+    {
+      "path": "docs/architecture/diagrams/phase-1-admin-activity.svg",
+      "sha256": "34371df759ea0b8508c84b63c79c36fe931df22873a4d78426d57907d5cc14ea"
+    },
+    {
+      "path": "docs/architecture/diagrams/phase-1-architecture.svg",
+      "sha256": "bb9ebb13f5f2ec61add5b0119307c546373eabd6b514d37e245dd1bd33d45b04"
+    },
+    {
+      "path": "docs/architecture/diagrams/phase-1-conceptual-planned.svg",
+      "sha256": "018e3d794c6e8ac9edd1b00cee2e65695da5cd893a313ff0e198a588dca10f08"
+    },
+    {
+      "path": "docs/architecture/diagrams/phase-1-physical-overview.svg",
+      "sha256": "abfcee8803bc54484acdabdad3cb8fbf18d1527edc4037678e425d9406039ddd"
+    },
+    {
+      "path": "docs/architecture/diagrams/phase-1-public-activity.svg",
+      "sha256": "18542aa0756ba466979d599dc4a6cf820d5d8286907d2ef8f088789cdb6b36a5"
+    },
+    {
+      "path": "docs/architecture/diagrams/phase-1-use-cases.svg",
+      "sha256": "4d2e5d49ba010e4d8ac2806b90d4b80b467cf069f67e850eb26e32919a242ddd"
+    },
+    {
+      "path": "docs/architecture/phase-1-activities.md",
+      "sha256": "0301ba219835927e67ab2e6ba431f1e4aa18b489214157df430b91347f9861bb"
+    },
+    {
+      "path": "docs/architecture/phase-1-delivered-architecture.md",
+      "sha256": "e59c8bf39c678ad46fb40ad25f233a767624babf5c3b60dce39d922d193f1eee"
+    },
+    {
+      "path": "docs/architecture/phase-1-use-cases.md",
+      "sha256": "ddde14d8c6a7de57169ad99274b799d2e4a700979320c07914e18579923374e0"
+    },
+    {
+      "path": "docs/database/phase-1-migrations.md",
+      "sha256": "7c3301f5b134c2c198ce4f9f676c4760c895a32f6aa40f9a88d04efeba4cc87c"
+    },
+    {
+      "path": "docs/database/phase-1-physical-erd.md",
+      "sha256": "a997303dbe1d6b5438755bcdcdbcb1130e2524f14fa02fb50919d97e299c47a6"
+    },
+    {
+      "path": "docs/database/phase-1-planned-conceptual-erd.md",
+      "sha256": "8c72b5085be07a163e0146c3e1d7dac64f4cdf3f8705c36cbbb6d25a2019496b"
+    },
+    {
+      "path": "docs/demo/phase-1-phone-demo-accounts.json",
+      "sha256": "63f9ea3de655f11a204b76598499c2706a0a87aa8076dba8882674b65e7d7a39"
+    },
+    {
+      "path": "docs/demo/phase-1-phone-professor-demonstration.md",
+      "sha256": "b8e207217036a3730adcea166af93cdddac5f260e53be97264f6f61674b6f822"
+    },
+    {
+      "path": "docs/specifications/phase-1-amendment-01-phone-ui-proposal.md",
+      "sha256": "857901f4d17fcddeb7710a128f197e86020997ff8e249d38579cba4e877d16a9"
+    },
+    {
+      "path": "docs/specifications/phase-1-srs-v1.1.md",
+      "sha256": "080ab7e530daeed38f3b1a39ebe3fac4060137f65c0ffd913402d91811a02848"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/admin-returning-browser-runner.json",
+      "sha256": "f97148b13eec477b4e0ff4ae1a501357859eb50409fecce35bd45fa5b908f1ae"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/browser-privacy-incident.md",
+      "sha256": "d1a24ebd9bd714232c651be2b5344406a80791b7139880744cf9affcff88a10e"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/final-frontend-build.json",
+      "sha256": "029eecf09a3fb0d766caad650c7689af13a96d94bff2e91e6e988f3e5c545c3b"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/final-frontend-typecheck.json",
+      "sha256": "dc01a1bd1510bd080dff62ce7cc09ad21c464ccf2ef54f407172c15a67342d74"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/final-frontend-unit.json",
+      "sha256": "dd7e7ff0c392b29e768828a5201cfecb7a2b0838f0af1498d062fc0dd25392b7"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/final-host.xml",
+      "sha256": "9cd98bb6a40113b0d2d95a6b66a9bec89c5f33f3fa6c37b8dc9d3b928c019215"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/final-runtime-and-source.json",
+      "sha256": "fb9609e2617c10ba2d0557becc731ee3470b886ca8b61333fde8fc4eae3dee0b"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/firefox-demonstration-runner.json",
+      "sha256": "cecfd2a339264a34516392783a8c597a3d9e6620a6befa292f865f6d7b088755"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/frontend-dependency-audit.json",
+      "sha256": "11a8a0871f2b1c368048719b9ea619a015df90df8ef636e693673ab4132e3de7"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/independent-reproduction/README.md",
+      "sha256": "74497dc5ff131c109fdd391228364736f71d4b128c9b19bd46853c7c744b0654"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/independent-reproduction/admin-returning-runner.json",
+      "sha256": "0d530a47f7be44135133202145f226192d0d9e09cc7ff33f70e737ae9b8db42e"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/independent-reproduction/operator-recovery-runner.json",
+      "sha256": "f1eb10df2ef7f813822203ea28e4c4ee7d4d9056e0c55420eea4342ea1629e55"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/independent-reproduction/public-final-runner.json",
+      "sha256": "efee82db1eb1821dfb9ed3ca51e3e6efdb95a85b86f97be56e33b3cfffaf604d"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/linux-webkit-demonstration-runner.json",
+      "sha256": "15598910421d256831f9a88e6fc9d72c97eff1b68a670c2551be1e309e87a5cd"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/logout-browser-runner.json",
+      "sha256": "9840754cb706e6f1198069bc4e56a096a5939e98b9334cccc946246ddb0b6560"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/operator-recovery-browser-runner.json",
+      "sha256": "5b279aff9df05a34cfcc0ce39a6c7472bf243c218153def66143ffea383791da"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/phone-schema.json",
+      "sha256": "87c9359581f43d9da333efefd1dc549e5f16156f7842363f0355edb5c80185b3"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/phone-tls-browser-runner.json",
+      "sha256": "f7755a18dec91f4774be6c04aed512407157d80b8dd293fb7c8fe9b7c80942e2"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/public-demonstration-browser-runner.json",
+      "sha256": "b8c80e8212ee03460e06a5b429b526a310c05680b5e216178128d73179b305c0"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/python-dependency-audit.json",
+      "sha256": "bedce70f5b4732455cd509f03484648fe397daff7d6f44ec559d91ae77d50442"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/request-profile-browser-corrected-runner.json",
+      "sha256": "62a16ff92379c20712c11393e0dc1529bc77334c3e4854e23e08aaa8d7e980a8"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/restoration-foundation-final-runner.json",
+      "sha256": "12e04e0c06edbad19b900eb1ccc6ff1fe2c0dc0a0c89e5d17a3dadc2dcf8ae2a"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/returning-login-complete-runner.json",
+      "sha256": "3cabb5a85274d8ce401d859e73d23ec087e5cf9d44d072110875eec675f6f6ca"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/reviews.md",
+      "sha256": "530e4850b9655ac5e148619214e4e4252ac70286b469f9f73b22502a6c93e55f"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/scenario-evidence.json",
+      "sha256": "4860f699b31e28a4b1b95a6d1bdf8d072d186539ce13b5a9035867bdcbba7c79"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/screenshots/admin-report-detail/read-only-synthetic-admin.png",
+      "sha256": "1c39c11fbdb6b5cd28c11a559581317483c57015fe63e437985905eb0f53f3f2"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/screenshots/admin-returning/permitted-swagger.png",
+      "sha256": "991dd4aaead0f7abce7fd11e7c6a3d3b10ed45539960b8dae069bdb895ec78bd"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/screenshots/foundation/foundation-1440.png",
+      "sha256": "6da65850e86160b3093ca42d2b20c562c97cdbb2863d710758107e6c97ac388a"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/screenshots/local-tls/secure-restored-account.png",
+      "sha256": "b14d89b9fcfdcf556a1e00230d95db18626a2787f7bfc25aee5396ec221aa7f1"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/screenshots/public-demonstration/chromium/athlete-dashboard-1440.png",
+      "sha256": "9360d5111486bc9b0a995f7f372b3bd63ad4d4474ea30bad134db3004bca190e"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/screenshots/public-demonstration/chromium/athlete-dashboard-360.png",
+      "sha256": "99b4c3b149af79fffe4407836e5dab45b6b0fbbc8fb9955b5ada10068bca5ee5"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/screenshots/public-demonstration/chromium/athlete-persisted-profile.png",
+      "sha256": "92bd4928f01fbb7c3ce265416ac8d91178f9c832fa94a7ecdb17b0bf4cd1ebad"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/screenshots/public-demonstration/chromium/coach-dashboard-1440.png",
+      "sha256": "0e6cbcf74103687368dd2766188d97df9501438fd5787ae856ce68d8f7fdbf49"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/screenshots/public-demonstration/chromium/coach-dashboard-768.png",
+      "sha256": "37cd1e11902afa57ba4cb6b3ef7204987506a8f0682a8423017caf6b973dc157"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/screenshots/request-profile-corrected/login-360.png",
+      "sha256": "047f1753ecbc15c014c00d2599a14787acdadb96b4540df8959e1e289e54424d"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/screenshots/request-profile-corrected/registration-1440.png",
+      "sha256": "b027be5f67fc8d3aaa8139ee061ec625fddb9947659a9f9346fee01a22c4887c"
+    },
+    {
+      "path": "docs/verification/cp1-01/cumulative/screenshots/restoration-corrected/coach-restored-360.png",
+      "sha256": "ea1640d046d56ee32b9429ea4178df29235f689cd50cf936722522f71cf31d33"
+    },
+    {
+      "path": "docs/verification/cp1-01/session-flows/session-coordination-browser-runner.json",
+      "sha256": "7dab9a25239413713d589fa8f97e60a3fa79c58c5dac8ef2a5cb6fe9de624be1"
+    },
+    {
+      "path": "docs/verification/p1-017/cp1-final-application-regression.xml",
+      "sha256": "a087986fd02b1022b45faa84bfac225acbff88838b43a36783185a339d28cacd"
+    },
+    {
+      "path": "frontend/public/fonts/OFL.txt",
+      "sha256": "17e355067c8284f47743a1ee3b1ef7ff684ff0601eda357f9353b10b3016ab31"
+    },
+    {
+      "path": "frontend/public/fonts/Vazirmatn.woff2",
+      "sha256": "4e3fa217d38fdafc1fea4414ceb58ca5e662cf0ab5fa735a8c8c20e8b42cad92"
+    }
+  ],
+  "scope": "CP1-01 local phone candidate; public inputs only; human018/final019 pending"
+}

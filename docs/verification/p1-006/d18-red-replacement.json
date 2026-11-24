@@ -1,0 +1,32 @@
+{
+  "started_utc": "2026-11-22T19:01:28.671074+00:00",
+  "finished_utc": "2026-11-22T19:01:40.027309+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1006-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/public_auth/tests/test_registration_verification.py",
+    "-k",
+    "browser_cookie_replacement",
+    "-q",
+    "--tb=short",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/d18-red-replacement.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_browser_cookie_replacement_revokes_previous_access_and_preserves_independent_session _\napps/public_auth/tests/test_registration_verification.py:96: in test_browser_cookie_replacement_revokes_previous_access_and_preserves_independent_session\n    assert old_access.status_code == 401\nE   assert 200 == 401\nE    +  where 200 = <Response status_code=200, \"application/json\">.status_code\n=========================== short test summary info ============================\nFAILED apps/public_auth/tests/test_registration_verification.py::test_browser_cookie_replacement_revokes_previous_access_and_preserves_independent_session\n1 failed, 42 deselected in 3.84s\n",
+  "stderr": "Container fcp-p1002-tests-postgres_test-1  Running\nContainer fcp-p1002-tests-redis_test-1  Running\nContainer fcp-p1002-tests-mailpit_test-1  Running\n"
+}

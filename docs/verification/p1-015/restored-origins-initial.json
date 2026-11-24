@@ -1,0 +1,30 @@
+{
+  "utc": "2026-11-23T08:39:25.761342+00:00",
+  "procedure": "Actual GET CSRF shared-origin readiness; no body or credentials retained",
+  "origins": [
+    {
+      "origin": "http://localhost:8080",
+      "failure": "TimeoutError"
+    },
+    {
+      "origin": "http://localhost:8081",
+      "status": 200,
+      "cache_control": "no-store, private"
+    },
+    {
+      "origin": "http://localhost:8082",
+      "status": 200,
+      "cache_control": "no-store, private"
+    },
+    {
+      "origin": "http://localhost:8083",
+      "status": 200,
+      "cache_control": "no-store, private"
+    },
+    {
+      "origin": "http://localhost:8084",
+      "status": 200,
+      "cache_control": "no-store, private"
+    }
+  ]
+}

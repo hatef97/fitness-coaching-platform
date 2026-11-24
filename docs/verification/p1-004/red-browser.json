@@ -1,0 +1,15 @@
+{
+  "started_utc": "2026-11-22T10:19:48.275088+00:00",
+  "finished_utc": "2026-11-22T10:20:29.266029+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "registration-request.spec.ts"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test registration-request.spec.ts\n\n\nRunning 1 test using 1 worker\n\n  x  1 [chromium] › ..\\tests\\e2e\\registration-request.spec.ts:3:1 › registration request sends real email without claiming account creation (30.1s)\n\n\n  1) [chromium] › ..\\tests\\e2e\\registration-request.spec.ts:3:1 › registration request sends real email without claiming account creation \n\n    Test timeout of 30000ms exceeded.\n\n    Error: locator.fill: Test timeout of 30000ms exceeded.\n    Call log:\n      - waiting for getByLabel('ایمیل')\n\n\n       5 |   await page.goto(\"/register\");\n       6 |   await expect(page.locator(\"html\")).toHaveAttribute(\"dir\", \"rtl\");\n    >  7 |   await page.getByLabel(\"ایمیل\").fill(email);\n         |                                  ^\n       8 |   await page.getByLabel(\"ورزشکار\").check();\n       9 |   const accepted = page.waitForResponse(r => r.url().endsWith(\"/api/v1/auth/registration/request/\") && r.request().method() === \"POST\");\n      10 |   await page.getByRole(\"button\", { name: \"دریافت کد ثبت‌نام\" }).click();\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\registration-request.spec.ts:7:34\n\n    Error Context: test-results\\registration-request-regis-94dbd-t-claiming-account-creation-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\registration-request.spec.ts:3:1 › registration request sends real email without claiming account creation \n",
+  "stderr": "(node:23836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

@@ -1,0 +1,32 @@
+{
+  "started_utc": "2026-11-24T00:04:16.375997+00:00",
+  "finished_utc": "2026-11-24T00:04:19.080474+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "restoration-identity\\.spec\\.ts$",
+    "--grep",
+    "held refresh",
+    "--project",
+    "chromium",
+    "--workers=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\nRunning 1 test using 1 worker\n\n  x  1 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › a held refresh response cannot adopt identity after a peer replacement (724ms)\n\n\n  1) [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › a held refresh response cannot adopt identity after a peer replacement \n\n    Error: Private phone browser regression failed; action details omitted\n\n      16 |     // Playwright strict locator diagnostics can embed matching DOM, even with\n      17 |     // automatic page snapshots disabled. Never propagate the original error.\n    > 18 |     throw new Error(\"Private phone browser regression failed; action details omitted\");\n         |           ^\n      19 |   }\n      20 | }\n      21 |\n        at runPrivatePhoneFlow (C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts:18:11)\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts:24:5\n\n    Error Context: test-results\\restoration-identity-a-hel-4c7ac-ty-after-a-peer-replacement-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › a held refresh response cannot adopt identity after a peer replacement \n",
+  "stderr": "(node:15744) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "source_identity": {
+    "before": {
+      "sha256": "9f75b8e046b99a13d1b2f01411707990a388eb8186e2e25ebfcd6270b1594c21",
+      "manifest": "docs/verification/source-identities/9f75b8e046b99a13d1b2f01411707990a388eb8186e2e25ebfcd6270b1594c21.json",
+      "files": 453
+    },
+    "after": {
+      "sha256": "9f75b8e046b99a13d1b2f01411707990a388eb8186e2e25ebfcd6270b1594c21",
+      "manifest": "docs/verification/source-identities/9f75b8e046b99a13d1b2f01411707990a388eb8186e2e25ebfcd6270b1594c21.json",
+      "files": 453
+    },
+    "changed_during_command": false
+  }
+}

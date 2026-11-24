@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-23T18:55:30.729527+00:00",
+  "finished_utc": "2026-11-23T18:55:39.301131+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "scripts/probe-phone-demo-boundary.py"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"untrusted_peer_probes_denied\": 2, \"real_loopback_status\": 200, \"gateway_published_loopback_only\": true, \"backend_and_data_ports_unpublished\": true, \"OTP_requests_or_disclosures\": 0}\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "447433c0b40e6d83570657052a1c653f1bcbc3f05371781f22711650a48398fa",
+      "manifest": "docs/verification/source-identities/447433c0b40e6d83570657052a1c653f1bcbc3f05371781f22711650a48398fa.json",
+      "files": 438
+    },
+    "after": {
+      "sha256": "447433c0b40e6d83570657052a1c653f1bcbc3f05371781f22711650a48398fa",
+      "manifest": "docs/verification/source-identities/447433c0b40e6d83570657052a1c653f1bcbc3f05371781f22711650a48398fa.json",
+      "files": 438
+    },
+    "changed_during_command": false
+  }
+}

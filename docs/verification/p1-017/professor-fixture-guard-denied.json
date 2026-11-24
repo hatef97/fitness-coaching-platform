@@ -1,0 +1,28 @@
+{
+  "started_utc": "2026-11-23T09:13:09.181895+00:00",
+  "finished_utc": "2026-11-23T09:13:15.263498+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/professor-demo/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.admin.yaml",
+    "--profile",
+    "operations",
+    "run",
+    "--rm",
+    "--volume",
+    "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/tests/e2e/provision-admin-fixture.py:/checks/provision-admin-fixture.py:ro",
+    "operations",
+    "python",
+    "/checks/provision-admin-fixture.py",
+    "dbd08460d13a4ae3ae80fa5c7440dc60-fixture.json"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Container fcp-p1001-professor-demo-postgres-1  Running\nTraceback (most recent call last):\n  File \"/checks/provision-admin-fixture.py\", line 18, in <module>\n    raise RuntimeError(\"Fixture provisioning requires the isolated admin-tests database.\")\nRuntimeError: Fixture provisioning requires the isolated admin-tests database.\n"
+}

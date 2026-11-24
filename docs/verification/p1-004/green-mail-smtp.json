@@ -1,0 +1,28 @@
+{
+  "started_utc": "2026-11-22T10:26:22.829202+00:00",
+  "finished_utc": "2026-11-22T10:26:36.543144+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/public_auth/tests/test_requests.py",
+    "-v",
+    "--tb=short",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/green-mail-smtp.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- /opt/venv/bin/python\ncachedir: /tmp/pytest-cache\ndjango: version: 5.2.19, settings: config.settings.test_database (from env)\nrootdir: /app\nconfigfile: pyproject.toml\nplugins: platformdirs-4.14.8, cov-7.1.0, django-4.14.0\ncollecting ... collected 3 items\n\napps/public_auth/tests/test_requests.py::test_registration_request_returns_generic_acceptance_without_creating_a_user PASSED [ 33%]\napps/public_auth/tests/test_requests.py::test_worker_delivers_real_email_for_both_roles_and_erases_ciphertext[ATHLETE] PASSED [ 66%]\napps/public_auth/tests/test_requests.py::test_worker_delivers_real_email_for_both_roles_and_erases_ciphertext[COACH] PASSED [100%]\n\n-------------- generated xml file: /evidence/green-mail-smtp.xml ---------------\n============================== 3 passed in 3.80s ===============================\n",
+  "stderr": "Container fcp-p1002-tests-redis_test-1  Running\nContainer fcp-p1002-tests-mailpit_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\n"
+}

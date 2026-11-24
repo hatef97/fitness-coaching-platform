@@ -1,0 +1,23 @@
+{
+  "started_utc": "2026-11-23T09:22:46.932446+00:00",
+  "finished_utc": "2026-11-23T09:22:52.415824+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/gateway-tests/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.gateway-test.yaml",
+    "-f",
+    "infra/compose.migrate.yaml",
+    "run",
+    "--rm",
+    "backend"
+  ],
+  "exit_code": 0,
+  "stdout": "Operations to perform:\n  Apply all migrations: accounts, admin, admin_security, auth, contenttypes, public_auth, security_audit, sessions\nRunning migrations:\n  Applying accounts.0004_athleteprofile_coachprofile... OK\n  Applying admin_security.0002_recoverycode_enrollmentgrant... OK\n  Applying public_auth.0002_publicsession... OK\n  Applying security_audit.0001_initial... OK\n  Applying security_audit.0002_runtime_append_only... OK\n",
+  "stderr": "Container fcp-p1001-gateway-tests-redis-1  Running\nContainer fcp-p1001-gateway-tests-postgres-1  Running\n"
+}

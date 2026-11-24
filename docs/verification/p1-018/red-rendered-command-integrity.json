@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-11-23T14:04:54.473192+00:00",
+  "finished_utc": "2026-11-23T14:04:54.767466+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "scripts/verify-phase1-report.py"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\scripts\\verify-phase1-report.py\", line 71, in <module>\n    main()\n    ~~~~^^\n  File \"C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\scripts\\verify-phase1-report.py\", line 53, in main\n    assert \"Path.Replace('\\\\','/')\" in text and \"Path.Replace('','/')\" not in text, \"Rendered PowerShell path normalization was corrupted\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Rendered PowerShell path normalization was corrupted\n"
+}

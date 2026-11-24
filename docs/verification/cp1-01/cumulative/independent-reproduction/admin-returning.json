@@ -1,0 +1,31 @@
+{
+  "started_utc": "2026-11-24T00:21:36.151621+00:00",
+  "finished_utc": "2026-11-24T00:22:02.979718+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "professor-admin-returning\\.spec\\.ts$",
+    "--project",
+    "chromium",
+    "--workers=1",
+    "--max-failures=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\nRunning 1 test using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\professor-admin-returning.spec.ts:7:1 › retained synthetic professor authenticator supports returning MFA and protected Swagger (25.0s)\n\n  1 passed (25.8s)\n",
+  "stderr": "(node:16844) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "source_identity": {
+    "before": {
+      "sha256": "2a728dd9c13b9cb8d9bf13d89be67a9893055c5c92803a0d2a24c13fa29d6c09",
+      "manifest": "docs/verification/source-identities/2a728dd9c13b9cb8d9bf13d89be67a9893055c5c92803a0d2a24c13fa29d6c09.json",
+      "files": 454
+    },
+    "after": {
+      "sha256": "879d0763b28806c3b4276bf8cae1a25c8dea476ee6b382b6dc23bb5e12b0fe9b",
+      "manifest": "docs/verification/source-identities/879d0763b28806c3b4276bf8cae1a25c8dea476ee6b382b6dc23bb5e12b0fe9b.json",
+      "files": 454
+    },
+    "changed_during_command": true
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "utc": "2026-11-22T21:04:36.980903+00:00",
+  "archive": "C:\\Users\\Asus\\fitness-coaching-checkpoints\\fitness-phase1-p1008-blocked-uncommitted-20261122T210436Z.zip",
+  "sha256": "1cc203eff2bc2202149fb2a489c08a54300c72fad8e91590ab9aacc5c52330e8",
+  "files": 1223,
+  "all_entries_verified_against_workspace": true,
+  "private_local_data_excluded": true,
+  "status": "Blocked uncommitted source/evidence checkpoint; not release/acceptance"
+}

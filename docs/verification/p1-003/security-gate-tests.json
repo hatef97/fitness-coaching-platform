@@ -1,0 +1,26 @@
+{
+  "started_utc": "2026-11-21T23:08:21.799687+00:00",
+  "finished_utc": "2026-11-21T23:08:43.836622+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/admin_security/tests/test_gate.py",
+    "-v",
+    "--tb=short",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/security-gate-tests.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- /opt/venv/bin/python\ncachedir: /tmp/pytest-cache\ndjango: version: 5.2.19, settings: config.settings.test_database (from env)\nrootdir: /app\nconfigfile: pyproject.toml\nplugins: platformdirs-4.14.8, cov-7.1.0, django-4.14.0\ncollecting ... collected 32 items\n\napps/admin_security/tests/test_gate.py::test_real_password_login_screen_is_available_without_granting_privilege PASSED [  3%]\napps/admin_security/tests/test_gate.py::test_password_plus_confirmed_encrypted_device_unlocks_real_admin PASSED [  6%]\napps/admin_security/tests/test_gate.py::test_plaintext_is_absent_from_device_persistence PASSED [  9%]\napps/admin_security/tests/test_gate.py::test_password_only_and_unenrolled_sessions_cannot_reach_any_privileged_route[/admin/] PASSED [ 12%]\napps/admin_security/tests/test_gate.py::test_password_only_and_unenrolled_sessions_cannot_reach_any_privileged_route[/admin/jsi18n/] PASSED [ 15%]\napps/admin_security/tests/test_gate.py::test_password_only_and_unenrolled_sessions_cannot_reach_any_privileged_route[/admin/autocomplete/] PASSED [ 18%]\napps/admin_security/tests/test_gate.py::test_password_only_and_unenrolled_sessions_cannot_reach_any_privileged_route[/admin/api-docs/] PASSED [ 21%]\napps/admin_security/tests/test_gate.py::test_password_only_and_unenrolled_sessions_cannot_reach_any_privileged_route[/admin/password_change/] PASSED [ 25%]\napps/admin_security/tests/test_gate.py::test_verified_session_obeys_permissions_on_index_and_auxiliary_routes PASSED [ 28%]\napps/admin_security/tests/test_gate.py::test_replay_is_rejected_across_independent_password_sessions PASSED [ 31%]\napps/admin_security/tests/test_gate.py::test_fixed_totp_window_has_no_drift_learning[-60-False] PASSED [ 34%]\napps/admin_security/tests/test_gate.py::test_fixed_totp_window_has_no_drift_learning[-30-True] PASSED [ 37%]\napps/admin_security/tests/test_gate.py::test_fixed_totp_window_has_no_drift_learning[0-True] PASSED [ 40%]\napps/admin_security/tests/test_gate.py::test_fixed_totp_window_has_no_drift_learning[30-True] PASSED [ 43%]\napps/admin_security/tests/test_gate.py::test_fixed_totp_window_has_no_drift_learning[60-False] PASSED [ 46%]\napps/admin_security/tests/test_gate.py::test_key_and_ciphertext_fail_closed_even_after_successful_mfa[missing] PASSED [ 50%]\napps/admin_security/tests/test_gate.py::test_key_and_ciphertext_fail_closed_even_after_successful_mfa[wrong] PASSED [ 53%]\napps/admin_security/tests/test_gate.py::test_key_and_ciphertext_fail_closed_even_after_successful_mfa[corrupt] PASSED [ 56%]\napps/admin_security/tests/test_gate.py::test_changed_security_state_immediately_denies_existing_admin_session[admin_security_version] PASSED [ 59%]\napps/admin_security/tests/test_gate.py::test_changed_security_state_immediately_denies_existing_admin_session[mfa_version] PASSED [ 62%]\napps/admin_security/tests/test_gate.py::test_changed_security_state_immediately_denies_existing_admin_session[is_active] PASSED [ 65%]\napps/admin_security/tests/test_gate.py::test_library_throttle_denies_valid_code_immediately_after_invalid_attempt PASSED [ 68%]\napps/admin_security/tests/test_gate.py::test_real_redis_factor_limit_and_missing_limiter_fail_closed PASSED [ 71%]\napps/admin_security/tests/test_gate.py::test_password_and_second_factor_posts_require_real_csrf PASSED [ 75%]\napps/admin_security/tests/test_gate.py::test_session_time_limits_deny_access_at_the_boundary[partial-300] PASSED [ 78%]\napps/admin_security/tests/test_gate.py::test_session_time_limits_deny_access_at_the_boundary[idle-1800] PASSED [ 81%]\napps/admin_security/tests/test_gate.py::test_session_time_limits_deny_access_at_the_boundary[absolute-28800] PASSED [ 84%]\napps/admin_security/tests/test_gate.py::test_password_backend_rejects_ineligible_identity[missing] PASSED [ 87%]\napps/admin_security/tests/test_gate.py::test_password_backend_rejects_ineligible_identity[public] PASSED [ 90%]\napps/admin_security/tests/test_gate.py::test_password_backend_rejects_ineligible_identity[inactive] PASSED [ 93%]\napps/admin_security/tests/test_gate.py::test_public_bearer_and_refresh_proofs_do_not_authorize_admin PASSED [ 96%]\napps/admin_security/tests/test_gate.py::test_concurrent_totp_consumption_has_exactly_one_winner PASSED [100%]\n\n------------ generated xml file: /evidence/security-gate-tests.xml -------------\n============================= 32 passed in 12.85s ==============================\n",
+  "stderr": "Container fcp-p1002-tests-redis_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\n"
+}

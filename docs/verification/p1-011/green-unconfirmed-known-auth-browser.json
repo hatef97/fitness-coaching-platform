@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-22T23:44:52.584370+00:00",
+  "finished_utc": "2026-11-22T23:45:02.034018+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "public-session-coordination.spec.ts",
+    "--grep",
+    "unconfirmed login transport|known rejected OTP",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test public-session-coordination.spec.ts --grep unconfirmed login transport|known rejected OTP --workers=1\n\n\nRunning 2 tests using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:221:1 › an unconfirmed login transport result clears peer private state without claiming server logout (4.1s)\n  ok 2 [chromium] › ..\\tests\\e2e\\public-session-coordination.spec.ts:245:1 › a known rejected OTP preserves the existing peer session and private view (2.6s)\n\n  2 passed (8.1s)\n",
+  "stderr": "(node:47824) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

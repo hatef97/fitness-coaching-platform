@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-23T23:57:46.658268+00:00",
+  "finished_utc": "2026-11-23T23:57:47.955291+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "private-phone-evidence\\.spec\\.ts$",
+    "--project",
+    "chromium",
+    "--workers=1"
+  ],
+  "exit_code": 1,
+  "stdout": "Error: Cannot find module './private-phone-test'\nRequire stack:\n- C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-evidence.spec.ts\n- C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\node_modules\\playwright\\lib\\common\\index.js\n- C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\node_modules\\playwright\\lib\\program.js\n- C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\node_modules\\@playwright\\test\\cli.js\n\n   at private-phone-evidence.spec.ts:3\n\n  1 | import { expect, test } from \"@playwright/test\";\n  2 | import { strict as assert } from \"node:assert\";\n> 3 | import { runPrivatePhoneFlow } from \"./private-phone-test\";\n    | ^\n  4 |\n  5 | test(\"strict locator diagnostics cannot escape a private phone-flow boundary\", async ({ page }) => {\n  6 |   // Nonsecret sentinel, not an OTP/challenge. This deliberately exercises the\n    at Object.<anonymous> (C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-evidence.spec.ts:3:1)\nError: No tests found.\nMake sure that arguments are regular expressions matching test files.\nYou may need to escape symbols like \"$\" or \"*\" and quote the arguments.\n\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "74494703fdc53c7562d0e65036fe29acbaaac9556fdf4b92191434a4564cd263",
+      "manifest": "docs/verification/source-identities/74494703fdc53c7562d0e65036fe29acbaaac9556fdf4b92191434a4564cd263.json",
+      "files": 451
+    },
+    "after": {
+      "sha256": "74494703fdc53c7562d0e65036fe29acbaaac9556fdf4b92191434a4564cd263",
+      "manifest": "docs/verification/source-identities/74494703fdc53c7562d0e65036fe29acbaaac9556fdf4b92191434a4564cd263.json",
+      "files": 451
+    },
+    "changed_during_command": false
+  }
+}

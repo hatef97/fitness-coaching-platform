@@ -1,0 +1,5 @@
+{
+  "utc": "2026-11-22T20:55:27.117074+00:00",
+  "action": "Stopped only inspected build CLI processes29076 docker-compose and39944 docker.exe to cancel current build under Docker memory pressure. No daemon/data processes stopped. Fullsuite/stop-restoration state unresolved.",
+  "next": "Observe original wrappers; retry sequentially after Docker recovery."
+}

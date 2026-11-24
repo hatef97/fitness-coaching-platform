@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-24T08:46:41.349349+00:00",
+  "finished_utc": "2026-11-24T08:46:41.936184+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "scripts/build-phase1-phone-report.py"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"report\": \"docs/reports/phase-1-professor-report.html\", \"bytes\": 1977397, \"input_files\": 67, \"images\": 18, \"requirements\": 44, \"sha256\": \"5e37d8dd3a4094c87a7478e9ae5ce43ec05f1dc4539f1bd542fd260ad32331b1\"}\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "31f9e16d7897a05b6a7a98058f1ae724534e20fe5ac7711cb071e488e589d45b",
+      "manifest": "docs/verification/source-identities/31f9e16d7897a05b6a7a98058f1ae724534e20fe5ac7711cb071e488e589d45b.json",
+      "files": 461
+    },
+    "after": {
+      "sha256": "31f9e16d7897a05b6a7a98058f1ae724534e20fe5ac7711cb071e488e589d45b",
+      "manifest": "docs/verification/source-identities/31f9e16d7897a05b6a7a98058f1ae724534e20fe5ac7711cb071e488e589d45b.json",
+      "files": 461
+    },
+    "changed_during_command": false
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "utc": "2026-11-24T08:42:23.573455+00:00",
+  "core_backend_run": {
+    "sha256": "d4e750c86896adc87b5e1ad18f885faf363d9e23a9a305801c338af46b44c912",
+    "manifest": "docs/verification/source-identities/d4e750c86896adc87b5e1ad18f885faf363d9e23a9a305801c338af46b44c912.json",
+    "files": 453
+  },
+  "backend_application_and_core_selected_tests_unchanged": true,
+  "backend_compared_files": 133,
+  "unit_record": "docs/verification/cp1-01/cumulative/final-frontend-unit.json",
+  "frontend_unit_logic_inputs_unchanged": true,
+  "frontend_unit_logic_compared_files": 34,
+  "current_frontend_build": {
+    "sha256": "9864b6bb6b52f12d8089d394b7b26e74f311896715a8f99a2d3849b3a82e57a6",
+    "manifest": "docs/verification/source-identities/9864b6bb6b52f12d8089d394b7b26e74f311896715a8f99a2d3849b3a82e57a6.json",
+    "files": 457
+  },
+  "current_frontend_build_inputs_unchanged": true,
+  "current_frontend_compared_files": 37,
+  "product_change_since023": [
+    {
+      "path": "frontend/src/features/ui/platform.module.css",
+      "scope": "Only mobileheader/navigationflexwrapping appended; noJS/auth/business/dependencychange",
+      "exact_added_rule": "@media(max-width:700px){.topbar{height:auto;min-height:78px;flex-wrap:wrap;row-gap:.75rem}.sidebar nav{flex-wrap:wrap}}"
+    }
+  ],
+  "current_image": "sha256:e1422f5cc2ea2bfd4b1231f0bcec83e87cb0a5c10adafa993ed2d0bc10674353",
+  "genuine_independent_phone_admin_demo_applicability": "Backend/JS/businessflowsunchanged; originalnormalviewportshots/layout preserved; newnarrowlayoutverifiedoncurrentimage. No claim that newlayoutfixtureprovesOTPauth.",
+  "additional_verification": "12newtimingcases/36samples,96renderedobservations/2cases,8nonOTPentryregressions,finaltype/build; separatelyrecorded, no needlesslyrepeated535casefullsuiteclaim."
+}

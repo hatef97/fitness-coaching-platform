@@ -1,0 +1,39 @@
+# Isolated real gateway peers; no test-only application endpoint or IP bypass.
+services:
+  gateway:
+    networks:
+      edge:
+        aliases: [gateway]
+  backend:
+    environment:
+      FCP_LIMITER_PREFIX: ${FCP_GATEWAY_TEST_LIMITER_PREFIX:?Set a unique isolated test-run prefix}
+  probe_a:
+    image: python:3.14.10-slim-bookworm
+    command: [python, -c, "import time; time.sleep(86400)"]
+    networks: [edge]
+    volumes:
+      - ../tests/support:/support:ro
+      - ${FCP_GATEWAY_FIXTURE_FILE:-../.local/gateway-tests/identities.json}:/fixtures/identities.json:ro
+      - ${FCP_GATEWAY_EVIDENCE_ROOT:-../docs/verification/p1-005}:/evidence
+    security_opt: ["no-new-privileges:true"]
+  probe_b:
+    image: python:3.14.10-slim-bookworm
+    command: [python, -c, "import time; time.sleep(86400)"]
+    networks: [edge]
+    volumes:
+      - ../tests/support:/support:ro
+      - ${FCP_GATEWAY_FIXTURE_FILE:-../.local/gateway-tests/identities.json}:/fixtures/identities.json:ro
+      - ${FCP_GATEWAY_EVIDENCE_ROOT:-../docs/verification/p1-005}:/evidence
+    security_opt: ["no-new-privileges:true"]
+  probe_c:
+    image: python:3.14.10-slim-bookworm
+    command: [python, -c, "import time; time.sleep(86400)"]
+    networks: [edge]
+    volumes:
+      - ../tests/support:/support:ro
+      - ${FCP_GATEWAY_FIXTURE_FILE:-../.local/gateway-tests/identities.json}:/fixtures/identities.json:ro
+      - ${FCP_GATEWAY_EVIDENCE_ROOT:-../docs/verification/p1-005}:/evidence
+    security_opt: ["no-new-privileges:true"]
+secrets:
+  public_jwt_key:
+    file: ${FCP_GATEWAY_JWT_KEY_FILE:-../.local/gateway-tests/secrets/public_jwt_key}

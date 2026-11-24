@@ -1,0 +1,33 @@
+{
+  "started_utc": "2026-11-23T20:06:57.949442+00:00",
+  "finished_utc": "2026-11-23T20:06:59.833026+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "tests/e2e/prepare-admin-fixture.py",
+    "--environment",
+    "phone-demo",
+    "--with-recovery"
+  ],
+  "exit_code": 0,
+  "stdout": "Private operator store created with provisioning permission only.\nAdministrator keys/output directory prepared; existing values preserved; no secrets printed.\nNew private operator store created with only the explicitly selected permissions; no secrets printed.\nSynthetic fixture prepared: bb54d6dad2264bbdbf0c87741506bb64 (no secrets printed)\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "f198d73a5241afe28824df64033c6109d8f9bba5c14ab7ae949c04d25d532425",
+      "manifest": "docs/verification/source-identities/f198d73a5241afe28824df64033c6109d8f9bba5c14ab7ae949c04d25d532425.json",
+      "files": 445
+    },
+    "after": {
+      "sha256": "f198d73a5241afe28824df64033c6109d8f9bba5c14ab7ae949c04d25d532425",
+      "manifest": "docs/verification/source-identities/f198d73a5241afe28824df64033c6109d8f9bba5c14ab7ae949c04d25d532425.json",
+      "files": 445
+    },
+    "changed_during_command": false
+  }
+}

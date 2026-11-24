@@ -1,0 +1,11 @@
+{
+  "utc": "2026-11-24T00:40:31.675306+00:00",
+  "archive": "C:\\Users\\Asus\\fitness-coaching-checkpoints\\fitness-phase1-p1023-technical-complete-uncommitted-20261124T004025Z.zip",
+  "sha256": "4d222c34f45204473d61f781eec377b097b259920e657873dbe074142c5ed665",
+  "entries": 3058,
+  "all_entries_byte_verified_against_workspace": true,
+  "crc_all_entries_passed": true,
+  "private_local_excluded": true,
+  "hidden_permanent_tickets_and_untracked_work_included": true,
+  "scope": "External local uncommitted technical023checkpoint, NOT Git release or final phase/academic acceptance. This metadata is written after archive creation, so is not a self-referential archive member."
+}

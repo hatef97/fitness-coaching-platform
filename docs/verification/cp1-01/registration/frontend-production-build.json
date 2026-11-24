@@ -1,0 +1,26 @@
+{
+  "started_utc": "2026-11-23T17:46:55.890732+00:00",
+  "finished_utc": "2026-11-23T17:47:24.564958+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "build"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 build\n> next build\n\n▲ Next.js 16.4.6 (Turbopack)\n✓ Running next.config.ts took 137ms\n\n  Creating an optimized production build ...\n✓ Compiled successfully in 13.1s\n  Running TypeScript ...\n  Finished TypeScript in 1644ms ...\n  Collecting page data using 7 workers ...\n  Generating static pages using 7 workers (0/9) ...\n  Generating static pages using 7 workers (2/9) \n  Generating static pages using 7 workers (4/9) \n  Generating static pages using 7 workers (6/9) \n✓ Generating static pages using 7 workers (9/9) in 881ms\n  Finalizing page optimization ...\n\nRoute (app)\n┌ ○ /\n├ ○ /_not-found\n├ ○ /account/profile\n├ ○ /athlete/dashboard\n├ ○ /coach/dashboard\n├ ○ /complete-profile\n├ ○ /register\n└ ○ /sign-in\n\n\n○  (Static)  prerendered as static content\n\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "79810a2313c832d570c7217bfb7ed3480eb086f22140e7fd9a9ed79e1d38cb61",
+      "manifest": "docs/verification/source-identities/79810a2313c832d570c7217bfb7ed3480eb086f22140e7fd9a9ed79e1d38cb61.json",
+      "files": 436
+    },
+    "after": {
+      "sha256": "79810a2313c832d570c7217bfb7ed3480eb086f22140e7fd9a9ed79e1d38cb61",
+      "manifest": "docs/verification/source-identities/79810a2313c832d570c7217bfb7ed3480eb086f22140e7fd9a9ed79e1d38cb61.json",
+      "files": 436
+    },
+    "changed_during_command": false
+  }
+}

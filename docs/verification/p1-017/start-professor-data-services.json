@@ -1,0 +1,23 @@
+{
+  "started_utc": "2026-11-23T09:11:08.177380+00:00",
+  "finished_utc": "2026-11-23T09:11:09.447633+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/professor-demo/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.admin.yaml",
+    "up",
+    "-d",
+    "postgres",
+    "redis",
+    "mailpit"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "Network fcp-p1001-professor-demo_edge  Creating\nNetwork fcp-p1001-professor-demo_edge  Created\nNetwork fcp-p1001-professor-demo_private  Creating\nNetwork fcp-p1001-professor-demo_private  Created\nVolume \"fcp-p1001-professor-demo_redis_data\"  Creating\nVolume \"fcp-p1001-professor-demo_redis_data\"  Created\nVolume \"fcp-p1001-professor-demo_django_static\"  Creating\nVolume \"fcp-p1001-professor-demo_django_static\"  Created\nVolume \"fcp-p1001-professor-demo_mailpit_data\"  Creating\nVolume \"fcp-p1001-professor-demo_mailpit_data\"  Created\nVolume \"fcp-p1001-professor-demo_postgres_data\"  Creating\nVolume \"fcp-p1001-professor-demo_postgres_data\"  Created\nContainer fcp-p1001-professor-demo-redis-1  Creating\nContainer fcp-p1001-professor-demo-mailpit-1  Creating\nContainer fcp-p1001-professor-demo-postgres-1  Creating\nContainer fcp-p1001-professor-demo-mailpit-1  Created\nContainer fcp-p1001-professor-demo-redis-1  Created\nContainer fcp-p1001-professor-demo-postgres-1  Created\nContainer fcp-p1001-professor-demo-mailpit-1  Starting\nContainer fcp-p1001-professor-demo-redis-1  Starting\nContainer fcp-p1001-professor-demo-postgres-1  Starting\nContainer fcp-p1001-professor-demo-mailpit-1  Started\nContainer fcp-p1001-professor-demo-redis-1  Started\nContainer fcp-p1001-professor-demo-postgres-1  Started\n"
+}

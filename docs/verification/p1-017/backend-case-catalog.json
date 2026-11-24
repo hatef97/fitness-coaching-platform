@@ -1,0 +1,2341 @@
+{
+  "utc": "2026-11-23T10:31:09.906694+00:00",
+  "source_run": "backend-full.json/xml",
+  "cases": [
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_fresh_postgresql_schema_uses_only_the_custom_identity",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_direct_writes_cannot_store_noncanonical_email[UPPER@example.com]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_direct_writes_cannot_store_noncanonical_email[ person@example.com]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_direct_writes_cannot_store_noncanonical_email[person@example.com ]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_direct_writes_cannot_store_noncanonical_email[per\\tson@example.com]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_direct_writes_cannot_store_noncanonical_email[\\u06a9\\u0627\\u0631\\u0628\\u0631@example.com]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_direct_writes_cannot_store_noncanonical_email[person@example.com\\n]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_direct_writes_cannot_store_noncanonical_email[\"a\\x01b\"@example.com]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_direct_writes_cannot_store_noncanonical_email[\"a\\x7fb\"@example.com]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_database_rejects_invalid_category_and_security_state[overrides0]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_database_rejects_invalid_category_and_security_state[overrides1]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_database_rejects_invalid_category_and_security_state[overrides2]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_database_rejects_invalid_category_and_security_state[overrides3]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_database_rejects_invalid_category_and_security_state[overrides4]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_database_rejects_invalid_category_and_security_state[overrides5]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_database_rejects_invalid_category_and_security_state[overrides6]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_database_rejects_invalid_category_and_security_state[overrides7]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_database_rejects_invalid_category_and_security_state[overrides8]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_database_rejects_invalid_category_and_security_state[overrides9]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_database_rejects_invalid_category_and_security_state[overrides10]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_database_rejects_invalid_category_and_security_state[overrides11]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_database_rejects_invalid_category_and_security_state[overrides12]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_database_rejects_invalid_category_and_security_state[overrides13]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_database_rejects_invalid_category_and_security_state[overrides14]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_database_rejects_invalid_category_and_security_state[overrides15]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_database_rejects_invalid_category_and_security_state[overrides16]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_valid_category_and_activity_states_remain_representable[ATHLETE-True-False]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_valid_category_and_activity_states_remain_representable[ATHLETE-False-False]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_valid_category_and_activity_states_remain_representable[COACH-True-False]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_valid_category_and_activity_states_remain_representable[COACH-False-False]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_valid_category_and_activity_states_remain_representable[ADMINISTRATOR-True-False]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_valid_category_and_activity_states_remain_representable[ADMINISTRATOR-False-False]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_valid_category_and_activity_states_remain_representable[ADMINISTRATOR-True-True]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_valid_category_and_activity_states_remain_representable[ADMINISTRATOR-False-True]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_direct_duplicate_email_is_unique_across_categories[ATHLETE-COACH]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_direct_duplicate_email_is_unique_across_categories[ATHLETE-ADMINISTRATOR]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_direct_duplicate_email_is_unique_across_categories[ADMINISTRATOR-COACH]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_uuid_primary_key_rejects_duplicate_and_invalid_identity",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_admin_password_storage_is_argon2_without_enabling_admin_access",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_real_password_login_screen_is_available_without_granting_privilege",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_password_plus_confirmed_encrypted_device_unlocks_real_admin",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_plaintext_is_absent_from_device_persistence",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_password_only_and_unenrolled_sessions_cannot_reach_any_privileged_route[/admin/]",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_password_only_and_unenrolled_sessions_cannot_reach_any_privileged_route[/admin/jsi18n/]",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_password_only_and_unenrolled_sessions_cannot_reach_any_privileged_route[/admin/autocomplete/]",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_password_only_and_unenrolled_sessions_cannot_reach_any_privileged_route[/admin/api-docs/]",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_password_only_and_unenrolled_sessions_cannot_reach_any_privileged_route[/admin/password_change/]",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_verified_session_obeys_permissions_on_index_and_auxiliary_routes",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_replay_is_rejected_across_independent_password_sessions",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_fixed_totp_window_has_no_drift_learning[-60-False]",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_fixed_totp_window_has_no_drift_learning[-30-True]",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_fixed_totp_window_has_no_drift_learning[0-True]",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_fixed_totp_window_has_no_drift_learning[30-True]",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_fixed_totp_window_has_no_drift_learning[60-False]",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_key_and_ciphertext_fail_closed_even_after_successful_mfa[missing]",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_key_and_ciphertext_fail_closed_even_after_successful_mfa[wrong]",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_key_and_ciphertext_fail_closed_even_after_successful_mfa[corrupt]",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_changed_security_state_immediately_denies_existing_admin_session[admin_security_version]",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_changed_security_state_immediately_denies_existing_admin_session[mfa_version]",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_changed_security_state_immediately_denies_existing_admin_session[is_active]",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_library_throttle_denies_valid_code_immediately_after_invalid_attempt",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_real_redis_factor_limit_and_missing_limiter_fail_closed",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_password_and_second_factor_posts_require_real_csrf",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_session_time_limits_deny_access_at_the_boundary[partial-300]",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_session_time_limits_deny_access_at_the_boundary[idle-1800]",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_session_time_limits_deny_access_at_the_boundary[absolute-28800]",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_password_backend_rejects_ineligible_identity[missing]",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_password_backend_rejects_ineligible_identity[public]",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_password_backend_rejects_ineligible_identity[inactive]",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_public_bearer_and_refresh_proofs_do_not_authorize_admin",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_unconfirmed_and_stale_mfa_devices_cannot_verify",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_another_users_device_cannot_satisfy_otp_middleware",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_cookie_otp_marker_without_password_state_never_authorizes",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_redis_unavailable_prevents_password_authentication",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_exception_reporter_redacts_factor_post_and_decrypted_secret",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_delivery_faults::test_approved_temporary_metadata_retention_cleans_only_expired_challenges",
+      "module": "apps.public_auth.tests.test_delivery_faults",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_delivery_faults::test_configurable_retention_never_removes_active_challenges[0]",
+      "module": "apps.public_auth.tests.test_delivery_faults",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_delivery_faults::test_configurable_retention_never_removes_active_challenges[86400]",
+      "module": "apps.public_auth.tests.test_delivery_faults",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_login_requests::test_eligible_public_user_receives_real_login_email_without_new_identity[ATHLETE]",
+      "module": "apps.public_auth.tests.test_login_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_login_requests::test_eligible_public_user_receives_real_login_email_without_new_identity[COACH]",
+      "module": "apps.public_auth.tests.test_login_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_login_requests::test_login_account_state_matrix_is_generic_and_binds_only_eligible_public_subjects[athlete]",
+      "module": "apps.public_auth.tests.test_login_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_login_requests::test_login_account_state_matrix_is_generic_and_binds_only_eligible_public_subjects[coach]",
+      "module": "apps.public_auth.tests.test_login_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_login_requests::test_login_account_state_matrix_is_generic_and_binds_only_eligible_public_subjects[missing]",
+      "module": "apps.public_auth.tests.test_login_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_login_requests::test_login_account_state_matrix_is_generic_and_binds_only_eligible_public_subjects[administrator]",
+      "module": "apps.public_auth.tests.test_login_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_login_requests::test_login_account_state_matrix_is_generic_and_binds_only_eligible_public_subjects[inactive_athlete]",
+      "module": "apps.public_auth.tests.test_login_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_login_requests::test_login_account_state_matrix_is_generic_and_binds_only_eligible_public_subjects[inactive_coach]",
+      "module": "apps.public_auth.tests.test_login_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_login_requests::test_login_rejects_role_override_and_requires_csrf",
+      "module": "apps.public_auth.tests.test_login_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_login_requests::test_registration_and_login_have_distinct_bound_purposes_and_cooldowns",
+      "module": "apps.public_auth.tests.test_login_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_login_requests::test_mapped_ipv4_and_ipv4_gateway_representations_share_one_real_limiter_subject",
+      "module": "apps.public_auth.tests.test_login_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_requests::test_registration_request_returns_generic_acceptance_without_creating_a_user",
+      "module": "apps.public_auth.tests.test_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_requests::test_worker_delivers_real_email_for_both_roles_and_erases_ciphertext[ATHLETE]",
+      "module": "apps.public_auth.tests.test_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_requests::test_worker_delivers_real_email_for_both_roles_and_erases_ciphertext[COACH]",
+      "module": "apps.public_auth.tests.test_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_requests::test_account_state_changes_only_internal_eligibility_and_never_public_response[missing]",
+      "module": "apps.public_auth.tests.test_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_requests::test_account_state_changes_only_internal_eligibility_and_never_public_response[athlete]",
+      "module": "apps.public_auth.tests.test_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_requests::test_account_state_changes_only_internal_eligibility_and_never_public_response[coach]",
+      "module": "apps.public_auth.tests.test_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_requests::test_account_state_changes_only_internal_eligibility_and_never_public_response[administrator]",
+      "module": "apps.public_auth.tests.test_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_requests::test_account_state_changes_only_internal_eligibility_and_never_public_response[inactive]",
+      "module": "apps.public_auth.tests.test_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_requests::test_invalid_registration_inputs_leave_no_pending_or_persistent_identity[values0]",
+      "module": "apps.public_auth.tests.test_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_requests::test_invalid_registration_inputs_leave_no_pending_or_persistent_identity[values1]",
+      "module": "apps.public_auth.tests.test_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_requests::test_invalid_registration_inputs_leave_no_pending_or_persistent_identity[values2]",
+      "module": "apps.public_auth.tests.test_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_requests::test_invalid_registration_inputs_leave_no_pending_or_persistent_identity[values3]",
+      "module": "apps.public_auth.tests.test_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_requests::test_invalid_registration_inputs_leave_no_pending_or_persistent_identity[values4]",
+      "module": "apps.public_auth.tests.test_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_requests::test_invalid_registration_inputs_leave_no_pending_or_persistent_identity[values5]",
+      "module": "apps.public_auth.tests.test_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_requests::test_invalid_registration_inputs_leave_no_pending_or_persistent_identity[values6]",
+      "module": "apps.public_auth.tests.test_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_requests::test_request_canonicalizes_email_and_rejects_resend_inside_real_redis_cooldown",
+      "module": "apps.public_auth.tests.test_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_requests::test_registration_requires_csrf_and_enforces_small_json_body",
+      "module": "apps.public_auth.tests.test_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_requests::test_required_dependency_failure_denies_request_uniformly[redis]",
+      "module": "apps.public_auth.tests.test_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_requests::test_required_dependency_failure_denies_request_uniformly[pepper]",
+      "module": "apps.public_auth.tests.test_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_requests::test_required_dependency_failure_denies_request_uniformly[mail_key]",
+      "module": "apps.public_auth.tests.test_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_requests::test_required_dependency_failure_denies_request_uniformly[database]",
+      "module": "apps.public_auth.tests.test_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_requests::test_expired_outbox_erases_payload_and_never_delivers",
+      "module": "apps.public_auth.tests.test_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_requests::test_worker_failure_is_bounded_and_request_never_waits_for_smtp",
+      "module": "apps.public_auth.tests.test_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_requests::test_leading_zero_code_is_only_in_real_mail_and_not_persisted_plaintext",
+      "module": "apps.public_auth.tests.test_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_requests::test_successful_resend_after_real_cooldown_preserves_original_role_and_invalidates_old_challenge",
+      "module": "apps.public_auth.tests.test_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_concurrent_equivalent_email_creates_exactly_one_identity[ATHLETE-COACH]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_concurrent_equivalent_email_creates_exactly_one_identity[ATHLETE-ADMINISTRATOR]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_concurrent_equivalent_email_creates_exactly_one_identity[COACH-ADMINISTRATOR]",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_postgresql::test_repeated_migrations_are_noop_and_preserve_existing_identity",
+      "module": "apps.accounts.tests.test_postgresql",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_profile_api::test_owned_name_completion_persists_and_opens_only_matching_dashboard[ATHLETE]",
+      "module": "apps.accounts.tests.test_profile_api",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_profile_api::test_owned_name_completion_persists_and_opens_only_matching_dashboard[COACH]",
+      "module": "apps.accounts.tests.test_profile_api",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_profile_api::test_http_name_validation_matches_shared_corpus_and_preserves_previous_value_on_failure",
+      "module": "apps.accounts.tests.test_profile_api",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_profile_api::test_profile_update_rejects_protected_owner_and_status_inputs[extra0]",
+      "module": "apps.accounts.tests.test_profile_api",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_profile_api::test_profile_update_rejects_protected_owner_and_status_inputs[extra1]",
+      "module": "apps.accounts.tests.test_profile_api",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_profile_api::test_profile_update_rejects_protected_owner_and_status_inputs[extra2]",
+      "module": "apps.accounts.tests.test_profile_api",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_profile_api::test_profile_update_rejects_protected_owner_and_status_inputs[extra3]",
+      "module": "apps.accounts.tests.test_profile_api",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_profile_api::test_profile_update_rejects_protected_owner_and_status_inputs[extra4]",
+      "module": "apps.accounts.tests.test_profile_api",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_profile_api::test_profile_update_rejects_protected_owner_and_status_inputs[extra5]",
+      "module": "apps.accounts.tests.test_profile_api",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_profile_api::test_profile_update_rejects_protected_owner_and_status_inputs[extra6]",
+      "module": "apps.accounts.tests.test_profile_api",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_profile_api::test_profile_update_rejects_protected_owner_and_status_inputs[extra7]",
+      "module": "apps.accounts.tests.test_profile_api",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_profile_api::test_profile_update_rejects_protected_owner_and_status_inputs[extra8]",
+      "module": "apps.accounts.tests.test_profile_api",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_profile_api::test_profile_update_rejects_protected_owner_and_status_inputs[extra9]",
+      "module": "apps.accounts.tests.test_profile_api",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_profile_api::test_profile_requires_csrf_and_live_authority_and_missing_or_typed_name_fails",
+      "module": "apps.accounts.tests.test_profile_api",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_profile_api::test_actual_other_account_is_not_selected_or_mutated_and_duplicate_names_are_allowed",
+      "module": "apps.accounts.tests.test_profile_api",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_profile_api::test_waiting_profile_mutation_rechecks_session_after_revocation_commits",
+      "module": "apps.accounts.tests.test_profile_api",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_profile_api::test_database_update_failure_is_unavailable_without_losing_the_persisted_name",
+      "module": "apps.accounts.tests.test_profile_api",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_profile_api::test_invalid_persisted_data_does_not_enable_dashboard_completion[--]",
+      "module": "apps.accounts.tests.test_profile_api",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_profile_api::test_invalid_persisted_data_does_not_enable_dashboard_completion[  ]",
+      "module": "apps.accounts.tests.test_profile_api",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_profile_api::test_invalid_persisted_data_does_not_enable_dashboard_completion[A\\u202eB]",
+      "module": "apps.accounts.tests.test_profile_api",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_enrollment::test_password_and_operator_grant_then_authenticator_confirmation_establishes_mfa",
+      "module": "apps.admin_security.tests.test_enrollment",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_enrollment::test_invalid_grant_cannot_create_device_or_recovery_codes[incorrect]",
+      "module": "apps.admin_security.tests.test_enrollment",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_enrollment::test_invalid_grant_cannot_create_device_or_recovery_codes[expired]",
+      "module": "apps.admin_security.tests.test_enrollment",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_enrollment::test_invalid_grant_cannot_create_device_or_recovery_codes[revoked]",
+      "module": "apps.admin_security.tests.test_enrollment",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_enrollment::test_invalid_grant_cannot_create_device_or_recovery_codes[version]",
+      "module": "apps.admin_security.tests.test_enrollment",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_enrollment::test_invalid_grant_cannot_create_device_or_recovery_codes[used]",
+      "module": "apps.admin_security.tests.test_enrollment",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_enrollment::test_invalid_grant_cannot_create_device_or_recovery_codes[foreign]",
+      "module": "apps.admin_security.tests.test_enrollment",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_enrollment::test_enrollment_requires_csrf_and_grant_is_not_reusable_from_another_session",
+      "module": "apps.admin_security.tests.test_enrollment",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_enrollment::test_invalid_confirmation_preserves_pending_state_and_never_issues_codes",
+      "module": "apps.admin_security.tests.test_enrollment",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_enrollment::test_recovery_key_loss_rolls_back_confirmation_and_keeps_privilege_blocked",
+      "module": "apps.admin_security.tests.test_enrollment",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_enrollment::test_pending_session_expiry_or_epoch_change_cannot_finish_enrollment",
+      "module": "apps.admin_security.tests.test_enrollment",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_enrollment::test_concurrent_enrollment_confirmation_has_one_initial_presentation",
+      "module": "apps.admin_security.tests.test_enrollment",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_enrollment::test_audit_failure_rolls_back_factor_confirmation_and_recovery_issuance",
+      "module": "apps.admin_security.tests.test_enrollment",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_enrollment::test_exception_reports_never_include_enrollment_or_initial_recovery_material[pending]",
+      "module": "apps.admin_security.tests.test_enrollment",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_enrollment::test_exception_reports_never_include_enrollment_or_initial_recovery_material[initial_codes]",
+      "module": "apps.admin_security.tests.test_enrollment",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_concurrent_totp_consumption_has_exactly_one_winner",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_authorized_password_reset_invalidates_sessions_but_preserves_second_factor[recovery]",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_authorized_password_reset_invalidates_sessions_but_preserves_second_factor[totp]",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_denied_reset_preserves_account_and_attributes_actor_honestly[reset_admin_password-wrong-credential]",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_denied_reset_preserves_account_and_attributes_actor_honestly[reset_admin_password-missing-operator]",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_denied_reset_preserves_account_and_attributes_actor_honestly[reset_admin_password-missing-permission]",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_denied_reset_preserves_account_and_attributes_actor_honestly[reset_admin_password-web-profile]",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_denied_reset_preserves_account_and_attributes_actor_honestly[reset_admin_password-missing-store]",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_denied_reset_preserves_account_and_attributes_actor_honestly[reset_admin_mfa-wrong-credential]",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_denied_reset_preserves_account_and_attributes_actor_honestly[reset_admin_mfa-missing-operator]",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_denied_reset_preserves_account_and_attributes_actor_honestly[reset_admin_mfa-missing-permission]",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_denied_reset_preserves_account_and_attributes_actor_honestly[reset_admin_mfa-web-profile]",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_denied_reset_preserves_account_and_attributes_actor_honestly[reset_admin_mfa-missing-store]",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_failed_password_reset_has_no_partial_change_or_secret_output[weak-password]",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_failed_password_reset_has_no_partial_change_or_secret_output[mismatch]",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_failed_password_reset_has_no_partial_change_or_secret_output[confirmation]",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_failed_password_reset_has_no_partial_change_or_secret_output[reason]",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_failed_password_reset_has_no_partial_change_or_secret_output[public-target]",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_failed_password_reset_has_no_partial_change_or_secret_output[missing-target]",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_failed_password_reset_has_no_partial_change_or_secret_output[invalid-uuid]",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_password_reset_and_audit_are_one_postgresql_transaction",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_authorized_mfa_reset_ends_old_authority_and_requires_controlled_reenrollment",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_failed_mfa_reset_preserves_old_authority_and_existing_private_output[existing-output]",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_failed_mfa_reset_preserves_old_authority_and_existing_private_output[missing-parent]",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_failed_mfa_reset_preserves_old_authority_and_existing_private_output[grant-pepper]",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_failed_mfa_reset_preserves_old_authority_and_existing_private_output[audit]",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_failed_mfa_reset_preserves_old_authority_and_existing_private_output[confirmation]",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_failed_mfa_reset_preserves_old_authority_and_existing_private_output[public-target]",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_failed_mfa_reset_preserves_old_authority_and_existing_private_output[output-fsync]",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_mfa_reset_revokes_unused_pending_grant_and_new_grant_expires",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_reset_and_recovery_verification_follow_user_lock_order[reset-reset_admin_password]",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_reset_and_recovery_verification_follow_user_lock_order[reset-reset_admin_mfa]",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_reset_and_recovery_verification_follow_user_lock_order[factor-reset_admin_password]",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_operator_recovery::test_reset_and_recovery_verification_follow_user_lock_order[factor-reset_admin_mfa]",
+      "module": "apps.admin_security.tests.test_operator_recovery",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_provisioning::test_authorized_operator_provisions_dedicated_admin_and_private_single_use_grant",
+      "module": "apps.admin_security.tests.test_provisioning",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_provisioning::test_operator_denial_never_provisions_and_audit_distinguishes_verified_identity[wrong_credential]",
+      "module": "apps.admin_security.tests.test_provisioning",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_provisioning::test_operator_denial_never_provisions_and_audit_distinguishes_verified_identity[missing_operator]",
+      "module": "apps.admin_security.tests.test_provisioning",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_provisioning::test_operator_denial_never_provisions_and_audit_distinguishes_verified_identity[missing_permission]",
+      "module": "apps.admin_security.tests.test_provisioning",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_provisioning::test_ordinary_password_change_cannot_bypass_operator_recovery",
+      "module": "apps.admin_security.tests.test_provisioning",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_provisioning::test_failed_provisioning_preserves_existing_identity_and_output[weak_password]",
+      "module": "apps.admin_security.tests.test_provisioning",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_provisioning::test_failed_provisioning_preserves_existing_identity_and_output[duplicate_admin]",
+      "module": "apps.admin_security.tests.test_provisioning",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_provisioning::test_failed_provisioning_preserves_existing_identity_and_output[duplicate_public]",
+      "module": "apps.admin_security.tests.test_provisioning",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_provisioning::test_failed_provisioning_preserves_existing_identity_and_output[existing_output]",
+      "module": "apps.admin_security.tests.test_provisioning",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_provisioning::test_failed_provisioning_preserves_existing_identity_and_output[confirmation]",
+      "module": "apps.admin_security.tests.test_provisioning",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_provisioning::test_failed_provisioning_preserves_existing_identity_and_output[web_profile]",
+      "module": "apps.admin_security.tests.test_provisioning",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_provisioning::test_generic_superuser_command_cannot_provision",
+      "module": "apps.admin_security.tests.test_provisioning",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_provisioning::test_operator_command_refuses_getpass_echo_fallback_before_reading_secret",
+      "module": "apps.admin_security.tests.test_provisioning",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_recovery_authentication::test_password_plus_unused_recovery_code_unlocks_the_same_privileged_gate",
+      "module": "apps.admin_security.tests.test_recovery_authentication",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_recovery_authentication::test_emergency_code_without_valid_password_never_consumes_or_grants_access[missing]",
+      "module": "apps.admin_security.tests.test_recovery_authentication",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_recovery_authentication::test_emergency_code_without_valid_password_never_consumes_or_grants_access[wrong]",
+      "module": "apps.admin_security.tests.test_recovery_authentication",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_recovery_authentication::test_reused_code_fails_and_another_unused_code_remains_available",
+      "module": "apps.admin_security.tests.test_recovery_authentication",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_recovery_authentication::test_invalid_or_inapplicable_recovery_code_does_not_authorize[invalid]",
+      "module": "apps.admin_security.tests.test_recovery_authentication",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_recovery_authentication::test_invalid_or_inapplicable_recovery_code_does_not_authorize[revoked]",
+      "module": "apps.admin_security.tests.test_recovery_authentication",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_recovery_authentication::test_invalid_or_inapplicable_recovery_code_does_not_authorize[old-version]",
+      "module": "apps.admin_security.tests.test_recovery_authentication",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_recovery_authentication::test_invalid_or_inapplicable_recovery_code_does_not_authorize[unconfirmed-device]",
+      "module": "apps.admin_security.tests.test_recovery_authentication",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_recovery_authentication::test_recovery_mode_uses_csrf_and_shared_factor_limits",
+      "module": "apps.admin_security.tests.test_recovery_authentication",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_recovery_authentication::test_competing_password_sessions_can_consume_a_recovery_code_only_once",
+      "module": "apps.admin_security.tests.test_recovery_authentication",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_recovery_authentication::test_dependency_failure_does_not_consume_code_or_establish_privilege[audit]",
+      "module": "apps.admin_security.tests.test_recovery_authentication",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_recovery_authentication::test_dependency_failure_does_not_consume_code_or_establish_privilege[recovery-store]",
+      "module": "apps.admin_security.tests.test_recovery_authentication",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_recovery_authentication::test_dependency_failure_does_not_consume_code_or_establish_privilege[user-store]",
+      "module": "apps.admin_security.tests.test_recovery_authentication",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_recovery_authentication::test_dependency_failure_does_not_consume_code_or_establish_privilege[mfa-key]",
+      "module": "apps.admin_security.tests.test_recovery_authentication",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_recovery_authentication::test_dependency_failure_does_not_consume_code_or_establish_privilege[recovery-pepper]",
+      "module": "apps.admin_security.tests.test_recovery_authentication",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_recovery_authentication::test_dependency_failure_does_not_consume_code_or_establish_privilege[limiter]",
+      "module": "apps.admin_security.tests.test_recovery_authentication",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_recovery_authentication::test_recovery_respects_the_existing_privileged_session_gate[partial-expired]",
+      "module": "apps.admin_security.tests.test_recovery_authentication",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_recovery_authentication::test_recovery_respects_the_existing_privileged_session_gate[security-version]",
+      "module": "apps.admin_security.tests.test_recovery_authentication",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_recovery_authentication::test_recovery_respects_the_existing_privileged_session_gate[mfa-version]",
+      "module": "apps.admin_security.tests.test_recovery_authentication",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_recovery_authentication::test_recovery_respects_the_existing_privileged_session_gate[inactive]",
+      "module": "apps.admin_security.tests.test_recovery_authentication",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_recovery_authentication::test_recovery_respects_the_existing_privileged_session_gate[permission]",
+      "module": "apps.admin_security.tests.test_recovery_authentication",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_recovery_authentication::test_recovery_respects_the_existing_privileged_session_gate[idle]",
+      "module": "apps.admin_security.tests.test_recovery_authentication",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_recovery_authentication::test_recovery_respects_the_existing_privileged_session_gate[absolute]",
+      "module": "apps.admin_security.tests.test_recovery_authentication",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_recovery_authentication::test_codes_remain_digests_and_later_screens_never_redisclose_them",
+      "module": "apps.admin_security.tests.test_recovery_authentication",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_recovery_authentication::test_recovery_post_and_view_frames_are_filtered_from_exception_reports",
+      "module": "apps.admin_security.tests.test_recovery_authentication",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_recovery_authentication::test_recovery_error_is_programmatically_associated_with_its_input",
+      "module": "apps.admin_security.tests.test_recovery_authentication",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_recovery_authentication::test_session_storage_failure_after_consumption_spends_one_code_without_privilege",
+      "module": "apps.admin_security.tests.test_recovery_authentication",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_returning_administration::test_returning_enrolled_administrator_can_only_read_approved_accounts",
+      "module": "apps.admin_security.tests.test_returning_administration",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_returning_administration::test_authenticator_login_is_audited_and_audit_failure_does_not_consume_code",
+      "module": "apps.admin_security.tests.test_returning_administration",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_returning_administration::test_auxiliary_documentation_requires_verified_session_and_permission",
+      "module": "apps.admin_security.tests.test_returning_administration",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_returning_administration::test_even_superuser_cannot_mutate_the_initial_read_only_surface[add/]",
+      "module": "apps.admin_security.tests.test_returning_administration",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_returning_administration::test_even_superuser_cannot_mutate_the_initial_read_only_surface[{id}/change/]",
+      "module": "apps.admin_security.tests.test_returning_administration",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_returning_administration::test_even_superuser_cannot_mutate_the_initial_read_only_surface[{id}/delete/]",
+      "module": "apps.admin_security.tests.test_returning_administration",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_returning_administration::test_even_superuser_cannot_mutate_the_initial_read_only_surface[]",
+      "module": "apps.admin_security.tests.test_returning_administration",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_returning_administration::test_real_public_credentials_and_admin_cookies_never_cross_authentication_boundaries",
+      "module": "apps.admin_security.tests.test_returning_administration",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_returning_administration::test_real_redis_administrator_password_limits_cover_normalized_and_missing_identities[normalized_account]",
+      "module": "apps.admin_security.tests.test_returning_administration",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_returning_administration::test_real_redis_administrator_password_limits_cover_normalized_and_missing_identities[shared_ip]",
+      "module": "apps.admin_security.tests.test_returning_administration",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_returning_administration::test_factor_device_limit_is_shared_by_independent_partial_sessions",
+      "module": "apps.admin_security.tests.test_returning_administration",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_returning_administration::test_database_failure_returns_unavailable_without_granting_administration",
+      "module": "apps.admin_security.tests.test_returning_administration",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_returning_administration::test_hidden_account_fields_cannot_be_probed_through_admin_filter_parameters[password__startswith=argon2]",
+      "module": "apps.admin_security.tests.test_returning_administration",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_returning_administration::test_hidden_account_fields_cannot_be_probed_through_admin_filter_parameters[is_superuser__exact=1]",
+      "module": "apps.admin_security.tests.test_returning_administration",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_returning_administration::test_hidden_account_fields_cannot_be_probed_through_admin_filter_parameters[admin_security_version__gte=0]",
+      "module": "apps.admin_security.tests.test_returning_administration",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_returning_administration::test_actual_password_response_sets_secure_scoped_admin_cookie_in_secure_mode",
+      "module": "apps.admin_security.tests.test_returning_administration",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_returning_administration::test_visible_category_activity_and_search_filters_remain_usable",
+      "module": "apps.admin_security.tests.test_returning_administration",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_delivery_faults::test_slow_real_smtp_holds_no_database_lock_and_does_not_block_http_requests",
+      "module": "apps.public_auth.tests.test_delivery_faults",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_delivery_faults::test_killed_worker_lease_recovers_and_can_duplicate_accepted_smtp_delivery",
+      "module": "apps.public_auth.tests.test_delivery_faults",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_login_verification::test_fresh_browser_login_preserves_registered_identity_and_updated_profile[ATHLETE]",
+      "module": "apps.public_auth.tests.test_login_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_login_verification::test_fresh_browser_login_preserves_registered_identity_and_updated_profile[COACH]",
+      "module": "apps.public_auth.tests.test_login_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_login_verification::test_login_replaces_only_browser_session_and_rejects_its_old_credentials",
+      "module": "apps.public_auth.tests.test_login_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_login_verification::test_incomplete_login_remains_restricted_and_code_is_single_use[ATHLETE]",
+      "module": "apps.public_auth.tests.test_login_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_login_verification::test_incomplete_login_remains_restricted_and_code_is_single_use[COACH]",
+      "module": "apps.public_auth.tests.test_login_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_login_verification::test_login_rechecks_bound_current_account_after_mail_delivery[inactive]",
+      "module": "apps.public_auth.tests.test_login_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_login_verification::test_login_rechecks_bound_current_account_after_mail_delivery[missing-profile]",
+      "module": "apps.public_auth.tests.test_login_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_login_verification::test_login_rechecks_bound_current_account_after_mail_delivery[deleted]",
+      "module": "apps.public_auth.tests.test_login_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_login_verification::test_login_rechecks_bound_current_account_after_mail_delivery[changed-email]",
+      "module": "apps.public_auth.tests.test_login_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_login_verification::test_login_rechecks_bound_current_account_after_mail_delivery[administrator]",
+      "module": "apps.public_auth.tests.test_login_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_login_verification::test_wrong_purpose_context_expiry_and_exhausted_codes_never_authenticate",
+      "module": "apps.public_auth.tests.test_login_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_login_verification::test_malformed_login_verifications_share_the_ip_ceiling",
+      "module": "apps.public_auth.tests.test_login_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_login_verification::test_concurrent_same_login_challenge_has_one_session_winner",
+      "module": "apps.public_auth.tests.test_login_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_login_verification::test_postgresql_session_failure_preserves_prior_session_and_unconsumed_code",
+      "module": "apps.public_auth.tests.test_login_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_login_verification::test_two_login_challenges_sharing_one_browser_cookie_have_one_replacement",
+      "module": "apps.public_auth.tests.test_login_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_login_verification::test_decoy_login_verification_is_generic_without_account_or_session_creation[missing]",
+      "module": "apps.public_auth.tests.test_login_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_login_verification::test_decoy_login_verification_is_generic_without_account_or_session_creation[inactive]",
+      "module": "apps.public_auth.tests.test_login_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_login_verification::test_decoy_login_verification_is_generic_without_account_or_session_creation[administrator]",
+      "module": "apps.public_auth.tests.test_login_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_login_verification::test_login_rejects_client_identity_overrides_and_cross_origin_then_accepts_persian_digits",
+      "module": "apps.public_auth.tests.test_login_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_login_verification::test_successful_login_preserves_secure_deployed_cookie_contract",
+      "module": "apps.public_auth.tests.test_login_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_logout::test_current_logout_revokes_access_and_refresh_preserves_independent_and_is_idempotent[cookie]",
+      "module": "apps.public_auth.tests.test_logout",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_logout::test_current_logout_revokes_access_and_refresh_preserves_independent_and_is_idempotent[bearer]",
+      "module": "apps.public_auth.tests.test_logout",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_logout::test_current_logout_revokes_access_and_refresh_preserves_independent_and_is_idempotent[both]",
+      "module": "apps.public_auth.tests.test_logout",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_logout::test_conflicting_known_proofs_preserve_both_sessions_without_cookie_deletion",
+      "module": "apps.public_auth.tests.test_logout",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_logout::test_logout_rejects_csrf_origin_and_client_session_identity_without_side_effects",
+      "module": "apps.public_auth.tests.test_logout",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_logout::test_invalid_logout_proof_never_revokes_or_clears_cookie[missing]",
+      "module": "apps.public_auth.tests.test_logout",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_logout::test_invalid_logout_proof_never_revokes_or_clears_cookie[bad-cookie]",
+      "module": "apps.public_auth.tests.test_logout",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_logout::test_invalid_logout_proof_never_revokes_or_clears_cookie[unknown-cookie]",
+      "module": "apps.public_auth.tests.test_logout",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_logout::test_invalid_logout_proof_never_revokes_or_clears_cookie[bad-signature]",
+      "module": "apps.public_auth.tests.test_logout",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_logout::test_invalid_logout_proof_never_revokes_or_clears_cookie[wrong-type]",
+      "module": "apps.public_auth.tests.test_logout",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_logout::test_invalid_logout_proof_never_revokes_or_clears_cookie[expired-access]",
+      "module": "apps.public_auth.tests.test_logout",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_logout::test_ended_session_bearer_is_idempotent_but_still_cannot_authorize_account_reads",
+      "module": "apps.public_auth.tests.test_logout",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_logout::test_logout_update_failure_rolls_back_and_key_failure_never_claims_success",
+      "module": "apps.public_auth.tests.test_logout",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_logout::test_secure_cookie_deletion_preserves_all_security_attributes",
+      "module": "apps.public_auth.tests.test_logout",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_logout::test_http_refresh_and_logout_serialize_without_reviving_access[True]",
+      "module": "apps.public_auth.tests.test_logout",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_logout::test_http_refresh_and_logout_serialize_without_reviving_access[False]",
+      "module": "apps.public_auth.tests.test_logout",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_logout::test_profile_mutation_and_http_logout_follow_approved_commit_order[True]",
+      "module": "apps.public_auth.tests.test_logout",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_logout::test_profile_mutation_and_http_logout_follow_approved_commit_order[False]",
+      "module": "apps.public_auth.tests.test_logout",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_logout::test_reversed_conflicting_proofs_do_not_deadlock_or_revoke_either_session",
+      "module": "apps.public_auth.tests.test_logout",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_refresh::test_cookie_restores_same_account_without_rotation_or_expiry_extension[ATHLETE]",
+      "module": "apps.public_auth.tests.test_refresh",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_refresh::test_cookie_restores_same_account_without_rotation_or_expiry_extension[COACH]",
+      "module": "apps.public_auth.tests.test_refresh",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_refresh::test_invalid_cookie_or_current_identity_never_restores[missing]",
+      "module": "apps.public_auth.tests.test_refresh",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_refresh::test_invalid_cookie_or_current_identity_never_restores[malformed]",
+      "module": "apps.public_auth.tests.test_refresh",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_refresh::test_invalid_cookie_or_current_identity_never_restores[unknown]",
+      "module": "apps.public_auth.tests.test_refresh",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_refresh::test_invalid_cookie_or_current_identity_never_restores[expired]",
+      "module": "apps.public_auth.tests.test_refresh",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_refresh::test_invalid_cookie_or_current_identity_never_restores[revoked]",
+      "module": "apps.public_auth.tests.test_refresh",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_refresh::test_invalid_cookie_or_current_identity_never_restores[inactive]",
+      "module": "apps.public_auth.tests.test_refresh",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_refresh::test_invalid_cookie_or_current_identity_never_restores[missing-profile]",
+      "module": "apps.public_auth.tests.test_refresh",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_refresh::test_invalid_cookie_or_current_identity_never_restores[admin]",
+      "module": "apps.public_auth.tests.test_refresh",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_refresh::test_refresh_caps_jwt_at_absolute_expiry_without_sliding_or_rotation",
+      "module": "apps.public_auth.tests.test_refresh",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_refresh::test_refresh_requires_csrf_cookie_proof_and_rejects_client_token_fields",
+      "module": "apps.public_auth.tests.test_refresh",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_refresh::test_refresh_storage_and_key_failure_fail_closed",
+      "module": "apps.public_auth.tests.test_refresh",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_refresh::test_d18_replacement_rejects_old_refresh_and_preserves_independent_session",
+      "module": "apps.public_auth.tests.test_refresh",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_refresh::test_refresh_and_replacement_serialize_on_same_postgresql_row[True]",
+      "module": "apps.public_auth.tests.test_refresh",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_refresh::test_refresh_and_replacement_serialize_on_same_postgresql_row[False]",
+      "module": "apps.public_auth.tests.test_refresh",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_verification_atomically_creates_one_restricted_account_and_session[ATHLETE]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_verification_atomically_creates_one_restricted_account_and_session[COACH]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_browser_cookie_replacement_revokes_previous_access_and_preserves_independent_session",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_failed_otp_and_missing_csrf_preserve_existing_browser_session",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_stale_revoked_cookie_cannot_create_another_replacement_or_reactivate_session",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_concurrent_distinct_verifications_with_one_cookie_have_one_replacement",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_replacement_database_failure_keeps_prior_credentials_and_challenge_valid",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_old_verification_route_is_not_a_mutating_alias",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_session_lock_orders_replacement_against_refresh_and_logout[True-refresh]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_session_lock_orders_replacement_against_refresh_and_logout[True-logout]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_session_lock_orders_replacement_against_refresh_and_logout[False-refresh]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_session_lock_orders_replacement_against_refresh_and_logout[False-logout]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_database_creation_failure_rolls_back_entire_verification_then_allows_retry[accounts_athleteprofile]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_database_creation_failure_rolls_back_entire_verification_then_allows_retry[public_auth_publicsession]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_five_wrong_attempts_commit_and_exhaust_challenge",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_existing_identity_winning_after_request_is_never_changed_or_authenticated[ATHLETE]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_existing_identity_winning_after_request_is_never_changed_or_authenticated[COACH]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_existing_identity_winning_after_request_is_never_changed_or_authenticated[ADMINISTRATOR]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_concurrent_same_challenge_consumption_has_exactly_one_winner",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_malformed_verifications_share_real_ip_ceiling_before_parsing",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_terminal_or_unbound_context_never_creates_account[expired]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_terminal_or_unbound_context_never_creates_account[invalidated]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_terminal_or_unbound_context_never_creates_account[consumed]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_terminal_or_unbound_context_never_creates_account[wrong_purpose]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_terminal_or_unbound_context_never_creates_account[context_tampered]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_verification_rejects_identity_and_privilege_overrides[extra0]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_verification_rejects_identity_and_privilege_overrides[extra1]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_verification_rejects_identity_and_privilege_overrides[extra2]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_verification_rejects_identity_and_privilege_overrides[extra3]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_verification_rejects_identity_and_privilege_overrides[extra4]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_two_independently_bound_challenges_for_one_email_race_without_partial_accounts",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_live_database_authority_denies_changed_session_or_identity[revoked]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_live_database_authority_denies_changed_session_or_identity[expired]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_live_database_authority_denies_changed_session_or_identity[inactive]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_live_database_authority_denies_changed_session_or_identity[unverified_email]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_live_database_authority_denies_changed_session_or_identity[wrong_profile]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_live_database_authority_denies_changed_session_or_identity[dual_profile]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_live_database_authority_denies_changed_session_or_identity[missing_session]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_live_database_authority_denies_changed_session_or_identity[missing_profile]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_jwt_claims_cookie_digest_normalized_leading_zero_and_replay",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_invalid_or_missing_jwt_claims_never_reveal_protected_account[iss]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_invalid_or_missing_jwt_claims_never_reveal_protected_account[aud]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_invalid_or_missing_jwt_claims_never_reveal_protected_account[sub]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_invalid_or_missing_jwt_claims_never_reveal_protected_account[sid]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_invalid_or_missing_jwt_claims_never_reveal_protected_account[iat]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_invalid_or_missing_jwt_claims_never_reveal_protected_account[exp]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_invalid_or_missing_jwt_claims_never_reveal_protected_account[jti]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_invalid_or_missing_jwt_claims_never_reveal_protected_account[type]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_invalid_or_missing_jwt_claims_never_reveal_protected_account[signature]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_invalid_or_missing_jwt_claims_never_reveal_protected_account[algorithm]",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_database_authorization_failure_is_retryable_without_protected_content",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_registration_verification::test_registration_response_matches_approved_authentication_and_account_contract",
+      "module": "apps.public_auth.tests.test_registration_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_requests::test_concurrent_workers_do_not_claim_one_message_twice",
+      "module": "apps.public_auth.tests.test_requests",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_session_dependencies::test_unavailable_otp_limiter_blocks_new_requests_but_does_not_replace_postgresql_session_authority",
+      "module": "apps.public_auth.tests.test_session_dependencies",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[one]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[two]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[eighty]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[eighty-one]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[outer-spaces]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[internal-spaces]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[persian]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[mixed]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[zwnj]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[supplementary-two]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[supplementary-eighty]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[supplementary-eighty-one]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[digits]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[punctuation]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[ordinary-punctuation]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[markup-plain-text]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[spaces]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[invisible]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[combining-only]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[non-decimal-numeric]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[newline]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[outer-newline]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[tab]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[nul]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[line-separator]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[paragraph-separator]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[surrogate]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[outer-unicode-space]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[bidi-0x61c]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[bidi-0x200e]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[bidi-0x200f]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[bidi-0x202a]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[bidi-0x202b]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[bidi-0x202c]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[bidi-0x202d]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[bidi-0x202e]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[bidi-0x2066]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[bidi-0x2067]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[bidi-0x2068]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_display_name::test_approved_shared_unicode_name_policy[bidi-0x2069]",
+      "module": "apps.accounts.tests.test_display_name",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_email::test_email_identity_is_canonical_without_provider_alias_folding[  First.Last+Tag@EXAMPLE.COM \\t-first.last+tag@example.com]",
+      "module": "apps.accounts.tests.test_email",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_email::test_email_identity_is_canonical_without_provider_alias_folding[Person@XN--MGBH0FB.XN--KGBECHTV-person@xn--mgbh0fb.xn--kgbechtv]",
+      "module": "apps.accounts.tests.test_email",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_email::test_email_identity_is_canonical_without_provider_alias_folding[first.last@example.com-first.last@example.com]",
+      "module": "apps.accounts.tests.test_email",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_email::test_email_identity_is_canonical_without_provider_alias_folding[\\xa0Person@example.com\\xa0-person@example.com]",
+      "module": "apps.accounts.tests.test_email",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_email::test_unsupported_email_is_rejected_with_persian_guidance[]",
+      "module": "apps.accounts.tests.test_email",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_email::test_unsupported_email_is_rejected_with_persian_guidance[missing-at.example.com]",
+      "module": "apps.accounts.tests.test_email",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_email::test_unsupported_email_is_rejected_with_persian_guidance[person@]",
+      "module": "apps.accounts.tests.test_email",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_email::test_unsupported_email_is_rejected_with_persian_guidance[a b@example.com]",
+      "module": "apps.accounts.tests.test_email",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_email::test_unsupported_email_is_rejected_with_persian_guidance[a\\nb@example.com]",
+      "module": "apps.accounts.tests.test_email",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_email::test_unsupported_email_is_rejected_with_persian_guidance[\\u06a9\\u0627\\u0631\\u0628\\u0631@example.com]",
+      "module": "apps.accounts.tests.test_email",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_email::test_unsupported_email_is_rejected_with_persian_guidance[person@\\u0645\\u062b\\u0627\\u0644.ir]",
+      "module": "apps.accounts.tests.test_email",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_email::test_unsupported_email_is_rejected_with_persian_guidance[person@xn--invalid-.com]",
+      "module": "apps.accounts.tests.test_email",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_email::test_unsupported_email_is_rejected_with_persian_guidance[value8]",
+      "module": "apps.accounts.tests.test_email",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_email::test_unsupported_email_is_rejected_with_persian_guidance[\\u212a@example.com]",
+      "module": "apps.accounts.tests.test_email",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_email::test_unsupported_email_is_rejected_with_persian_guidance[person@\\u212a.example]",
+      "module": "apps.accounts.tests.test_email",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_email::test_unsupported_email_is_rejected_with_persian_guidance[\"a\\x01b\"@example.com]",
+      "module": "apps.accounts.tests.test_email",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_email::test_unsupported_email_is_rejected_with_persian_guidance[\"a\\x7fb\"@example.com]",
+      "module": "apps.accounts.tests.test_email",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_email::test_control_character_email_is_rejected_before_user_persistence[\"a\\x01b\"@example.com]",
+      "module": "apps.accounts.tests.test_email",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_email::test_control_character_email_is_rejected_before_user_persistence[\"a\\x7fb\"@example.com]",
+      "module": "apps.accounts.tests.test_email",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.accounts.tests.test_identity::test_shared_identity_uses_uuid_without_a_username_or_public_password",
+      "module": "apps.accounts.tests.test_identity",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.admin_security.tests.test_gate::test_category_or_flags_alone_never_establish_admin_eligibility",
+      "module": "apps.admin_security.tests.test_gate",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_limiter::test_approved_window_ceilings_are_enforced_by_real_redis[60-1]",
+      "module": "apps.public_auth.tests.test_limiter",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_limiter::test_approved_window_ceilings_are_enforced_by_real_redis[900-5]",
+      "module": "apps.public_auth.tests.test_limiter",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_limiter::test_approved_window_ceilings_are_enforced_by_real_redis[86400-20]",
+      "module": "apps.public_auth.tests.test_limiter",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_limiter::test_approved_window_ceilings_are_enforced_by_real_redis[900-20]",
+      "module": "apps.public_auth.tests.test_limiter",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_limiter::test_approved_window_ceilings_are_enforced_by_real_redis[86400-100]",
+      "module": "apps.public_auth.tests.test_limiter",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_limiter::test_real_redis_cooldown_has_one_winner_under_concurrent_calls",
+      "module": "apps.public_auth.tests.test_limiter",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_limiter::test_atomic_rejection_does_not_partially_charge_another_bucket",
+      "module": "apps.public_auth.tests.test_limiter",
+      "outcome": "passed"
+    },
+    {
+      "id": "apps.public_auth.tests.test_limiter::test_real_rolling_window_releases_capacity_after_its_fixture_window",
+      "module": "apps.public_auth.tests.test_limiter",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_bootstrap::test_browser_can_acquire_masked_csrf_without_account_or_database",
+      "module": "tests.test_bootstrap",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_bootstrap::test_untrusted_gateway_response_is_not_cached",
+      "module": "tests.test_bootstrap",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_exception_reporter_never_discloses_public_refresh_cookie[fcp_refresh]",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_exception_reporter_never_discloses_public_refresh_cookie[__Secure-fcp_refresh]",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_unsafe_bootstrap_rejects_missing_csrf_but_valid_proof_reaches_method_guard",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_gateway_and_host_claims_are_rejected[headers0]",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_gateway_and_host_claims_are_rejected[headers1]",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_gateway_and_host_claims_are_rejected[headers2]",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_gateway_and_host_claims_are_rejected[headers3]",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_administration_has_no_password_only_entry",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_admin_csrf_failure_is_a_persian_html_response",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_schema_commands_refuse_runtime_authority[migrate]",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_schema_commands_refuse_runtime_authority[makemigrations]",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_custom_identity_does_not_enable_deployment_administration_or_default_user",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_system_checks_and_genuine_admin_assets_are_available_without_admin",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_secure_profile_sets_secure_httponly_csrf_cookie",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_production_configuration_rejects_local_or_insecure_inputs[override0]",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_production_configuration_rejects_local_or_insecure_inputs[override1]",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_production_configuration_rejects_local_or_insecure_inputs[override2]",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_production_configuration_rejects_local_or_insecure_inputs[override3]",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_production_configuration_rejects_local_or_insecure_inputs[override4]",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_production_configuration_rejects_local_or_insecure_inputs[override5]",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_production_configuration_rejects_local_or_insecure_inputs[override6]",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_production_configuration_rejects_local_or_insecure_inputs[override7]",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_production_configuration_rejects_local_or_insecure_inputs[override8]",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_production_configuration_rejects_local_or_insecure_inputs[override9]",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_production_configuration_checks_do_not_connect_to_database",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_production_requires_provider_identity_and_mounted_credential[override0]",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_production_requires_provider_identity_and_mounted_credential[override1]",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_production_requires_provider_identity_and_mounted_credential[override2]",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_production_requires_provider_identity_and_mounted_credential[override3]",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_production_requires_provider_identity_and_mounted_credential[override4]",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_production_requires_provider_identity_and_mounted_credential[override5]",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_production_http_excludes_local_docs_inbox_and_uses_secure_cookies",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_security::test_administration_wrapper_preserves_production_docs_and_cookie_boundary",
+      "module": "tests.test_security",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_database_safety::test_database_tests_require_explicit_isolated_authority",
+      "module": "tests.test_database_safety",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_database_safety::test_pytest_database_request_with_pure_settings_fails_before_database_creation",
+      "module": "tests.test_database_safety",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_database_safety::test_database_setup_shortcuts_are_rejected_before_connection[--reuse-db]",
+      "module": "tests.test_database_safety",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_database_safety::test_database_setup_shortcuts_are_rejected_before_connection[--nomigrations]",
+      "module": "tests.test_database_safety",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_database_safety::test_django_native_runner_cannot_initialize_the_pure_settings_database",
+      "module": "tests.test_database_safety",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_public_contract::test_protected_public_api_returns_bearer_challenge_without_authorization",
+      "module": "tests.test_public_contract",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_public_contract::test_openapi_documents_actual_csrf_and_registration_request_contracts",
+      "module": "tests.test_public_contract",
+      "outcome": "passed"
+    },
+    {
+      "id": "tests.test_public_contract::test_malformed_json_does_not_disclose_parser_exception_details",
+      "module": "tests.test_public_contract",
+      "outcome": "passed"
+    }
+  ]
+}

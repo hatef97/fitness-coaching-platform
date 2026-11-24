@@ -1,0 +1,36 @@
+{
+  "utc": "2026-11-24T08:28:29.164858+00:00",
+  "guards": [
+    {
+      "setup_flag": "0",
+      "role": "ATHLETE",
+      "mode": "incomplete",
+      "refused": true,
+      "private_stdout_empty": true
+    },
+    {
+      "setup_flag": "1",
+      "role": "ADMINISTRATOR",
+      "mode": "incomplete",
+      "refused": true,
+      "private_stdout_empty": true
+    },
+    {
+      "setup_flag": "1",
+      "role": "COACH",
+      "mode": "unsupported-mode",
+      "refused": true,
+      "private_stdout_empty": true
+    },
+    {
+      "setup_flag": "1",
+      "role": "COACH",
+      "mode": "incomplete",
+      "refused": true,
+      "private_stdout_empty": true
+    }
+  ],
+  "session_count_unchanged": true,
+  "no_account_or_session_created_by_refused_setup": true,
+  "scope": "Only guardrefusals on exactlocaldemo; no productioncredentials or arbitraryaccounts. Positivefixture used alreadyOTP-confirmed synthetic019account; notOTPacceptance."
+}

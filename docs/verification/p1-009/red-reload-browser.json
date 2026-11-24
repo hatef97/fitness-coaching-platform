@@ -1,0 +1,16 @@
+{
+  "started_utc": "2026-11-22T21:34:19.975879+00:00",
+  "finished_utc": "2026-11-22T21:34:33.655109+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "session-restoration.spec.ts",
+    "--workers=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test session-restoration.spec.ts --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:3:1 › reload restores the edited owned dashboard through CSRF, refresh and me (9.9s)\n\n\n  1) [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:3:1 › reload restores the edited owned dashboard through CSRF, refresh and me \n\n    Error: expect(locator).toHaveText(expected) failed\n\n    Locator: getByTestId('own-name')\n    Expected: \"سارا پایدار\"\n    Timeout: 5000ms\n    Error: element(s) not found\n\n    Call log:\n      - Expect \"toHaveText\" getByTestId('own-name') with timeout 5000ms\n      - waiting for getByTestId('own-name')\n\n\n      29 |   });\n      30 |   await page.reload();\n    > 31 |   await expect(page.getByTestId(\"own-name\")).toHaveText(\"سارا پایدار\");\n         |                                              ^\n      32 |   await expect(page.getByTestId(\"own-email\")).toHaveText(email);\n      33 |   expect(calls.filter(x => x === \"refresh\")).toHaveLength(1);\n      34 |   expect(calls.indexOf(\"csrf\")).toBeLessThan(calls.indexOf(\"refresh\"));\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\session-restoration.spec.ts:31:46\n\n    Error Context: test-results\\session-restoration-reload-e85ac-through-CSRF-refresh-and-me-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:3:1 › reload restores the edited owned dashboard through CSRF, refresh and me \n",
+  "stderr": "(node:43832) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

@@ -1,0 +1,22 @@
+{
+  "started_utc": "2026-11-22T10:29:29.232285+00:00",
+  "finished_utc": "2026-11-22T10:29:29.640933+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "exec",
+    "fcp-p1001-test-postgres-1",
+    "psql",
+    "-v",
+    "ON_ERROR_STOP=1",
+    "-U",
+    "fcp_bootstrap",
+    "-d",
+    "fcp_test",
+    "-f",
+    "/docker-entrypoint-initdb.d/01-application-role.sql"
+  ],
+  "exit_code": 0,
+  "stdout": "DO\nREVOKE\nGRANT\nGRANT\nALTER DEFAULT PRIVILEGES\nALTER DEFAULT PRIVILEGES\n",
+  "stderr": ""
+}

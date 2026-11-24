@@ -1,0 +1,20 @@
+# Fitness Coaching Platform ? Hamghadam
+
+**Local technical delivery: FCP-P1-CP1-01-TECHNICAL-20261124.** ApprovedCP1-01phone/UI scope implemented and reconciled: **44stable acceptance sets,42technicalpasses +2technicallyverifiedwithacademicqualifications**. P1-018 ownerhuman report review PASS recorded. EXT-01(12table academic interpretation) and EXT-02(deadline conflict) remain unresolved; no unqualifiedacademic/professoracceptance. Phase2 has not started. No Git release or deployment.
+
+Run the integrated PersianRTL Next.js/React/TypeScript/CSS Modules/Vazirmatn and Django/DRF/PostgreSQL/Redis application at **http://localhost:8087** using the [current phone-demo guide](docs/demo/phase-1-phone-professor-demonstration.md). Public Athlete/Coach phoneOTP is strictly local/synthetic/allowlisted and **not phoneownership verification**. NoSMS is sent; productionphoneauthentication remains unavailable until approved genuineSMS. Administrator email/password/TOTP/recovery stays independent. No laterphase workflows/fake statistics.
+
+Current delivery artifacts:
+
+- [Final acceptance/clause evidence](docs/releases/phase-1-acceptance.json) and [readable44-set reconciliation](docs/verification/p1-019/acceptance-reconciliation.md).
+- [Release manifest](docs/releases/phase-1-release-manifest.json), [detachedchecksum](docs/releases/phase-1-release-manifest.sha256) and [verification instructions](docs/releases/README.md).
+- [Final selfcontained PersianHTML](docs/reports/phase-1-professor-report.html) and [matching finalprintPDF](docs/verification/p1-019/final-offline-report/phase-1-professor-report-print.pdf).
+- [Owner-approved original46pagepair](docs/reports/archive/cp1-01-human-approved-20261124/phase-1-professor-report.html) and [approval record](docs/verification/cp1-01/cumulative/human-review.json). Finalstatus derivative preserves the style/font/18assets, with fresh mechanicalchecks; no secondhumanreview invented.
+- [Current SRSv1.1](docs/specifications/phase-1-srs-v1.1.md), [architecture](docs/architecture/phase-1-delivered-architecture.md), [API/OpenAPI](docs/api/phase-1-contract.md), [physical18tableERD](docs/database/phase-1-physical-erd.md), [separatePlannedERD](docs/database/phase-1-planned-conceptual-erd.md).
+- [Actual finalverification/review/limits](docs/verification/p1-019/README.md), [synthetic nonsecret demoaccounts](docs/demo/phase-1-phone-demo-accounts.json), [durable checkpoint](docs/implementation/phase-1-progress.md).
+
+Executed evidence:523corePostgreSQL/application/security tests plus12newphone timingcases(separate runs, not one535casefullrun),165host/62unit checks, productionbuild/type, genuine phone/session/Admin/TLS/cross-browser and independentdemonstrations. NewauthenticatedUIchecks recorded96observations across2roles/8states/3widths/2scales; two smallmobilewrappingrules were the only productchange after023. Allcountoverlap/failures/fixture/finitecoverage limitations and the containedhistoricalOTPdiagnosticincident remain disclosed.
+
+Verification consumed the genuine shared100/daydemoOTPrequestquota. At closure four-request naturalcapacity was observed for 2026-11-24T18:49:33.483000+00:00. Check the [point-in-time service/quota record](docs/verification/p1-019/final-service-health.json) before live demonstration; existingvalidsessions/Admin remainindependent. Do not resetcounters, changeprefix/pepper/peers to evade limits or advanceclocks. The setupguide explains safe repeat/freshhost prerequisites; initial dependencydownloads neednetwork, readingtheembeddedreport doesnot.
+
+AllsevenlegacyDBs/333aggregateaccounts, UUIDs/emails/profiles/Adminfactors/sessions/volumes/privatefiles/externalbackups remain preserved; no oldenvironment phonecutover or guessedidentity. Real/unconfirmed users cannotlose login without a separatecompatibility decision. Original16oldapp/probe processes remain paused for2GiBVMcapacity; startonlycandidate and serializeheavywork. Noengine/WSLrestart/prune/datareset or Git/deploymentoperation. Historicalemail guide/SRSv1.0/oldPDF/evidence and candidateinventory are provenance only, not currentphone proof; see releaseguide. Stop beforePhase2.

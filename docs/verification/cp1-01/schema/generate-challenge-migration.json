@@ -1,0 +1,31 @@
+{
+  "started_utc": "2026-11-23T16:55:51.632474+00:00",
+  "finished_utc": "2026-11-23T16:56:06.072708+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1017-test.yaml",
+    "run",
+    "--rm",
+    "--volume",
+    "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/backend/apps/public_auth/migrations:/app/apps/public_auth/migrations",
+    "test_runner",
+    "python",
+    "manage.py",
+    "makemigrations",
+    "public_auth",
+    "--name",
+    "expand_phone_challenge"
+  ],
+  "exit_code": 0,
+  "stdout": "Migrations for 'public_auth':\n  apps/public_auth/migrations/0003_expand_phone_challenge.py\n    + Add field channel to otpchallenge\n    + Add field phone to otpchallenge\n    ~ Alter field email on otpchallenge\n    + Create index otp_phone_purpose_created on field(s) phone, purpose, created_at of model otpchallenge\n    + Create constraint otp_channel_contact_delivery on model otpchallenge\n",
+  "stderr": "Container fcp-p1002-tests-redis_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\nContainer fcp-p1002-tests-mailpit_test-1  Running\n"
+}

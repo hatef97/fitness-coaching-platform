@@ -1,0 +1,531 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="3.837" timestamp="2026-11-22T19:17:13.036625+00:00" hostname="53eee5bd6620"><testcase classname="apps.accounts.tests.test_profile_api" name="test_owned_name_completion_persists_and_opens_only_matching_dashboard" time="2.311"><failure message="NameError: name 'inline_serializer' is not defined">/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/base.py:181: in _get_response
+    callback, callback_args, callback_kwargs = self.resolve_request(request)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/base.py:313: in resolve_request
+    resolver_match = resolver.resolve(request.path_info)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:666: in resolve
+    for pattern in self.url_patterns:
+                   ^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:718: in url_patterns
+    patterns = getattr(self.urlconf_module, "urlpatterns", self.urlconf_module)
+                       ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:711: in urlconf_module
+    return import_module(self.urlconf_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+config/urls.py:2: in &lt;module&gt;
+    from apps.public_auth.api import csrf_bootstrap
+apps/public_auth/api.py:142: in &lt;module&gt;
+    class DashboardView(APIView):
+apps/public_auth/api.py:146: in DashboardView
+    @extend_schema(responses={200: inline_serializer(name="Dashboard", fields={"account": OwnAccountSerializer()}),
+                                   ^^^^^^^^^^^^^^^^^
+E   NameError: name 'inline_serializer' is not defined
+
+During handling of the above exception, another exception occurred:
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/deprecation.py:120: in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:57: in inner
+    response = response_for_exception(request, exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:141: in response_for_exception
+    response = handle_uncaught_exception(
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:185: in handle_uncaught_exception
+    callback = resolver.resolve_error_handler(500)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:732: in resolve_error_handler
+    callback = getattr(self.urlconf_module, "handler%s" % view_type, None)
+                       ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:711: in urlconf_module
+    return import_module(self.urlconf_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+config/urls.py:2: in &lt;module&gt;
+    from apps.public_auth.api import csrf_bootstrap
+apps/public_auth/api.py:142: in &lt;module&gt;
+    class DashboardView(APIView):
+apps/public_auth/api.py:146: in DashboardView
+    @extend_schema(responses={200: inline_serializer(name="Dashboard", fields={"account": OwnAccountSerializer()}),
+                                   ^^^^^^^^^^^^^^^^^
+E   NameError: name 'inline_serializer' is not defined
+
+During handling of the above exception, another exception occurred:
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+apps/admin_security/middleware.py:17: in __call__
+    return self.get_response(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:57: in inner
+    response = response_for_exception(request, exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:141: in response_for_exception
+    response = handle_uncaught_exception(
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:185: in handle_uncaught_exception
+    callback = resolver.resolve_error_handler(500)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:732: in resolve_error_handler
+    callback = getattr(self.urlconf_module, "handler%s" % view_type, None)
+                       ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:711: in urlconf_module
+    return import_module(self.urlconf_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+config/urls.py:2: in &lt;module&gt;
+    from apps.public_auth.api import csrf_bootstrap
+apps/public_auth/api.py:142: in &lt;module&gt;
+    class DashboardView(APIView):
+apps/public_auth/api.py:146: in DashboardView
+    @extend_schema(responses={200: inline_serializer(name="Dashboard", fields={"account": OwnAccountSerializer()}),
+                                   ^^^^^^^^^^^^^^^^^
+E   NameError: name 'inline_serializer' is not defined
+
+During handling of the above exception, another exception occurred:
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/deprecation.py:120: in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:57: in inner
+    response = response_for_exception(request, exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:141: in response_for_exception
+    response = handle_uncaught_exception(
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:185: in handle_uncaught_exception
+    callback = resolver.resolve_error_handler(500)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:732: in resolve_error_handler
+    callback = getattr(self.urlconf_module, "handler%s" % view_type, None)
+                       ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:711: in urlconf_module
+    return import_module(self.urlconf_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+config/urls.py:2: in &lt;module&gt;
+    from apps.public_auth.api import csrf_bootstrap
+apps/public_auth/api.py:142: in &lt;module&gt;
+    class DashboardView(APIView):
+apps/public_auth/api.py:146: in DashboardView
+    @extend_schema(responses={200: inline_serializer(name="Dashboard", fields={"account": OwnAccountSerializer()}),
+                                   ^^^^^^^^^^^^^^^^^
+E   NameError: name 'inline_serializer' is not defined
+
+During handling of the above exception, another exception occurred:
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django_otp/middleware.py:44: in __call__
+    return self.get_response(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:57: in inner
+    response = response_for_exception(request, exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:141: in response_for_exception
+    response = handle_uncaught_exception(
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:185: in handle_uncaught_exception
+    callback = resolver.resolve_error_handler(500)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:732: in resolve_error_handler
+    callback = getattr(self.urlconf_module, "handler%s" % view_type, None)
+                       ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:711: in urlconf_module
+    return import_module(self.urlconf_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+config/urls.py:2: in &lt;module&gt;
+    from apps.public_auth.api import csrf_bootstrap
+apps/public_auth/api.py:142: in &lt;module&gt;
+    class DashboardView(APIView):
+apps/public_auth/api.py:146: in DashboardView
+    @extend_schema(responses={200: inline_serializer(name="Dashboard", fields={"account": OwnAccountSerializer()}),
+                                   ^^^^^^^^^^^^^^^^^
+E   NameError: name 'inline_serializer' is not defined
+
+During handling of the above exception, another exception occurred:
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/deprecation.py:120: in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:57: in inner
+    response = response_for_exception(request, exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:141: in response_for_exception
+    response = handle_uncaught_exception(
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:185: in handle_uncaught_exception
+    callback = resolver.resolve_error_handler(500)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:732: in resolve_error_handler
+    callback = getattr(self.urlconf_module, "handler%s" % view_type, None)
+                       ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:711: in urlconf_module
+    return import_module(self.urlconf_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+config/urls.py:2: in &lt;module&gt;
+    from apps.public_auth.api import csrf_bootstrap
+apps/public_auth/api.py:142: in &lt;module&gt;
+    class DashboardView(APIView):
+apps/public_auth/api.py:146: in DashboardView
+    @extend_schema(responses={200: inline_serializer(name="Dashboard", fields={"account": OwnAccountSerializer()}),
+                                   ^^^^^^^^^^^^^^^^^
+E   NameError: name 'inline_serializer' is not defined
+
+During handling of the above exception, another exception occurred:
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/deprecation.py:120: in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:57: in inner
+    response = response_for_exception(request, exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:141: in response_for_exception
+    response = handle_uncaught_exception(
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:185: in handle_uncaught_exception
+    callback = resolver.resolve_error_handler(500)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:732: in resolve_error_handler
+    callback = getattr(self.urlconf_module, "handler%s" % view_type, None)
+                       ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:711: in urlconf_module
+    return import_module(self.urlconf_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+config/urls.py:2: in &lt;module&gt;
+    from apps.public_auth.api import csrf_bootstrap
+apps/public_auth/api.py:142: in &lt;module&gt;
+    class DashboardView(APIView):
+apps/public_auth/api.py:146: in DashboardView
+    @extend_schema(responses={200: inline_serializer(name="Dashboard", fields={"account": OwnAccountSerializer()}),
+                                   ^^^^^^^^^^^^^^^^^
+E   NameError: name 'inline_serializer' is not defined
+
+During handling of the above exception, another exception occurred:
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/deprecation.py:120: in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:57: in inner
+    response = response_for_exception(request, exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:141: in response_for_exception
+    response = handle_uncaught_exception(
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:185: in handle_uncaught_exception
+    callback = resolver.resolve_error_handler(500)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:732: in resolve_error_handler
+    callback = getattr(self.urlconf_module, "handler%s" % view_type, None)
+                       ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:711: in urlconf_module
+    return import_module(self.urlconf_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+config/urls.py:2: in &lt;module&gt;
+    from apps.public_auth.api import csrf_bootstrap
+apps/public_auth/api.py:142: in &lt;module&gt;
+    class DashboardView(APIView):
+apps/public_auth/api.py:146: in DashboardView
+    @extend_schema(responses={200: inline_serializer(name="Dashboard", fields={"account": OwnAccountSerializer()}),
+                                   ^^^^^^^^^^^^^^^^^
+E   NameError: name 'inline_serializer' is not defined
+
+During handling of the above exception, another exception occurred:
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/deprecation.py:120: in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:57: in inner
+    response = response_for_exception(request, exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:141: in response_for_exception
+    response = handle_uncaught_exception(
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:185: in handle_uncaught_exception
+    callback = resolver.resolve_error_handler(500)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:732: in resolve_error_handler
+    callback = getattr(self.urlconf_module, "handler%s" % view_type, None)
+                       ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:711: in urlconf_module
+    return import_module(self.urlconf_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+config/urls.py:2: in &lt;module&gt;
+    from apps.public_auth.api import csrf_bootstrap
+apps/public_auth/api.py:142: in &lt;module&gt;
+    class DashboardView(APIView):
+apps/public_auth/api.py:146: in DashboardView
+    @extend_schema(responses={200: inline_serializer(name="Dashboard", fields={"account": OwnAccountSerializer()}),
+                                   ^^^^^^^^^^^^^^^^^
+E   NameError: name 'inline_serializer' is not defined
+
+During handling of the above exception, another exception occurred:
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/deprecation.py:120: in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:57: in inner
+    response = response_for_exception(request, exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:141: in response_for_exception
+    response = handle_uncaught_exception(
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:185: in handle_uncaught_exception
+    callback = resolver.resolve_error_handler(500)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:732: in resolve_error_handler
+    callback = getattr(self.urlconf_module, "handler%s" % view_type, None)
+                       ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:711: in urlconf_module
+    return import_module(self.urlconf_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+config/urls.py:2: in &lt;module&gt;
+    from apps.public_auth.api import csrf_bootstrap
+apps/public_auth/api.py:142: in &lt;module&gt;
+    class DashboardView(APIView):
+apps/public_auth/api.py:146: in DashboardView
+    @extend_schema(responses={200: inline_serializer(name="Dashboard", fields={"account": OwnAccountSerializer()}),
+                                   ^^^^^^^^^^^^^^^^^
+E   NameError: name 'inline_serializer' is not defined
+
+During handling of the above exception, another exception occurred:
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+shared/middleware.py:22: in __call__
+    response = self.get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:57: in inner
+    response = response_for_exception(request, exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:141: in response_for_exception
+    response = handle_uncaught_exception(
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:185: in handle_uncaught_exception
+    callback = resolver.resolve_error_handler(500)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:732: in resolve_error_handler
+    callback = getattr(self.urlconf_module, "handler%s" % view_type, None)
+                       ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:711: in urlconf_module
+    return import_module(self.urlconf_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+config/urls.py:2: in &lt;module&gt;
+    from apps.public_auth.api import csrf_bootstrap
+apps/public_auth/api.py:142: in &lt;module&gt;
+    class DashboardView(APIView):
+apps/public_auth/api.py:146: in DashboardView
+    @extend_schema(responses={200: inline_serializer(name="Dashboard", fields={"account": OwnAccountSerializer()}),
+                                   ^^^^^^^^^^^^^^^^^
+E   NameError: name 'inline_serializer' is not defined
+
+During handling of the above exception, another exception occurred:
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+shared/middleware.py:44: in __call__
+    return self.get_response(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:57: in inner
+    response = response_for_exception(request, exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:141: in response_for_exception
+    response = handle_uncaught_exception(
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:185: in handle_uncaught_exception
+    callback = resolver.resolve_error_handler(500)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:732: in resolve_error_handler
+    callback = getattr(self.urlconf_module, "handler%s" % view_type, None)
+                       ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:711: in urlconf_module
+    return import_module(self.urlconf_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+config/urls.py:2: in &lt;module&gt;
+    from apps.public_auth.api import csrf_bootstrap
+apps/public_auth/api.py:142: in &lt;module&gt;
+    class DashboardView(APIView):
+apps/public_auth/api.py:146: in DashboardView
+    @extend_schema(responses={200: inline_serializer(name="Dashboard", fields={"account": OwnAccountSerializer()}),
+                                   ^^^^^^^^^^^^^^^^^
+E   NameError: name 'inline_serializer' is not defined
+
+During handling of the above exception, another exception occurred:
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+shared/middleware.py:52: in __call__
+    response = self.get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:57: in inner
+    response = response_for_exception(request, exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:141: in response_for_exception
+    response = handle_uncaught_exception(
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:185: in handle_uncaught_exception
+    callback = resolver.resolve_error_handler(500)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:732: in resolve_error_handler
+    callback = getattr(self.urlconf_module, "handler%s" % view_type, None)
+                       ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:711: in urlconf_module
+    return import_module(self.urlconf_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+config/urls.py:2: in &lt;module&gt;
+    from apps.public_auth.api import csrf_bootstrap
+apps/public_auth/api.py:142: in &lt;module&gt;
+    class DashboardView(APIView):
+apps/public_auth/api.py:146: in DashboardView
+    @extend_schema(responses={200: inline_serializer(name="Dashboard", fields={"account": OwnAccountSerializer()}),
+                                   ^^^^^^^^^^^^^^^^^
+E   NameError: name 'inline_serializer' is not defined
+
+During handling of the above exception, another exception occurred:
+apps/accounts/tests/test_profile_api.py:10: in test_owned_name_completion_persists_and_opens_only_matching_dashboard
+    client, csrf, pending = issue_registration()
+                            ^^^^^^^^^^^^^^^^^^^^
+apps/public_auth/tests/test_registration_verification.py:33: in issue_registration
+    token = client.get("/api/v1/auth/csrf/").json()["csrfToken"]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/test/client.py:1127: in get
+    response = super().get(
+/opt/venv/lib/python3.14/site-packages/django/test/client.py:475: in get
+    return self.generic(
+/opt/venv/lib/python3.14/site-packages/django/test/client.py:671: in generic
+    return self.request(**r)
+           ^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/test/client.py:1085: in request
+    response = self.handler(environ)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/test/client.py:186: in __call__
+    response = self.get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/base.py:140: in get_response
+    response = self._middleware_chain(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:57: in inner
+    response = response_for_exception(request, exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:141: in response_for_exception
+    response = handle_uncaught_exception(
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:185: in handle_uncaught_exception
+    callback = resolver.resolve_error_handler(500)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:732: in resolve_error_handler
+    callback = getattr(self.urlconf_module, "handler%s" % view_type, None)
+                       ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/functional.py:47: in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/urls/resolvers.py:711: in urlconf_module
+    return import_module(self.urlconf_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1406: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1371: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1342: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:938: in _load_unlocked
+    ???
+&lt;frozen importlib._bootstrap_external&gt;:763: in exec_module
+    ???
+&lt;frozen importlib._bootstrap&gt;:491: in _call_with_frames_removed
+    ???
+config/urls.py:2: in &lt;module&gt;
+    from apps.public_auth.api import csrf_bootstrap
+apps/public_auth/api.py:142: in &lt;module&gt;
+    class DashboardView(APIView):
+apps/public_auth/api.py:146: in DashboardView
+    @extend_schema(responses={200: inline_serializer(name="Dashboard", fields={"account": OwnAccountSerializer()}),
+                                   ^^^^^^^^^^^^^^^^^
+E   NameError: name 'inline_serializer' is not defined</failure></testcase></testsuite></testsuites>

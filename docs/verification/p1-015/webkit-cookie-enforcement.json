@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-23T04:40:13.760613+00:00",
+  "finished_utc": "2026-11-23T04:40:17.468129+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "administrator-cookie-enforcement.spec.ts",
+    "--project",
+    "webkit",
+    "--workers=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test administrator-cookie-enforcement.spec.ts --project webkit --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [webkit] › ..\\tests\\e2e\\administrator-cookie-enforcement.spec.ts:6:1 › Administrator Strict cookie is withheld on a real cross-site navigation (1.6s)\n\n\n  1) [webkit] › ..\\tests\\e2e\\administrator-cookie-enforcement.spec.ts:6:1 › Administrator Strict cookie is withheld on a real cross-site navigation \n\n    Error: Assertion error\n\n    Error: page.goto: Target page, context or browser has been closed\n\n      60 |   } catch {\n      61 |     throw new Error(\"Administrator cookie enforcement check failed; only secret-free observations retained.\");\n    > 62 |   } finally { await page.goto(\"about:blank\"); await independent.dispose(); }\n         |                          ^\n      63 | });\n      64 |\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\administrator-cookie-enforcement.spec.ts:62:26\n\n    Error Context: test-results\\administrator-cookie-enfor-1f7a8--real-cross-site-navigation-webkit\\error-context.md\n\n  1 failed\n    [webkit] › ..\\tests\\e2e\\administrator-cookie-enforcement.spec.ts:6:1 › Administrator Strict cookie is withheld on a real cross-site navigation \n",
+  "stderr": "(node:36880) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:36880) PromiseRejectionHandledWarning: Promise rejection was handled asynchronously (rejection id: 6)\n"
+}

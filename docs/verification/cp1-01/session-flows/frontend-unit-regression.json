@@ -1,0 +1,25 @@
+{
+  "started_utc": "2026-11-23T19:52:48.662488+00:00",
+  "finished_utc": "2026-11-23T19:52:53.492172+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "test"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 test\n> vitest run\n\n\n RUN  v5.1.1 C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/frontend\n\n\n Test Files  3 passed (3)\n      Tests  62 passed (62)\n   Start at  23:22:52\n   Duration  649ms (import 38%, transform 38%, worker 12%, tests 12%)\n\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "960963e2a9a107285edadd0967d51a638b99b287769997a4366a00523fb0e1f4",
+      "manifest": "docs/verification/source-identities/960963e2a9a107285edadd0967d51a638b99b287769997a4366a00523fb0e1f4.json",
+      "files": 442
+    },
+    "after": {
+      "sha256": "960963e2a9a107285edadd0967d51a638b99b287769997a4366a00523fb0e1f4",
+      "manifest": "docs/verification/source-identities/960963e2a9a107285edadd0967d51a638b99b287769997a4366a00523fb0e1f4.json",
+      "files": 442
+    },
+    "changed_during_command": false
+  }
+}

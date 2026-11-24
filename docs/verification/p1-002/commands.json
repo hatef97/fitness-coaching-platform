@@ -1,0 +1,197 @@
+{
+  "note": "Retained actual final verification commands and observed outputs, plus failed Compose recreation and successful direct-start workarounds. Not exhaustive shell history. recordedAt denotes capture/recording time; runner artifacts hold execution timestamps. Early red checks and failures are summarized in README.md.",
+  "commands": [
+    {
+      "key": "p1002-final-native",
+      "command": "uv run --project backend --frozen pytest backend/tests backend/apps/accounts/tests/test_email.py backend/apps/accounts/tests/test_identity.py --junitxml=docs/verification/p1-002/native-tests.xml",
+      "output": "============================= test session starts =============================\r\nplatform win32 -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0\r\ndjango: version: 5.2.19, settings: config.settings.test (from ini)\r\nrootdir: C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\r\nconfigfile: pyproject.toml\r\nplugins: platformdirs-4.14.8, cov-7.1.0, django-4.14.0\r\ncollected 49 items\r\n\r\nbackend\\tests\\test_bootstrap.py ..                                       [  4%]\r\nbackend\\tests\\test_database_safety.py .....                              [ 14%]\r\nbackend\\tests\\test_infrastructure.py ...                                 [ 20%]\r\nbackend\\tests\\test_security.py .......................                   [ 67%]\r\nbackend\\apps\\accounts\\tests\\test_email.py ...............                [ 97%]\r\nbackend\\apps\\accounts\\tests\\test_identity.py .                           [100%]\r\n\r\n- generated xml file: C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\docs\\verification\\p1-002\\native-tests.xml -\r\n============================= 49 passed in 17.02s =============================\r\n",
+      "exit_code": 0,
+      "recordedAt": "2026-11-21T22:34:09.138Z"
+    },
+    {
+      "key": "p1002-final-postgres",
+      "command": "docker compose -f infra/compose.test.yaml run --rm test_runner pytest apps/accounts/tests tests/test_bootstrap.py tests/test_security.py tests/test_database_safety.py -vv -s -o cache_dir=/tmp/pytest-cache --junitxml=/evidence/postgresql-tests.xml",
+      "output": "Container fcp-p1002-tests-postgres_test-1  Running\n============================= test session starts ==============================\nplatform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- /opt/venv/bin/python\ncachedir: /tmp/pytest-cache\ndjango: version: 5.2.19, settings: config.settings.test_database (from env)\nrootdir: /app\nconfigfile: pyproject.toml\nplugins: platformdirs-4.14.8, cov-7.1.0, django-4.14.0\ncollecting ... collected 87 items\n\napps/accounts/tests/test_postgresql.py::test_fresh_postgresql_schema_uses_only_the_custom_identity Creating test database for alias 'default' ('test_fcp_identity')...\nOperations to perform:\n  Synchronize unmigrated apps: admin_security, public_auth, rest_framework, security_audit, staticfiles\n  Apply all migrations: accounts, auth, contenttypes\nSynchronizing apps without migrations:\n  Creating tables...\n    Running deferred SQL...\nRunning migrations:\n  Applying contenttypes.0001_initial... OK\n  Applying contenttypes.0002_remove_content_type_name... OK\n  Applying auth.0001_initial... OK\n  Applying auth.0002_alter_permission_name_max_length... OK\n  Applying auth.0003_alter_user_email_max_length... OK\n  Applying auth.0004_alter_user_username_opts... OK\n  Applying auth.0005_alter_user_last_login_null... OK\n  Applying auth.0006_require_contenttypes_0002... OK\n  Applying auth.0007_alter_validators_add_error_messages... OK\n  Applying auth.0008_alter_user_username_max_length... OK\n  Applying auth.0009_alter_user_last_name_max_length... OK\n  Applying auth.0010_alter_group_name_max_length... OK\n  Applying auth.0011_update_proxy_permissions... OK\n  Applying auth.0012_alter_user_first_name_max_length... OK\n  Applying accounts.0001_initial... OK\n  Applying accounts.0002_user_user_email_lowercase_and_more... OK\n  Applying accounts.0003_user_user_category_valid_user_user_category_flags_and_more... OK\nPASSED\napps/accounts/tests/test_postgresql.py::test_direct_writes_cannot_store_noncanonical_email[UPPER@example.com] PASSED\napps/accounts/tests/test_postgresql.py::test_direct_writes_cannot_store_noncanonical_email[ person@example.com] PASSED\napps/accounts/tests/test_postgresql.py::test_direct_writes_cannot_store_noncanonical_email[person@example.com ] PASSED\napps/accounts/tests/test_postgresql.py::test_direct_writes_cannot_store_noncanonical_email[per\\tson@example.com] PASSED\napps/accounts/tests/test_postgresql.py::test_direct_writes_cannot_store_noncanonical_email[\\u06a9\\u0627\\u0631\\u0628\\u0631@example.com] PASSED\napps/accounts/tests/test_postgresql.py::test_direct_writes_cannot_store_noncanonical_email[person@example.com\\n] PASSED\napps/accounts/tests/test_postgresql.py::test_database_rejects_invalid_category_and_security_state[overrides0] PASSED\napps/accounts/tests/test_postgresql.py::test_database_rejects_invalid_category_and_security_state[overrides1] PASSED\napps/accounts/tests/test_postgresql.py::test_database_rejects_invalid_category_and_security_state[overrides2] PASSED\napps/accounts/tests/test_postgresql.py::test_database_rejects_invalid_category_and_security_state[overrides3] PASSED\napps/accounts/tests/test_postgresql.py::test_database_rejects_invalid_category_and_security_state[overrides4] PASSED\napps/accounts/tests/test_postgresql.py::test_database_rejects_invalid_category_and_security_state[overrides5] PASSED\napps/accounts/tests/test_postgresql.py::test_database_rejects_invalid_category_and_security_state[overrides6] PASSED\napps/accounts/tests/test_postgresql.py::test_database_rejects_invalid_category_and_security_state[overrides7] PASSED\napps/accounts/tests/test_postgresql.py::test_database_rejects_invalid_category_and_security_state[overrides8] PASSED\napps/accounts/tests/test_postgresql.py::test_database_rejects_invalid_category_and_security_state[overrides9] PASSED\napps/accounts/tests/test_postgresql.py::test_database_rejects_invalid_category_and_security_state[overrides10] PASSED\napps/accounts/tests/test_postgresql.py::test_database_rejects_invalid_category_and_security_state[overrides11] PASSED\napps/accounts/tests/test_postgresql.py::test_database_rejects_invalid_category_and_security_state[overrides12] PASSED\napps/accounts/tests/test_postgresql.py::test_database_rejects_invalid_category_and_security_state[overrides13] PASSED\napps/accounts/tests/test_postgresql.py::test_database_rejects_invalid_category_and_security_state[overrides14] PASSED\napps/accounts/tests/test_postgresql.py::test_database_rejects_invalid_category_and_security_state[overrides15] PASSED\napps/accounts/tests/test_postgresql.py::test_database_rejects_invalid_category_and_security_state[overrides16] PASSED\napps/accounts/tests/test_postgresql.py::test_valid_category_and_activity_states_remain_representable[ATHLETE-True-False] PASSED\napps/accounts/tests/test_postgresql.py::test_valid_category_and_activity_states_remain_representable[ATHLETE-False-False] PASSED\napps/accounts/tests/test_postgresql.py::test_valid_category_and_activity_states_remain_representable[COACH-True-False] PASSED\napps/accounts/tests/test_postgresql.py::test_valid_category_and_activity_states_remain_representable[COACH-False-False] PASSED\napps/accounts/tests/test_postgresql.py::test_valid_category_and_activity_states_remain_representable[ADMINISTRATOR-True-False] PASSED\napps/accounts/tests/test_postgresql.py::test_valid_category_and_activity_states_remain_representable[ADMINISTRATOR-False-False] PASSED\napps/accounts/tests/test_postgresql.py::test_valid_category_and_activity_states_remain_representable[ADMINISTRATOR-True-True] PASSED\napps/accounts/tests/test_postgresql.py::test_valid_category_and_activity_states_remain_representable[ADMINISTRATOR-False-True] PASSED\napps/accounts/tests/test_postgresql.py::test_direct_duplicate_email_is_unique_across_categories[ATHLETE-COACH] PASSED\napps/accounts/tests/test_postgresql.py::test_direct_duplicate_email_is_unique_across_categories[ATHLETE-ADMINISTRATOR] PASSED\napps/accounts/tests/test_postgresql.py::test_direct_duplicate_email_is_unique_across_categories[ADMINISTRATOR-COACH] PASSED\napps/accounts/tests/test_postgresql.py::test_uuid_primary_key_rejects_duplicate_and_invalid_identity PASSED\napps/accounts/tests/test_postgresql.py::test_admin_password_storage_is_argon2_without_enabling_admin_access PASSED\napps/accounts/tests/test_postgresql.py::test_concurrent_equivalent_email_creates_exactly_one_identity[ATHLETE-COACH] PASSED\napps/accounts/tests/test_postgresql.py::test_concurrent_equivalent_email_creates_exactly_one_identity[ATHLETE-ADMINISTRATOR] PASSED\napps/accounts/tests/test_postgresql.py::test_concurrent_equivalent_email_creates_exactly_one_identity[COACH-ADMINISTRATOR] PASSED\napps/accounts/tests/test_postgresql.py::test_repeated_migrations_are_noop_and_preserve_existing_identity PASSED\napps/accounts/tests/test_email.py::test_email_identity_is_canonical_without_provider_alias_folding[  First.Last+Tag@EXAMPLE.COM \\t-first.last+tag@example.com] PASSED\napps/accounts/tests/test_email.py::test_email_identity_is_canonical_without_provider_alias_folding[Person@XN--MGBH0FB.XN--KGBECHTV-person@xn--mgbh0fb.xn--kgbechtv] PASSED\napps/accounts/tests/test_email.py::test_email_identity_is_canonical_without_provider_alias_folding[first.last@example.com-first.last@example.com] PASSED\napps/accounts/tests/test_email.py::test_email_identity_is_canonical_without_provider_alias_folding[\\xa0Person@example.com\\xa0-person@example.com] PASSED\napps/accounts/tests/test_email.py::test_unsupported_email_is_rejected_with_persian_guidance[] PASSED\napps/accounts/tests/test_email.py::test_unsupported_email_is_rejected_with_persian_guidance[missing-at.example.com] PASSED\napps/accounts/tests/test_email.py::test_unsupported_email_is_rejected_with_persian_guidance[person@] PASSED\napps/accounts/tests/test_email.py::test_unsupported_email_is_rejected_with_persian_guidance[a b@example.com] PASSED\napps/accounts/tests/test_email.py::test_unsupported_email_is_rejected_with_persian_guidance[a\\nb@example.com] PASSED\napps/accounts/tests/test_email.py::test_unsupported_email_is_rejected_with_persian_guidance[\\u06a9\\u0627\\u0631\\u0628\\u0631@example.com] PASSED\napps/accounts/tests/test_email.py::test_unsupported_email_is_rejected_with_persian_guidance[person@\\u0645\\u062b\\u0627\\u0644.ir] PASSED\napps/accounts/tests/test_email.py::test_unsupported_email_is_rejected_with_persian_guidance[person@xn--invalid-.com] PASSED\napps/accounts/tests/test_email.py::test_unsupported_email_is_rejected_with_persian_guidance[value8] PASSED\napps/accounts/tests/test_email.py::test_unsupported_email_is_rejected_with_persian_guidance[\\u212a@example.com] PASSED\napps/accounts/tests/test_email.py::test_unsupported_email_is_rejected_with_persian_guidance[person@\\u212a.example] PASSED\napps/accounts/tests/test_identity.py::test_shared_identity_uses_uuid_without_a_username_or_public_password PASSED\ntests/test_bootstrap.py::test_browser_can_acquire_masked_csrf_without_account_or_database PASSED\ntests/test_bootstrap.py::test_untrusted_gateway_response_is_not_cached PASSED\ntests/test_security.py::test_unsafe_bootstrap_rejects_missing_csrf_but_valid_proof_reaches_method_guard PASSED\ntests/test_security.py::test_gateway_and_host_claims_are_rejected[headers0] PASSED\ntests/test_security.py::test_gateway_and_host_claims_are_rejected[headers1] PASSED\ntests/test_security.py::test_gateway_and_host_claims_are_rejected[headers2] PASSED\ntests/test_security.py::test_gateway_and_host_claims_are_rejected[headers3] PASSED\ntests/test_security.py::test_administration_has_no_password_only_entry PASSED\ntests/test_security.py::test_admin_csrf_failure_is_a_persian_html_response PASSED\ntests/test_security.py::test_schema_commands_refuse_runtime_authority[migrate] PASSED\ntests/test_security.py::test_schema_commands_refuse_runtime_authority[makemigrations] PASSED\ntests/test_security.py::test_custom_identity_does_not_enable_administration_or_default_user PASSED\ntests/test_security.py::test_system_checks_and_genuine_admin_assets_are_available_without_admin PASSED\ntests/test_security.py::test_secure_profile_sets_secure_httponly_csrf_cookie PASSED\ntests/test_security.py::test_production_configuration_rejects_local_or_insecure_inputs[override0] PASSED\ntests/test_security.py::test_production_configuration_rejects_local_or_insecure_inputs[override1] PASSED\ntests/test_security.py::test_production_configuration_rejects_local_or_insecure_inputs[override2] PASSED\ntests/test_security.py::test_production_configuration_rejects_local_or_insecure_inputs[override3] PASSED\ntests/test_security.py::test_production_configuration_rejects_local_or_insecure_inputs[override4] PASSED\ntests/test_security.py::test_production_configuration_rejects_local_or_insecure_inputs[override5] PASSED\ntests/test_security.py::test_production_configuration_rejects_local_or_insecure_inputs[override6] PASSED\ntests/test_security.py::test_production_configuration_rejects_local_or_insecure_inputs[override7] PASSED\ntests/test_security.py::test_production_configuration_rejects_local_or_insecure_inputs[override8] PASSED\ntests/test_security.py::test_production_configuration_rejects_local_or_insecure_inputs[override9] PASSED\ntests/test_security.py::test_production_configuration_checks_do_not_connect_to_database PASSED\ntests/test_database_safety.py::test_database_tests_require_explicit_isolated_authority PASSED\ntests/test_database_safety.py::test_pytest_database_request_with_pure_settings_fails_before_database_creation PASSED\ntests/test_database_safety.py::test_database_setup_shortcuts_are_rejected_before_connection[--reuse-db] PASSED\ntests/test_database_safety.py::test_database_setup_shortcuts_are_rejected_before_connection[--nomigrations] PASSED\ntests/test_database_safety.py::test_django_native_runner_cannot_initialize_the_pure_settings_database PASSEDDestroying test database for alias 'default' ('test_fcp_identity')...\n\n\n-------------- generated xml file: /evidence/postgresql-tests.xml --------------\n============================= 87 passed in 37.79s ==============================\n",
+      "exit_code": 0,
+      "recordedAt": "2026-11-21T22:34:19.317Z"
+    },
+    {
+      "key": "p1002-final-backend-build",
+      "command": "docker compose --env-file .local/development/compose.env -f infra/compose.yaml -f infra/compose.dev.yaml build backend",
+      "exit_code": 0,
+      "output": "#1 [internal] load build definition from Dockerfile\n#1 transferring dockerfile: 32B done\n#1 DONE 0.1s\n\n#2 [internal] load .dockerignore\n#2 transferring context: 34B done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/library/python:3.14.10-slim-bookworm\n#3 DONE 0.0s\n\n#4 [base 1/7] FROM docker.io/library/python:3.14.10-slim-bookworm\n#4 DONE 0.0s\n\n#5 [internal] load build context\n#5 transferring context: 5.33kB 0.0s done\n#5 DONE 0.0s\n\n#6 [base 4/7] COPY pyproject.toml uv.lock ./\n#6 CACHED\n\n#7 [base 3/7] RUN pip install --no-cache-dir uv==0.13.7\n#7 CACHED\n\n#8 [base 2/7] WORKDIR /app\n#8 CACHED\n\n#9 [base 5/7] RUN uv sync --frozen --no-dev\n#9 CACHED\n\n#10 [base 6/7] COPY . .\n#10 DONE 0.0s\n\n#11 [base 7/7] RUN DJANGO_SETTINGS_MODULE=config.settings.assets /opt/venv/bin/python manage.py collectstatic --noinput\n#11 2.602 \n#11 2.602 154 static files copied to '/app/static-collected'.\n#11 DONE 2.7s\n\n#12 [runtime 1/1] RUN useradd --uid 10001 --create-home app\n#12 DONE 0.4s\n\n#13 exporting to image\n#13 exporting layers\n#13 exporting layers 0.1s done\n#13 writing image sha256:ae7aac0f4ca459bb24052910a206c130aab88a0d3aee2cc739d21f1df89a37f9 done\n#13 naming to docker.io/library/fcp-p1001-development_backend done\n#13 DONE 0.1s\n\nUse 'docker scan' to run Snyk tests against images to find vulnerabilities and learn how to fix them\n",
+      "recordedAt": "2026-11-21T22:39:54.740Z"
+    },
+    {
+      "key": "p1002-final-repeat-migration",
+      "command": "docker compose -f infra/compose.test.yaml run --rm schema_migrate",
+      "exit_code": 0,
+      "output": "Container fcp-p1002-tests-postgres_test-1  Running\nOperations to perform:\n  Apply all migrations: accounts, auth, contenttypes\nRunning migrations:\n  No migrations to apply.\n",
+      "recordedAt": "2026-11-21T22:39:54.740Z"
+    },
+    {
+      "key": "p1002-final-drift",
+      "command": "docker compose -f infra/compose.test.yaml run --rm test_runner python manage.py makemigrations --check --dry-run",
+      "exit_code": 0,
+      "output": "Container fcp-p1002-tests-postgres_test-1  Running\nNo changes detected\n",
+      "recordedAt": "2026-11-21T22:39:54.740Z"
+    },
+    {
+      "key": "p1002-schema-probe-result",
+      "command": "Get-Content -LiteralPath scripts/inspect-identity-schema.py -Raw | docker compose -f infra/compose.test.yaml run --rm --no-deps -T schema_migrate python -",
+      "recordedAt": "2026-11-21T22:26:02.485Z",
+      "exit_code": 0,
+      "output": "{\"database\": \"test_fcp_migrations\", \"tables\": [\"accounts_user\", \"accounts_user_groups\", \"accounts_user_user_permissions\", \"auth_group\", \"auth_group_permissions\", \"auth_permission\", \"django_content_type\", \"django_migrations\"], \"runtime_probe\": {\"role\": \"fcp_app\", \"superuser\": false, \"createdb\": false, \"createrole\": false, \"create_denied\": true, \"alter_denied\": true, \"insert_select_rolled_back\": true}, \"evidence\": \"/evidence/schema.json\"}\n"
+    },
+    {
+      "key": "p1002-development-e2e-final",
+      "command": "$env:FCP_BASE_URL=\"http://localhost:8080\"; $env:FCP_EVIDENCE_DIR=\"../docs/verification/p1-002/screenshots\"; npm.cmd run e2e",
+      "environment": "development",
+      "recordedAt": "2026-11-21T22:36:56.299Z",
+      "exit_code": 0,
+      "output": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test\n\n\nRunning 7 tests using 1 worker\n\n(node:19692) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ok 1 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:3:1 › Persian browser shell calls real same-origin Django CSRF (797ms)\n  ok 2 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:19:1 › gateway rejects hostile Host before forwarding the local inbox (44ms)\n  ok 3 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:24:1 › unknown public pages remain Persian (591ms)\n  ok 4 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:31:1 › real routing, cookies and CSRF safeguards hold through Caddy (79ms)\n  ok 5 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:48:3 › Persian shell fits 360px and captures real evidence (632ms)\n  ok 6 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:48:3 › Persian shell fits 768px and captures real evidence (626ms)\n  ok 7 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:48:3 › Persian shell fits 1440px and captures real evidence (631ms)\n\n  7 passed (4.5s)\n"
+    },
+    {
+      "key": "p1002-demo-e2e-final",
+      "command": "$env:FCP_BASE_URL=\"http://localhost:8081\"; $env:FCP_EVIDENCE_DIR=\"../docs/verification/p1-002/screenshots\"; npm.cmd run e2e",
+      "environment": "demo",
+      "recordedAt": "2026-11-21T22:37:00.903Z",
+      "exit_code": 0,
+      "output": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test\n\n\nRunning 7 tests using 1 worker\n\n(node:35056) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ok 1 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:3:1 › Persian browser shell calls real same-origin Django CSRF (417ms)\n  ok 2 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:19:1 › gateway rejects hostile Host before forwarding the local inbox (37ms)\n  ok 3 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:24:1 › unknown public pages remain Persian (262ms)\n  ok 4 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:31:1 › real routing, cookies and CSRF safeguards hold through Caddy (65ms)\n  ok 5 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:48:3 › Persian shell fits 360px and captures real evidence (303ms)\n  ok 6 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:48:3 › Persian shell fits 768px and captures real evidence (314ms)\n  ok 7 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:48:3 › Persian shell fits 1440px and captures real evidence (315ms)\n\n  7 passed (2.7s)\n"
+    },
+    {
+      "key": "p1002-test-e2e-final",
+      "command": "$env:FCP_BASE_URL=\"http://localhost:8082\"; $env:FCP_EVIDENCE_DIR=\"../docs/verification/p1-002/screenshots\"; npm.cmd run e2e",
+      "environment": "test",
+      "recordedAt": "2026-11-21T22:37:05.888Z",
+      "exit_code": 0,
+      "output": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test\n\n\nRunning 7 tests using 1 worker\n\n(node:45072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ok 1 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:3:1 › Persian browser shell calls real same-origin Django CSRF (467ms)\n  ok 2 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:19:1 › gateway rejects hostile Host before forwarding the local inbox (34ms)\n  ok 3 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:24:1 › unknown public pages remain Persian (267ms)\n  ok 4 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:31:1 › real routing, cookies and CSRF safeguards hold through Caddy (70ms)\n  ok 5 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:48:3 › Persian shell fits 360px and captures real evidence (357ms)\n  ok 6 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:48:3 › Persian shell fits 768px and captures real evidence (412ms)\n  ok 7 [chromium] › ..\\tests\\e2e\\foundation.spec.ts:48:3 › Persian shell fits 1440px and captures real evidence (363ms)\n\n  7 passed (3.0s)\n"
+    },
+    {
+      "key": "p1002-test-database-inventory",
+      "command": "docker compose -f infra/compose.test.yaml exec -T postgres_test psql -U fcp_test_bootstrap -d fcp_test_control -t -A -c \"SELECT datname FROM pg_database WHERE datname LIKE '%fcp%' ORDER BY datname;\"",
+      "exit_code": 0,
+      "output": "fcp_test_control\ntest_fcp_migrations\n",
+      "recordedAt": "2026-11-21T22:39:54.740Z"
+    },
+    {
+      "key": "p1002-test-control-unmigrated",
+      "command": "docker compose -f infra/compose.test.yaml exec -T postgres_test psql -U fcp_test_bootstrap -d fcp_test_control -t -A -c \"SELECT count(*) FROM information_schema.tables WHERE table_schema = 'public';\"",
+      "exit_code": 0,
+      "output": "0\n",
+      "recordedAt": "2026-11-21T22:39:54.740Z"
+    },
+    {
+      "key": "p1002-runtime-django-check",
+      "command": "docker compose --env-file .local/development/compose.env -f infra/compose.yaml -f infra/compose.dev.yaml exec -T backend python manage.py check",
+      "exit_code": 0,
+      "output": "System check identified no issues (0 silenced).\n",
+      "recordedAt": "2026-11-21T22:39:54.740Z"
+    },
+    {
+      "command": "Get-Content -LiteralPath scripts/check-foundation-services.py -Raw | docker compose --env-file .local/development/compose.env -f infra/compose.yaml -f infra/compose.dev.yaml exec -T backend python -",
+      "environment": "development",
+      "recordedAt": "2026-11-21T22:37:23.009Z",
+      "exit_code": 0,
+      "output": "{\"environment\": \"development\", \"database_role\": \"fcp_app\", \"superuser\": false, \"can_create_database\": false, \"public_table_count\": 0, \"postgres_version\": \"17.12 (Debian 17.12-1.pgdg12+1)\", \"redis_ping\": true, \"smtp_noop_status\": 250}\n"
+    },
+    {
+      "command": "Get-Content -LiteralPath scripts/check-foundation-services.py -Raw | docker compose --env-file .local/demo/compose.env -f infra/compose.yaml exec -T backend python -",
+      "environment": "demo",
+      "recordedAt": "2026-11-21T22:37:25.793Z",
+      "exit_code": 0,
+      "output": "{\"environment\": \"demo\", \"database_role\": \"fcp_app\", \"superuser\": false, \"can_create_database\": false, \"public_table_count\": 0, \"postgres_version\": \"17.12 (Debian 17.12-1.pgdg12+1)\", \"redis_ping\": true, \"smtp_noop_status\": 250}\n"
+    },
+    {
+      "command": "Get-Content -LiteralPath scripts/check-foundation-services.py -Raw | docker compose --env-file .local/test/compose.env -f infra/compose.yaml exec -T backend python -",
+      "environment": "test",
+      "recordedAt": "2026-11-21T22:37:28.687Z",
+      "exit_code": 0,
+      "output": "{\"environment\": \"test\", \"database_role\": \"fcp_app\", \"superuser\": false, \"can_create_database\": false, \"public_table_count\": 0, \"postgres_version\": \"17.12 (Debian 17.12-1.pgdg12+1)\", \"redis_ping\": true, \"smtp_noop_status\": 250}\n"
+    },
+    {
+      "key": "development",
+      "command": "docker compose --env-file .local/development/compose.env -f infra/compose.yaml -f infra/compose.dev.yaml up -d --no-deps backend",
+      "exit_code": 1,
+      "output": "Container fcp-p1001-development-backend-1  Recreate\nContainer fcp-p1001-development-backend-1  Recreated\nno such service: postgres\n"
+    },
+    {
+      "key": "development-start",
+      "command": "docker start fcp-p1001-development-backend-1",
+      "exit_code": 0,
+      "output": "fcp-p1001-development-backend-1\n"
+    },
+    {
+      "key": "demo-recreate",
+      "command": "docker compose --env-file .local/demo/compose.env -f infra/compose.yaml up -d --no-deps backend",
+      "exit_code": 1,
+      "output": "Container fcp-p1001-demo-backend-1  Recreate\nContainer fcp-p1001-demo-backend-1  Recreated\nno such service: redis\n"
+    },
+    {
+      "key": "demo-start",
+      "command": "docker start fcp-p1001-demo-backend-1",
+      "exit_code": 0,
+      "output": "fcp-p1001-demo-backend-1\n"
+    },
+    {
+      "key": "test-recreate",
+      "command": "docker compose --env-file .local/test/compose.env -f infra/compose.yaml up -d --no-deps backend",
+      "exit_code": 1,
+      "output": "Container fcp-p1001-test-backend-1  Recreate\nContainer fcp-p1001-test-backend-1  Recreated\nno such service: postgres\n"
+    },
+    {
+      "key": "test-start",
+      "command": "docker start fcp-p1001-test-backend-1",
+      "exit_code": 0,
+      "output": "fcp-p1001-test-backend-1\n"
+    },
+    {
+      "key": "development-final-recreate",
+      "command": "docker compose --env-file .local/development/compose.env -f infra/compose.yaml -f infra/compose.dev.yaml up -d --no-deps backend",
+      "exit_code": 1,
+      "output": "Container fcp-p1001-development-backend-1  Recreate\nContainer fcp-p1001-development-backend-1  Recreated\nno such service: postgres\n"
+    },
+    {
+      "key": "development-final-start",
+      "command": "docker start fcp-p1001-development-backend-1",
+      "exit_code": 0,
+      "output": "fcp-p1001-development-backend-1\n"
+    },
+    {
+      "key": "demo-final-recreate",
+      "command": "docker compose --env-file .local/demo/compose.env -f infra/compose.yaml up -d --no-deps backend",
+      "exit_code": 1,
+      "output": "Container fcp-p1001-demo-backend-1  Recreate\nContainer fcp-p1001-demo-backend-1  Recreated\nno such service: redis\n"
+    },
+    {
+      "key": "demo-final-start",
+      "command": "docker start fcp-p1001-demo-backend-1",
+      "exit_code": 0,
+      "output": "fcp-p1001-demo-backend-1\n"
+    },
+    {
+      "key": "test-final-recreate",
+      "command": "docker compose --env-file .local/test/compose.env -f infra/compose.yaml up -d --no-deps backend",
+      "exit_code": 1,
+      "output": "Container fcp-p1001-test-backend-1  Recreate\nContainer fcp-p1001-test-backend-1  Recreated\nno such service: postgres\n"
+    },
+    {
+      "key": "test-final-start",
+      "command": "docker start fcp-p1001-test-backend-1",
+      "exit_code": 0,
+      "output": "fcp-p1001-test-backend-1\n"
+    },
+    {
+      "command": "uv run --project backend --frozen pip-audit --progress-spinner off --format json --output docs/verification/p1-002/backend-audit.json",
+      "exit_code": 0,
+      "output": "No known vulnerabilities found\n",
+      "artifact": "backend-audit.json"
+    },
+    {
+      "command": "npm.cmd run typecheck; npm.cmd test -- --reporter=json --outputFile=../docs/verification/p1-002/frontend-unit.json",
+      "workdir": "frontend",
+      "exit_code": 0,
+      "output": "\n> fitness-coaching-frontend@0.0.0 typecheck\n> next typegen && tsc --noEmit\n\nGenerating route types...\n✓ Types generated successfully\n\n> fitness-coaching-frontend@0.0.0 test\n> vitest run --reporter=json --outputFile=../docs/verification/p1-002/frontend-unit.json\n\nJSON report written to C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/docs/verification/p1-002/frontend-unit.json\n"
+    }
+  ]
+}

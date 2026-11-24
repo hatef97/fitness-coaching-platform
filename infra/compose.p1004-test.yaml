@@ -1,0 +1,22 @@
+services:
+  mailpit_test:
+    image: axllent/mailpit:v1.34.0
+    networks: [isolated_test]
+    healthcheck:
+      test: [CMD, /mailpit, readyz]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+    security_opt: ["no-new-privileges:true"]
+  schema_migrate:
+    volumes:
+      - ../docs/verification/p1-004:/evidence
+  test_runner:
+    environment:
+      EMAIL_HOST: mailpit_test
+      EMAIL_PORT: "1025"
+    volumes:
+      - ../docs/verification/p1-004:/evidence
+    depends_on:
+      mailpit_test:
+        condition: service_healthy

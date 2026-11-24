@@ -1,0 +1,32 @@
+{
+  "started_utc": "2026-11-23T17:14:33.362736+00:00",
+  "finished_utc": "2026-11-23T17:14:36.818601+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pytest",
+    "backend/tests/test_phone_demo_configuration.py",
+    "-q",
+    "--tb=short"
+  ],
+  "exit_code": 2,
+  "stdout": "\n=================================== ERRORS ====================================\n___________ ERROR collecting tests/test_phone_demo_configuration.py ___________\nImportError while importing test module 'C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\\tests\\test_phone_demo_configuration.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n..\\..\\..\\AppData\\Roaming\\uv\\python\\cpython-3.14.10-windows-x86_64-none\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nbackend\\tests\\test_phone_demo_configuration.py:6: in <module>\n    from config.phone_demo import configure_phone_demo\nE   ModuleNotFoundError: No module named 'config.phone_demo'\n=========================== short test summary info ===========================\nERROR backend\\tests\\test_phone_demo_configuration.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.35s\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "ba49bccc66a9a81642fdd702300d22f6ba392945c4342bfd817b58790dfca821",
+      "manifest": "docs/verification/source-identities/ba49bccc66a9a81642fdd702300d22f6ba392945c4342bfd817b58790dfca821.json",
+      "files": 424
+    },
+    "after": {
+      "sha256": "ba49bccc66a9a81642fdd702300d22f6ba392945c4342bfd817b58790dfca821",
+      "manifest": "docs/verification/source-identities/ba49bccc66a9a81642fdd702300d22f6ba392945c4342bfd817b58790dfca821.json",
+      "files": 424
+    },
+    "changed_during_command": false
+  }
+}

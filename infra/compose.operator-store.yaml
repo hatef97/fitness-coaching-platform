@@ -1,0 +1,5 @@
+# Explicit alternative store for the operations-only secret. This adds no
+# service, port, web/worker mount or application reset endpoint.
+secrets:
+  operator_authorization_store:
+    file: ${FCP_OPERATOR_STORE_FILE:?Choose an explicitly authorized private operator store file}

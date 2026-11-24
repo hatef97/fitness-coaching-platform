@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="14" skipped="0" tests="14" time="3.603" timestamp="2026-11-23T16:50:17.254684+00:00" hostname="f25119b5f2ee"><testcase classname="apps.accounts.tests.test_phone_schema" name="test_phone_identity_needs_no_fabricated_email_or_phone_ownership_claim" time="2.001"><failure message="TypeError: User() got unexpected keyword arguments: 'phone', 'identity_kind', 'demo_otp_confirmed_at'">apps/accounts/tests/test_phone_schema.py:20: in test_phone_identity_needs_no_fabricated_email_or_phone_ownership_claim
+    user = demo_user()
+           ^^^^^^^^^^^
+apps/accounts/tests/test_phone_schema.py:15: in demo_user
+    return User(**fields)
+           ^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/base.py:569: in __init__
+    raise TypeError(
+E   TypeError: User() got unexpected keyword arguments: 'phone', 'identity_kind', 'demo_otp_confirmed_at'</failure></testcase><testcase classname="apps.accounts.tests.test_phone_schema" name="test_database_rejects_invalid_phone_or_demo_identity_context[change0]" time="0.005"><failure message="TypeError: User() got unexpected keyword arguments: 'phone', 'identity_kind', 'demo_otp_confirmed_at'">apps/accounts/tests/test_phone_schema.py:39: in test_database_rejects_invalid_phone_or_demo_identity_context
+    User.objects.bulk_create([demo_user(**change)])
+                              ^^^^^^^^^^^^^^^^^^^
+apps/accounts/tests/test_phone_schema.py:15: in demo_user
+    return User(**fields)
+           ^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/base.py:569: in __init__
+    raise TypeError(
+E   TypeError: User() got unexpected keyword arguments: 'phone', 'identity_kind', 'demo_otp_confirmed_at'</failure></testcase><testcase classname="apps.accounts.tests.test_phone_schema" name="test_database_rejects_invalid_phone_or_demo_identity_context[change1]" time="0.005"><failure message="TypeError: User() got unexpected keyword arguments: 'phone', 'identity_kind', 'demo_otp_confirmed_at'">apps/accounts/tests/test_phone_schema.py:39: in test_database_rejects_invalid_phone_or_demo_identity_context
+    User.objects.bulk_create([demo_user(**change)])
+                              ^^^^^^^^^^^^^^^^^^^
+apps/accounts/tests/test_phone_schema.py:15: in demo_user
+    return User(**fields)
+           ^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/base.py:569: in __init__
+    raise TypeError(
+E   TypeError: User() got unexpected keyword arguments: 'phone', 'identity_kind', 'demo_otp_confirmed_at'</failure></testcase><testcase classname="apps.accounts.tests.test_phone_schema" name="test_database_rejects_invalid_phone_or_demo_identity_context[change2]" time="0.005"><failure message="TypeError: User() got unexpected keyword arguments: 'phone', 'identity_kind', 'demo_otp_confirmed_at'">apps/accounts/tests/test_phone_schema.py:39: in test_database_rejects_invalid_phone_or_demo_identity_context
+    User.objects.bulk_create([demo_user(**change)])
+                              ^^^^^^^^^^^^^^^^^^^
+apps/accounts/tests/test_phone_schema.py:15: in demo_user
+    return User(**fields)
+           ^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/base.py:569: in __init__
+    raise TypeError(
+E   TypeError: User() got unexpected keyword arguments: 'phone', 'identity_kind', 'demo_otp_confirmed_at'</failure></testcase><testcase classname="apps.accounts.tests.test_phone_schema" name="test_database_rejects_invalid_phone_or_demo_identity_context[change3]" time="0.005"><failure message="TypeError: User() got unexpected keyword arguments: 'phone', 'identity_kind', 'demo_otp_confirmed_at'">apps/accounts/tests/test_phone_schema.py:39: in test_database_rejects_invalid_phone_or_demo_identity_context
+    User.objects.bulk_create([demo_user(**change)])
+                              ^^^^^^^^^^^^^^^^^^^
+apps/accounts/tests/test_phone_schema.py:15: in demo_user
+    return User(**fields)
+           ^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/base.py:569: in __init__
+    raise TypeError(
+E   TypeError: User() got unexpected keyword arguments: 'phone', 'identity_kind', 'demo_otp_confirmed_at'</failure></testcase><testcase classname="apps.accounts.tests.test_phone_schema" name="test_database_rejects_invalid_phone_or_demo_identity_context[change4]" time="0.005"><failure message="TypeError: User() got unexpected keyword arguments: 'phone', 'identity_kind', 'demo_otp_confirmed_at'">apps/accounts/tests/test_phone_schema.py:39: in test_database_rejects_invalid_phone_or_demo_identity_context
+    User.objects.bulk_create([demo_user(**change)])
+                              ^^^^^^^^^^^^^^^^^^^
+apps/accounts/tests/test_phone_schema.py:15: in demo_user
+    return User(**fields)
+           ^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/base.py:569: in __init__
+    raise TypeError(
+E   TypeError: User() got unexpected keyword arguments: 'phone', 'identity_kind', 'demo_otp_confirmed_at'</failure></testcase><testcase classname="apps.accounts.tests.test_phone_schema" name="test_database_rejects_invalid_phone_or_demo_identity_context[change5]" time="0.005"><failure message="TypeError: User() got unexpected keyword arguments: 'phone', 'identity_kind', 'demo_otp_confirmed_at'">apps/accounts/tests/test_phone_schema.py:39: in test_database_rejects_invalid_phone_or_demo_identity_context
+    User.objects.bulk_create([demo_user(**change)])
+                              ^^^^^^^^^^^^^^^^^^^
+apps/accounts/tests/test_phone_schema.py:15: in demo_user
+    return User(**fields)
+           ^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/base.py:569: in __init__
+    raise TypeError(
+E   TypeError: User() got unexpected keyword arguments: 'phone', 'identity_kind', 'demo_otp_confirmed_at'</failure></testcase><testcase classname="apps.accounts.tests.test_phone_schema" name="test_database_rejects_invalid_phone_or_demo_identity_context[change6]" time="0.004"><failure message="TypeError: User() got unexpected keyword arguments: 'phone', 'identity_kind', 'demo_otp_confirmed_at'">apps/accounts/tests/test_phone_schema.py:39: in test_database_rejects_invalid_phone_or_demo_identity_context
+    User.objects.bulk_create([demo_user(**change)])
+                              ^^^^^^^^^^^^^^^^^^^
+apps/accounts/tests/test_phone_schema.py:15: in demo_user
+    return User(**fields)
+           ^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/base.py:569: in __init__
+    raise TypeError(
+E   TypeError: User() got unexpected keyword arguments: 'phone', 'identity_kind', 'demo_otp_confirmed_at'</failure></testcase><testcase classname="apps.accounts.tests.test_phone_schema" name="test_database_rejects_invalid_phone_or_demo_identity_context[change7]" time="0.004"><failure message="TypeError: User() got unexpected keyword arguments: 'phone', 'identity_kind', 'demo_otp_confirmed_at', 'phone_verified_at'">apps/accounts/tests/test_phone_schema.py:39: in test_database_rejects_invalid_phone_or_demo_identity_context
+    User.objects.bulk_create([demo_user(**change)])
+                              ^^^^^^^^^^^^^^^^^^^
+apps/accounts/tests/test_phone_schema.py:15: in demo_user
+    return User(**fields)
+           ^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/base.py:569: in __init__
+    raise TypeError(
+E   TypeError: User() got unexpected keyword arguments: 'phone', 'identity_kind', 'demo_otp_confirmed_at', 'phone_verified_at'</failure></testcase><testcase classname="apps.accounts.tests.test_phone_schema" name="test_database_rejects_invalid_phone_or_demo_identity_context[change8]" time="0.004"><failure message="TypeError: User() got unexpected keyword arguments: 'phone', 'identity_kind', 'demo_otp_confirmed_at'">apps/accounts/tests/test_phone_schema.py:39: in test_database_rejects_invalid_phone_or_demo_identity_context
+    User.objects.bulk_create([demo_user(**change)])
+                              ^^^^^^^^^^^^^^^^^^^
+apps/accounts/tests/test_phone_schema.py:15: in demo_user
+    return User(**fields)
+           ^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/base.py:569: in __init__
+    raise TypeError(
+E   TypeError: User() got unexpected keyword arguments: 'phone', 'identity_kind', 'demo_otp_confirmed_at'</failure></testcase><testcase classname="apps.accounts.tests.test_phone_schema" name="test_database_rejects_invalid_phone_or_demo_identity_context[change9]" time="0.008"><failure message="TypeError: User() got unexpected keyword arguments: 'phone', 'identity_kind', 'demo_otp_confirmed_at'">apps/accounts/tests/test_phone_schema.py:39: in test_database_rejects_invalid_phone_or_demo_identity_context
+    User.objects.bulk_create([demo_user(**change)])
+                              ^^^^^^^^^^^^^^^^^^^
+apps/accounts/tests/test_phone_schema.py:15: in demo_user
+    return User(**fields)
+           ^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/base.py:569: in __init__
+    raise TypeError(
+E   TypeError: User() got unexpected keyword arguments: 'phone', 'identity_kind', 'demo_otp_confirmed_at'</failure></testcase><testcase classname="apps.accounts.tests.test_phone_schema" name="test_database_rejects_invalid_phone_or_demo_identity_context[change10]" time="0.010"><failure message="TypeError: User() got unexpected keyword arguments: 'phone', 'identity_kind', 'demo_otp_confirmed_at'">apps/accounts/tests/test_phone_schema.py:39: in test_database_rejects_invalid_phone_or_demo_identity_context
+    User.objects.bulk_create([demo_user(**change)])
+                              ^^^^^^^^^^^^^^^^^^^
+apps/accounts/tests/test_phone_schema.py:15: in demo_user
+    return User(**fields)
+           ^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/base.py:569: in __init__
+    raise TypeError(
+E   TypeError: User() got unexpected keyword arguments: 'phone', 'identity_kind', 'demo_otp_confirmed_at'</failure></testcase><testcase classname="apps.accounts.tests.test_phone_schema" name="test_legacy_email_rows_keep_values_and_nullable_phone_without_a_uniqueness_collision" time="0.091"><failure message="AttributeError: 'User' object has no attribute 'phone'">apps/accounts/tests/test_phone_schema.py:47: in test_legacy_email_rows_keep_values_and_nullable_phone_without_a_uniqueness_collision
+    assert stored.email == address and stored.phone is None and stored.identity_kind == "EMAIL"
+                                       ^^^^^^^^^^^^
+E   AttributeError: 'User' object has no attribute 'phone'</failure></testcase><testcase classname="apps.accounts.tests.test_phone_schema" name="test_concurrent_phone_identity_inserts_have_one_database_winner" time="0.229"><failure message="TypeError: User() got unexpected keyword arguments: 'phone', 'identity_kind', 'demo_otp_confirmed_at'">apps/accounts/tests/test_phone_schema.py:71: in test_concurrent_phone_identity_inserts_have_one_database_winner
+    results = list(pool.map(lambda _: insert(), range(2)))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/concurrent/futures/_base.py:645: in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/concurrent/futures/_base.py:312: in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/concurrent/futures/_base.py:454: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/concurrent/futures/_base.py:396: in __get_result
+    raise self._exception
+/usr/local/lib/python3.14/concurrent/futures/thread.py:86: in run
+    result = ctx.run(self.task)
+             ^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/concurrent/futures/thread.py:73: in run
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+apps/accounts/tests/test_phone_schema.py:71: in &lt;lambda&gt;
+    results = list(pool.map(lambda _: insert(), range(2)))
+                                      ^^^^^^^^
+apps/accounts/tests/test_phone_schema.py:63: in insert
+    demo_user().save()
+    ^^^^^^^^^^^
+apps/accounts/tests/test_phone_schema.py:15: in demo_user
+    return User(**fields)
+           ^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/base.py:569: in __init__
+    raise TypeError(
+E   TypeError: User() got unexpected keyword arguments: 'phone', 'identity_kind', 'demo_otp_confirmed_at'</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,31 @@
+{
+  "started_utc": "2026-11-24T00:19:34.505826+00:00",
+  "finished_utc": "2026-11-24T00:19:46.814699+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "returning-login\\.spec\\.ts$",
+    "--project",
+    "chromium",
+    "--workers=1",
+    "--max-failures=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\nRunning 5 tests using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › athlete returns from a fresh browser with complete profile intact (2.4s)\n  ok 2 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › athlete returns from a fresh browser with incomplete profile intact (1.9s)\n  ok 3 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › coach returns from a fresh browser with complete profile intact (2.1s)\n  ok 4 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › coach returns from a fresh browser with incomplete profile intact (2.0s)\n  ok 5 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › login receives the scoped browser cookie and revokes the replaced JWT (1.5s)\n\n  5 passed (11.0s)\n",
+  "stderr": "(node:1420) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "source_identity": {
+    "before": {
+      "sha256": "1da79dcf5bda35d49cfa16f85bcee078a0db60dc3c9280565cd4ec92d7e58c5c",
+      "manifest": "docs/verification/source-identities/1da79dcf5bda35d49cfa16f85bcee078a0db60dc3c9280565cd4ec92d7e58c5c.json",
+      "files": 454
+    },
+    "after": {
+      "sha256": "1da79dcf5bda35d49cfa16f85bcee078a0db60dc3c9280565cd4ec92d7e58c5c",
+      "manifest": "docs/verification/source-identities/1da79dcf5bda35d49cfa16f85bcee078a0db60dc3c9280565cd4ec92d7e58c5c.json",
+      "files": 454
+    },
+    "changed_during_command": false
+  }
+}

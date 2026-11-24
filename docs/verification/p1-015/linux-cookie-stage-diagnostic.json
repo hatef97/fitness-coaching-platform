@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-23T05:18:20.172194+00:00",
+  "finished_utc": "2026-11-23T05:18:22.746403+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "administrator-cookie-enforcement.spec.ts",
+    "--project",
+    "webkit",
+    "--workers=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test administrator-cookie-enforcement.spec.ts --project webkit --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [webkit] › ..\\tests\\e2e\\administrator-cookie-enforcement.spec.ts:7:1 › Administrator Strict cookie is withheld on a real cross-site navigation (250ms)\n\n\n  1) [webkit] › ..\\tests\\e2e\\administrator-cookie-enforcement.spec.ts:7:1 › Administrator Strict cookie is withheld on a real cross-site navigation \n\n    Error: Administrator cookie enforcement check failed at safe stage: login page\n\n      80 |     observation.networkError = error instanceof Error ? error.message.match(/net::[A-Z0-9_]+/)?.[0] : undefined;\n      81 |     save(String(observation.stage));\n    > 82 |     throw new Error(\"Administrator cookie enforcement check failed at safe stage: \" + observation.stage);\n         |           ^\n      83 |   } finally {\n      84 |     try { if (!page.isClosed()) await page.goto(\"about:blank\"); } catch { /* Closed engine has no DOM to capture. */ }\n      85 |     await independent.dispose();\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\administrator-cookie-enforcement.spec.ts:82:11\n\n    Error Context: test-results\\administrator-cookie-enfor-1f7a8--real-cross-site-navigation-webkit\\error-context.md\n\n  1 failed\n    [webkit] › ..\\tests\\e2e\\administrator-cookie-enforcement.spec.ts:7:1 › Administrator Strict cookie is withheld on a real cross-site navigation \n",
+  "stderr": "(node:32168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

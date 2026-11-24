@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="10" skipped="0" tests="10" time="3.117" timestamp="2026-11-23T16:55:12.709565+00:00" hostname="de6b5d913258"><testcase classname="apps.public_auth.tests.test_phone_challenge_schema" name="test_phone_demo_challenge_has_an_explicit_nonmail_channel_without_plaintext_outbox" time="1.258"><failure message="TypeError: OTPChallenge() got unexpected keyword arguments: 'channel', 'phone'">apps/public_auth/tests/test_phone_challenge_schema.py:13: in test_phone_demo_challenge_has_an_explicit_nonmail_channel_without_plaintext_outbox
+    challenge = OTPChallenge.objects.create(channel="PHONE_DEMO", phone="+989123456789", email=None,
+/opt/venv/lib/python3.14/site-packages/django/db/models/manager.py:87: in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/query.py:663: in create
+    obj = self.model(**kwargs)
+          ^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/base.py:569: in __init__
+    raise TypeError(
+E   TypeError: OTPChallenge() got unexpected keyword arguments: 'channel', 'phone'</failure></testcase><testcase classname="apps.public_auth.tests.test_phone_challenge_schema" name="test_database_prevents_phone_challenge_email_mixup_or_accidental_mail_delivery[overrides0]" time="0.006"><failure message="TypeError: OTPChallenge() got unexpected keyword arguments: 'channel', 'phone'">apps/public_auth/tests/test_phone_challenge_schema.py:34: in test_database_prevents_phone_challenge_email_mixup_or_accidental_mail_delivery
+    OTPChallenge.objects.bulk_create([OTPChallenge(**fields)])
+                                      ^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/base.py:569: in __init__
+    raise TypeError(
+E   TypeError: OTPChallenge() got unexpected keyword arguments: 'channel', 'phone'</failure></testcase><testcase classname="apps.public_auth.tests.test_phone_challenge_schema" name="test_database_prevents_phone_challenge_email_mixup_or_accidental_mail_delivery[overrides1]" time="0.006"><failure message="TypeError: OTPChallenge() got unexpected keyword arguments: 'channel', 'phone'">apps/public_auth/tests/test_phone_challenge_schema.py:34: in test_database_prevents_phone_challenge_email_mixup_or_accidental_mail_delivery
+    OTPChallenge.objects.bulk_create([OTPChallenge(**fields)])
+                                      ^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/base.py:569: in __init__
+    raise TypeError(
+E   TypeError: OTPChallenge() got unexpected keyword arguments: 'channel', 'phone'</failure></testcase><testcase classname="apps.public_auth.tests.test_phone_challenge_schema" name="test_database_prevents_phone_challenge_email_mixup_or_accidental_mail_delivery[overrides2]" time="0.006"><failure message="TypeError: OTPChallenge() got unexpected keyword arguments: 'channel', 'phone'">apps/public_auth/tests/test_phone_challenge_schema.py:34: in test_database_prevents_phone_challenge_email_mixup_or_accidental_mail_delivery
+    OTPChallenge.objects.bulk_create([OTPChallenge(**fields)])
+                                      ^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/base.py:569: in __init__
+    raise TypeError(
+E   TypeError: OTPChallenge() got unexpected keyword arguments: 'channel', 'phone'</failure></testcase><testcase classname="apps.public_auth.tests.test_phone_challenge_schema" name="test_database_prevents_phone_challenge_email_mixup_or_accidental_mail_delivery[overrides3]" time="0.027"><failure message="TypeError: OTPChallenge() got unexpected keyword arguments: 'channel', 'phone'">apps/public_auth/tests/test_phone_challenge_schema.py:34: in test_database_prevents_phone_challenge_email_mixup_or_accidental_mail_delivery
+    OTPChallenge.objects.bulk_create([OTPChallenge(**fields)])
+                                      ^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/base.py:569: in __init__
+    raise TypeError(
+E   TypeError: OTPChallenge() got unexpected keyword arguments: 'channel', 'phone'</failure></testcase><testcase classname="apps.public_auth.tests.test_phone_challenge_schema" name="test_database_prevents_phone_challenge_email_mixup_or_accidental_mail_delivery[overrides4]" time="0.030"><failure message="TypeError: OTPChallenge() got unexpected keyword arguments: 'channel', 'phone'">apps/public_auth/tests/test_phone_challenge_schema.py:34: in test_database_prevents_phone_challenge_email_mixup_or_accidental_mail_delivery
+    OTPChallenge.objects.bulk_create([OTPChallenge(**fields)])
+                                      ^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/base.py:569: in __init__
+    raise TypeError(
+E   TypeError: OTPChallenge() got unexpected keyword arguments: 'channel', 'phone'</failure></testcase><testcase classname="apps.public_auth.tests.test_phone_challenge_schema" name="test_database_prevents_phone_challenge_email_mixup_or_accidental_mail_delivery[overrides5]" time="0.030"><failure message="TypeError: OTPChallenge() got unexpected keyword arguments: 'channel', 'phone'">apps/public_auth/tests/test_phone_challenge_schema.py:34: in test_database_prevents_phone_challenge_email_mixup_or_accidental_mail_delivery
+    OTPChallenge.objects.bulk_create([OTPChallenge(**fields)])
+                                      ^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/base.py:569: in __init__
+    raise TypeError(
+E   TypeError: OTPChallenge() got unexpected keyword arguments: 'channel', 'phone'</failure></testcase><testcase classname="apps.public_auth.tests.test_phone_challenge_schema" name="test_database_prevents_phone_challenge_email_mixup_or_accidental_mail_delivery[overrides6]" time="0.034"><failure message="TypeError: OTPChallenge() got unexpected keyword arguments: 'channel', 'phone'">apps/public_auth/tests/test_phone_challenge_schema.py:34: in test_database_prevents_phone_challenge_email_mixup_or_accidental_mail_delivery
+    OTPChallenge.objects.bulk_create([OTPChallenge(**fields)])
+                                      ^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/base.py:569: in __init__
+    raise TypeError(
+E   TypeError: OTPChallenge() got unexpected keyword arguments: 'channel', 'phone'</failure></testcase><testcase classname="apps.public_auth.tests.test_phone_challenge_schema" name="test_database_prevents_phone_challenge_email_mixup_or_accidental_mail_delivery[overrides7]" time="0.013"><failure message="TypeError: OTPChallenge() got unexpected keyword arguments: 'channel', 'phone'">apps/public_auth/tests/test_phone_challenge_schema.py:34: in test_database_prevents_phone_challenge_email_mixup_or_accidental_mail_delivery
+    OTPChallenge.objects.bulk_create([OTPChallenge(**fields)])
+                                      ^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/base.py:569: in __init__
+    raise TypeError(
+E   TypeError: OTPChallenge() got unexpected keyword arguments: 'channel', 'phone'</failure></testcase><testcase classname="apps.public_auth.tests.test_phone_challenge_schema" name="test_database_prevents_phone_challenge_email_mixup_or_accidental_mail_delivery[overrides8]" time="0.288"><failure message="TypeError: OTPChallenge() got unexpected keyword arguments: 'channel', 'phone'">apps/public_auth/tests/test_phone_challenge_schema.py:34: in test_database_prevents_phone_challenge_email_mixup_or_accidental_mail_delivery
+    OTPChallenge.objects.bulk_create([OTPChallenge(**fields)])
+                                      ^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/base.py:569: in __init__
+    raise TypeError(
+E   TypeError: OTPChallenge() got unexpected keyword arguments: 'channel', 'phone'</failure></testcase></testsuite></testsuites>

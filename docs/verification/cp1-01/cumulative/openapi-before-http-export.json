@@ -1,0 +1,1085 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Fitness Coaching Platform — Phase 1",
+    "version": "0.0.0"
+  },
+  "paths": {
+    "/api/v1/auth/csrf/": {
+      "get": {
+        "operationId": "v1_auth_csrf_retrieve",
+        "description": "Acquire masked Django CSRF proof in memory and a host-only HttpOnly CSRF cookie. No account data; permitted before profile completion.",
+        "tags": [
+          "v1"
+        ],
+        "security": [
+          {}
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CsrfBootstrap"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login/request/": {
+      "post": {
+        "operationId": "v1_auth_login_request_create",
+        "description": "Request login OTP for an existing eligible public account. CP1-01: Iranian mobile input normalizes to canonical E.164. Available only in the explicitly configured isolated loopback university demo; disabled/deployed mode returns503 until a real SMS mechanism is separately approved. Same generic acceptance for every valid account state; never creates a User. Only explicitly allowlisted synthetic numbers receive the actual transient demo_otp; all other numbers receive null. Demo confirmation is not proof of phone ownership. 60-second phone/purpose cooldown; 5/15m and 20/day per phone/purpose, 20/15m and 100/day per trusted client IP. Django CSRF cookie and masked header required.",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRFToken",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "v1"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {}
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestAccepted"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/auth/registration/request/": {
+      "post": {
+        "operationId": "v1_auth_registration_request_create",
+        "description": "Request registration OTP. CP1-01: Iranian mobile input normalizes to canonical E.164. Available only in the explicitly configured isolated loopback university demo; disabled/deployed mode returns503 until a real SMS mechanism is separately approved. Same generic acceptance for every valid account state; never creates a User. Only explicitly allowlisted synthetic numbers receive the actual transient demo_otp; all other numbers receive null. Demo confirmation is not proof of phone ownership. 60-second phone/purpose cooldown; 5/15m and 20/day per phone/purpose, 20/15m and 100/day per trusted client IP. Django CSRF cookie and masked header required.",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRFToken",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "v1"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrationRequestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {}
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestAccepted"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/auth/session/login/verify/": {
+      "post": {
+        "operationId": "v1_auth_session_login_verify_create",
+        "description": "CP1-01: verify the separate PHONE_DEMO LOGIN challenge for its existing bound eligible public account, only in the enabled allowlisted isolated local demo; not phone ownership. Disabled/deployed mode503. Preserves User, category, profile and completion state; never creates an account. D18: within the unchanged narrow refresh-cookie scope, atomically revoke only the previous live browser session and establish its replacement. Revoked stale cookie fails without OTP consumption. Five wrong attempts; shared 30 attempts/15m IP limit including malformed JSON; Django CSRF required and rotated on success. Access JWT is memory only; refresh cookie is HttpOnly/SameSite=Strict, Secure in deployed mode; Q27-A non-rotating 24h absolute sessions.",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRFToken",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "v1"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrationVerifyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {}
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegistrationVerified"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/auth/session/logout/": {
+      "post": {
+        "operationId": "v1_auth_session_logout_create",
+        "description": "End only the current proved public session using HttpOnly cookie or signed/validated Bearer plus Django CSRF. No client session UUID. Conflicting known cookie/Bearer proofs return403 SESSION_PROOF_CONFLICT without revoking either. PostgreSQL row locking commits revocation before204; all later access/refresh fail, independent sessions survive. Identified already-ended rows are idempotent; invalid/missing proof fails401. A Bearer must still pass signature/standard-claim/expiry checks; a known opaque ended cookie may clear that ended context. Cookie deletion retains the exact narrow Path, HttpOnly/Strict/host-only and deployed Secure attributes. Unverifiable storage/key fails503 with no successful logout claim. Already-authorized in-flight work is not retroactively cancelled.",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRFToken",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "v1"
+        ],
+        "security": [
+          {}
+        ],
+        "responses": {
+          "204": {
+            "description": "No response body"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/auth/session/refresh/": {
+      "post": {
+        "operationId": "v1_auth_session_refresh_create",
+        "description": "Restore access from the existing HttpOnly refresh cookie plus Django CSRF. Locked PostgreSQL session/current public account are authoritative. Non-rotating Q27-A: no Set-Cookie, row write or sliding extension. Access lifetime is at most300seconds and capped at the unchanged absolute session expiry. Never accepts a JSON token or Bearer as refresh proof; obtain current identity separately through /api/v1/me/. Invalid/expired/revoked/ineligible sessions fail401; unavailable storage/key fails503 without protected content.",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRFToken",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "v1"
+        ],
+        "security": [
+          {}
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Access"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/auth/session/registration/verify/": {
+      "post": {
+        "operationId": "v1_auth_session_registration_verify_create",
+        "description": "CP1-01: consume an allowlisted synthetic PHONE_DEMO challenge only in the enabled isolated local demo. Creates a phone account without a fabricated email; demo confirmation is not phone ownership. Disabled/deployed mode503. D18: verification is within the existing /api/v1/auth/session/ refresh-cookie scope. Atomically consume registration OTP, create User/matching profile/24h session and revoke only the previous live browser session identified by that cookie. A stale revoked cookie is denied without consumption or a replacement cookie. Failed OTP leaves existing sessions unchanged. Eight digits; five wrong attempts; 30 attempts/15m per trusted IP including malformed JSON. Access token memory only; refresh is HttpOnly/SameSite=Strict, non-rotating, cookie only. Rotates CSRF secret.",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRFToken",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "v1"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrationVerifyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {}
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegistrationVerified"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/dashboards/athlete/": {
+      "get": {
+        "operationId": "v1_dashboards_athlete_retrieve",
+        "description": "Current complete public account, restricted to the matching dashboard role. No fictional coaching content.",
+        "tags": [
+          "v1"
+        ],
+        "security": [
+          {
+            "PublicBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dashboard"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/dashboards/coach/": {
+      "get": {
+        "operationId": "v1_dashboards_coach_retrieve",
+        "description": "Current complete public account, restricted to the matching dashboard role. No fictional coaching content.",
+        "tags": [
+          "v1"
+        ],
+        "security": [
+          {
+            "PublicBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dashboard"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/me/": {
+      "get": {
+        "operationId": "v1_me_retrieve",
+        "tags": [
+          "v1"
+        ],
+        "security": [
+          {
+            "PublicBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnAccount"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/me/profile/": {
+      "patch": {
+        "operationId": "v1_me_profile_partial_update",
+        "description": "Update only the authenticated owner's display name. Trim outer whitespace; 2-80 Unicode code points; at least one L/Nd character. Preserve internal spaces/ZWNJ; reject controls, surrogates, line breaks and Bidi_Control. Lock/revalidate session before account; unknown/read-only fields fail without mutation.",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRFToken",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "v1"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedProfileUpdateRequest"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "PublicBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnAccount"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Access": {
+        "type": "object",
+        "properties": {
+          "access_token": {
+            "type": "string"
+          },
+          "token_type": {
+            "$ref": "#/components/schemas/TokenTypeEnum"
+          },
+          "expires_in": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "access_token",
+          "expires_in",
+          "token_type"
+        ]
+      },
+      "BasicProfile": {
+        "type": "object",
+        "properties": {
+          "display_name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "display_name"
+        ]
+      },
+      "CoachVerificationStatusEnum": {
+        "enum": [
+          "UNVERIFIED",
+          "VERIFIED"
+        ],
+        "type": "string",
+        "description": "* `UNVERIFIED` - UNVERIFIED\n* `VERIFIED` - VERIFIED"
+      },
+      "CsrfBootstrap": {
+        "type": "object",
+        "properties": {
+          "csrfToken": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "csrfToken"
+        ]
+      },
+      "Dashboard": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "$ref": "#/components/schemas/OwnAccount"
+          }
+        },
+        "required": [
+          "account"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "field_errors": {},
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "request_id"
+        ]
+      },
+      "IdentityKindEnum": {
+        "enum": [
+          "EMAIL",
+          "PHONE_DEMO"
+        ],
+        "type": "string",
+        "description": "* `EMAIL` - EMAIL\n* `PHONE_DEMO` - PHONE_DEMO"
+      },
+      "LoginRequestRequest": {
+        "type": "object",
+        "properties": {
+          "phone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          }
+        },
+        "required": [
+          "phone"
+        ]
+      },
+      "OwnAccount": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "email"
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "identity_kind": {
+            "$ref": "#/components/schemas/IdentityKindEnum"
+          },
+          "verification_method": {
+            "$ref": "#/components/schemas/VerificationMethodEnum"
+          },
+          "phone_verified": {
+            "type": "boolean"
+          },
+          "role": {
+            "$ref": "#/components/schemas/RoleEnum"
+          },
+          "profile": {
+            "$ref": "#/components/schemas/BasicProfile"
+          },
+          "email_verified": {
+            "type": "boolean"
+          },
+          "profile_complete": {
+            "type": "boolean"
+          },
+          "coach_verification_status": {
+            "$ref": "#/components/schemas/CoachVerificationStatusEnum"
+          }
+        },
+        "required": [
+          "email",
+          "email_verified",
+          "id",
+          "identity_kind",
+          "phone",
+          "phone_verified",
+          "profile",
+          "profile_complete",
+          "role",
+          "verification_method"
+        ]
+      },
+      "PatchedProfileUpdateRequest": {
+        "type": "object",
+        "properties": {
+          "display_name": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "RegistrationRequestRequest": {
+        "type": "object",
+        "properties": {
+          "phone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "role": {
+            "$ref": "#/components/schemas/RoleEnum"
+          }
+        },
+        "required": [
+          "phone",
+          "role"
+        ]
+      },
+      "RegistrationVerified": {
+        "type": "object",
+        "properties": {
+          "access_token": {
+            "type": "string"
+          },
+          "token_type": {
+            "$ref": "#/components/schemas/TokenTypeEnum"
+          },
+          "expires_in": {
+            "type": "integer"
+          },
+          "account": {
+            "$ref": "#/components/schemas/OwnAccount"
+          }
+        },
+        "required": [
+          "access_token",
+          "account",
+          "expires_in",
+          "token_type"
+        ]
+      },
+      "RegistrationVerifyRequest": {
+        "type": "object",
+        "properties": {
+          "challenge_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 8
+          }
+        },
+        "required": [
+          "challenge_id",
+          "code"
+        ]
+      },
+      "RequestAccepted": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "challenge_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "expires_in": {
+            "type": "integer"
+          },
+          "demo_otp": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "demo_mode": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "challenge_id",
+          "demo_mode",
+          "demo_otp",
+          "expires_in",
+          "message"
+        ]
+      },
+      "RoleEnum": {
+        "enum": [
+          "ATHLETE",
+          "COACH"
+        ],
+        "type": "string",
+        "description": "* `ATHLETE` - ATHLETE\n* `COACH` - COACH"
+      },
+      "TokenTypeEnum": {
+        "enum": [
+          "Bearer"
+        ],
+        "type": "string",
+        "description": "* `Bearer` - Bearer"
+      },
+      "VerificationMethodEnum": {
+        "enum": [
+          "LEGACY_EMAIL",
+          "DEMO_OTP"
+        ],
+        "type": "string",
+        "description": "* `LEGACY_EMAIL` - LEGACY_EMAIL\n* `DEMO_OTP` - DEMO_OTP"
+      }
+    },
+    "securitySchemes": {
+      "PublicBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Five-minute public access JWT; PostgreSQL session and current public subject are validated on every protected request. Admin cookies do not authorize this API."
+      }
+    }
+  }
+}

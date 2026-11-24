@@ -1,0 +1,16 @@
+{
+  "started_utc": "2026-11-22T21:50:09.818480+00:00",
+  "finished_utc": "2026-11-22T21:51:17.516355+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "session-restoration.spec.ts",
+    "--workers=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test session-restoration.spec.ts --workers=1\n\n\nRunning 4 tests using 1 worker\n\n  x  1 [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:3:1 › reload restores the edited owned dashboard through CSRF, refresh and me (1.0m)\n  ok 2 [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:117:1 › missing refresh returns an anonymous protected visit to sign-in (1.1s)\n  ok 3 [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:123:1 › refresh reacquires rotated CSRF proof once before reporting anonymous (1.3s)\n  ok 4 [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:138:1 › repeated CSRF rejection is bounded and exposes a retry without private content (779ms)\n\n\n  1) [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:3:1 › reload restores the edited owned dashboard through CSRF, refresh and me \n\n    Test timeout of 60000ms exceeded.\n\n    Error: page.waitForResponse: Test timeout of 60000ms exceeded.\n\n      85 |     } else await route.continue();\n      86 |   });\n    > 87 |   const saved = page.waitForResponse(r => r.url().endsWith(\"/api/v1/me/profile/\") && r.status() === 200);\n         |                      ^\n      88 |   try {\n      89 |     await page.getByLabel(\"نام نمایشی\", { exact: true }).fill(\"سارا همزمان\");\n      90 |     await page.getByRole(\"button\", { name: \"ذخیره نام\" }).click();\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\session-restoration.spec.ts:87:22\n\n    Error: page.unroute: Target page, context or browser has been closed\n\n       98 |   } finally {\n       99 |     release();\n    > 100 |     await page.unroute(\"**/api/v1/auth/session/refresh/\");\n          |                ^\n      101 |     await page.unroute(\"**/api/v1/me/profile/\");\n      102 |     await page.unroute(\"**/api/v1/me/\");\n      103 |   }\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\session-restoration.spec.ts:100:16\n\n    Error Context: test-results\\session-restoration-reload-e85ac-through-CSRF-refresh-and-me-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\session-restoration.spec.ts:3:1 › reload restores the edited owned dashboard through CSRF, refresh and me \n  3 passed (1.1m)\n",
+  "stderr": "(node:24244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:36200) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

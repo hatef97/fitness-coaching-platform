@@ -1,0 +1,7 @@
+{
+  "utc": "2026-11-22T21:23:33.416337+00:00",
+  "text_files": 66,
+  "unique_known_private_values": 11,
+  "leaked_files": [],
+  "limits": "Known synthetic passwords/operator credentials/grants only; no OCR or claim to exhaustively scan OTP/TOTP/recovery values."
+}

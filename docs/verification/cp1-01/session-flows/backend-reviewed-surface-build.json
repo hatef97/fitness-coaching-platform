@@ -1,0 +1,34 @@
+{
+  "started_utc": "2026-11-23T19:55:07.325040+00:00",
+  "finished_utc": "2026-11-23T19:55:15.390217+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phone-demo/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.phone-demo.yaml",
+    "build",
+    "backend",
+    "mail-worker"
+  ],
+  "exit_code": 0,
+  "stdout": "#1 [fcp-p1001-phone-demo_mail-worker internal] load build definition from Dockerfile\n#1 transferring dockerfile: 32B done\n#1 DONE 0.1s\n\n#2 [fcp-p1001-phone-demo_backend internal] load build definition from Dockerfile\n#2 transferring dockerfile: 32B 0.0s done\n#2 DONE 0.1s\n\n#3 [fcp-p1001-phone-demo_backend internal] load .dockerignore\n#3 transferring context: 34B done\n#3 DONE 0.0s\n\n#4 [fcp-p1001-phone-demo_mail-worker internal] load .dockerignore\n#4 transferring context: 34B done\n#4 DONE 0.0s\n\n#5 [fcp-p1001-phone-demo_backend internal] load metadata for docker.io/library/python:3.14.10-slim-bookworm\n#5 DONE 0.0s\n\n#6 [fcp-p1001-phone-demo_backend base 1/7] FROM docker.io/library/python:3.14.10-slim-bookworm\n#6 DONE 0.0s\n\n#7 [fcp-p1001-phone-demo_backend internal] load build context\n#7 transferring context: 136.31kB 0.1s done\n#7 DONE 0.1s\n\n#6 [fcp-p1001-phone-demo_mail-worker base 1/7] FROM docker.io/library/python:3.14.10-slim-bookworm\n#6 DONE 0.0s\n\n#5 [fcp-p1001-phone-demo_mail-worker internal] load metadata for docker.io/library/python:3.14.10-slim-bookworm\n#5 DONE 0.0s\n\n#8 [fcp-p1001-phone-demo_backend base 3/7] RUN pip install --no-cache-dir uv==0.13.7\n#8 CACHED\n\n#9 [fcp-p1001-phone-demo_backend base 4/7] COPY pyproject.toml uv.lock ./\n#9 CACHED\n\n#10 [fcp-p1001-phone-demo_backend base 2/7] WORKDIR /app\n#10 CACHED\n\n#11 [fcp-p1001-phone-demo_backend base 5/7] RUN uv sync --frozen --no-dev\n#11 CACHED\n\n#12 [fcp-p1001-phone-demo_mail-worker internal] load build context\n#12 transferring context: 136.31kB 0.1s done\n#12 DONE 0.2s\n\n#13 [fcp-p1001-phone-demo_backend base 6/7] COPY . .\n#13 DONE 0.3s\n\n#14 [fcp-p1001-phone-demo_backend base 7/7] RUN DJANGO_SETTINGS_MODULE=config.settings.assets /opt/venv/bin/python manage.py collectstatic --noinput\n#14 4.499 \n#14 4.499 170 static files copied to '/app/static-collected'.\n#14 DONE 4.7s\n\n#15 [fcp-p1001-phone-demo_backend runtime 1/1] RUN useradd --uid 10001 --create-home app\n#15 DONE 0.4s\n\n#16 [fcp-p1001-phone-demo_backend] exporting to image\n#16 exporting layers\n#16 exporting layers 0.1s done\n#16 writing image sha256:f53817cdef3f1612371c5a9062ed983e9c8e44cf05bbc65e6803028f5201b2bd done\n#16 naming to docker.io/library/fcp-p1001-phone-demo_backend done\n#16 naming to docker.io/library/fcp-p1001-phone-demo_mail-worker done\n#16 DONE 0.2s\n",
+  "stderr": "\nUse 'docker scan' to run Snyk tests against images to find vulnerabilities and learn how to fix them\n",
+  "source_identity": {
+    "before": {
+      "sha256": "80b759a5d1f73c9af2df44d1c2d1a8db8a45194c058d6395758adcabd31cfab6",
+      "manifest": "docs/verification/source-identities/80b759a5d1f73c9af2df44d1c2d1a8db8a45194c058d6395758adcabd31cfab6.json",
+      "files": 442
+    },
+    "after": {
+      "sha256": "80b759a5d1f73c9af2df44d1c2d1a8db8a45194c058d6395758adcabd31cfab6",
+      "manifest": "docs/verification/source-identities/80b759a5d1f73c9af2df44d1c2d1a8db8a45194c058d6395758adcabd31cfab6.json",
+      "files": 442
+    },
+    "changed_during_command": false
+  }
+}

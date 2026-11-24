@@ -1,0 +1,248 @@
+[
+  {
+    "case": "one",
+    "input": "A",
+    "expected": null,
+    "code_points": null
+  },
+  {
+    "case": "two",
+    "input": "AB",
+    "expected": "AB",
+    "code_points": null
+  },
+  {
+    "case": "eighty",
+    "input": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "expected": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "code_points": null
+  },
+  {
+    "case": "eighty-one",
+    "input": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "expected": null,
+    "code_points": null
+  },
+  {
+    "case": "outer-spaces",
+    "input": "  Sara  ",
+    "expected": "Sara",
+    "code_points": null
+  },
+  {
+    "case": "internal-spaces",
+    "input": "Sara  Ali",
+    "expected": "Sara  Ali",
+    "code_points": null
+  },
+  {
+    "case": "persian",
+    "input": "\u0633\u0627\u0631\u0627",
+    "expected": "\u0633\u0627\u0631\u0627",
+    "code_points": null
+  },
+  {
+    "case": "mixed",
+    "input": "Sara 123",
+    "expected": "Sara 123",
+    "code_points": null
+  },
+  {
+    "case": "zwnj",
+    "input": "Ali\u200cReza",
+    "expected": "Ali\u200cReza",
+    "code_points": null
+  },
+  {
+    "case": "supplementary-two",
+    "input": "\ud801\udc00\ud801\udc01",
+    "expected": "\ud801\udc00\ud801\udc01",
+    "code_points": null
+  },
+  {
+    "case": "supplementary-eighty",
+    "input": "\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00",
+    "expected": "\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00",
+    "code_points": null
+  },
+  {
+    "case": "supplementary-eighty-one",
+    "input": "\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00\ud801\udc00",
+    "expected": null,
+    "code_points": null
+  },
+  {
+    "case": "digits",
+    "input": "12",
+    "expected": "12",
+    "code_points": null
+  },
+  {
+    "case": "punctuation",
+    "input": "---",
+    "expected": null,
+    "code_points": null
+  },
+  {
+    "case": "ordinary-punctuation",
+    "input": "O'Neil",
+    "expected": "O'Neil",
+    "code_points": null
+  },
+  {
+    "case": "markup-plain-text",
+    "input": "<b>Sara</b>",
+    "expected": "<b>Sara</b>",
+    "code_points": null
+  },
+  {
+    "case": "spaces",
+    "input": "   ",
+    "expected": null,
+    "code_points": null
+  },
+  {
+    "case": "invisible",
+    "input": "\u200c\u200b",
+    "expected": null,
+    "code_points": null
+  },
+  {
+    "case": "combining-only",
+    "input": "\u0301\u0301",
+    "expected": null,
+    "code_points": null
+  },
+  {
+    "case": "non-decimal-numeric",
+    "input": "\u2167\u2167",
+    "expected": null,
+    "code_points": null
+  },
+  {
+    "case": "newline",
+    "input": "Sara\nAli",
+    "expected": null,
+    "code_points": null
+  },
+  {
+    "case": "outer-newline",
+    "input": "\nSara",
+    "expected": null,
+    "code_points": null
+  },
+  {
+    "case": "tab",
+    "input": "Sara\tAli",
+    "expected": null,
+    "code_points": null
+  },
+  {
+    "case": "nul",
+    "input": "Sara\u0000",
+    "expected": null,
+    "code_points": null
+  },
+  {
+    "case": "line-separator",
+    "input": "Sara\u2028Ali",
+    "expected": null,
+    "code_points": null
+  },
+  {
+    "case": "paragraph-separator",
+    "input": "Sara\u2029Ali",
+    "expected": null,
+    "code_points": null
+  },
+  {
+    "case": "surrogate",
+    "input": "",
+    "expected": null,
+    "code_points": [
+      83,
+      97,
+      114,
+      97,
+      55296
+    ]
+  },
+  {
+    "case": "outer-unicode-space",
+    "input": "\u2003Sara\u00a0",
+    "expected": "Sara",
+    "code_points": null
+  },
+  {
+    "case": "bidi-0x61c",
+    "input": "Sara\u061cAli",
+    "expected": null,
+    "code_points": null
+  },
+  {
+    "case": "bidi-0x200e",
+    "input": "Sara\u200eAli",
+    "expected": null,
+    "code_points": null
+  },
+  {
+    "case": "bidi-0x200f",
+    "input": "Sara\u200fAli",
+    "expected": null,
+    "code_points": null
+  },
+  {
+    "case": "bidi-0x202a",
+    "input": "Sara\u202aAli",
+    "expected": null,
+    "code_points": null
+  },
+  {
+    "case": "bidi-0x202b",
+    "input": "Sara\u202bAli",
+    "expected": null,
+    "code_points": null
+  },
+  {
+    "case": "bidi-0x202c",
+    "input": "Sara\u202cAli",
+    "expected": null,
+    "code_points": null
+  },
+  {
+    "case": "bidi-0x202d",
+    "input": "Sara\u202dAli",
+    "expected": null,
+    "code_points": null
+  },
+  {
+    "case": "bidi-0x202e",
+    "input": "Sara\u202eAli",
+    "expected": null,
+    "code_points": null
+  },
+  {
+    "case": "bidi-0x2066",
+    "input": "Sara\u2066Ali",
+    "expected": null,
+    "code_points": null
+  },
+  {
+    "case": "bidi-0x2067",
+    "input": "Sara\u2067Ali",
+    "expected": null,
+    "code_points": null
+  },
+  {
+    "case": "bidi-0x2068",
+    "input": "Sara\u2068Ali",
+    "expected": null,
+    "code_points": null
+  },
+  {
+    "case": "bidi-0x2069",
+    "input": "Sara\u2069Ali",
+    "expected": null,
+    "code_points": null
+  }
+]
