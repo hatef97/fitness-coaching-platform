@@ -1,0 +1,57 @@
+{
+  "utc": "2026-11-24T14:12:44.867479+00:00",
+  "accounts": [
+    {
+      "profile": "development",
+      "existing_accounts": 73,
+      "existing_rows_unchanged": true,
+      "original_running_state_restored": true
+    },
+    {
+      "profile": "demo",
+      "existing_accounts": 0,
+      "existing_rows_unchanged": true,
+      "original_running_state_restored": true
+    },
+    {
+      "profile": "test",
+      "existing_accounts": 0,
+      "existing_rows_unchanged": true,
+      "original_running_state_restored": true
+    },
+    {
+      "profile": "gateway-tests",
+      "existing_accounts": 67,
+      "existing_rows_unchanged": true,
+      "original_running_state_restored": true
+    },
+    {
+      "profile": "admin-tests",
+      "existing_accounts": 106,
+      "existing_rows_unchanged": true,
+      "original_running_state_restored": true
+    },
+    {
+      "profile": "tls-tests",
+      "existing_accounts": 54,
+      "existing_rows_unchanged": true,
+      "original_running_state_restored": true
+    },
+    {
+      "profile": "professor-demo",
+      "existing_accounts": 33,
+      "existing_rows_unchanged": true,
+      "original_running_state_restored": true
+    },
+    {
+      "profile": "phone-demo",
+      "existing_accounts": 71,
+      "existing_rows_unchanged": true,
+      "original_running_state_restored": true
+    }
+  ],
+  "private_files_unchanged": 110,
+  "method": "Read-only preexisting-account aggregate fingerprints: MD5 of concatenated individual row JSON MD5s, ordered UUID. Seven previously stopped owned historical PostgreSQL containers temporarily started singly and stopped again; no app services started. Phone-demo database remained running.",
+  "migrations_or_resets": false,
+  "diagnostic_correction": "Initial comparison used concatenated raw JSON instead of baseline row hashes and reported a mismatch; baseline algorithm reproduced and all original values matched. No account data changed to obtain a match."
+}

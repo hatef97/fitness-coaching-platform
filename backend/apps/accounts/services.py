@@ -26,8 +26,8 @@ def create_phone_demo_account(phone, category):
     """Approved local challenge caller owns User/profile/session transaction."""
     phone = canonical_phone(phone)
     if (category not in {User.Category.ATHLETE, User.Category.COACH} or
-            not settings.PHONE_DEMO.enabled or phone not in settings.PHONE_DEMO.numbers):
-        raise ValueError("An eligible local synthetic public identity is required.")
+            not settings.PHONE_DEMO.enabled):
+        raise ValueError("An eligible local-demo public identity is required.")
     user = User.objects.create_user(phone=phone, account_category=category,
         identity_kind=User.IdentityKind.PHONE_DEMO, demo_otp_confirmed_at=timezone.now())
     profile = AthleteProfile if category == User.Category.ATHLETE else CoachProfile
@@ -78,7 +78,7 @@ def public_account_eligible(user):
         return False
     legacy = user.identity_kind == User.IdentityKind.EMAIL and user.email is not None and user.email_verified_at is not None
     demo = (user.identity_kind == User.IdentityKind.PHONE_DEMO and settings.PHONE_DEMO.enabled
-        and user.phone in settings.PHONE_DEMO.numbers and user.demo_otp_confirmed_at is not None
+        and user.phone is not None and user.demo_otp_confirmed_at is not None
         and user.phone_verified_at is None)
     if not (legacy or demo):
         return False

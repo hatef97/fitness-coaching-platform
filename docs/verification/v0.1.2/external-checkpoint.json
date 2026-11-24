@@ -1,0 +1,15 @@
+{
+  "utc": "2026-11-24T14:19:03.226265+00:00",
+  "archive": "C:\\Users\\Asus\\fitness-coaching-checkpoints\\fitness-phase1-v012-candidate-uncommitted-20261124T141903Z.zip",
+  "sha256": "f890c8f9dee2f9fd51510e0d992ea01e045e458243947ebb129651e96413d103",
+  "entries": 3412,
+  "crc_all_entries_passed": true,
+  "all_entries_byte_verified_against_workspace": true,
+  "permanent_ticket_records": 25,
+  "private_runtime_data_and_external_backups_excluded": true,
+  "existing20_archives_and2_git_bundles_preserved": true,
+  "candidate_manifest_sha256": "d93bc8185d3e161161daf73d7afe2300bac042b98babe1cb901e52d2aca9cf08",
+  "new_commit_or_tag_created": false,
+  "active_demo_counter_reset": false,
+  "scope": "Public source/evidence checkpoint only, no private credentials or live database volumes. Metadata added after archive and excluded from candidate self-reference. Owner review required before commit/tag. EXT-01/02 unresolved; no Phase2."
+}

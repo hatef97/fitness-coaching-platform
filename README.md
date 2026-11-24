@@ -1,10 +1,12 @@
 # Fitness Coaching Platform ? Hamghadam
 
+> Current approved maintenance candidate: [demo phone usability](docs/setup/v0.1.2-demo-phone-usability.md), P1-025. Every valid Iranian mobile is accepted only in the guarded local demo; explicit OTP entry remains required. v0.1.1 is the existing stable local tag. This prospective v0.1.2 patch is not committed/tagged; earlier candidate and report notes below are historical.
+
 > v0.1.1 candidate: the approved isolated-demo OTP limit/retry/operator correction is implemented and locally applied, pending owner review before any commit/tag. See [patch evidence](docs/verification/v0.1.1/README.md), [operator guide](docs/setup/v0.1.1-demo-otp-limits.md) and [candidate manifest](docs/releases/phase-1-v0.1.1-candidate.json). Stable v0.1.0 and its immutable reports remain preserved; no production/Phase2 release.
 
 **Local technical delivery: FCP-P1-CP1-01-TECHNICAL-20261124.** ApprovedCP1-01phone/UI scope implemented and reconciled: **44stable acceptance sets,42technicalpasses +2technicallyverifiedwithacademicqualifications**. P1-018 ownerhuman report review PASS recorded. EXT-01(12table academic interpretation) and EXT-02(deadline conflict) remain unresolved; no unqualifiedacademic/professoracceptance. Phase2 has not started. No Git release or deployment.
 
-Run the integrated PersianRTL Next.js/React/TypeScript/CSS Modules/Vazirmatn and Django/DRF/PostgreSQL/Redis application at **http://localhost:8087** using the [current phone-demo guide](docs/demo/phase-1-phone-professor-demonstration.md). Public Athlete/Coach phoneOTP is strictly local/synthetic/allowlisted and **not phoneownership verification**. NoSMS is sent; productionphoneauthentication remains unavailable until approved genuineSMS. Administrator email/password/TOTP/recovery stays independent. No laterphase workflows/fake statistics.
+Run the integrated PersianRTL Next.js/React/TypeScript/CSS Modules/Vazirmatn and Django/DRF/PostgreSQL/Redis application at **http://localhost:8087** using the [current phone-demo guide](docs/demo/phase-1-phone-professor-demonstration.md). Public Athlete/Coach phoneOTP is strictly guarded local/demo-only and **not phoneownership verification**. NoSMS is sent; productionphoneauthentication remains unavailable until approved genuineSMS. Administrator email/password/TOTP/recovery stays independent. No laterphase workflows/fake statistics.
 
 Current delivery artifacts:
 

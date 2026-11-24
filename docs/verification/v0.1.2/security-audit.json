@@ -1,0 +1,16 @@
+{
+  "utc": "2026-11-24T14:17:00.017677+00:00",
+  "status": "completed",
+  "intended_files": 143,
+  "known_private_values_compared": 226,
+  "source_texts": 99,
+  "pdfs": 0,
+  "pdf_pages": 0,
+  "pngs": 44,
+  "english_ocr_completed": 44,
+  "ocr_failed": [],
+  "barcodes_decoded": 0,
+  "findings": [],
+  "limits": "Finite local value comparison, bounded credential patterns, English OCR and barcode decoding are not exhaustive absence proof; no secret/recognized text recorded. All application evidence is unmodified.",
+  "preliminary_false_positive": "Public RATE_LIMITED response code collected from recovered public Git tree; excluded public recovery trees from private-secret corpus. No source/evidence modified."
+}

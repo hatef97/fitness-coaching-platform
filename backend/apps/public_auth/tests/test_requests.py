@@ -13,14 +13,14 @@ import pytest
 from apps.accounts.models import User
 from tests.test_security import gateway_client
 from config.phone_demo import PhoneDemo
-from .phone_helpers import allow_phone, transient_code
+from .phone_helpers import canonical_test_phone, transient_code
 from .legacy_mail_helpers import legacy_mail_challenge
 
 
 @pytest.fixture(autouse=True)
 def private_request_configuration(tmp_path, monkeypatch, settings):
     settings.FCP_LIMITER_PREFIX = f"test:p1004:{uuid.uuid4().hex}"
-    settings.PHONE_DEMO = PhoneDemo(True, frozenset())
+    settings.PHONE_DEMO = PhoneDemo(True)
     settings.EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
     for variable, value in [("LIMITER_PEPPER_FILE", secrets.token_bytes(64)),
                             ("OTP_PEPPER_FILE", secrets.token_bytes(64)),
@@ -35,7 +35,7 @@ def test_registration_request_returns_generic_acceptance_without_creating_a_user
     client = gateway_client()
     token = client.get("/api/v1/auth/csrf/").json()["csrfToken"]
     response = client.post("/api/v1/auth/registration/request/", {
-        "phone": allow_phone(), "role": "ATHLETE",
+        "phone": canonical_test_phone(), "role": "ATHLETE",
     }, content_type="application/json", HTTP_X_CSRFTOKEN=token)
     assert response.status_code == 202
     assert set(response.json()) == {"message", "challenge_id", "expires_in", "demo_mode", "demo_otp", "resend_after"}
@@ -62,7 +62,7 @@ def test_real_demo_challenge_for_both_roles_never_enters_email_outbox(role):
 def request_code(client=None, **values):
     client = client or gateway_client()
     token = client.get("/api/v1/auth/csrf/").json()["csrfToken"]
-    data = {"phone": allow_phone(), "role": "ATHLETE", **values}
+    data = {"phone": canonical_test_phone(), "role": "ATHLETE", **values}
     return client.post("/api/v1/auth/registration/request/", data, content_type="application/json", HTTP_X_CSRFTOKEN=token)
 
 
@@ -70,7 +70,7 @@ def request_code(client=None, **values):
 @pytest.mark.parametrize("state", ["missing", "athlete", "coach", "administrator", "inactive"])
 def test_account_state_changes_only_internal_eligibility_and_never_public_response(state):
     from apps.public_auth.models import OTPChallenge
-    phone = allow_phone()
+    phone = canonical_test_phone()
     if state == "administrator":
         User.objects.create_user(f"admin-{uuid.uuid4().hex}@example.test", account_category="ADMINISTRATOR",
             is_staff=True, password=secrets.token_urlsafe(32))
@@ -83,7 +83,7 @@ def test_account_state_changes_only_internal_eligibility_and_never_public_respon
     assert response.status_code == 202
     assert set(response.json()) == {"challenge_id", "message", "expires_in", "demo_mode", "demo_otp", "resend_after"}
     assert response.json()["message"] == "اگر درخواست واجد شرایط باشد، می‌توانید مرحلهٔ تأیید را ادامه دهید."
-    transient_code(response)  # Eligible and ineligible allowlisted states have the same code shape.
+    transient_code(response)  # Eligible and ineligible demo states have the same code shape.
     challenge = OTPChallenge.objects.get(pk=response.json()["challenge_id"])
     assert challenge.eligible is (state in {"missing", "administrator"})
     assert User.objects.count() == before
@@ -112,7 +112,6 @@ def test_invalid_registration_inputs_leave_no_pending_or_persistent_identity(val
 @pytest.mark.django_db
 def test_request_canonicalizes_phone_and_rejects_resend_inside_real_redis_cooldown():
     from apps.public_auth.models import OTPChallenge
-    allow_phone("+989000000001")
     response = request_code(phone=" ۰۹۰۰۰۰۰۰۰۰۱ ", role="COACH")
     assert response.status_code == 202
     challenge = OTPChallenge.objects.get(pk=response.json()["challenge_id"])
@@ -249,7 +248,7 @@ def test_concurrent_workers_do_not_claim_one_message_twice():
 def test_successful_resend_after_real_cooldown_preserves_original_role_and_invalidates_old_challenge(settings):
     import time
     from apps.public_auth.models import OTPChallenge
-    phone = allow_phone()
+    phone = canonical_test_phone()
     first = request_code(phone=phone, role="ATHLETE")
     assert first.status_code == 202
     # Real Redis time governs this boundary; no fake limiter or demo bypass.

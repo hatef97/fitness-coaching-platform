@@ -17,14 +17,14 @@ def test_read_only_admin_displays_phone_identity_without_claiming_ownership(admi
     from config.phone_demo import PhoneDemo
     from apps.accounts.services import create_phone_demo_account
     phone = "+989000000001"
-    settings.PHONE_DEMO = PhoneDemo(True, frozenset({phone}))
+    settings.PHONE_DEMO = PhoneDemo(True)
     public = create_phone_demo_account(phone, "COACH")
     client, _ = verified_client(admin_context)
     detail = client.get(f"/admin/accounts/user/{public.pk}/change/")
     assert detail.status_code == 200
     html = detail.content.decode()
     assert phone in html
-    assert "نمایش دانشگاهی؛ مالکیت شماره تأیید نشده" in html
+    assert "تست برای نسخه دمو؛ مالکیت شماره تأیید نشده" in html
     assert "None" not in html
     before = type(public).objects.filter(pk=public.pk).values().get()
     denied = client.post(f"/admin/accounts/user/{public.pk}/change/", {"phone": "+989000000002"},

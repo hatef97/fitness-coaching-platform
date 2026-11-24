@@ -2,14 +2,14 @@ from datetime import datetime
 import pytest
 
 from .test_requests import private_request_configuration, request_code
-from .phone_helpers import allow_phone
+from .phone_helpers import canonical_test_phone
 from dataclasses import replace
 from config.phone_demo import RequestLimits
 
 
 @pytest.mark.django_db
 def test_request_advertises_configured_cooldown_and_returns_server_retry_on_resend():
-    phone = allow_phone()
+    phone = canonical_test_phone()
     accepted = request_code(phone=phone)
     assert accepted.status_code == 202
     assert accepted.json()["resend_after"] == 30
@@ -25,7 +25,7 @@ def test_request_advertises_configured_cooldown_and_returns_server_retry_on_rese
 @pytest.mark.django_db
 def test_actual_api_returns_longest_quota_wait_instead_of_first_cooldown(settings):
     settings.PHONE_DEMO = replace(settings.PHONE_DEMO, request_limits=RequestLimits(30, 1, 1, 1, 1))
-    phone = allow_phone()
+    phone = canonical_test_phone()
     assert request_code(phone=phone).status_code == 202
     limited = request_code(phone=phone)
     assert limited.status_code == 429
@@ -38,7 +38,7 @@ def test_actual_api_returns_longest_quota_wait_instead_of_first_cooldown(setting
 def test_quota_response_does_not_expose_account_eligibility(settings, existing):
     from apps.accounts.services import create_phone_demo_account
     settings.PHONE_DEMO = replace(settings.PHONE_DEMO, request_limits=RequestLimits(30, 1, 1, 1, 1))
-    target = allow_phone()
+    target = canonical_test_phone()
     if existing:
         create_phone_demo_account(target, "ATHLETE")
     assert request_code().status_code == 202

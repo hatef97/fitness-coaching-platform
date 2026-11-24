@@ -1,0 +1,57 @@
+{
+  "utc": "2026-11-24T14:14:25.250199+00:00",
+  "services": [
+    {
+      "service": "gateway",
+      "running": true,
+      "health": "healthy",
+      "image": "sha256:5813f7eb9b94fac4970f9f576695fe1ed1d53d41586fd3eaa350caf7c4627d9c"
+    },
+    {
+      "service": "backend",
+      "running": true,
+      "health": "healthy",
+      "image": "sha256:c7fd6c6d58875997092560b1097f8270513dbc0528c436ec0b9a20cc3ff233c8"
+    },
+    {
+      "service": "frontend",
+      "running": true,
+      "health": "healthy",
+      "image": "sha256:d236e9d096abf3cada5e7c24309c821456d2dfbdb475f20d96b13c9a452d6318"
+    },
+    {
+      "service": "mail-worker",
+      "running": true,
+      "health": "not-configured",
+      "image": "sha256:c7fd6c6d58875997092560b1097f8270513dbc0528c436ec0b9a20cc3ff233c8"
+    },
+    {
+      "service": "postgres",
+      "running": true,
+      "health": "healthy",
+      "image": "sha256:39d36505873241b90584a61078c0a3af0a226a363854fcc2d722a72ce7a00500"
+    },
+    {
+      "service": "redis",
+      "running": true,
+      "health": "healthy",
+      "image": "sha256:d8642290c6a46f22d8ba0de16c5006b66a63b13412e5b8624912aaeecbc7f525"
+    },
+    {
+      "service": "mailpit",
+      "running": true,
+      "health": "healthy",
+      "image": "sha256:6bee76be921b372f8b452c11321831372a65cab168b57773ee60ca70dc0f3b0e"
+    }
+  ],
+  "loopback_binding_confirmed": true,
+  "runtime_backend_product_python_files_match_workspace": 98,
+  "phone_demo_sample_manifest_is_not_runtime_authority": true,
+  "existing_phone_accounts_preserved": 71,
+  "current_phone_accounts": 77,
+  "authorized_new_synthetic_accounts": 6,
+  "existing_private_files_unchanged": 110,
+  "active_demo_counter_reset": false,
+  "schema_migration": false,
+  "no_engine_or_wsl_restart_performed": true
+}

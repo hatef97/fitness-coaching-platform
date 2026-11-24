@@ -1,0 +1,208 @@
+{
+  "utc": "2026-11-24T14:17:46.953222+00:00",
+  "baseline_commit_preserved": "b0889c858e722baf67f81d41da4b38d8c9f9b444",
+  "branch": "main",
+  "existing_tag_objects_preserved": true,
+  "staged_files": 0,
+  "immutable_baseline_report_evidence_and_ticket_files_unchanged": 2533,
+  "stable_requirement_acceptance_pairs": [
+    [
+      "P1-AC-01",
+      "P1-FR-01"
+    ],
+    [
+      "P1-AC-02",
+      "P1-FR-02"
+    ],
+    [
+      "P1-AC-03",
+      "P1-FR-03"
+    ],
+    [
+      "P1-AC-04",
+      "P1-FR-04"
+    ],
+    [
+      "P1-AC-05",
+      "P1-FR-05"
+    ],
+    [
+      "P1-AC-06",
+      "P1-FR-06"
+    ],
+    [
+      "P1-AC-07",
+      "P1-FR-07"
+    ],
+    [
+      "P1-AC-08",
+      "P1-FR-08"
+    ],
+    [
+      "P1-AC-09",
+      "P1-FR-09"
+    ],
+    [
+      "P1-AC-10",
+      "P1-FR-10"
+    ],
+    [
+      "P1-AC-11",
+      "P1-FR-11"
+    ],
+    [
+      "P1-AC-12",
+      "P1-FR-12"
+    ],
+    [
+      "P1-AC-13",
+      "P1-FR-13"
+    ],
+    [
+      "P1-AC-14",
+      "P1-FR-14"
+    ],
+    [
+      "P1-AC-15",
+      "P1-FR-15"
+    ],
+    [
+      "P1-AC-16",
+      "P1-FR-16"
+    ],
+    [
+      "P1-AC-17",
+      "P1-FR-17"
+    ],
+    [
+      "P1-AC-18",
+      "P1-FR-18"
+    ],
+    [
+      "P1-AC-19",
+      "P1-FR-19"
+    ],
+    [
+      "P1-AC-20",
+      "P1-FR-20"
+    ],
+    [
+      "P1-AC-21",
+      "P1-FR-21"
+    ],
+    [
+      "P1-AC-22",
+      "P1-FR-22"
+    ],
+    [
+      "P1-AC-23",
+      "P1-FR-23"
+    ],
+    [
+      "P1-AC-24",
+      "P1-FR-24"
+    ],
+    [
+      "P1-AC-25",
+      "P1-FR-25"
+    ],
+    [
+      "P1-AC-26",
+      "P1-FR-26"
+    ],
+    [
+      "P1-AC-27",
+      "P1-FR-27"
+    ],
+    [
+      "P1-AC-28",
+      "P1-FR-28"
+    ],
+    [
+      "P1-AC-29",
+      "P1-FR-29"
+    ],
+    [
+      "P1-AC-30",
+      "P1-FR-30"
+    ],
+    [
+      "P1-AC-31",
+      "P1-NFR-01"
+    ],
+    [
+      "P1-AC-32",
+      "P1-NFR-02"
+    ],
+    [
+      "P1-AC-33",
+      "P1-NFR-03"
+    ],
+    [
+      "P1-AC-34",
+      "P1-NFR-04"
+    ],
+    [
+      "P1-AC-35",
+      "P1-NFR-05"
+    ],
+    [
+      "P1-AC-36",
+      "P1-NFR-06"
+    ],
+    [
+      "P1-AC-37",
+      "P1-NFR-07"
+    ],
+    [
+      "P1-AC-38",
+      "P1-NFR-08"
+    ],
+    [
+      "P1-AC-39",
+      "P1-DEL-01"
+    ],
+    [
+      "P1-AC-40",
+      "P1-DEL-02"
+    ],
+    [
+      "P1-AC-41",
+      "P1-DEL-03"
+    ],
+    [
+      "P1-AC-42",
+      "P1-DEL-04"
+    ],
+    [
+      "P1-AC-43",
+      "P1-DEL-05"
+    ],
+    [
+      "P1-AC-44",
+      "P1-DEL-06"
+    ]
+  ],
+  "passing_source_stable_final_command_records": [
+    "final-postgresql-security",
+    "host-regression",
+    "final-frontend-unit",
+    "final-backend-image-build",
+    "final-frontend-production-build",
+    "final-browser"
+  ],
+  "tested_source_identity": {
+    "sha256": "7506370d6c19bf75f3c4569cda46eb033cf0fb4381307ad9ebe50b90eca88ed8",
+    "manifest": "docs/verification/source-identities/7506370d6c19bf75f3c4569cda46eb033cf0fb4381307ad9ebe50b90eca88ed8.json",
+    "files": 475
+  },
+  "posttest_source_difference": {
+    "paths": [
+      "docs/specifications/phase-1-acceptance-checklist.md"
+    ],
+    "reason": "Only checklist status note changed from pending to scoped verified evidence; all runtime/config/test/build inputs retain tested bytes."
+  },
+  "no_migration_files_changed": true,
+  "diagnostic_correction": "An initial pair-count regex included FR/NFR only and counted38; including the unchanged six DEL pairs confirms44. No requirement or mapping changed to satisfy this check.",
+  "diff_whitespace_check": "passed with cr-at-eol matching baseline Windows CRLF, no Git config changed"
+}

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { normalizeCode, verifyRegistration, verifyLogin } from "./publicSession";
 import { RequestFailure } from "./otpRequests";
 import styles from "./auth.module.css";
+import { demoDisclosureTitle, demoDisclosureExplanation } from "./demoCopy";
 
 export function OTPVerification({ challengeId, mode, demoCode, onVerified }: {
   challengeId: string; mode: "registration" | "login"; demoCode: string | null; onVerified: () => void;
@@ -36,9 +37,10 @@ export function OTPVerification({ challengeId, mode, demoCode, onVerified }: {
     <p role="alert" id="verify-error" className={styles.error}>{error}</p>
     <button className={styles.primaryButton} type="submit" disabled={pending}>{pending ? "در حال تأیید…" : mode === "registration" ? "تأیید و ساخت حساب" : "تأیید و ورود"}</button>
   </form><aside className={styles.demoNotice} data-private-otp>
-    <strong>نمایش دانشگاهی؛ تأیید مالکیت شماره نیست</strong>
-    {demoCode ? <><p>کد واقعی این درخواست، فقط برای شمارهٔ نمونهٔ مجاز:</p><output className={styles.demoCode} data-demo-otp aria-label="کد نمایشی" dir="ltr">{demoCode}</output></>
-      : <p>اگر شماره در فهرست نمونه‌های مجاز باشد، کد در این بخش نمایش داده می‌شود.</p>}
-    <small>این کد را در تصویر، گزارش یا فایل ذخیره نکنید.</small>
+    <strong>{demoDisclosureTitle}</strong>
+    <p>{demoDisclosureExplanation}</p>
+    {demoCode ? <><p>کد واقعی این درخواست در نسخهٔ دمو:</p><output className={styles.demoCode} data-demo-otp aria-label="کد نسخهٔ دمو" dir="ltr">{demoCode}</output></>
+      : <p>کد در دسترس نیست. دوباره درخواست دهید؛ تأیید کد برای ورود لازم است.</p>}
+    <small>این کد فقط برای تست نسخهٔ دمو است؛ آن را در تصویر، گزارش یا فایل ذخیره نکنید.</small>
   </aside></section>;
 }

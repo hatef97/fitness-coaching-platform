@@ -1,0 +1,39 @@
+{
+  "started_utc": "2026-11-24T14:11:18.259360+00:00",
+  "finished_utc": "2026-11-24T14:11:23.256196+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phone-demo/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.phone-demo.yaml",
+    "-f",
+    "infra/compose.admin.yaml",
+    "-f",
+    "infra/compose.phone-admin.yaml",
+    "build",
+    "backend",
+    "mail-worker",
+    "operations"
+  ],
+  "exit_code": 0,
+  "stdout": "#1 [fcp-p1001-phone-demo_operations internal] load build definition from Dockerfile\n#1 transferring dockerfile: 32B done\n#1 DONE 0.0s\n\n#2 [fcp-p1001-phone-demo_mail-worker internal] load build definition from Dockerfile\n#2 transferring dockerfile: 32B done\n#2 DONE 0.0s\n\n#3 [fcp-p1001-phone-demo_backend internal] load build definition from Dockerfile\n#3 transferring dockerfile: 32B done\n#3 DONE 0.0s\n\n#4 [fcp-p1001-phone-demo_operations internal] load .dockerignore\n#4 transferring context: 34B done\n#4 DONE 0.0s\n\n#5 [fcp-p1001-phone-demo_backend internal] load .dockerignore\n#5 transferring context: 34B done\n#5 DONE 0.0s\n\n#6 [fcp-p1001-phone-demo_mail-worker internal] load .dockerignore\n#6 transferring context: 34B done\n#6 DONE 0.0s\n\n#7 [fcp-p1001-phone-demo_mail-worker internal] load metadata for docker.io/library/python:3.14.10-slim-bookworm\n#7 DONE 0.0s\n\n#8 [fcp-p1001-phone-demo_operations base 1/7] FROM docker.io/library/python:3.14.10-slim-bookworm\n#8 DONE 0.0s\n\n#9 [fcp-p1001-phone-demo_operations internal] load build context\n#9 transferring context: 97.21kB 0.0s done\n#9 DONE 0.0s\n\n#8 [fcp-p1001-phone-demo_backend base 1/7] FROM docker.io/library/python:3.14.10-slim-bookworm\n#8 DONE 0.0s\n\n#7 [fcp-p1001-phone-demo_backend internal] load metadata for docker.io/library/python:3.14.10-slim-bookworm\n#7 DONE 0.0s\n\n#10 [fcp-p1001-phone-demo_mail-worker internal] load build context\n#10 transferring context: 97.21kB 0.0s done\n#10 DONE 0.1s\n\n#11 [fcp-p1001-phone-demo_backend internal] load build context\n#11 transferring context: 97.21kB 0.0s done\n#11 DONE 0.1s\n\n#12 [fcp-p1001-phone-demo_operations base 2/7] WORKDIR /app\n#12 CACHED\n\n#13 [fcp-p1001-phone-demo_operations base 4/7] COPY pyproject.toml uv.lock ./\n#13 CACHED\n\n#14 [fcp-p1001-phone-demo_operations base 3/7] RUN pip install --no-cache-dir uv==0.13.7\n#14 CACHED\n\n#15 [fcp-p1001-phone-demo_operations base 5/7] RUN uv sync --frozen --no-dev\n#15 CACHED\n\n#16 [fcp-p1001-phone-demo_operations base 6/7] COPY . .\n#16 DONE 0.2s\n\n#17 [fcp-p1001-phone-demo_operations base 7/7] RUN DJANGO_SETTINGS_MODULE=config.settings.assets /opt/venv/bin/python manage.py collectstatic --noinput\n#17 2.503 \n#17 2.503 170 static files copied to '/app/static-collected'.\n#17 DONE 2.7s\n\n#18 [fcp-p1001-phone-demo_operations runtime 1/1] RUN useradd --uid 10001 --create-home app\n#18 DONE 0.3s\n\n#19 [fcp-p1001-phone-demo_mail-worker] exporting to image\n#19 exporting layers 0.1s done\n#19 exporting layers 0.1s done\n#19 writing image sha256:c7fd6c6d58875997092560b1097f8270513dbc0528c436ec0b9a20cc3ff233c8 done\n#19 naming to docker.io/library/fcp-p1001-phone-demo_mail-worker done\n#19 naming to docker.io/library/fcp-p1001-phone-demo_backend done\n#19 naming to docker.io/library/fcp-p1001-phone-demo_operations done\n#19 DONE 0.3s\n",
+  "stderr": "\nUse 'docker scan' to run Snyk tests against images to find vulnerabilities and learn how to fix them\n",
+  "source_identity": {
+    "before": {
+      "sha256": "7506370d6c19bf75f3c4569cda46eb033cf0fb4381307ad9ebe50b90eca88ed8",
+      "manifest": "docs/verification/source-identities/7506370d6c19bf75f3c4569cda46eb033cf0fb4381307ad9ebe50b90eca88ed8.json",
+      "files": 475
+    },
+    "after": {
+      "sha256": "7506370d6c19bf75f3c4569cda46eb033cf0fb4381307ad9ebe50b90eca88ed8",
+      "manifest": "docs/verification/source-identities/7506370d6c19bf75f3c4569cda46eb033cf0fb4381307ad9ebe50b90eca88ed8.json",
+      "files": 475
+    },
+    "changed_during_command": false
+  }
+}

@@ -1,5 +1,20 @@
 ﻿# Phase 1 implementation checkpoint - CP1-01
 
+## Owner-authorized local v0.1.2 checkpoint - 2026-11-24
+
+The owner reviewed and approved P1-025/v0.1.2 and explicitly authorized the local main commit `fix: simplify demo phone authentication and update Persian copy`, annotatedv0.1.2 `Phase 1 - Demo Phone Authentication Usability Patch`, and a verified external Git bundle. This supersedes prior pending-review statements below. See [checkpoint procedure](../releases/phase-1-v0.1.2-git-checkpoint.md). Existing v0.1.0/v0.1.1 commits/tag objects and historical reports/evidence remain unchanged. No OTP-consuming rerun/reset, data mutation, remote/push/deploy/history rewrite or Phase2 is authorized or needed for checkpointing. Candidate manifest lifecycle-only update retains all approved product/test/immutable evidence hashes. Actual final identity comes from Git and the final checkpoint report; no self-referential commit hash is invented here. Last completed P1-025, no active implementation ticket, EXT-01/EXT-02 unresolved. Stop after verification; no further phase work.
+
+
+## Maintenance candidate P1-025 / prospective v0.1.2 - ready for owner review
+
+Last completed P1-025; no active implementation ticket. Baseline main/v0.1.1 remains b0889c858e722baf67f81d41da4b38d8c9f9b444. Any valid Iranian phone is accepted only in the guarded local demo; registration/sign-in require explicit OTP entry. Exact heading and natural no-ownership copy verified. No schema migration or production phone enablement.
+
+- Actual final checks:571 PostgreSQL/auth/security passed202.15s;141host passed43.35s;79frontendunits; production backend/frontend type/build passed;4 real Chromium both-role new/returning/profile/reload/logout journeys passed13.0s. Source stable during commands. Initial RED/intermediate fixture failure preserved; overlapping focused results not summed.
+- Independent Spec: P2 stale browser assertion and P3 landing sample wording corrected, affected browser/build passed. Independent Standards:0documented violations,1low helper-name heuristic corrected, final571passed. Root reviewed small corrections; no unresolved confirmed in-scope finding, no independent re-review claimed.
+- All7candidate services running,6configured health checks healthy;98runtimebackend productPythonfiles match workspace. No active counter reset or namespace/pepper change.333legacy+71existingdemoaccounts and110privatefiles preserved;6newcontrolled synthetic journey accounts added(total77).20existingarchives+2Gitbundles rehashed unchanged. Historical app services remain stopped; seven owned historical PostgreSQL containers started singly only for read-only fingerprints, then stopped again.
+- Evidence/setup: docs/verification/v0.1.2/README.md and docs/setup/v0.1.2-demo-phone-usability.md.28final safe PNGs plus16initial PNGs; no code-visible screenshots/trace/video or OTP values retained. Historical professor reports/human approval unchanged. Original44IDs preserved; scoped patch evidence supplements baseline acceptance.
+- Next eligible action: owner review of this uncommitted patch; commit/tag requires separate approval. No pending coding blocker. No remote/push/deploy/Phase2/destructive operation or engine/WSL restart performed. EXT-01/EXT-02 remain unresolved; no new professor acceptance.
+
 ## Authorized v0.1.1 local Git checkpoint ? 2026-11-24
 
 The owner reviewed and approved the verified patch and explicitly authorized only a local commit on `main`, message `fix: improve demo OTP limits and retry feedback`, and annotated `v0.1.1`, description `Phase 1 - Demo OTP Usability Patch`. This supersedes the earlier pending-approval statements below and in the assembly-time candidate documents. No active-demo counter reset, new remote, push, history rewrite, deployment or Phase2 is authorized. EXT-01/02 remain unresolved; technical delivery is not professor acceptance.

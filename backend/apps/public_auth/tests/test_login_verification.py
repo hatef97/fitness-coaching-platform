@@ -6,13 +6,13 @@ from apps.public_auth.tests.test_registration_verification import (
     private_verification_configuration, issue_registration, verify,
 )
 from tests.test_security import gateway_client
-from .phone_helpers import allow_phone, transient_code
+from .phone_helpers import canonical_test_phone, transient_code
 
 
 def issue_login(phone, client=None):
     client = client or gateway_client()
     csrf = client.get("/api/v1/auth/csrf/").json()["csrfToken"]
-    phone = allow_phone(phone)
+    phone = canonical_test_phone(phone)
     response = client.post("/api/v1/auth/login/request/", {"phone": phone},
                            content_type="application/json", HTTP_X_CSRFTOKEN=csrf)
     assert response.status_code == 202
@@ -111,7 +111,7 @@ def test_login_rechecks_bound_current_account_after_challenge_issuance(state):
     elif state == "deleted":
         user.delete()  # Guarded disposable test database only.
     elif state == "changed-phone":
-        User.objects.filter(pk=user.pk).update(phone=allow_phone())
+        User.objects.filter(pk=user.pk).update(phone=canonical_test_phone())
     else:
         AthleteProfile.objects.filter(user=user).delete()
         User.objects.filter(pk=user.pk).update(account_category="ADMINISTRATOR", is_staff=True,
@@ -250,7 +250,7 @@ def test_decoy_login_verification_is_generic_without_account_or_session_creation
     from django.utils import timezone
     from apps.accounts.models import User
     from apps.public_auth.models import PublicSession
-    phone = allow_phone()
+    phone = canonical_test_phone()
     if state != "missing":
         admin = state == "administrator"
         if admin:

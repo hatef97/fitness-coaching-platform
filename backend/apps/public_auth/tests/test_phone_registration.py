@@ -12,7 +12,7 @@ PHONE = "+989000000001"
 
 @pytest.fixture(autouse=True)
 def phone_context(private_verification_configuration, settings):
-    settings.PHONE_DEMO = PhoneDemo(True, frozenset({PHONE, "+989000000002"}))
+    settings.PHONE_DEMO = PhoneDemo(True)
 
 
 def browser():
@@ -24,7 +24,7 @@ def browser():
 
 @pytest.mark.django_db(transaction=True)
 @pytest.mark.parametrize("role", ["ATHLETE", "COACH"])
-def test_real_allowlisted_phone_registration_is_atomic_and_not_phone_ownership(role):
+def test_real_demo_phone_registration_is_atomic_and_not_phone_ownership(role):
     client, csrf = browser()
     accepted = client.post("/api/v1/auth/registration/request/", {"phone": "09000000001", "role": role},
         content_type="application/json", HTTP_X_CSRFTOKEN=csrf)
@@ -62,12 +62,14 @@ def test_real_allowlisted_phone_registration_is_atomic_and_not_phone_ownership(r
 
 
 @pytest.mark.django_db
-def test_nonallowlisted_phone_is_a_generic_decoy_without_code_disclosure_or_account():
+def test_valid_phone_outside_former_sample_list_discloses_code_without_creating_an_account():
     client, csrf = browser()
     response = client.post("/api/v1/auth/registration/request/", {"phone": "+989000000099", "role": "ATHLETE"},
         content_type="application/json", HTTP_X_CSRFTOKEN=csrf)
-    assert response.status_code == 202 and response.json().get("demo_otp") is None
-    assert not OTPChallenge.objects.get(pk=response.json()["challenge_id"]).eligible
+    assert response.status_code == 202
+    from .phone_helpers import transient_code
+    transient_code(response)
+    assert OTPChallenge.objects.get(pk=response.json()["challenge_id"]).eligible
     assert not User.objects.exists() and not PublicSession.objects.exists()
 
 

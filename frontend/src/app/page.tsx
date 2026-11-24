@@ -14,14 +14,14 @@ export default function Home() {
           <h1 id="welcome">قدم‌های کوچک،<br /><em>شروع‌های بزرگ.</em></h1>
           <p className={styles.intro}>هم‌قدم، فضای شخصی ورزشکار و مربی. حساب خود را بسازید و اطلاعاتتان را در یک جای روشن و ساده مدیریت کنید.</p>
           <div className={styles.actions}><Link className={styles.primary} href="/register">شروع همراهی <span aria-hidden="true">←</span></Link><Link href="/sign-in">از قبل حساب دارید؟ ورود</Link></div>
-          <p className={styles.note}>در نسخهٔ دانشگاهی، ورود با شماره‌های نمونه و کد نمایشی انجام می‌شود؛ این نمایش، اثبات مالکیت شماره نیست.</p>
+          <p className={styles.note}>برای تست نسخهٔ دمو، هر شمارهٔ همراه معتبر ایرانی پذیرفته می‌شود. کد را از روی صفحه وارد کنید؛ این روش، مالکیت واقعی شماره را تأیید نمی‌کند.</p>
         </section>
         <div className={styles.art} aria-hidden="true">
           <svg viewBox="0 0 360 390" fill="none"><circle cx="180" cy="184" r="134" stroke="currentColor" opacity=".25" /><circle cx="180" cy="184" r="100" stroke="currentColor" opacity=".3" /><path d="M80 268V143a48 48 0 0 1 96 0v78a44 44 0 0 0 88 0V106" stroke="currentColor" strokeWidth="18" strokeLinecap="round" /><path d="M61 268h38M245 106h38" stroke="currentColor" strokeWidth="9" strokeLinecap="round" /></svg>
           <p>حرکت · تعادل · تداوم</p>
         </div>
       </main>
-      <footer className={styles.footer}><span>هم‌قدم، سکوی مربیگری تناسب اندام</span><span>نسخهٔ دانشگاهی · حساب شخصی ورزشکار و مربی</span></footer>
+      <footer className={styles.footer}><span>هم‌قدم، سکوی مربیگری تناسب اندام</span><span>نسخهٔ دمو · حساب شخصی ورزشکار و مربی</span></footer>
     </div>
   );
 }

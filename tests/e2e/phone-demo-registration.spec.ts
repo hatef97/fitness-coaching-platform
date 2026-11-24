@@ -13,7 +13,7 @@ function freshSyntheticPhone(): string {
     "-c", "SELECT phone FROM accounts_user WHERE identity_kind='PHONE_DEMO'"],
     { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).split(/\r?\n/).map(value => value.trim());
   const phone = manifest.synthetic_numbers.find((value: unknown) => typeof value === "string" && /^\+989[0-9]{9}$/.test(value) && !used.includes(value));
-  assert.equal(typeof phone, "string", "A new explicitly allowlisted synthetic identity is required");
+  assert.equal(typeof phone, "string", "A new controlled synthetic test identity is required");
   return phone;
 }
 
@@ -76,7 +76,7 @@ for (const role of ["ATHLETE", "COACH"] as const) {
       await expect(page).toHaveURL(new RegExp(`/${role.toLowerCase()}/dashboard$`));
       await expect(page.getByTestId("own-phone")).toHaveText(phone);
       await expect(page.getByTestId("own-name")).toHaveText(name);
-      await expect(page.getByText("تأیید نشده؛ نمایش دانشگاهی", { exact: true })).toBeVisible();
+      await expect(page.getByText("تأیید نشده؛ فقط تست نسخهٔ دمو", { exact: true })).toBeVisible();
       stage = "responsive actual account screenshots";
       const layouts = [];
       for (const width of [360, 768, 1440]) {

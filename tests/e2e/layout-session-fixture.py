@@ -18,12 +18,19 @@ from django.db import connection, transaction
 from apps.accounts.models import User
 from apps.accounts.services import public_account_eligible
 from apps.public_auth.sessions import create_session
+from apps.accounts.validation import canonical_phone
 
 if (os.environ.get("FCP_LAYOUT_TEST_SETUP"), os.environ.get("FCP_ENVIRONMENT"),
         os.environ.get("FCP_LOCAL_PROFILE"), connection.settings_dict["NAME"],
         settings.PHONE_DEMO.enabled) != ("1", "demo", "phone-demo", "fcp_phone_demo", True):
     raise RuntimeError("Layout fixture refuses this environment")
-role, earliest, mode = sys.argv[1:]
+role, earliest, mode, fixture_json = sys.argv[1:]
+fixture = json.loads(fixture_json)
+numbers = fixture.get("synthetic_numbers")
+if (fixture.get("purpose") != "local-university-demo-synthetic-only" or not isinstance(numbers, list)
+        or not 1 <= len(numbers) <= 512 or len(set(numbers)) != len(numbers)
+        or not all(isinstance(number, str) and canonical_phone(number) == number for number in numbers)):
+    raise RuntimeError("Explicit controlled layout-test fixture numbers are required")
 if role not in {"ATHLETE", "COACH"} or mode not in {"incomplete", "complete"}:
     raise RuntimeError("Only an existing synthetic public account is eligible")
 floor = datetime.fromisoformat(earliest)
@@ -31,7 +38,7 @@ if floor.tzinfo is None:
     raise RuntimeError("Explicit fixture time boundary required")
 with transaction.atomic():
     query = User.objects.select_for_update().filter(account_category=role,
-        phone__in=settings.PHONE_DEMO.numbers, identity_kind="PHONE_DEMO",
+        phone__in=numbers, identity_kind="PHONE_DEMO",
         demo_otp_confirmed_at__isnull=False, email__isnull=True,
         is_staff=False, is_superuser=False, is_active=True,
         created_at__gte=floor)

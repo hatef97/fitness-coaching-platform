@@ -1,0 +1,36 @@
+{
+  "started_utc": "2026-11-24T11:11:07.893985+00:00",
+  "finished_utc": "2026-11-24T11:11:11.715593+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pytest",
+    "backend/tests/test_any_demo_phone_configuration.py",
+    "backend/tests/test_phone_demo_configuration.py",
+    "backend/tests/test_phone_demo_boundary.py",
+    "backend/tests/test_demo_request_limits.py",
+    "backend/tests/test_demo_limit_console.py",
+    "-q",
+    "--tb=short"
+  ],
+  "exit_code": 0,
+  "stdout": "........................................................................ [ 94%]\n....                                                                     [100%]\n76 passed in 1.66s\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "ce085b5694fad65ef40ffc72f5cbb949846c9976435683df9b6dc15a65c09c44",
+      "manifest": "docs/verification/source-identities/ce085b5694fad65ef40ffc72f5cbb949846c9976435683df9b6dc15a65c09c44.json",
+      "files": 474
+    },
+    "after": {
+      "sha256": "ce085b5694fad65ef40ffc72f5cbb949846c9976435683df9b6dc15a65c09c44",
+      "manifest": "docs/verification/source-identities/ce085b5694fad65ef40ffc72f5cbb949846c9976435683df9b6dc15a65c09c44.json",
+      "files": 474
+    },
+    "changed_during_command": false
+  }
+}

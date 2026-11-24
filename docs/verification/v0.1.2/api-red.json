@@ -1,0 +1,42 @@
+{
+  "started_utc": "2026-11-24T11:04:23.103425+00:00",
+  "finished_utc": "2026-11-24T11:04:37.695397+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1017-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/public_auth/tests/test_any_demo_phone.py",
+    "-q",
+    "--tb=short",
+    "-o",
+    "cache_dir=/tmp/pytest-cache"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n___ test_number_outside_old_samples_requires_entered_otp_before_registration ___\napps/public_auth/tests/test_any_demo_phone.py:21: in test_number_outside_old_samples_requires_entered_otp_before_registration\n    assert valid_code, \"A real transient demo code must be disclosed for every valid demo phone; value omitted\"\nE   AssertionError: A real transient demo code must be disclosed for every valid demo phone; value omitted\nE   assert False\n=========================== short test summary info ============================\nFAILED apps/public_auth/tests/test_any_demo_phone.py::test_number_outside_old_samples_requires_entered_otp_before_registration\n1 failed in 3.14s\n",
+  "stderr": "Container fcp-p1002-tests-redis_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\nContainer fcp-p1002-tests-mailpit_test-1  Running\n",
+  "source_identity": {
+    "before": {
+      "sha256": "580e23c5905d24bb889cadfd22bb3c6327874dd3eee713d0bd03879d95258cb1",
+      "manifest": "docs/verification/source-identities/580e23c5905d24bb889cadfd22bb3c6327874dd3eee713d0bd03879d95258cb1.json",
+      "files": 473
+    },
+    "after": {
+      "sha256": "580e23c5905d24bb889cadfd22bb3c6327874dd3eee713d0bd03879d95258cb1",
+      "manifest": "docs/verification/source-identities/580e23c5905d24bb889cadfd22bb3c6327874dd3eee713d0bd03879d95258cb1.json",
+      "files": 473
+    },
+    "changed_during_command": false
+  }
+}

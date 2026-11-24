@@ -1,5 +1,7 @@
 # Fitness Coaching Platform — Phase 1 Technical Plan
 
+> Approved 2026-11-24 local-demo amendment ([current instructions](phase-1-patch-012-demo-phone-usability.md)) supersedes earlier allowlisted/sample-only phone policy: every valid Iranian mobile may receive its real challenge in the exact guarded local demo. Registration and login still require explicit OTP entry. Production auth remains unavailable; no migration or security-policy relaxation outside this local number restriction. Prior report/test evidence remains historical, with new evidence under docs/verification/v0.1.2/.
+
 > Approved v0.1.1 maintenance addendum: [demo request policy, atomic Redis retry and host-only operator scope](phase-1-patch-011-demo-limits.md). Existing architecture, routes,44IDs, PostgreSQL session authority and production security limits remain. No migration, active-demo reset, commit/tag/deploy or Phase2 is authorized.
 
 > **Delivery status2026-11-24 (normative requirements unchanged):** CP1-01technicalimplementation/reconciliation and ownerhuman018review are complete within their scopes; current acceptance is [42technicalpasses +2academicqualifications](../releases/phase-1-acceptance.json). Historical planning/pending notices below retain provenance and are superseded for implementation status. Q27-A/D18/all44IDs unchanged. EXT-01/02unresolved; no unqualifiedacademic/professoracceptance orPhase2.

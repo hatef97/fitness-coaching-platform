@@ -8,6 +8,7 @@ import { OTPVerification } from "./OTPVerification";
 import { BrowserSessionCleanup } from "./BrowserSessionCleanup";
 import { canonicalPhone, PhoneNumberError } from "./phone";
 import { AuthFrame } from "../ui/PlatformShell";
+import { demoDisclosureTitle, demoDisclosureExplanation } from "./demoCopy";
 
 export function OTPRequestForm({ mode }: { mode: "registration" | "login" }) {
   const registering = mode === "registration";
@@ -96,9 +97,9 @@ export function OTPRequestForm({ mode }: { mode: "registration" | "login" }) {
       {expired && <p role="alert" className={styles.error}>زمان نمایش کد تمام شد. یک کد تازه درخواست کنید.</p>}
       {accepted && <OTPVerification key={accepted.challenge_id} challengeId={accepted.challenge_id} mode={mode}
         demoCode={accepted.demo_otp} onVerified={() => { setAccepted(null); setExpiresAt(0); }} />}
-      {!accepted && <aside className={styles.demoNotice}><strong>نمایش دانشگاهی</strong><p>کد فقط برای شماره‌های نمونهٔ مجاز در همین صفحه نمایش داده می‌شود. این روش، مالکیت شمارهٔ همراه را تأیید نمی‌کند.</p></aside>}
+      {!accepted && <aside className={styles.demoNotice}><strong>{demoDisclosureTitle}</strong><p>{demoDisclosureExplanation}</p></aside>}
       {!registering && <aside aria-label="راهنمای دسترسی به حساب" className={styles.recovery}>
-        <p>ورود تازه فقط با شمارهٔ نمونهٔ مجاز انجام می‌شود. حساب‌های ایمیلی پیشین خودکار به شماره متصل نمی‌شوند. تغییر شماره، اتصال حساب یا بازیابی جایگزین در این نسخه ارائه نمی‌شود.</p>
+        <p>ورود نسخهٔ دمو با هر شمارهٔ همراه معتبرِ ثبت‌شده انجام می‌شود. اگر هنوز حساب ندارید، ابتدا ثبت‌نام کنید. حساب‌های ایمیلی پیشین خودکار به شماره متصل نمی‌شوند. تغییر شماره، اتصال حساب یا بازیابی جایگزین در این نسخه ارائه نمی‌شود.</p>
         <p>نشست معتبر قبلی تا پایان اعتبار یا لغو آن قابل استفاده است؛ این محدودیت، تعهدات حریم خصوصی و حذف داده را از بین نمی‌برد.</p>
         <Link href="/account/profile">مشاهدهٔ حساب با نشست فعلی</Link>
       </aside>}

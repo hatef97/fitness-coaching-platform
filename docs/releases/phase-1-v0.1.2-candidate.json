@@ -1,0 +1,1020 @@
+{
+  "candidate": "v0.1.2",
+  "version_status": "prospective owner-review candidate only",
+  "assembled_utc": "2026-11-24T14:18:35.769415+00:00",
+  "kind": "layered-local-uncommitted-patch-candidate",
+  "committed": false,
+  "baseline_commit": "b0889c858e722baf67f81d41da4b38d8c9f9b444",
+  "baseline_tag": "v0.1.1",
+  "baseline_tag_object": "ac065d96d2b9e269c6f2650c222eb55ac4448f6f",
+  "delta_files": [
+    {
+      "path": ".scratch/phase-1/issues/P1-025-any-valid-demo-phone-and-explicit-otp.md",
+      "sha256": "02f78ace814f7e2a6d0c416f9e59682975bed4d1bd08c20a1de8aa12cd24faca",
+      "bytes": 3312
+    },
+    {
+      "path": "README.md",
+      "sha256": "20703960cc2ff4641cf00669de7eb82d85175d998bd852bab59ca7a644fb540c",
+      "bytes": 4982
+    },
+    {
+      "path": "backend/apps/accounts/services.py",
+      "sha256": "0a63ec88cdc01bfd76145dedbcb72da13db862504df4186b823dd60e8ba98757",
+      "bytes": 5967
+    },
+    {
+      "path": "backend/apps/admin_security/read_only.py",
+      "sha256": "a4bdae0427187e1a10a14b6568ab02ff1b071fac1c0334000a65121c70dd4867",
+      "bytes": 3065
+    },
+    {
+      "path": "backend/apps/admin_security/tests/test_returning_administration.py",
+      "sha256": "c135c2f06d0133f8d78d8c2a216070d93b2f7eb6c369743e1842affe8aaf97ef",
+      "bytes": 11188
+    },
+    {
+      "path": "backend/apps/public_auth/api.py",
+      "sha256": "cf2899b1688075f389f85a9c7ce37193ff725020f4cca2fed7aed1037d77c9db",
+      "bytes": 16567
+    },
+    {
+      "path": "backend/apps/public_auth/otp.py",
+      "sha256": "fad1341c95d61bf997fe67210697d5508ba81626a619d4c87bbfc31c5dba2c6b",
+      "bytes": 5217
+    },
+    {
+      "path": "backend/apps/public_auth/tests/phone_helpers.py",
+      "sha256": "75bc6c1e784ef5f6ee718ca0444c127f12389cdff195544ada9a09e9b6441cce",
+      "bytes": 634
+    },
+    {
+      "path": "backend/apps/public_auth/tests/test_any_demo_phone.py",
+      "sha256": "8ee68f06982b8958f50c57372a4b7b60e349100e7bd38f6ebacdfdd67cd143d4",
+      "bytes": 5016
+    },
+    {
+      "path": "backend/apps/public_auth/tests/test_login_requests.py",
+      "sha256": "b489eeb42c7c5adb46bfd7aa17dffc9187436b55b7f048d8e04d488d686b4e60",
+      "bytes": 5654
+    },
+    {
+      "path": "backend/apps/public_auth/tests/test_login_verification.py",
+      "sha256": "3d9ca6f1f904a92812eba7bf68ffb754f57118c415de511389a13d8ab1d73226",
+      "bytes": 17354
+    },
+    {
+      "path": "backend/apps/public_auth/tests/test_phone_acceptance_timing.py",
+      "sha256": "60f904dd3db083dae7e11ad429d6a29a3e326508c054fc0c032dac312badbb09",
+      "bytes": 4231
+    },
+    {
+      "path": "backend/apps/public_auth/tests/test_phone_registration.py",
+      "sha256": "cf32b786c1854c8ba16f61040e4e1b50f7d7c0527b5469e62f3bdfadafcb5e3e",
+      "bytes": 5643
+    },
+    {
+      "path": "backend/apps/public_auth/tests/test_registration_verification.py",
+      "sha256": "295e67cc1a01a30cdc407c6948e42c9f659178ffdbde327a997bc0a128c6c016",
+      "bytes": 29149
+    },
+    {
+      "path": "backend/apps/public_auth/tests/test_requests.py",
+      "sha256": "4c1c7e9387bfc23c43f912aa22b9bd20ecb55e11f2be58a5cd62a50ebcf7417a",
+      "bytes": 12836
+    },
+    {
+      "path": "backend/apps/public_auth/tests/test_retry_api.py",
+      "sha256": "91a836c1bcebe1c228c179ae7fc40806dbc5bfcb217e6e7fba012a669281bf0a",
+      "bytes": 2933
+    },
+    {
+      "path": "backend/apps/public_auth/verification.py",
+      "sha256": "aae0fb77fb6a1330fed9dc21f0b75e27ffba90b5a6820985c076cfee16fda90a",
+      "bytes": 5048
+    },
+    {
+      "path": "backend/config/phone_demo.py",
+      "sha256": "f6181b8777f221a7552c31eb980727f47a5d3ba03447127b13a44ff57c0c9a8e",
+      "bytes": 3136
+    },
+    {
+      "path": "backend/tests/test_any_demo_phone_configuration.py",
+      "sha256": "d7372ba0756f6f6b266a8e51491cc6abd655db2a9ab4f858ad452f4f51c499d4",
+      "bytes": 346
+    },
+    {
+      "path": "backend/tests/test_phone_demo_boundary.py",
+      "sha256": "37c23d9548f773de5e1e3da8a36c1cf5212748cc4e0cad3399dc1d808ff62378",
+      "bytes": 957
+    },
+    {
+      "path": "backend/tests/test_phone_demo_configuration.py",
+      "sha256": "6dd3fc01bbecd3c1faeca4158df5a4a8e12629cb6816cd311f6adc1bb3e008e2",
+      "bytes": 3328
+    },
+    {
+      "path": "docs/PROJECT_RULES.md",
+      "sha256": "468acf6e4526a22723e30618998f94f482de89691380a0e27caf1e2acd26d577",
+      "bytes": 26876
+    },
+    {
+      "path": "docs/api/phase-1-contract.md",
+      "sha256": "b60713a52839f1e4293feba7e0d16e72647b6ede8e26122e267de114a166c4c4",
+      "bytes": 10932
+    },
+    {
+      "path": "docs/demo/phase-1-phone-professor-demonstration.md",
+      "sha256": "5fc4f1b79571eab10d5c6285dc46a276c9c09e914d356db41b4a42e29e157c85",
+      "bytes": 15952
+    },
+    {
+      "path": "docs/implementation/phase-1-progress.md",
+      "sha256": "97d5a0b4876007c4fb5ff999fe31c84b36cd9d24e353f40aacd76341a190d89f",
+      "bytes": 47422
+    },
+    {
+      "path": "docs/releases/README.md",
+      "sha256": "ae4e73c613839053a103d09d93815a9a98fe8edf938811511fa1d650926ae689",
+      "bytes": 3434
+    },
+    {
+      "path": "docs/releases/phase-1-v0.1.2-git-checkpoint.md",
+      "sha256": "9baac52686745cb85accf124710fb9a4ce943ad845b5cbdb2155173c46554f45",
+      "bytes": 4045
+    },
+    {
+      "path": "docs/setup/v0.1.2-demo-phone-usability.md",
+      "sha256": "b4eae2e7e4cc6ec68947595a70adc0c12bedb1cb03ac4a7ba0574855f3f5ffa2",
+      "bytes": 4509
+    },
+    {
+      "path": "docs/specifications/phase-1-acceptance-checklist.md",
+      "sha256": "ec5508fd95b4fd3b100a54b4c59011f4afb8c01872a41e031c5b0a1f12f4c042",
+      "bytes": 37317
+    },
+    {
+      "path": "docs/specifications/phase-1-patch-012-demo-phone-usability.md",
+      "sha256": "1a4fa8a39eac5b86cee1b57b3dc00f23a02b073aed92bec0c6ee6a3684903f0e",
+      "bytes": 4587
+    },
+    {
+      "path": "docs/specifications/phase-1-specification.md",
+      "sha256": "baa9e682dc63331468092a1ee01dae322c2109832207e9af27998d0c43909d7e",
+      "bytes": 70515
+    },
+    {
+      "path": "docs/specifications/phase-1-srs-v1.1.md",
+      "sha256": "acad2f1d86adef45db4cf162418b59e72923b06e50f57d7ab26eb594c9e98ac0",
+      "bytes": 32737
+    },
+    {
+      "path": "docs/specifications/phase-1-technical-plan.md",
+      "sha256": "ef9e57878ffd082cdfa2d7ae6a38ec2d7b98589769820f347f3ad902ecf22da2",
+      "bytes": 103061
+    },
+    {
+      "path": "docs/verification/p1-017/v012-final-postgresql-security.xml",
+      "sha256": "bfe08c392237ca4d49e2a383204dcb560175b26f8664c6e7712d197a0413a928",
+      "bytes": 134526
+    },
+    {
+      "path": "docs/verification/p1-017/v012-otp-flow.xml",
+      "sha256": "d02e89dbc817a9c6c9cc4c4581ceb230cddcd0b65f5ddc87d4272b8659d8f73d",
+      "bytes": 6069
+    },
+    {
+      "path": "docs/verification/p1-017/v012-postgresql-security.xml",
+      "sha256": "f136e6d47bc5341aeb955ff26b7200c228dd0ad7aca7e27fe4f03d06f40abf43",
+      "bytes": 134518
+    },
+    {
+      "path": "docs/verification/p1-017/v012-review-copy.xml",
+      "sha256": "1678ab3ba5ac57214e8470ef475d143aa8267fe7e8ec1bfed0adca65940b79df",
+      "bytes": 10529
+    },
+    {
+      "path": "docs/verification/source-identities/0cebcaee5a403c5e616d441bbaf4f0851b9d018011351d18b15bb0dceb052c66.json",
+      "sha256": "c5f2ec3238206d78596aee30a71f66c05d7b66f9b106b007079c1f862cc4f089",
+      "bytes": 76850
+    },
+    {
+      "path": "docs/verification/source-identities/1cd4bce8211dc4d8c220e7c247b0e2565304e001d37493e9cf45bc6209fc30bc.json",
+      "sha256": "e7b06f714fee1f5d7f24068e7af14d009b6d970f32cc27f11c96392b907ff979",
+      "bytes": 77327
+    },
+    {
+      "path": "docs/verification/source-identities/3f1411cce60f3bc72182d1a45efc85a66b3f90172f39dae8c9cdd8fc295fe050.json",
+      "sha256": "0ba2e9c46214107cfc922b1f8bc825adc2763cdd0ab1c4fe5e54450bae699d1e",
+      "bytes": 77327
+    },
+    {
+      "path": "docs/verification/source-identities/4f6584c73b46831288c127bfe33ed2791478ac681f19c9cd8a53ce8a680bf309.json",
+      "sha256": "f6bd3e7bfca6510c2f0ea5abd9e9e2200d67621a5be1eba6c6eb6a5665020f58",
+      "bytes": 77177
+    },
+    {
+      "path": "docs/verification/source-identities/580e23c5905d24bb889cadfd22bb3c6327874dd3eee713d0bd03879d95258cb1.json",
+      "sha256": "7d66ab9476149ba8051af5a5ffbf38ddceca6c8591ba106179b5fc79ddffe0ca",
+      "bytes": 77021
+    },
+    {
+      "path": "docs/verification/source-identities/6ec4661633eea52953e85969c12e9dd323df3c943c97e879f7543a40d6e45afd.json",
+      "sha256": "2538a34e5df8fc437237718d85ace14ed8b9cfe436b6a1dd669ddd905ac73705",
+      "bytes": 77327
+    },
+    {
+      "path": "docs/verification/source-identities/7506370d6c19bf75f3c4569cda46eb033cf0fb4381307ad9ebe50b90eca88ed8.json",
+      "sha256": "064ec92c46e0cea34b791c857808a685dc4051606b75522cf090211ca8e3ee5b",
+      "bytes": 77327
+    },
+    {
+      "path": "docs/verification/source-identities/832041301dcbaf7e83718afc47d134cf491d8e04fe7c96bafa0938961701554f.json",
+      "sha256": "5768159db34ebb9d37f2df895badb6f3992ae6805839fa0d81025e523b01e295",
+      "bytes": 77021
+    },
+    {
+      "path": "docs/verification/source-identities/9e651270159aee394e871bb0206a9dc13df329d951bf2702e15d5b0c0b639f78.json",
+      "sha256": "1328d695753c27224fc9c2ef3508a034377c7e5b50e6d8ccc4ed3ed2d5afd2d4",
+      "bytes": 77021
+    },
+    {
+      "path": "docs/verification/source-identities/ba19318e5aa431e37c66f5ec872a4ed4acaceb6dfdf1df9ab42f35a9a7eae244.json",
+      "sha256": "6e6042e4462a93fded77f5ca26d237bb7df0d2096ef80cc54067226680b42171",
+      "bytes": 77021
+    },
+    {
+      "path": "docs/verification/source-identities/ce085b5694fad65ef40ffc72f5cbb949846c9976435683df9b6dc15a65c09c44.json",
+      "sha256": "8e03f79438adf072c3b08a215a37faad81d3f1ae280088cb6c1cfe9b3caf3fb2",
+      "bytes": 77177
+    },
+    {
+      "path": "docs/verification/source-identities/e582a9b9a9115c4b33548c5c2817d424d0992f522b03cc3987e207b48022750f.json",
+      "sha256": "d78f4c22aaf86ffb9f5114636f43f3978680e386c748f3b5b52321b3f85c71da",
+      "bytes": 77327
+    },
+    {
+      "path": "docs/verification/v0.1.2/README.md",
+      "sha256": "c10d6b9e81ae2f9f897861e18b0879a421b4e59ee91f768392d354d18a6ea791",
+      "bytes": 9231
+    },
+    {
+      "path": "docs/verification/v0.1.2/any-phone-browser-runner.json",
+      "sha256": "255aae418423a971a397707a1349c735ee8b713649752e7504e8da8076e5fc15",
+      "bytes": 5251
+    },
+    {
+      "path": "docs/verification/v0.1.2/any-phone-browser.json",
+      "sha256": "db8aed61aee32af6c8f2a0aec2766485039ae6a44df0f2051194a1933d439da4",
+      "bytes": 1571
+    },
+    {
+      "path": "docs/verification/v0.1.2/api-complete-configuration.json",
+      "sha256": "3f36d19fdfae366f4d5f4dc9a134c3ae53f15ac0d180384392779bfdc20a750d",
+      "bytes": 1512
+    },
+    {
+      "path": "docs/verification/v0.1.2/api-green.json",
+      "sha256": "76b9bba34b768fbd2d89574e8ce2cfbf1966a41cc90ff1bff6c3907a49e0825c",
+      "bytes": 2489
+    },
+    {
+      "path": "docs/verification/v0.1.2/api-red.json",
+      "sha256": "1a3e9e99d1648beac8c41e4eb8c21d3101565aef9d5e4144816ddd1a0917e507",
+      "bytes": 2254
+    },
+    {
+      "path": "docs/verification/v0.1.2/backend-image-build.json",
+      "sha256": "7861ae80c1f9bcc9bc7daac93a4c9411368857a071d5ebf20a3342587bc43870",
+      "bytes": 4154
+    },
+    {
+      "path": "docs/verification/v0.1.2/config-green.json",
+      "sha256": "190c9dfd3dfd263dfa50849e30c26848e0f57c97665cfd29b2ba4e19d2f318f0",
+      "bytes": 1126
+    },
+    {
+      "path": "docs/verification/v0.1.2/config-red.json",
+      "sha256": "2c6c677788a4e8db15ac7560cda7ddfdc1757c9e83a90189411dbb88b3eeb157",
+      "bytes": 2010
+    },
+    {
+      "path": "docs/verification/v0.1.2/existing-backups-verified.json",
+      "sha256": "8af872c7ec6ce741318f141f0dca1015bfc2237ade32a8d349704a3eec6b2105",
+      "bytes": 166
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-backend-image-build.json",
+      "sha256": "b3394f3f555121ab5877a187cb82442f6f276904278c27871338ca01aa48ea0d",
+      "bytes": 4152
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-browser-runner.json",
+      "sha256": "2bdb423a6ab538d969e863c966e853ab6cd08e55ec7df3149c82b3b10256ab63",
+      "bytes": 7654
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-browser.json",
+      "sha256": "3eca28fc9ea98a35c12eee46f00f03e2219beed5d09a970286aec3fa17bf4931",
+      "bytes": 1947
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-frontend-production-build.json",
+      "sha256": "3bda960f10197b866a6f49ad709489ae0a6fb287e7610e075b1360bf7f0616b6",
+      "bytes": 4044
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-frontend-unit.json",
+      "sha256": "5ef77abd579aad81f0853f6ad679e7a3abb84a3f90da49bf83c65e2dcd714bf9",
+      "bytes": 1216
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-integrity.json",
+      "sha256": "d407d559487babe262a606e72b9b07078ae07a760d219c654034f3e55da01a14",
+      "bytes": 3767
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-postgresql-security.json",
+      "sha256": "ded8a85eea7b0297c787f249aea02df149b0498d5e21fb5d45fae045f4aff007",
+      "bytes": 2282
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-quota-inspect.json",
+      "sha256": "21b1ec232caef4e59eb989edb53eae4172cd237d7b429091f73d6f98978a86d0",
+      "bytes": 2246
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-restore-local-demo.json",
+      "sha256": "2be3ee498e15acd68ba0aba0bb1380cbbedbe8082227e6ad576ad7a5af079fca",
+      "bytes": 2928
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-screenshots/athlete-login-1440.png",
+      "sha256": "a2703165e95b4e21ba7d33a80158f753fc2f035524a3691f3c849eaec7e751ee",
+      "bytes": 333204
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-screenshots/athlete-login-360.png",
+      "sha256": "7106b964d20a30b78fab49c15b9fdea2e6d1764556825ffb2a58b923fc93c658",
+      "bytes": 108284
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-screenshots/athlete-login-768.png",
+      "sha256": "6a01c997f6329eb2b58bfbc16477128b788a0f7b8b8fbe496cc3041d6d3170d7",
+      "bytes": 246902
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-screenshots/athlete-login-verified.png",
+      "sha256": "a0461f3c595e808f04c6fd76683c432aed64fed27b668dd51dfe5bcdc0e220a7",
+      "bytes": 86365
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-screenshots/athlete-observations.json",
+      "sha256": "75e29321e5f24071d45552806f657489c3d4f2ddd3a9f8e9227e426b4a6ad278",
+      "bytes": 1174
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-screenshots/athlete-registration-1440.png",
+      "sha256": "02702c6988aad86cffc073b3d724928a6dd0ab10ae182e6db706ec5a61174ee9",
+      "bytes": 297217
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-screenshots/athlete-registration-360.png",
+      "sha256": "04bd1d8e42777babbc62e8732076f9b77b31741b58f5e3faaba4d87aa35f94e4",
+      "bytes": 91368
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-screenshots/athlete-registration-768.png",
+      "sha256": "b4b7eb94431976f14860e7e8c2bc74f87a57cfb0a10b7ce88a3306eb04401196",
+      "bytes": 217379
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-screenshots/athlete-registration-verified.png",
+      "sha256": "a0461f3c595e808f04c6fd76683c432aed64fed27b668dd51dfe5bcdc0e220a7",
+      "bytes": 86365
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-screenshots/athlete/dashboard-1440.png",
+      "sha256": "da90973bdc5849047abc880ba911acc4703d5e522a0d2834f6623bd22cbe5cc9",
+      "bytes": 84506
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-screenshots/athlete/dashboard-360.png",
+      "sha256": "9f015674a29e3762c9e41b2fdf18b804ffbbdf7a2dcdb8dc3b078cd0d3d9bf21",
+      "bytes": 69016
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-screenshots/athlete/dashboard-768.png",
+      "sha256": "ea2dbfddcee29a8a909ae7a55c1edc1a77ffaf837f1b9d9fd7142f2372dbc105",
+      "bytes": 81938
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-screenshots/athlete/observations.json",
+      "sha256": "7603a02ce5c797414968b7d85c5cb4cd856f0a8fa92e50ca1e2d8681d5ba7e74",
+      "bytes": 3217
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-screenshots/athlete/persisted-profile.png",
+      "sha256": "a87a23ebaef817a60c05b3b8f5bb27cc0196a214a2a4046011477ea48ec3c6c6",
+      "bytes": 104189
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-screenshots/athlete/profile-completion.png",
+      "sha256": "0c40acba8d825d852689f2e53dd970f76f2b53d15ef96cd1fc8feac20b9fbdda",
+      "bytes": 39549
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-screenshots/athlete/returning-dashboard.png",
+      "sha256": "3eadbe4a886fb53ffbd15e436278f5b5e27b4d098ac1e3955b03d7cf23a682ea",
+      "bytes": 88914
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-screenshots/coach-login-1440.png",
+      "sha256": "a2703165e95b4e21ba7d33a80158f753fc2f035524a3691f3c849eaec7e751ee",
+      "bytes": 333204
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-screenshots/coach-login-360.png",
+      "sha256": "7106b964d20a30b78fab49c15b9fdea2e6d1764556825ffb2a58b923fc93c658",
+      "bytes": 108284
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-screenshots/coach-login-768.png",
+      "sha256": "6a01c997f6329eb2b58bfbc16477128b788a0f7b8b8fbe496cc3041d6d3170d7",
+      "bytes": 246902
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-screenshots/coach-login-verified.png",
+      "sha256": "d1623f5e6d79962b1316dabd74d48a4065cc3706d5c72963247b84a496ade0a9",
+      "bytes": 92156
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-screenshots/coach-observations.json",
+      "sha256": "9c009ca0a08fd010c9ece7af7da3e1ca48b97463596db8817e1cdb04cd022f30",
+      "bytes": 1172
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-screenshots/coach-registration-1440.png",
+      "sha256": "02702c6988aad86cffc073b3d724928a6dd0ab10ae182e6db706ec5a61174ee9",
+      "bytes": 297217
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-screenshots/coach-registration-360.png",
+      "sha256": "04bd1d8e42777babbc62e8732076f9b77b31741b58f5e3faaba4d87aa35f94e4",
+      "bytes": 91368
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-screenshots/coach-registration-768.png",
+      "sha256": "b4b7eb94431976f14860e7e8c2bc74f87a57cfb0a10b7ce88a3306eb04401196",
+      "bytes": 217379
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-screenshots/coach-registration-verified.png",
+      "sha256": "d1623f5e6d79962b1316dabd74d48a4065cc3706d5c72963247b84a496ade0a9",
+      "bytes": 92156
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-screenshots/coach/dashboard-1440.png",
+      "sha256": "968b8f4d1489be17616d7ea7aa9360df8fb888f44e083b923692ae841d916781",
+      "bytes": 94646
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-screenshots/coach/dashboard-360.png",
+      "sha256": "c9ea46515e1ddd8e018d7214e4084a4a654e80222dc627575da7a4efb43a40d3",
+      "bytes": 78397
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-screenshots/coach/dashboard-768.png",
+      "sha256": "8f0b1ab75f97618b157f80e2966ee98599e3edc144f23d7dcc0ffded19ac5b9d",
+      "bytes": 92455
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-screenshots/coach/observations.json",
+      "sha256": "a5ef5c3c2af54e83da21b3ac4bc3d29fd981c1541bbf3abbf2b29f34007f95d2",
+      "bytes": 3211
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-screenshots/coach/persisted-profile.png",
+      "sha256": "5610f78b943ffd1cad759e95ae0b656356db656b7aedce99c7764cf3c6ef4507",
+      "bytes": 115925
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-screenshots/coach/profile-completion.png",
+      "sha256": "0c40acba8d825d852689f2e53dd970f76f2b53d15ef96cd1fc8feac20b9fbdda",
+      "bytes": 39549
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-screenshots/coach/returning-dashboard.png",
+      "sha256": "a7d81c16f507476df155cda418c5153c1f68e3645444e3399196aa3572f7c592",
+      "bytes": 98848
+    },
+    {
+      "path": "docs/verification/v0.1.2/final-service-preservation.json",
+      "sha256": "037636a1613367cdea97b85aad0d1ad6b243df09635682d54d0a6879670e330a",
+      "bytes": 1832
+    },
+    {
+      "path": "docs/verification/v0.1.2/frontend-production-build.json",
+      "sha256": "42d86041602bdd53a72f0ef41417883c781d772ce7a47d3c0131ce5bbd40d767",
+      "bytes": 4040
+    },
+    {
+      "path": "docs/verification/v0.1.2/frontend-unit.json",
+      "sha256": "24f5f0eaa3eb962db1f1341ec67ec9cf911525d5798e6a9718d65259151dbd3f",
+      "bytes": 1226
+    },
+    {
+      "path": "docs/verification/v0.1.2/host-focused.json",
+      "sha256": "2adef1321076a0db618603448412cfb4723ad7c34d72d10c8463b25235c0d3b8",
+      "bytes": 1412
+    },
+    {
+      "path": "docs/verification/v0.1.2/host-regression.json",
+      "sha256": "c58b141eaa4d68b5b87624bdbd13a8af5ad9503718a285ea724348851d0a991f",
+      "bytes": 1193
+    },
+    {
+      "path": "docs/verification/v0.1.2/otp-flow-focused.json",
+      "sha256": "96494b206d441a347739e4f8c7ea6a3811340c74b8b2188087aff61b730c510d",
+      "bytes": 1680
+    },
+    {
+      "path": "docs/verification/v0.1.2/postgresql-security.json",
+      "sha256": "5725c8502361eacc456ea1f990223f2256697cdcca9aa1a95faf62e621936b3a",
+      "bytes": 2276
+    },
+    {
+      "path": "docs/verification/v0.1.2/preservation-after-browser.json",
+      "sha256": "cc66d81edb80264a0ed043a24f07e4b25f676ffd687202319c54f9ab655ea429",
+      "bytes": 2007
+    },
+    {
+      "path": "docs/verification/v0.1.2/preservation-baseline.json",
+      "sha256": "3ec49fa26fbbbe94add85e6b1aee25fb9d217f5408d3dae1093aac475bc86780",
+      "bytes": 401
+    },
+    {
+      "path": "docs/verification/v0.1.2/restore-local-demo.json",
+      "sha256": "ed3374c73e1126a8ce63a380143b8b1aae1736f63d1d4e59ccc1a9aeb841fbdc",
+      "bytes": 3235
+    },
+    {
+      "path": "docs/verification/v0.1.2/review-copy-regression.json",
+      "sha256": "ddf3546a7e7e1641fd758333a858e0834513523c5fe829ba13a645fa10564d3f",
+      "bytes": 1997
+    },
+    {
+      "path": "docs/verification/v0.1.2/screenshots/athlete-login-1440.png",
+      "sha256": "a2703165e95b4e21ba7d33a80158f753fc2f035524a3691f3c849eaec7e751ee",
+      "bytes": 333204
+    },
+    {
+      "path": "docs/verification/v0.1.2/screenshots/athlete-login-360.png",
+      "sha256": "7106b964d20a30b78fab49c15b9fdea2e6d1764556825ffb2a58b923fc93c658",
+      "bytes": 108284
+    },
+    {
+      "path": "docs/verification/v0.1.2/screenshots/athlete-login-768.png",
+      "sha256": "6a01c997f6329eb2b58bfbc16477128b788a0f7b8b8fbe496cc3041d6d3170d7",
+      "bytes": 246902
+    },
+    {
+      "path": "docs/verification/v0.1.2/screenshots/athlete-login-verified.png",
+      "sha256": "d9ec66e78ce5725a6fda1b4991d14d8255b8ff6ea0cea57ec4aaab70ee1f4680",
+      "bytes": 86202
+    },
+    {
+      "path": "docs/verification/v0.1.2/screenshots/athlete-observations.json",
+      "sha256": "dc625fa068921c4960cf025103eeaa92e68347838c9f5f0e85db7e4de75d7713",
+      "bytes": 1174
+    },
+    {
+      "path": "docs/verification/v0.1.2/screenshots/athlete-registration-1440.png",
+      "sha256": "02702c6988aad86cffc073b3d724928a6dd0ab10ae182e6db706ec5a61174ee9",
+      "bytes": 297217
+    },
+    {
+      "path": "docs/verification/v0.1.2/screenshots/athlete-registration-360.png",
+      "sha256": "04bd1d8e42777babbc62e8732076f9b77b31741b58f5e3faaba4d87aa35f94e4",
+      "bytes": 91368
+    },
+    {
+      "path": "docs/verification/v0.1.2/screenshots/athlete-registration-768.png",
+      "sha256": "b4b7eb94431976f14860e7e8c2bc74f87a57cfb0a10b7ce88a3306eb04401196",
+      "bytes": 217379
+    },
+    {
+      "path": "docs/verification/v0.1.2/screenshots/athlete-registration-verified.png",
+      "sha256": "d9ec66e78ce5725a6fda1b4991d14d8255b8ff6ea0cea57ec4aaab70ee1f4680",
+      "bytes": 86202
+    },
+    {
+      "path": "docs/verification/v0.1.2/screenshots/coach-login-1440.png",
+      "sha256": "a2703165e95b4e21ba7d33a80158f753fc2f035524a3691f3c849eaec7e751ee",
+      "bytes": 333204
+    },
+    {
+      "path": "docs/verification/v0.1.2/screenshots/coach-login-360.png",
+      "sha256": "7106b964d20a30b78fab49c15b9fdea2e6d1764556825ffb2a58b923fc93c658",
+      "bytes": 108284
+    },
+    {
+      "path": "docs/verification/v0.1.2/screenshots/coach-login-768.png",
+      "sha256": "6a01c997f6329eb2b58bfbc16477128b788a0f7b8b8fbe496cc3041d6d3170d7",
+      "bytes": 246902
+    },
+    {
+      "path": "docs/verification/v0.1.2/screenshots/coach-login-verified.png",
+      "sha256": "ace71afb84451e79565450596e5b797c9dd344abd699712d1c1720b6377bd12e",
+      "bytes": 92173
+    },
+    {
+      "path": "docs/verification/v0.1.2/screenshots/coach-observations.json",
+      "sha256": "7f8d153761754ebc8b713cb155821c8e3cb13517b0dc1aee3ca7cffe4a74d14c",
+      "bytes": 1172
+    },
+    {
+      "path": "docs/verification/v0.1.2/screenshots/coach-registration-1440.png",
+      "sha256": "02702c6988aad86cffc073b3d724928a6dd0ab10ae182e6db706ec5a61174ee9",
+      "bytes": 297217
+    },
+    {
+      "path": "docs/verification/v0.1.2/screenshots/coach-registration-360.png",
+      "sha256": "04bd1d8e42777babbc62e8732076f9b77b31741b58f5e3faaba4d87aa35f94e4",
+      "bytes": 91368
+    },
+    {
+      "path": "docs/verification/v0.1.2/screenshots/coach-registration-768.png",
+      "sha256": "b4b7eb94431976f14860e7e8c2bc74f87a57cfb0a10b7ce88a3306eb04401196",
+      "bytes": 217379
+    },
+    {
+      "path": "docs/verification/v0.1.2/screenshots/coach-registration-verified.png",
+      "sha256": "ace71afb84451e79565450596e5b797c9dd344abd699712d1c1720b6377bd12e",
+      "bytes": 92173
+    },
+    {
+      "path": "docs/verification/v0.1.2/security-audit.json",
+      "sha256": "0212c1bdb0190fdd0d9909c1aae19e7585b9a4282bcb37d27fac775ee7482cd0",
+      "bytes": 732
+    },
+    {
+      "path": "docs/verification/v0.1.2/spec-review.md",
+      "sha256": "82668f2f8a9385132db3d7fea30f5ac0afa7155f3be9fd113515ed2d1e0ad850",
+      "bytes": 2437
+    },
+    {
+      "path": "docs/verification/v0.1.2/standards-review.md",
+      "sha256": "50a3cc4558493fde3cb2718649b0f187e91e4ced31be6fbb88b13709e0df5e9d",
+      "bytes": 2381
+    },
+    {
+      "path": "docs/verification/v0.1.2/stop-apps-for-copy-build.json",
+      "sha256": "bd343d9509799667f81e91c78af3a645b5168296d004e788633bbb92ccde3bfe",
+      "bytes": 1621
+    },
+    {
+      "path": "docs/verification/v0.1.2/stop-apps-for-isolated-verification.json",
+      "sha256": "c63715d2727351717f4cae3483d1bb8917367bc4d82db5d8a62348bc2f9d8eac",
+      "bytes": 1621
+    },
+    {
+      "path": "frontend/src/app/page.tsx",
+      "sha256": "4cb953fba96e1fbfce27f5b3aeda93fa588c89caf226c22c3cb8e78b761992dd",
+      "bytes": 2293
+    },
+    {
+      "path": "frontend/src/features/auth/AccountDetails.tsx",
+      "sha256": "5fefbf0337ff650bc220d235b0be41b03b0c0ab3f82b7b1e924ed4f0641410df",
+      "bytes": 1588
+    },
+    {
+      "path": "frontend/src/features/auth/OTPRequestForm.tsx",
+      "sha256": "113920a9c36bc86a11b3ee791dd64345de13f0fb29be8e4c31147f70b658cffc",
+      "bytes": 8895
+    },
+    {
+      "path": "frontend/src/features/auth/OTPVerification.tsx",
+      "sha256": "0b7f89e8fac30a6b4e481307e0140e606b2d8d6071c175c44bd52c0d3b41724b",
+      "bytes": 3177
+    },
+    {
+      "path": "frontend/src/features/auth/demoCopy.ts",
+      "sha256": "0aab1df53aa4ccfc17395c24c4cc86008cb09c8b752809dab17cbd69b084f6e8",
+      "bytes": 355
+    },
+    {
+      "path": "frontend/src/features/ui/PlatformShell.tsx",
+      "sha256": "46bcfbfd4b3a1ccacfcfe2baa531b1f14099ede91a6086f67d9bec0408815f14",
+      "bytes": 4458
+    },
+    {
+      "path": "infra/compose.phone-admin.yaml",
+      "sha256": "c0d87210968d319ac3fe4f6149b1cf7befe223de3bde77c0f423795b49645147",
+      "bytes": 329
+    },
+    {
+      "path": "infra/compose.phone-demo.yaml",
+      "sha256": "a72fbbc705a13f32bfe04e98e497b94f180f8d25cfa861dd6a2ef47e6bd985e1",
+      "bytes": 760
+    },
+    {
+      "path": "tests/e2e/any-demo-phone.spec.ts",
+      "sha256": "660775e09541bad87dc92bace46ffe68807c5490d7bb3b87f23ed099b791467b",
+      "bytes": 7352
+    },
+    {
+      "path": "tests/e2e/authenticated-surface-observations.spec.ts",
+      "sha256": "298fa89605d661297832227b3491adb9538406c61f3686138b39eb8ccb1b64b8",
+      "bytes": 13017
+    },
+    {
+      "path": "tests/e2e/layout-session-fixture.py",
+      "sha256": "03986ba967be76de8bccdb35d958406caf5db5aadcf9bf74f85a3b888e0f91ec",
+      "bytes": 2616
+    },
+    {
+      "path": "tests/e2e/phone-demo-registration.spec.ts",
+      "sha256": "159e0d0c624121ef0eb34445bf953c303622ea2c25fe91e7bdf6072aadf45e1b",
+      "bytes": 8725
+    }
+  ],
+  "excluded_postassembly_records": [
+    "docs/releases/phase-1-v0.1.2-candidate.json",
+    "docs/releases/phase-1-v0.1.2-candidate.sha256",
+    "docs/verification/v0.1.2/candidate-integrity.json",
+    "docs/verification/v0.1.2/external-checkpoint.json"
+  ],
+  "stable_requirement_acceptance_pairs": [
+    [
+      "P1-AC-01",
+      "P1-FR-01"
+    ],
+    [
+      "P1-AC-02",
+      "P1-FR-02"
+    ],
+    [
+      "P1-AC-03",
+      "P1-FR-03"
+    ],
+    [
+      "P1-AC-04",
+      "P1-FR-04"
+    ],
+    [
+      "P1-AC-05",
+      "P1-FR-05"
+    ],
+    [
+      "P1-AC-06",
+      "P1-FR-06"
+    ],
+    [
+      "P1-AC-07",
+      "P1-FR-07"
+    ],
+    [
+      "P1-AC-08",
+      "P1-FR-08"
+    ],
+    [
+      "P1-AC-09",
+      "P1-FR-09"
+    ],
+    [
+      "P1-AC-10",
+      "P1-FR-10"
+    ],
+    [
+      "P1-AC-11",
+      "P1-FR-11"
+    ],
+    [
+      "P1-AC-12",
+      "P1-FR-12"
+    ],
+    [
+      "P1-AC-13",
+      "P1-FR-13"
+    ],
+    [
+      "P1-AC-14",
+      "P1-FR-14"
+    ],
+    [
+      "P1-AC-15",
+      "P1-FR-15"
+    ],
+    [
+      "P1-AC-16",
+      "P1-FR-16"
+    ],
+    [
+      "P1-AC-17",
+      "P1-FR-17"
+    ],
+    [
+      "P1-AC-18",
+      "P1-FR-18"
+    ],
+    [
+      "P1-AC-19",
+      "P1-FR-19"
+    ],
+    [
+      "P1-AC-20",
+      "P1-FR-20"
+    ],
+    [
+      "P1-AC-21",
+      "P1-FR-21"
+    ],
+    [
+      "P1-AC-22",
+      "P1-FR-22"
+    ],
+    [
+      "P1-AC-23",
+      "P1-FR-23"
+    ],
+    [
+      "P1-AC-24",
+      "P1-FR-24"
+    ],
+    [
+      "P1-AC-25",
+      "P1-FR-25"
+    ],
+    [
+      "P1-AC-26",
+      "P1-FR-26"
+    ],
+    [
+      "P1-AC-27",
+      "P1-FR-27"
+    ],
+    [
+      "P1-AC-28",
+      "P1-FR-28"
+    ],
+    [
+      "P1-AC-29",
+      "P1-FR-29"
+    ],
+    [
+      "P1-AC-30",
+      "P1-FR-30"
+    ],
+    [
+      "P1-AC-31",
+      "P1-NFR-01"
+    ],
+    [
+      "P1-AC-32",
+      "P1-NFR-02"
+    ],
+    [
+      "P1-AC-33",
+      "P1-NFR-03"
+    ],
+    [
+      "P1-AC-34",
+      "P1-NFR-04"
+    ],
+    [
+      "P1-AC-35",
+      "P1-NFR-05"
+    ],
+    [
+      "P1-AC-36",
+      "P1-NFR-06"
+    ],
+    [
+      "P1-AC-37",
+      "P1-NFR-07"
+    ],
+    [
+      "P1-AC-38",
+      "P1-NFR-08"
+    ],
+    [
+      "P1-AC-39",
+      "P1-DEL-01"
+    ],
+    [
+      "P1-AC-40",
+      "P1-DEL-02"
+    ],
+    [
+      "P1-AC-41",
+      "P1-DEL-03"
+    ],
+    [
+      "P1-AC-42",
+      "P1-DEL-04"
+    ],
+    [
+      "P1-AC-43",
+      "P1-DEL-05"
+    ],
+    [
+      "P1-AC-44",
+      "P1-DEL-06"
+    ]
+  ],
+  "directly_affected_acceptance": [
+    "P1-AC-07",
+    "P1-AC-08",
+    "P1-AC-09",
+    "P1-AC-33",
+    "P1-AC-37",
+    "P1-AC-38"
+  ],
+  "delivery_evidence_contributions": [
+    "P1-AC-39",
+    "P1-AC-40",
+    "P1-AC-41",
+    "P1-AC-42",
+    "P1-AC-43",
+    "P1-AC-44"
+  ],
+  "test_evidence": [
+    "final-postgresql-security",
+    "host-regression",
+    "final-frontend-unit",
+    "final-backend-image-build",
+    "final-frontend-production-build",
+    "final-browser"
+  ],
+  "actual_final_results": {
+    "postgresql_auth_security": 571,
+    "host": 141,
+    "frontend_unit": 79,
+    "chromium_journeys": 4,
+    "backend_build": true,
+    "frontend_typecheck_and_production_build": true,
+    "counts_overlap_not_combined": true
+  },
+  "review": {
+    "spec_findings": 2,
+    "spec_findings_fixed": 2,
+    "standards_documented_violations": 0,
+    "standards_low_heuristics": 1,
+    "standards_heuristic_fixed": true,
+    "remaining_confirmed_in_scope_findings": 0,
+    "independent_original_review": true,
+    "small_corrections_root_reviewed_and_tested": true
+  },
+  "tested_source_identity": {
+    "sha256": "7506370d6c19bf75f3c4569cda46eb033cf0fb4381307ad9ebe50b90eca88ed8",
+    "manifest": "docs/verification/source-identities/7506370d6c19bf75f3c4569cda46eb033cf0fb4381307ad9ebe50b90eca88ed8.json",
+    "files": 475
+  },
+  "posttest_source_difference": {
+    "paths": [
+      "docs/specifications/phase-1-acceptance-checklist.md"
+    ],
+    "reason": "Only checklist status note changed from pending to scoped verified evidence; all runtime/config/test/build inputs retain tested bytes."
+  },
+  "runtime_record": "docs/verification/v0.1.2/final-service-preservation.json",
+  "scope_amendment": "docs/specifications/phase-1-patch-012-demo-phone-usability.md",
+  "setup": "docs/setup/v0.1.2-demo-phone-usability.md",
+  "evidence": "docs/verification/v0.1.2/README.md",
+  "security_audit": "docs/verification/v0.1.2/security-audit.json",
+  "all_preexisting_report_evidence_tickets_unchanged": 2533,
+  "historical_reports_not_regenerated_or_reapproved": true,
+  "active_demo_counter_reset": false,
+  "schema_migration": false,
+  "local_configuration_applied": true,
+  "production_phone_authentication_available": false,
+  "production_limits_unchanged": true,
+  "existing_tags_unchanged": true,
+  "external_dependencies_unresolved": [
+    "EXT-01",
+    "EXT-02"
+  ],
+  "new_professor_acceptance": false,
+  "phase2_started": false,
+  "new_git_commit_or_tag_created": false,
+  "push_or_deployment": false,
+  "limitations": "Real challenge entry in guarded local demo is not proof of phone ownership. Finite tests and security scan; Chromium only rerun. No new academic acceptance. Current modified delta intentionally supersedes old email/allowlist policy and old candidate hashes for those files; prior manifests/tags/immutable artifacts remain historical and unchanged. Owner review before commit/tag.",
+  "checkpoint_documentation_updated_utc": "2026-11-24T14:27:22.154388+00:00",
+  "checkpoint_authorization": {
+    "owner_approved": true,
+    "branch": "main",
+    "commit_message": "fix: simplify demo phone authentication and update Persian copy",
+    "annotated_tag": "v0.1.2",
+    "tag_description": "Phase 1 - Demo Phone Authentication Usability Patch",
+    "external_git_bundle": true,
+    "original_reviewed_manifest_sha256": "d93bc8185d3e161161daf73d7afe2300bac042b98babe1cb901e52d2aca9cf08",
+    "original_manifest_preserved_in": "docs/verification/v0.1.2/external-checkpoint.json records the reviewed external archive",
+    "modified_candidate_artifacts": [
+      "docs/implementation/phase-1-progress.md"
+    ],
+    "new_checkpoint_document": "docs/releases/phase-1-v0.1.2-git-checkpoint.md",
+    "runtime_test_and_immutable_evidence_bytes_unchanged": true,
+    "committed_field_is_assembly_time_state": true,
+    "no_new_academic_acceptance": true
+  }
+}

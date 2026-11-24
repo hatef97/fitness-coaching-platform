@@ -9,13 +9,13 @@ from apps.accounts.models import User
 from apps.public_auth.models import OTPChallenge
 from tests.test_security import gateway_client
 from config.phone_demo import PhoneDemo
-from .phone_helpers import allow_phone, transient_code
+from .phone_helpers import canonical_test_phone, transient_code
 
 
 @pytest.fixture(autouse=True)
 def private_verification_configuration(tmp_path, monkeypatch, settings):
     settings.FCP_LIMITER_PREFIX = f"test:p1006:{uuid.uuid4().hex}"
-    settings.PHONE_DEMO = PhoneDemo(True, frozenset())
+    settings.PHONE_DEMO = PhoneDemo(True)
     settings.EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
     for variable, value in [("LIMITER_PEPPER_FILE", secrets.token_bytes(64)),
                             ("OTP_PEPPER_FILE", secrets.token_bytes(64)),
@@ -29,7 +29,7 @@ def private_verification_configuration(tmp_path, monkeypatch, settings):
 def issue_registration(role="ATHLETE", phone=None):
     client = gateway_client()
     token = client.get("/api/v1/auth/csrf/").json()["csrfToken"]
-    phone = allow_phone(phone)
+    phone = canonical_test_phone(phone)
     accepted = client.post("/api/v1/auth/registration/request/", {"phone": phone, "role": role},
                            content_type="application/json", HTTP_X_CSRFTOKEN=token)
     assert accepted.status_code == 202

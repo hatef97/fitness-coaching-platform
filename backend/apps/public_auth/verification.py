@@ -33,7 +33,7 @@ def verify_registration(challenge_id, code, previous_refresh=None):
         now = timezone.now()
         if (challenge is None or challenge.purpose != OTPChallenge.Purpose.REGISTRATION or
                 challenge.channel != OTPChallenge.Channel.PHONE_DEMO or not settings.PHONE_DEMO.enabled or
-                challenge.phone not in settings.PHONE_DEMO.numbers or
+                challenge.phone is None or
                 challenge.consumed_at or challenge.invalidated_at or challenge.expires_at <= now or
                 challenge.failed_attempts >= 5):
             return None
@@ -78,7 +78,7 @@ def verify_login(challenge_id, code, previous_refresh=None):
         now = timezone.now()
         if (challenge is None or challenge.purpose != OTPChallenge.Purpose.LOGIN or
                 challenge.channel != OTPChallenge.Channel.PHONE_DEMO or not settings.PHONE_DEMO.enabled or
-                challenge.phone not in settings.PHONE_DEMO.numbers or
+                challenge.phone is None or
                 challenge.consumed_at or challenge.invalidated_at or challenge.expires_at <= now or
                 challenge.failed_attempts >= 5):
             return None

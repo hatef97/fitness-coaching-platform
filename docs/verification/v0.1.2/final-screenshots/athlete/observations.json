@@ -1,0 +1,169 @@
+{
+  "role": "ATHLETE",
+  "canonicalSyntheticPhone": "+989000000044",
+  "actualDemoChallengeValidated": true,
+  "phoneOwnershipVerified": false,
+  "layouts": [
+    {
+      "width": 360,
+      "noHorizontalOverflow": true
+    },
+    {
+      "width": 768,
+      "noHorizontalOverflow": true
+    },
+    {
+      "width": 1440,
+      "noHorizontalOverflow": true
+    }
+  ],
+  "persistentStorage": {
+    "local": 0,
+    "session": 0,
+    "indexed": 0
+  },
+  "cookieMetadata": [
+    {
+      "name": "fcp_refresh",
+      "path": "/api/v1/auth/session/",
+      "httpOnly": true,
+      "sameSite": "Strict",
+      "secure": false
+    },
+    {
+      "name": "fcp_csrf",
+      "path": "/",
+      "httpOnly": true,
+      "sameSite": "Strict",
+      "secure": false
+    }
+  ],
+  "network": [
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/csrf/",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/registration/request/",
+      "status": 202
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/csrf/",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/session/registration/verify/",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/csrf/",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/me/profile/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/dashboards/athlete/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/csrf/",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/me/profile/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/csrf/",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/session/refresh/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/csrf/",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/session/logout/",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/csrf/",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login/request/",
+      "status": 202
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/csrf/",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/session/login/verify/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/dashboards/athlete/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/csrf/",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/session/logout/",
+      "status": 204
+    }
+  ],
+  "observedUTC": "2026-11-24T14:13:32.517Z"
+}

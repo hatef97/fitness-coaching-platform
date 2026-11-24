@@ -103,7 +103,8 @@ for (const role of ["athlete", "coach"] as const) {
       const approval = JSON.parse(readFileSync(resolve("../docs/verification/cp1-01/cumulative/human-review.json"), "utf8"));
       assert.equal(approval.status, "passed-human-review");
       const material = JSON.parse(execFileSync("docker", ["exec", "-i", "-e", "FCP_LAYOUT_TEST_SETUP=1",
-        "fcp-p1001-phone-demo-backend-1", "python", "-", "ATHLETE", approval.approval_recorded_utc, profileOnly ? "complete" : "incomplete"], {
+        "fcp-p1001-phone-demo-backend-1", "python", "-", "ATHLETE", approval.approval_recorded_utc, profileOnly ? "complete" : "incomplete",
+        readFileSync(resolve("../.local/phone-demo/synthetic-phones.json"), "utf8")], {
           input: readFileSync(resolve("../tests/e2e/layout-session-fixture.py"), "utf8"),
           encoding: "utf8", timeout: 10_000, stdio: ["pipe", "pipe", "pipe"] }));
       await page.context().addCookies([{ name: "fcp_refresh", value: material.refresh,

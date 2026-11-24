@@ -1,0 +1,40 @@
+{
+  "started_utc": "2026-11-24T14:06:36.715225+00:00",
+  "finished_utc": "2026-11-24T14:06:47.329572+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phone-demo/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.phone-demo.yaml",
+    "-f",
+    "infra/compose.admin.yaml",
+    "-f",
+    "infra/compose.phone-admin.yaml",
+    "stop",
+    "gateway",
+    "backend",
+    "frontend",
+    "mail-worker"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "Container fcp-p1001-phone-demo-mail-worker-1  Stopping\nContainer fcp-p1001-phone-demo-gateway-1  Stopping\nContainer fcp-p1001-phone-demo-gateway-1  Stopped\nContainer fcp-p1001-phone-demo-frontend-1  Stopping\nContainer fcp-p1001-phone-demo-backend-1  Stopping\nContainer fcp-p1001-phone-demo-frontend-1  Stopped\nContainer fcp-p1001-phone-demo-backend-1  Stopped\nContainer fcp-p1001-phone-demo-mail-worker-1  Stopped\n",
+  "source_identity": {
+    "before": {
+      "sha256": "1cd4bce8211dc4d8c220e7c247b0e2565304e001d37493e9cf45bc6209fc30bc",
+      "manifest": "docs/verification/source-identities/1cd4bce8211dc4d8c220e7c247b0e2565304e001d37493e9cf45bc6209fc30bc.json",
+      "files": 475
+    },
+    "after": {
+      "sha256": "1cd4bce8211dc4d8c220e7c247b0e2565304e001d37493e9cf45bc6209fc30bc",
+      "manifest": "docs/verification/source-identities/1cd4bce8211dc4d8c220e7c247b0e2565304e001d37493e9cf45bc6209fc30bc.json",
+      "files": 475
+    },
+    "changed_during_command": false
+  }
+}

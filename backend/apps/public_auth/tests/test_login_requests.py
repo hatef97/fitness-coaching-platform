@@ -8,7 +8,7 @@ from apps.accounts.models import User
 from .test_requests import private_request_configuration
 from tests.test_security import gateway_client
 from apps.accounts.services import create_phone_demo_account
-from .phone_helpers import allow_phone, transient_code
+from .phone_helpers import canonical_test_phone, transient_code
 
 
 def login_request(phone, client=None, **values):
@@ -21,7 +21,7 @@ def login_request(phone, client=None, **values):
 @pytest.mark.parametrize("role", ["ATHLETE", "COACH"])
 def test_eligible_public_user_receives_real_transient_demo_code_without_new_identity(role):
     from apps.public_auth.models import OTPChallenge
-    phone = allow_phone()
+    phone = canonical_test_phone()
     user = create_phone_demo_account(phone, role)
     client = gateway_client()
     token = client.get("/api/v1/auth/csrf/").json()["csrfToken"]
@@ -42,7 +42,7 @@ def test_eligible_public_user_receives_real_transient_demo_code_without_new_iden
 def test_login_account_state_matrix_is_generic_and_binds_only_eligible_public_subjects(state):
     import secrets
     from apps.public_auth.models import OTPChallenge
-    phone = allow_phone()
+    phone = canonical_test_phone()
     if state == "administrator":
         User.objects.create_user(f"admin-{uuid.uuid4().hex}@example.test", account_category="ADMINISTRATOR",
             is_staff=True, password=secrets.token_urlsafe(32))
@@ -67,7 +67,7 @@ def test_login_account_state_matrix_is_generic_and_binds_only_eligible_public_su
 
 @pytest.mark.django_db
 def test_login_rejects_role_override_and_requires_csrf():
-    phone = allow_phone()
+    phone = canonical_test_phone()
     assert login_request(phone, role="ADMINISTRATOR").status_code == 400
     assert gateway_client().post("/api/v1/auth/login/request/", {"phone": phone}, content_type="application/json").status_code == 403
 
@@ -76,7 +76,7 @@ def test_login_rejects_role_override_and_requires_csrf():
 def test_registration_and_login_have_distinct_bound_purposes_and_cooldowns():
     from apps.public_auth.models import OTPChallenge
     from .test_requests import request_code
-    phone = allow_phone()
+    phone = canonical_test_phone()
     user = create_phone_demo_account(phone, "COACH")
     registration = request_code(phone=phone, role="ATHLETE")
     login = login_request("0" + phone[3:])
@@ -101,7 +101,7 @@ def test_mapped_ipv4_and_ipv4_gateway_representations_share_one_real_limiter_sub
         address = "::ffff:127.0.0.1" if index % 2 else "127.0.0.1"
         client = gateway_client()
         client.defaults["HTTP_X_FCP_CLIENT_IP"] = address
-        assert login_request(allow_phone(), client=client).status_code == 202
+        assert login_request(canonical_test_phone(), client=client).status_code == 202
     client = gateway_client()
     client.defaults["HTTP_X_FCP_CLIENT_IP"] = "::ffff:7f00:1"
-    assert login_request(allow_phone(), client=client).status_code == 429
+    assert login_request(canonical_test_phone(), client=client).status_code == 429

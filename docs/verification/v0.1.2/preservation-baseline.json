@@ -1,0 +1,14 @@
+{
+  "utc": "2026-11-24T11:13:01.607840+00:00",
+  "existing_legacy_accounts": 333,
+  "existing_phone_demo_accounts": 71,
+  "read_only": true,
+  "database_writes": 0,
+  "runtime_secrets_and_private_phone_fixture_files_hashed": 110,
+  "active_demo_counter_reset": false,
+  "baseline_commit": "b0889c858e722baf67f81d41da4b38d8c9f9b444",
+  "existing_tags": [
+    "v0.1.0",
+    "v0.1.1"
+  ]
+}

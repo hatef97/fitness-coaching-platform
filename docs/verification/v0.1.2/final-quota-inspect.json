@@ -1,0 +1,31 @@
+{
+  "started_utc": "2026-11-24T14:13:31.796098+00:00",
+  "finished_utc": "2026-11-24T14:13:35.910701+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "scripts/manage-phone-demo-otp-limits.py",
+    "inspect"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"server_time\": \"2026-11-24T14:13:35.543+00:00\",\n  \"action\": \"inspect\",\n  \"dry_run\": true,\n  \"policy\": {\n    \"cooldown\": 30,\n    \"phone_15m\": 10,\n    \"phone_day\": 100,\n    \"ip_15m\": 120,\n    \"ip_day\": 1000\n  },\n  \"matching_request_buckets\": 135,\n  \"removed_buckets\": 0,\n  \"shared_ip\": [\n    {\n      \"scope\": \"otp-request-ip\",\n      \"window_seconds\": 86400,\n      \"limit\": 1000,\n      \"active_count\": 118,\n      \"remaining\": 882,\n      \"blocked\": false,\n      \"enforced_by_current_policy\": true,\n      \"retry_at\": \"2026-11-24T14:13:35.543+00:00\",\n      \"retry_after_seconds\": 0\n    },\n    {\n      \"scope\": \"otp-request-ip\",\n      \"window_seconds\": 900,\n      \"limit\": 120,\n      \"active_count\": 12,\n      \"remaining\": 108,\n      \"blocked\": false,\n      \"enforced_by_current_policy\": true,\n      \"retry_at\": \"2026-11-24T14:13:35.543+00:00\",\n      \"retry_after_seconds\": 0\n    }\n  ],\n  \"phone_request_bucket_count\": 133,\n  \"blocked_phone_bucket_count\": 8,\n  \"verification_and_unrelated_data_modified\": false,\n  \"scope\": \"Only validated phone request/cooldown sorted sets; concurrent requests may consume new capacity.\"\n}\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "7506370d6c19bf75f3c4569cda46eb033cf0fb4381307ad9ebe50b90eca88ed8",
+      "manifest": "docs/verification/source-identities/7506370d6c19bf75f3c4569cda46eb033cf0fb4381307ad9ebe50b90eca88ed8.json",
+      "files": 475
+    },
+    "after": {
+      "sha256": "7506370d6c19bf75f3c4569cda46eb033cf0fb4381307ad9ebe50b90eca88ed8",
+      "manifest": "docs/verification/source-identities/7506370d6c19bf75f3c4569cda46eb033cf0fb4381307ad9ebe50b90eca88ed8.json",
+      "files": 475
+    },
+    "changed_during_command": false
+  }
+}

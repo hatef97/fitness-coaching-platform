@@ -11,7 +11,7 @@ from apps.accounts.models import User
 from apps.accounts.services import create_phone_demo_account
 from apps.public_auth.models import OTPChallenge
 from tests.test_security import gateway_client
-from .phone_helpers import allow_phone
+from .phone_helpers import canonical_test_phone
 from .test_requests import private_request_configuration
 
 
@@ -26,7 +26,7 @@ def test_current_phone_matrix_records_real_request_timing_and_generic_shape(purp
     elapsed = []
     shapes = []
     for sample in range(3):
-        phone = allow_phone(f"+989000{states.index(state)}{int(purpose == 'login')}{sample:04d}")
+        phone = canonical_test_phone(f"+989000{states.index(state)}{int(purpose == 'login')}{sample:04d}")
         if state == "administrator":
             # PostgreSQL forbids an Administrator owning a PHONE_DEMO identity;
             # keep that legal invariant and demonstrate public ineligibility.

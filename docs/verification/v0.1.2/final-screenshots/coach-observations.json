@@ -1,0 +1,61 @@
+{
+  "role": "COACH",
+  "outsideFormerSampleSet": true,
+  "actualBackendOtpEnteredForBothFlows": true,
+  "otpInputInitiallyEmpty": true,
+  "noVerificationBeforeEntry": true,
+  "anonymousUntilVerified": true,
+  "phoneOwnershipVerified": false,
+  "syntheticTestDataOnly": true,
+  "network": [
+    {
+      "path": "/api/v1/auth/registration/request/",
+      "status": 202
+    },
+    {
+      "path": "/api/v1/auth/session/registration/verify/",
+      "status": 201
+    },
+    {
+      "path": "/api/v1/auth/login/request/",
+      "status": 202
+    },
+    {
+      "path": "/api/v1/auth/session/login/verify/",
+      "status": 200
+    }
+  ],
+  "rendered": [
+    {
+      "mode": "registration",
+      "width": 360,
+      "rtl": "rtl"
+    },
+    {
+      "mode": "registration",
+      "width": 768,
+      "rtl": "rtl"
+    },
+    {
+      "mode": "registration",
+      "width": 1440,
+      "rtl": "rtl"
+    },
+    {
+      "mode": "login",
+      "width": 360,
+      "rtl": "rtl"
+    },
+    {
+      "mode": "login",
+      "width": 768,
+      "rtl": "rtl"
+    },
+    {
+      "mode": "login",
+      "width": 1440,
+      "rtl": "rtl"
+    }
+  ],
+  "observedUTC": "2026-11-24T14:13:29.749Z"
+}

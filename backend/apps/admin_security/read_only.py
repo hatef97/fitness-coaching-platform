@@ -43,7 +43,7 @@ class ReadOnlyAccountAdmin(admin.ModelAdmin):
 
     @admin.display(description="روش احراز هویت")
     def identity_source(self, obj):
-        return ("نمایش دانشگاهی؛ مالکیت شماره تأیید نشده" if obj.identity_kind == "PHONE_DEMO"
+        return ("تست برای نسخه دمو؛ مالکیت شماره تأیید نشده" if obj.identity_kind == "PHONE_DEMO"
                 else "ایمیل پیشین یا مدیریت")
 
     @admin.display(description="نقش", ordering="account_category")

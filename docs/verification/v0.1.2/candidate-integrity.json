@@ -1,0 +1,10 @@
+{
+  "utc": "2026-11-24T14:18:35.817452+00:00",
+  "candidate_manifest": "docs/releases/phase-1-v0.1.2-candidate.json",
+  "sha256": "d93bc8185d3e161161daf73d7afe2300bac042b98babe1cb901e52d2aca9cf08",
+  "delta_files": 145,
+  "all_delta_hashes_valid": true,
+  "stable_pairs": 44,
+  "exclusions_explicit_no_self_reference": true,
+  "new_commit_or_tag_created": false
+}

@@ -1,0 +1,47 @@
+{
+  "started_utc": "2026-11-24T14:06:47.547909+00:00",
+  "finished_utc": "2026-11-24T14:07:11.365723+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1017-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/admin_security/tests/test_returning_administration.py",
+    "apps/public_auth/tests/test_any_demo_phone.py",
+    "-q",
+    "--tb=short",
+    "--maxfail=1",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "-o",
+    "junit_family=legacy",
+    "--junitxml=/evidence/v012-review-copy.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "........................................                                 [100%]\n40 passed in 14.16s\n",
+  "stderr": "Container fcp-p1002-tests-mailpit_test-1  Created\nContainer fcp-p1002-tests-redis_test-1  Created\nContainer fcp-p1002-tests-postgres_test-1  Created\nContainer fcp-p1002-tests-mailpit_test-1  Starting\nContainer fcp-p1002-tests-postgres_test-1  Starting\nContainer fcp-p1002-tests-redis_test-1  Starting\nContainer fcp-p1002-tests-mailpit_test-1  Started\nContainer fcp-p1002-tests-postgres_test-1  Started\nContainer fcp-p1002-tests-redis_test-1  Started\n",
+  "source_identity": {
+    "before": {
+      "sha256": "1cd4bce8211dc4d8c220e7c247b0e2565304e001d37493e9cf45bc6209fc30bc",
+      "manifest": "docs/verification/source-identities/1cd4bce8211dc4d8c220e7c247b0e2565304e001d37493e9cf45bc6209fc30bc.json",
+      "files": 475
+    },
+    "after": {
+      "sha256": "1cd4bce8211dc4d8c220e7c247b0e2565304e001d37493e9cf45bc6209fc30bc",
+      "manifest": "docs/verification/source-identities/1cd4bce8211dc4d8c220e7c247b0e2565304e001d37493e9cf45bc6209fc30bc.json",
+      "files": 475
+    },
+    "changed_during_command": false
+  }
+}

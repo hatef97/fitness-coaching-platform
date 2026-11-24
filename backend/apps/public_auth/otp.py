@@ -102,7 +102,7 @@ def request_challenge(phone, purpose, role, client_ip):
         with connection.cursor() as cursor:
             cursor.execute("SET LOCAL lock_timeout = '2s'")
             cursor.execute("SELECT pg_advisory_xact_lock(%s)", [lock])
-        challenge.eligible = phone in demo.numbers and (not User.objects.filter(phone=phone).exists()
+        challenge.eligible = (not User.objects.filter(phone=phone).exists()
                               if purpose == OTPChallenge.Purpose.REGISTRATION
                               else challenge.subject_user_id is not None)
         OTPChallenge.objects.filter(phone=phone, channel=OTPChallenge.Channel.PHONE_DEMO, purpose=challenge.purpose,
@@ -110,5 +110,5 @@ def request_challenge(phone, purpose, role, client_ip):
             invalidated_at=now, mail_payload_ciphertext=None,
             delivery_status=OTPChallenge.Delivery.INVALIDATED, lease_until=None)
         challenge.save(force_insert=True)
-    return RequestAccepted(challenge.id, demo_otp=code if phone in demo.numbers else None,
+    return RequestAccepted(challenge.id, demo_otp=code,
                            resend_after=limits.cooldown)

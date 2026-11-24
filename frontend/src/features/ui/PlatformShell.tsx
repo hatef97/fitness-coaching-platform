@@ -21,7 +21,7 @@ export function AuthFrame({ children, mode }: { children: ReactNode; mode: "regi
     <section className={styles.authPanel} aria-label={mode === "registration" ? "ساخت حساب" : "ورود به حساب"}>
       <div className={styles.panelTop}><span>به هم‌قدم خوش آمدید</span><Link href={mode === "registration" ? "/sign-in" : "/register"}>{mode === "registration" ? "ورود به حساب" : "ساخت حساب"}<span aria-hidden="true"> ↗</span></Link></div>
       <div className={styles.formArea}>{children}</div>
-      <footer className={styles.panelFoot}>با اطلاعات واقعی خودتان، در حساب متعلق به خودتان.<br /><small>نمایش دانشگاهی فقط با شماره‌های نمونهٔ مجاز انجام می‌شود.</small></footer>
+      <footer className={styles.panelFoot}>برای تست، از اطلاعات آزمایشی استفاده کنید.<br /><small>تست برای نسخه دمو؛ نمایش کد فقط در محیط محلی دمو فعال است.</small></footer>
     </section>
   </main>;
 }

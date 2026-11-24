@@ -1,15 +1,12 @@
 """Synthetic identities for guarded PostgreSQL/API tests, never runtime configuration."""
-from dataclasses import replace
 import secrets
 
-from django.conf import settings
 from apps.accounts.validation import canonical_phone
 
 
-def allow_phone(phone=None):
-    phone = canonical_phone(phone or f"+989{secrets.randbelow(1_000_000_000):09d}")
-    settings.PHONE_DEMO = replace(settings.PHONE_DEMO, numbers=settings.PHONE_DEMO.numbers | {phone})
-    return phone
+def canonical_test_phone(phone=None):
+    """Return a controlled test number without changing authentication policy."""
+    return canonical_phone(phone or f"+989{secrets.randbelow(1_000_000_000):09d}")
 
 
 def transient_code(response):

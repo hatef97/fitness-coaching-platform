@@ -1,0 +1,32 @@
+{
+  "started_utc": "2026-11-24T11:03:53.078773+00:00",
+  "finished_utc": "2026-11-24T11:03:56.386647+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pytest",
+    "backend/tests/test_any_demo_phone_configuration.py",
+    "-q",
+    "--tb=short"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n_______ test_exact_local_demo_no_longer_requires_a_phone_allowlist_file _______\nbackend\\tests\\test_any_demo_phone_configuration.py:8: in test_exact_local_demo_no_longer_requires_a_phone_allowlist_file\n    assert configure_phone_demo(environment).enabled\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nbackend\\config\\phone_demo.py:90: in configure_phone_demo\n    raise ImproperlyConfigured(\"Phone demo requires a valid private canonical synthetic allowlist.\") from None\nE   django.core.exceptions.ImproperlyConfigured: Phone demo requires a valid private canonical synthetic allowlist.\n=========================== short test summary info ===========================\nFAILED backend\\tests\\test_any_demo_phone_configuration.py::test_exact_local_demo_no_longer_requires_a_phone_allowlist_file\n1 failed in 0.22s\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "0cebcaee5a403c5e616d441bbaf4f0851b9d018011351d18b15bb0dceb052c66",
+      "manifest": "docs/verification/source-identities/0cebcaee5a403c5e616d441bbaf4f0851b9d018011351d18b15bb0dceb052c66.json",
+      "files": 472
+    },
+    "after": {
+      "sha256": "0cebcaee5a403c5e616d441bbaf4f0851b9d018011351d18b15bb0dceb052c66",
+      "manifest": "docs/verification/source-identities/0cebcaee5a403c5e616d441bbaf4f0851b9d018011351d18b15bb0dceb052c66.json",
+      "files": 472
+    },
+    "changed_during_command": false
+  }
+}

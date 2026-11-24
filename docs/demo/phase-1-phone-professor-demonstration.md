@@ -1,5 +1,7 @@
 # Reproduce the CP1-01 phone/UI professor demonstration
 
+> Approved 2026-11-24 local-demo amendment ([current instructions](../setup/v0.1.2-demo-phone-usability.md)) supersedes earlier allowlisted/sample-only phone policy: every valid Iranian mobile may receive its real challenge in the exact guarded local demo. Registration and login still require explicit OTP entry. Production auth remains unavailable; no migration or security-policy relaxation outside this local number restriction. Prior report/test evidence remains historical, with new evidence under docs/verification/v0.1.2/.
+
 > v0.1.1 maintenance candidate: use [current OTP configuration/operator guide](../setup/v0.1.1-demo-otp-limits.md) for30second cooldown,10/100 phone quotas and120/1000 shared IP quotas, accurate retry feedback and optional scoped reset. Historical100/day waiting observations below describe v0.1.0. Active counters are retained; patch verification is separate. Existing report/acceptance artifacts remain v0.1.0 provenance.
 
 Current local technical delivery: FCP-P1-CP1-01-TECHNICAL-20261124, approvedCP1-01v1.0 with scoped020-023 and final019technicalreconciliation. Use **http://localhost:8087**, dedicated **phone-demo** project/database/volumes. Original development/demo/professor environments and their data are preserved. The historical email guide/manifest remain provenance and do not prove phone authentication. EXT-01/EXT-02 unresolved; this procedure is not academic/professor acceptance.
