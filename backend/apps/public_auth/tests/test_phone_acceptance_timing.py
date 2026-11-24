@@ -61,7 +61,7 @@ def test_current_phone_matrix_records_real_request_timing_and_generic_shape(purp
         assert User.objects.count() == count_before
         assert duration < budget_seconds, "Sample exceeded the existing frontend availability budget"
     assert all(shape == shapes[0] for shape in shapes)
-    assert shapes[0]["fields"] == ["challenge_id", "demo_mode", "demo_otp", "expires_in", "message"]
+    assert shapes[0]["fields"] == ["challenge_id", "demo_mode", "demo_otp", "expires_in", "message", "resend_after"]
     assert shapes[0]["expires_in"] == 300 and shapes[0]["demo_mode"] is True
     record_property("phone_matrix_observation", json.dumps({"purpose": purpose, "state": state,
         "samples_seconds": elapsed, "budget_seconds": budget_seconds, "code_shape_only": True,

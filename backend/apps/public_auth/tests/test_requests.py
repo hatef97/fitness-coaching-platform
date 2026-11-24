@@ -38,7 +38,7 @@ def test_registration_request_returns_generic_acceptance_without_creating_a_user
         "phone": allow_phone(), "role": "ATHLETE",
     }, content_type="application/json", HTTP_X_CSRFTOKEN=token)
     assert response.status_code == 202
-    assert set(response.json()) == {"message", "challenge_id", "expires_in", "demo_mode", "demo_otp"}
+    assert set(response.json()) == {"message", "challenge_id", "expires_in", "demo_mode", "demo_otp", "resend_after"}
     assert response.json()["expires_in"] == 300
     assert User.objects.count() == 0
 
@@ -81,7 +81,7 @@ def test_account_state_changes_only_internal_eligibility_and_never_public_respon
     before = User.objects.count()
     response = request_code(phone=phone)
     assert response.status_code == 202
-    assert set(response.json()) == {"challenge_id", "message", "expires_in", "demo_mode", "demo_otp"}
+    assert set(response.json()) == {"challenge_id", "message", "expires_in", "demo_mode", "demo_otp", "resend_after"}
     assert response.json()["message"] == "اگر درخواست واجد شرایط باشد، می‌توانید مرحلهٔ تأیید را ادامه دهید."
     transient_code(response)  # Eligible and ineligible allowlisted states have the same code shape.
     challenge = OTPChallenge.objects.get(pk=response.json()["challenge_id"])
@@ -246,14 +246,14 @@ def test_concurrent_workers_do_not_claim_one_message_twice():
 
 
 @pytest.mark.django_db
-def test_successful_resend_after_real_cooldown_preserves_original_role_and_invalidates_old_challenge():
+def test_successful_resend_after_real_cooldown_preserves_original_role_and_invalidates_old_challenge(settings):
     import time
     from apps.public_auth.models import OTPChallenge
     phone = allow_phone()
     first = request_code(phone=phone, role="ATHLETE")
     assert first.status_code == 202
     # Real Redis time governs this boundary; no fake limiter or demo bypass.
-    for _ in range(61):
+    for _ in range(settings.PHONE_DEMO.request_limits.cooldown + 1):
         time.sleep(1)
     second = request_code(phone=phone, role="COACH")
     assert second.status_code == 202

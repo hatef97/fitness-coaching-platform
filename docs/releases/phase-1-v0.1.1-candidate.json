@@ -1,0 +1,748 @@
+{
+  "candidate": "v0.1.1",
+  "assembled_utc": "2026-11-24T10:29:51.749651+00:00",
+  "kind": "layered-local-uncommitted-patch-candidate",
+  "committed": false,
+  "baseline_commit": "467868007923545883a345f237191f3b0243c91c",
+  "baseline_annotated_tag": "v0.1.0",
+  "baseline_tag_object": "3d4103a658053410de17ee55f714f47793111764",
+  "baseline_tree": "60dfc75b4d29eb82d60a35b7ff828755413d7610",
+  "source_identity": {
+    "sha256": "22f5cc5fd0221097ec996d0bcaead28ad11e7232ab566791bef4de312d0261bc",
+    "manifest": "docs/verification/source-identities/22f5cc5fd0221097ec996d0bcaead28ad11e7232ab566791bef4de312d0261bc.json",
+    "files": 471
+  },
+  "delta_files": [
+    {
+      "path": "README.md",
+      "sha256": "5482539a3ba7edccbbc4c939bdf2cb8da200ebc20f974e176f519b556dd6610f",
+      "bytes": 4605
+    },
+    {
+      "path": "backend/apps/public_auth/api.py",
+      "sha256": "b18ece9a8281351249e14300aae0e2c8a24a331df81d2e2698450781827a20f6",
+      "bytes": 16380
+    },
+    {
+      "path": "backend/apps/public_auth/otp.py",
+      "sha256": "8fbd85324601f6d13857cdb9efc73825df2c20103bcbcf3c345f3d869f2fb42e",
+      "bytes": 5278
+    },
+    {
+      "path": "backend/apps/public_auth/serializers.py",
+      "sha256": "0230b4edda86eb1f5bed56e5a39fe9aa34a58d14b5859768dce26e9f20b6511a",
+      "bytes": 3793
+    },
+    {
+      "path": "backend/apps/public_auth/tests/test_demo_limit_operator.py",
+      "sha256": "8b0ff997ff5dbcc16ff783c344049abccfa7bbd2765c6ed0f361944db28373f4",
+      "bytes": 3147
+    },
+    {
+      "path": "backend/apps/public_auth/tests/test_login_requests.py",
+      "sha256": "fe75dd830d8e331c7124c294aef1715763a296d15f6909a7f7d46fbd9efbd3d6",
+      "bytes": 5591
+    },
+    {
+      "path": "backend/apps/public_auth/tests/test_phone_acceptance_timing.py",
+      "sha256": "b7fac2d22a8b350fd6110993d25c05b64a4dffdf85a8aa5b51a4078afd628d5e",
+      "bytes": 4213
+    },
+    {
+      "path": "backend/apps/public_auth/tests/test_requests.py",
+      "sha256": "46ddfcb5e78cea740474d4b8c903092be90931e7dd06a498608ca6362fe1329b",
+      "bytes": 12845
+    },
+    {
+      "path": "backend/apps/public_auth/tests/test_retry_api.py",
+      "sha256": "0f3e6faf8b59e9f90a58fbf9442238c111b01cf2549a797cb2bb58a1290f76c1",
+      "bytes": 2897
+    },
+    {
+      "path": "backend/apps/public_auth/tests/test_retry_limits.py",
+      "sha256": "1329e4f3957cc0cebda040278014d9dbfa3a5b3f7a5492ea10a3e42c257cdc1f",
+      "bytes": 2226
+    },
+    {
+      "path": "backend/config/phone_demo.py",
+      "sha256": "f93cc3242cf19dac1488cfc39ae4eb5ad973c1995a162aa53185209135e04ff3",
+      "bytes": 4132
+    },
+    {
+      "path": "backend/shared/demo_otp_limits.py",
+      "sha256": "333937523d41d9a6e4de4ce8ceeab4d79c3e66ed25b857be8e2583b9d8813ebd",
+      "bytes": 5079
+    },
+    {
+      "path": "backend/shared/rate_limits.py",
+      "sha256": "438e9382c0b454926208ae6474e9c1ef89ab70d3a24b869a30406eb8c4c4826d",
+      "bytes": 2753
+    },
+    {
+      "path": "backend/tests/test_demo_limit_console.py",
+      "sha256": "a9698f967b6cba6e61f7a97d87fe9899a905b356a204cfb628dc01f83600a0e5",
+      "bytes": 7337
+    },
+    {
+      "path": "backend/tests/test_demo_request_limits.py",
+      "sha256": "b5362c2164526c91fee60bea996067b5785d65ab32f5631178c51c00c6b517a0",
+      "bytes": 2135
+    },
+    {
+      "path": "docs/PROJECT_RULES.md",
+      "sha256": "f1474d081a0de9083c6c0a6f128a4b63622594e1ff1736f801844e998715c018",
+      "bytes": 26260
+    },
+    {
+      "path": "docs/api/phase-1-contract.md",
+      "sha256": "3303821f8c5d538933cf3cb47eef3558e12376dd44e0a3503c08c756a26bef7a",
+      "bytes": 10378
+    },
+    {
+      "path": "docs/api/phase-1-v0.1.1-openapi.json",
+      "sha256": "1fbe14df35f89f7734715ff4791fc4199a2da554fcf9abe4c84a0ffdcb12bf35",
+      "bytes": 34049
+    },
+    {
+      "path": "docs/api/phase-1-v011-otp-retry.md",
+      "sha256": "1c9fb08c7d9d9a75ab0845230aa18c6ec7d527e2a16f36d775ab00419c4e8bcc",
+      "bytes": 2593
+    },
+    {
+      "path": "docs/demo/phase-1-phone-professor-demonstration.md",
+      "sha256": "a5021aa1681bec00ae7b8d4019ba4cbf81cbe62c41ccc0d45078cc5f5221cec8",
+      "bytes": 15418
+    },
+    {
+      "path": "docs/releases/README.md",
+      "sha256": "7269cb31f01b9e84f1d8396cdbae13654d43e50c1c2e7cfe10c1aaa766c0d733",
+      "bytes": 2900
+    },
+    {
+      "path": "docs/setup/v0.1.1-demo-otp-limits.md",
+      "sha256": "02c963877edd278b89d99a1b84230f4f4677576145c18f3de0afc8e37baa1103",
+      "bytes": 4625
+    },
+    {
+      "path": "docs/specifications/phase-1-acceptance-checklist.md",
+      "sha256": "0c86eb182a91823ac016127950379bc2e9d973861fdf020e21425baccd7a0029",
+      "bytes": 36692
+    },
+    {
+      "path": "docs/specifications/phase-1-patch-011-demo-limits.md",
+      "sha256": "7ad63a4a13909e055449c3bc60ced44494025962eedeba1a56d60b84d850aedd",
+      "bytes": 4869
+    },
+    {
+      "path": "docs/specifications/phase-1-specification.md",
+      "sha256": "8054db1407ab4416bb7d72b852d49b7eaaece69b06d627e5e09db5c66c85e36d",
+      "bytes": 70085
+    },
+    {
+      "path": "docs/specifications/phase-1-srs-v1.1.md",
+      "sha256": "4b201200318c165f43066e2c3fe24ca84c259e811d4ba50c878cc1cecbf98394",
+      "bytes": 32317
+    },
+    {
+      "path": "docs/specifications/phase-1-technical-plan.md",
+      "sha256": "6cd7c7beca669ce99d0119bef842866f18fb5ae495adf6ceb7b2531b391be33a",
+      "bytes": 102525
+    },
+    {
+      "path": "docs/verification/p1-017/v011-focused-redis-api.xml",
+      "sha256": "c20bdf57a635320b4534f19d6260a789fef4fa5836aee7cb87e508a68d9e4be9",
+      "bytes": 3420
+    },
+    {
+      "path": "docs/verification/p1-017/v011-postgresql-security-corrected.xml",
+      "sha256": "6910d8ee6b8d092b0700df1bd27f971c20a6a4504de9305b69859c656b89f109",
+      "bytes": 128899
+    },
+    {
+      "path": "docs/verification/p1-017/v011-postgresql-security.xml",
+      "sha256": "f136f6bbfb4fc8819889a679c276539e156a32722c9cc051f9a404c3ceb1876f",
+      "bytes": 16956
+    },
+    {
+      "path": "docs/verification/source-identities/037ee43dae846d79ea0efbff403cefa9d024ad00994b721f91c14dc62804abfa.json",
+      "sha256": "ea804d52c0a983230f0aebf86a162fb75a84e8c0222ea2c87e621a3a65f34daa",
+      "bytes": 76534
+    },
+    {
+      "path": "docs/verification/source-identities/061274a3309e4e97d539103cc10cf11868114555d1b101451071a546e8ad4fa3.json",
+      "sha256": "83a48cff95e485d8ced02c1dd95b0859f561127bfbb15a1468a55055915f007e",
+      "bytes": 77027
+    },
+    {
+      "path": "docs/verification/source-identities/1e9beb2f9c552cd22a73a758ab85ac60555fab2ead0fb5242e90d61da76e1ee7.json",
+      "sha256": "e9a247f56b76d8453340c1813eb3437921788b67d574f3d80e5551840bb18c37",
+      "bytes": 76534
+    },
+    {
+      "path": "docs/verification/source-identities/21039f80df1aa4e8e5c71f01e9e6af018912bbc15361fb9c8811facfa2c8c681.json",
+      "sha256": "bc2a291b9a56b129b0fcb70878636241fd3669435485365521dba79c89330c28",
+      "bytes": 76380
+    },
+    {
+      "path": "docs/verification/source-identities/22f5cc5fd0221097ec996d0bcaead28ad11e7232ab566791bef4de312d0261bc.json",
+      "sha256": "045315370c7bb54193566ba02f3d7e695fec5357f8233711af82d6e01d3eaa6f",
+      "bytes": 76682
+    },
+    {
+      "path": "docs/verification/source-identities/312ec92c611dcff1f95c5f7523de84bd4a020c59958dc01f075897fc90c58ef3.json",
+      "sha256": "d4fe2481b87f1bfaf303f21dbc142316818be49d2021646aaa9ddb46fcef56de",
+      "bytes": 76534
+    },
+    {
+      "path": "docs/verification/source-identities/3ae4d702090f80c7faca34b33db80cec715980847ec9ff91be66c40794936b20.json",
+      "sha256": "b8be2d9e9d471fc91306cfab67007fef4bdf9cefe152b6b2d2ddb9377a07d8e2",
+      "bytes": 76704
+    },
+    {
+      "path": "docs/verification/source-identities/562834c7f107fafaea779ddd8f9159c6f94072237b353fe3781bd2d2c045d12c.json",
+      "sha256": "821e5d073ed77a18c77899430bc36cb2b74e74f68e498f4683c4cb66363b71bd",
+      "bytes": 76534
+    },
+    {
+      "path": "docs/verification/source-identities/584f655e4ba29dc5765f37719f467fa56edebb553492fe405e4a463cb9c6954f.json",
+      "sha256": "de4631852e87027ff73f81c6b2c50eeeab78bb54e2862f3b6721b41418c5e007",
+      "bytes": 75738
+    },
+    {
+      "path": "docs/verification/source-identities/5ba7275a9b3dd16732de87d5a68e2676413656f71148b623532faf59a95f02d4.json",
+      "sha256": "3acc8dc7bee1c9a5bcf9e5d5ced8c8795246e37b3eefcb298127416361370fdc",
+      "bytes": 75589
+    },
+    {
+      "path": "docs/verification/source-identities/7f609d9308c40614814b34747d67dddc63d701b5162404b442a5a57961f7ca2a.json",
+      "sha256": "559f1db42f5bc477b80bf218f480b79310a9c6f57c821e4b3abb29bebe929e59",
+      "bytes": 77027
+    },
+    {
+      "path": "docs/verification/source-identities/801b303048115c59ab2128717b46e954dcfb624f1d3ebb65af26c5245e4dcc5a.json",
+      "sha256": "abeea12df2b5017cd78487516c95e9e57a53dc2996b8b54311f35b02a7939f8b",
+      "bytes": 75254
+    },
+    {
+      "path": "docs/verification/source-identities/89f00068903d21b75315a9a7ed8f260558b5770ccd08eb5d3a812279b95ad894.json",
+      "sha256": "053467d6391c6b2e4d419ae58064fb5e09bf2fd363c034b0be53253e0e79aa13",
+      "bytes": 77027
+    },
+    {
+      "path": "docs/verification/source-identities/92f9298fd6aa72c54cd17160c2570734dfbd1e58659347d515c477a71f0865f1.json",
+      "sha256": "5cccef2ede42a611063cb82e5a7166ae7ac8b6ee5c3abfd5ff66e2ced64375e4",
+      "bytes": 75589
+    },
+    {
+      "path": "docs/verification/source-identities/a9eb09b0408a96eb708d18608063073b4609c7cc6e8eebf4eeb164ee5c3fd10c.json",
+      "sha256": "97e3370cb2e45794c3dddfa32ef27c32553eea243bdb8b7f07f859245b03be00",
+      "bytes": 75738
+    },
+    {
+      "path": "docs/verification/source-identities/b43a00decab4cc3b79a6bfa0aafc265fec2d3468aa92ae0fdf3c40f8b7c56984.json",
+      "sha256": "d9d9f8285b5da4012c5d09a0b9e1a5c44ad14bb713ce49c8255919e516d1bcb1",
+      "bytes": 76879
+    },
+    {
+      "path": "docs/verification/source-identities/b6ddbb67f33442c0eef8118709dcd7180903701f162e834e8fd95fd44bc08c15.json",
+      "sha256": "c2229d18f399b2e62becae97c1e55b59fb83ec186edf992780269efc5dfd1672",
+      "bytes": 76222
+    },
+    {
+      "path": "docs/verification/source-identities/bf17561f5d36e4fa5de4daf41966e645c09110281f2749ba0bc4eaee9e99d777.json",
+      "sha256": "86c346b7421b16d099b0d81f96f3213c28e1990b4c8819c3d15752021647b6e7",
+      "bytes": 75423
+    },
+    {
+      "path": "docs/verification/source-identities/d579b628a56fc8b584fbe955ff808c44a76865d46b2a0e9d86911854fd44dd25.json",
+      "sha256": "908bc28f7235cbba6097db6c0eda854eec7f434afd1ccdbbc7a27d6a7503e272",
+      "bytes": 75914
+    },
+    {
+      "path": "docs/verification/source-identities/db2c5b66c6b1f3daa4de7e1a05753ab35154b15812e809813953f9502d25e3ed.json",
+      "sha256": "200c458376b3ad0f0b0b214e7170cc7309d24b476ca66a6fff9a7ff80e1b21dc",
+      "bytes": 76534
+    },
+    {
+      "path": "docs/verification/source-identities/e178554df8d3abee017436c85c9a81f14beb465269bf7426a3cdc355824105a0.json",
+      "sha256": "5a13b3ec9ade80c17cd5732584c82747668684f1c796781510700f6e6bf4b042",
+      "bytes": 76534
+    },
+    {
+      "path": "docs/verification/source-identities/e76da19a5040ceba68c3e1943a459355c7a6f9d8d676e2ff6d41261a4c083b9e.json",
+      "sha256": "980a930dd26198ebcb35362cc1f6c38b7193d152d5a256edfc79bfd534a48cc5",
+      "bytes": 75423
+    },
+    {
+      "path": "docs/verification/source-identities/e7b09f895727e69ef4823c456ca52eea6d73700f2fd2fc4310e21f025bb80ab0.json",
+      "sha256": "949db98a4b38cfcdcc246f30ef5b7f5bd5434bd9e831f08448e2ff2d16a50435",
+      "bytes": 76534
+    },
+    {
+      "path": "docs/verification/source-identities/ef798259bca2bd565a28fef0f803c1f45a30cc425d3520ff621c315d44b56aaa.json",
+      "sha256": "ff2417d6fd759f6f92d0dd15f89bd6e604b431de6b2b6371b93138d2f95ea14c",
+      "bytes": 75254
+    },
+    {
+      "path": "docs/verification/v0.1.1/README.md",
+      "sha256": "c6c5aeeccf62870b6f76a65df12c03a7c7aef328dc656ad4e52d656c9b796d99",
+      "bytes": 9786
+    },
+    {
+      "path": "docs/verification/v0.1.1/active-counters-before-apply.json",
+      "sha256": "3530c85c17282c8ced0ee02ca4d13b07b8d92b7b6aec82e2c6e1b1527806211a",
+      "bytes": 174
+    },
+    {
+      "path": "docs/verification/v0.1.1/active-counters-preserved.json",
+      "sha256": "f4a307a5ef2767bee791f0f7042f23d939d659bd4fc694675b56dd5b702ae6fe",
+      "bytes": 262
+    },
+    {
+      "path": "docs/verification/v0.1.1/api-green.json",
+      "sha256": "006d18969a515f6883ce5cf3ee868d3cdeae017a3588ec453779860fb0981cbc",
+      "bytes": 1507
+    },
+    {
+      "path": "docs/verification/v0.1.1/api-red.json",
+      "sha256": "ca0fe550b423ea88adb1c34dae6cf500263e665dc6d74da5e8a8a7c92d33e447",
+      "bytes": 2138
+    },
+    {
+      "path": "docs/verification/v0.1.1/apply-demo-configuration.json",
+      "sha256": "f1b865c5143ba16d9d4ed0196e76f42d344dc81ba81885426595769abf546968",
+      "bytes": 2928
+    },
+    {
+      "path": "docs/verification/v0.1.1/backend-production-build.json",
+      "sha256": "b9de7a8cbfb5d85932b65e645b0c3b73f68078c0736b714eda1601afad4a6353",
+      "bytes": 4207
+    },
+    {
+      "path": "docs/verification/v0.1.1/backup-integrity.json",
+      "sha256": "6a69d0a3c12330a991c890083cbaf40b32a9ca5e06e3a18a13bdc0b935872749",
+      "bytes": 129
+    },
+    {
+      "path": "docs/verification/v0.1.1/browser-record-path-correction.json",
+      "sha256": "fd8f1e62f6bdf2b36a4e5b8200bb769d595290db084ce4c454213eec30eced96",
+      "bytes": 1063
+    },
+    {
+      "path": "docs/verification/v0.1.1/candidate-readiness-red.json",
+      "sha256": "fc6a6ea795435026da323465e343755ebe7d326f2c07db6f081011a57abaf16e",
+      "bytes": 1474
+    },
+    {
+      "path": "docs/verification/v0.1.1/candidate-unassembled-check.json",
+      "sha256": "b941f0be3becf10b63ca577130d554687b2e396b307e211b5cef58110f3267a6",
+      "bytes": 1474
+    },
+    {
+      "path": "docs/verification/v0.1.1/config-console-expanded.json",
+      "sha256": "8785ba3dd51775dbd09629db0d9f1f675d56b9d8579685bd5d3a0971a465182e",
+      "bytes": 1222
+    },
+    {
+      "path": "docs/verification/v0.1.1/config-default-green.json",
+      "sha256": "155e5b9d37d11bf44d29a64a30d9fbadad8ffdfc40f46c6c4f17bd2597f905c4",
+      "bytes": 1173
+    },
+    {
+      "path": "docs/verification/v0.1.1/config-default-red.json",
+      "sha256": "6da3bfda41df70b0d4026048346c779665b4f0afd67a70fd86d3f1a267e994bb",
+      "bytes": 1814
+    },
+    {
+      "path": "docs/verification/v0.1.1/console-local-transport.json",
+      "sha256": "0a8b660182085fd721d0205c1f4b830346342438b0e0bb0ad7001d98e3a5bf0e",
+      "bytes": 1117
+    },
+    {
+      "path": "docs/verification/v0.1.1/final-source-capture.json",
+      "sha256": "3cb348f1fdab651b59a161b0b655232c554d0baa20ffbeafe939f0d28213260d",
+      "bytes": 1164
+    },
+    {
+      "path": "docs/verification/v0.1.1/focused-redis-api.json",
+      "sha256": "88d418c45f27e81c4b02d03897df83710e1ed46d403dcb87f81918ef941f63f1",
+      "bytes": 1723
+    },
+    {
+      "path": "docs/verification/v0.1.1/frontend-production-build.json",
+      "sha256": "cfe97a204f0159d7b08caa0a5fdb4ca790c40fbcef44892783d728ef85fad925",
+      "bytes": 4143
+    },
+    {
+      "path": "docs/verification/v0.1.1/frontend-retry-green.json",
+      "sha256": "e893da7830b76cbbc1f50c00a577d23d08b33a07619d34a13901d066dee7a11d",
+      "bytes": 1271
+    },
+    {
+      "path": "docs/verification/v0.1.1/frontend-retry-red.json",
+      "sha256": "f8d60ef1544ca4f754c0157274597133e008f72d88bacef04abb4effcda522b2",
+      "bytes": 2135
+    },
+    {
+      "path": "docs/verification/v0.1.1/frontend-typecheck.json",
+      "sha256": "1f96a5bdf31ce6de5b7cf674d7019c17de498aad43b67992552cfb8947f62224",
+      "bytes": 1070
+    },
+    {
+      "path": "docs/verification/v0.1.1/frontend-unit.json",
+      "sha256": "b64636aba8358878cfeef3a89cbca629d3281b9d5def128893fee45b4c936e58",
+      "bytes": 1208
+    },
+    {
+      "path": "docs/verification/v0.1.1/host-regression-final.json",
+      "sha256": "e6c94c6a0ef6ded51b5473e627de992df8c1bcbd98920c745bab7c87ffa9a278",
+      "bytes": 1203
+    },
+    {
+      "path": "docs/verification/v0.1.1/host-regression.json",
+      "sha256": "fde9c38223d54c0df2346aaa5770eead12100f055fd11ba0413b7ec9ae15466c",
+      "bytes": 1203
+    },
+    {
+      "path": "docs/verification/v0.1.1/openapi-export.json",
+      "sha256": "24187aeb8899f59cc0ba70e715cb8c854d4f6c1a3311eee38cd7d0080edbfe91",
+      "bytes": 319
+    },
+    {
+      "path": "docs/verification/v0.1.1/openapi-header-red.json",
+      "sha256": "121839c472b71522f400f5eab6a57fca98c192ecdf74fdc94969c3741a54d59d",
+      "bytes": 1873
+    },
+    {
+      "path": "docs/verification/v0.1.1/operator-active-dry-run.json",
+      "sha256": "8c1c2de3341e631c63d569d2c754d03e3524c856dc8056bf610163ea4b63976b",
+      "bytes": 1933
+    },
+    {
+      "path": "docs/verification/v0.1.1/operator-active-inspect.json",
+      "sha256": "92c70283806616c3eb41ae975c7cc76495ecfa607ebf7612dcf89cd90346f4d5",
+      "bytes": 1919
+    },
+    {
+      "path": "docs/verification/v0.1.1/operator-final-inspect.json",
+      "sha256": "b1944e6471c11cdcc2130a74b7c7f38f581042764deb04709f233648ba9a583b",
+      "bytes": 2245
+    },
+    {
+      "path": "docs/verification/v0.1.1/operator-green.json",
+      "sha256": "0da091678698dac01c0c0ea1b9d323922742e3ab114eeed2b991d1f457b0b589",
+      "bytes": 1517
+    },
+    {
+      "path": "docs/verification/v0.1.1/operator-ready-inspect.json",
+      "sha256": "1c720d76b56d01daa32293c14bc7d166328c95b753fa9d3c67cbad8c2ef8daf0",
+      "bytes": 2245
+    },
+    {
+      "path": "docs/verification/v0.1.1/operator-red.json",
+      "sha256": "fedb643434496c6f11f6ac03960b3f70ca3ebd299765fdf5f2732703630c4a1e",
+      "bytes": 2401
+    },
+    {
+      "path": "docs/verification/v0.1.1/pause-candidate-for-tests.json",
+      "sha256": "c134bf5bd381ea37d99dff44c5193f3bf398896263c283935793d45e056c1071",
+      "bytes": 1621
+    },
+    {
+      "path": "docs/verification/v0.1.1/postgresql-security-regression-corrected.json",
+      "sha256": "1e561a6c39fb9af024493ea7ed8c89e880e2b9f9ca7e78d0ef6646b894d67fc8",
+      "bytes": 2286
+    },
+    {
+      "path": "docs/verification/v0.1.1/postgresql-security-regression.json",
+      "sha256": "f2006877273afaa4cdef94acd62ca668b221e1862632c3df4dd4ded66e7a61a4",
+      "bytes": 3148
+    },
+    {
+      "path": "docs/verification/v0.1.1/pre-relocation-source-capture.json",
+      "sha256": "3518c5a885c1e6028c2fb1318f83fd005650e44ae304d9a302ce062c9379d265",
+      "bytes": 1098
+    },
+    {
+      "path": "docs/verification/v0.1.1/preservation-and-health.json",
+      "sha256": "f1d2bb26d4677aca61db4beefd01d26c7dde053b8574ec380fdebf5f08f559a7",
+      "bytes": 1347
+    },
+    {
+      "path": "docs/verification/v0.1.1/private-evidence-scan.json",
+      "sha256": "3c87a25897c5bafececeadff4ca9f544376faa11850c9a3cf47f5be0f6a3e09a",
+      "bytes": 551
+    },
+    {
+      "path": "docs/verification/v0.1.1/real-phone-browser-runner.json",
+      "sha256": "f0f67b94b4616dc772c54b346713221ea1cc3be5324d6ea408f8450280845745",
+      "bytes": 5291
+    },
+    {
+      "path": "docs/verification/v0.1.1/real-phone-browser.json",
+      "sha256": "cb953e16196385aa76304e923de6bcc5172ee0bd6c793bcd5bf6448acbd090cd",
+      "bytes": 1581
+    },
+    {
+      "path": "docs/verification/v0.1.1/remote-context-red.json",
+      "sha256": "027ddde0d172699ad617ebecf1eef7205a3802bb4af0c3104f21a58e56e595a1",
+      "bytes": 4393
+    },
+    {
+      "path": "docs/verification/v0.1.1/retry-browser-runner.json",
+      "sha256": "c0eef138c016fc3fc68a290b64de43ba0f3175fd3ef72373929dec55299b5f4e",
+      "bytes": 6330
+    },
+    {
+      "path": "docs/verification/v0.1.1/retry-browser.json",
+      "sha256": "48142052a2ee40de48b743917195b200bf28289968f01861042626d1e5aff162",
+      "bytes": 1722
+    },
+    {
+      "path": "docs/verification/v0.1.1/retry-green.json",
+      "sha256": "fc353773ca70821b1dc09fbfcae18413bec68156db1ab7a5a2867d74c05f951a",
+      "bytes": 1557
+    },
+    {
+      "path": "docs/verification/v0.1.1/retry-red.json",
+      "sha256": "2dfd2d520b4beb488a610e8a67801c0c2e4eb6882308b85ef41e393ee6630749",
+      "bytes": 2161
+    },
+    {
+      "path": "docs/verification/v0.1.1/review-fix-green.json",
+      "sha256": "74f30357a6d1a308c4a944df44b8722efc749a96db6189ea910ae1cf8db0850e",
+      "bytes": 1272
+    },
+    {
+      "path": "docs/verification/v0.1.1/reviews.md",
+      "sha256": "1b3cf56cc66357554c5a230a5480bf6d26f8db5cab845e85b2340e1acdf2b08e",
+      "bytes": 2756
+    },
+    {
+      "path": "docs/verification/v0.1.1/screenshots/phone-registration-login/athlete/dashboard-1440.png",
+      "sha256": "ea5a9efd81214f09c3707511ddec2878f35efaef2629e6ec585ef7006123133b",
+      "bytes": 83753
+    },
+    {
+      "path": "docs/verification/v0.1.1/screenshots/phone-registration-login/athlete/dashboard-360.png",
+      "sha256": "3ca65cbfb1e5a3a09547f3d7555a42e08d547f846edd10a2ab69a3dabaeae057",
+      "bytes": 68187
+    },
+    {
+      "path": "docs/verification/v0.1.1/screenshots/phone-registration-login/athlete/dashboard-768.png",
+      "sha256": "3baa420d55cba5ff7e83f3e7f56eb335f0e83ef4ae903fe46710529ed9b83979",
+      "bytes": 81200
+    },
+    {
+      "path": "docs/verification/v0.1.1/screenshots/phone-registration-login/athlete/observations.json",
+      "sha256": "b07ea3e3a85cc9e653051dc90eae8c463314dae2a4cedb0d4c0a372baa3facd1",
+      "bytes": 3217
+    },
+    {
+      "path": "docs/verification/v0.1.1/screenshots/phone-registration-login/athlete/persisted-profile.png",
+      "sha256": "c249753f0db5ea41d4887f6f2977194fcf0572e40c422254656eb7c7c8b79005",
+      "bytes": 103378
+    },
+    {
+      "path": "docs/verification/v0.1.1/screenshots/phone-registration-login/athlete/profile-completion.png",
+      "sha256": "bd49f8d28fe55c9800d10377c27d46bfdbc53f773737308d8b76e0888af59d97",
+      "bytes": 95468
+    },
+    {
+      "path": "docs/verification/v0.1.1/screenshots/phone-registration-login/athlete/returning-dashboard.png",
+      "sha256": "22430a408305354ad8863e9294590c90a2ad96ceb06fafbcf3d9a238fb187b0c",
+      "bytes": 88141
+    },
+    {
+      "path": "docs/verification/v0.1.1/screenshots/phone-registration-login/coach/dashboard-1440.png",
+      "sha256": "a0ab04b4122b3b86e15432335528a8273f6aa13df882da56dfd3921636d64d7f",
+      "bytes": 94136
+    },
+    {
+      "path": "docs/verification/v0.1.1/screenshots/phone-registration-login/coach/dashboard-360.png",
+      "sha256": "9065004c460071440468a9c5f197582f44b12c2550c4ecacc3d48a5fb6ff0f46",
+      "bytes": 77764
+    },
+    {
+      "path": "docs/verification/v0.1.1/screenshots/phone-registration-login/coach/dashboard-768.png",
+      "sha256": "34eaa01a790a3a5fc32b97037e852799c4850876be55f61f52e533d3353a69b6",
+      "bytes": 91925
+    },
+    {
+      "path": "docs/verification/v0.1.1/screenshots/phone-registration-login/coach/observations.json",
+      "sha256": "9bad8ce727ba161cdb99bae9475386be0167daa12d8af0b0ac677d102e102883",
+      "bytes": 3211
+    },
+    {
+      "path": "docs/verification/v0.1.1/screenshots/phone-registration-login/coach/persisted-profile.png",
+      "sha256": "9a9a41f27f9508685eabaad26ac1b0736f53af3bc310030ae4da02422e973ccf",
+      "bytes": 115358
+    },
+    {
+      "path": "docs/verification/v0.1.1/screenshots/phone-registration-login/coach/profile-completion.png",
+      "sha256": "e6ae0f2553ce859a903217a4b2d001ea622c28f86a8e9fc99ada064f7f3d395b",
+      "bytes": 103782
+    },
+    {
+      "path": "docs/verification/v0.1.1/screenshots/phone-registration-login/coach/returning-dashboard.png",
+      "sha256": "dd5cf34da49dbaecafd9e92b106b8f7d08ee30218d7459361e128e673e66129d",
+      "bytes": 98270
+    },
+    {
+      "path": "docs/verification/v0.1.1/source-runtime-applicability.json",
+      "sha256": "4deac479ef9b1c6e5e62a1bfc8ee121b4c419e936ddeb01adaa7a4ad10ea7970",
+      "bytes": 799
+    },
+    {
+      "path": "frontend/src/features/auth/OTPRequestForm.tsx",
+      "sha256": "28d739db5d268c79740cc2230d6b42e3205856217d5ca3bfbbe0f5112300cac6",
+      "bytes": 8900
+    },
+    {
+      "path": "frontend/src/features/auth/otpRequests.ts",
+      "sha256": "457a672a58d7b2afe72ead7ed57719500d684ebbcaf5c26007c6f459d7cfd9ca",
+      "bytes": 4702
+    },
+    {
+      "path": "frontend/tests/otpRetry.test.ts",
+      "sha256": "d6e202631f9b78d2c85e99941b9b5720448cc2a712dbe436a2ec1cee0385ec6c",
+      "bytes": 1639
+    },
+    {
+      "path": "infra/compose.phone-demo.yaml",
+      "sha256": "47c983514ca235172341588673ab29a35a631cdee14563c5dcdd99018953d5e2",
+      "bytes": 953
+    },
+    {
+      "path": "scripts/manage-phone-demo-otp-limits.py",
+      "sha256": "79f2c8a27c23d3f6897b476384559a29e40d53542c62d4f820cf4223a48a2b7c",
+      "bytes": 5306
+    },
+    {
+      "path": "scripts/verify-phase1-patch.py",
+      "sha256": "39944cc75c5ed0b609db5812100b4adec1eae553e69ecf9ff8fbf8130936671b",
+      "bytes": 4372
+    },
+    {
+      "path": "tests/e2e/otp-retry-feedback.spec.ts",
+      "sha256": "c41e5c5b151c17a80547699e36fc2cc3f601897c86535d51636da4e31ebf8480",
+      "bytes": 2932
+    }
+  ],
+  "excluded_closure_records": [
+    ".scratch/phase-1/issues/P1-024-local-demo-otp-limits-and-retry-feedback.md",
+    "docs/implementation/phase-1-progress.md",
+    "docs/releases/phase-1-v0.1.1-candidate.json",
+    "docs/releases/phase-1-v0.1.1-candidate.sha256",
+    "docs/verification/v0.1.1/candidate-verification.json",
+    "docs/verification/v0.1.1/external-checkpoint.json"
+  ],
+  "unchanged_baseline_files": [
+    "backend/uv.lock",
+    "frontend/package-lock.json",
+    "docs/reports/archive/cp1-01-human-approved-20261124/phase-1-professor-report.html",
+    "docs/reports/archive/cp1-01-human-approved-20261124/phase-1-professor-report-print.pdf",
+    "docs/reports/archive/cp1-01-human-approved-20261124/phase-1-report-inputs.json",
+    "docs/reports/phase-1-professor-report.html",
+    "docs/reports/phase-1-report-inputs.json",
+    "docs/verification/p1-019/final-offline-report/phase-1-professor-report-print.pdf",
+    "docs/releases/phase-1-release-manifest.json",
+    "docs/releases/phase-1-release-manifest.sha256",
+    "docs/releases/phase-1-acceptance.json",
+    "docs/api/phase-1-openapi.json",
+    "backend/apps/accounts/migrations/0001_initial.py",
+    "backend/apps/accounts/migrations/0002_user_user_email_lowercase_and_more.py",
+    "backend/apps/accounts/migrations/0003_user_user_category_valid_user_user_category_flags_and_more.py",
+    "backend/apps/accounts/migrations/0004_athleteprofile_coachprofile.py",
+    "backend/apps/accounts/migrations/0005_expand_phone_identity.py",
+    "backend/apps/accounts/migrations/__init__.py",
+    "backend/apps/admin_security/migrations/0001_initial.py",
+    "backend/apps/admin_security/migrations/0002_recoverycode_enrollmentgrant.py",
+    "backend/apps/admin_security/migrations/__init__.py",
+    "backend/apps/public_auth/migrations/0001_initial.py",
+    "backend/apps/public_auth/migrations/0002_publicsession.py",
+    "backend/apps/public_auth/migrations/0003_expand_phone_challenge.py",
+    "backend/apps/public_auth/migrations/__init__.py",
+    "backend/apps/security_audit/migrations/0001_initial.py",
+    "backend/apps/security_audit/migrations/0002_runtime_append_only.py",
+    "backend/apps/security_audit/migrations/__init__.py"
+  ],
+  "passing_command_records": [
+    "docs/verification/v0.1.1/postgresql-security-regression-corrected.json",
+    "docs/verification/v0.1.1/host-regression-final.json",
+    "docs/verification/v0.1.1/frontend-unit.json",
+    "docs/verification/v0.1.1/frontend-typecheck.json",
+    "docs/verification/v0.1.1/frontend-production-build.json",
+    "docs/verification/v0.1.1/backend-production-build.json",
+    "docs/verification/v0.1.1/retry-browser.json",
+    "docs/verification/v0.1.1/real-phone-browser.json",
+    "docs/verification/v0.1.1/console-local-transport.json",
+    "docs/verification/v0.1.1/operator-active-inspect.json",
+    "docs/verification/v0.1.1/operator-active-dry-run.json",
+    "docs/verification/v0.1.1/operator-ready-inspect.json"
+  ],
+  "passing_browser_records": {
+    "docs/verification/v0.1.1/retry-browser-runner.json": 3,
+    "docs/verification/v0.1.1/real-phone-browser-runner.json": 2
+  },
+  "actual_test_results": {
+    "postgresql_security_passed": 549,
+    "host_passed": 141,
+    "frontend_unit_passed": 79,
+    "controlled_retry_browser_passed": 3,
+    "real_role_journeys_passed": 2,
+    "overlap_not_summed": true
+  },
+  "demo_policy": {
+    "cooldown": 30,
+    "phone_15m": 10,
+    "phone_day": 100,
+    "ip_15m": 120,
+    "ip_day": 1000,
+    "verification_15m_unchanged": 30,
+    "wrong_attempt_limit_unchanged": 5,
+    "otp_expiry_seconds_unchanged": 300
+  },
+  "scope_amendment": "docs/specifications/phase-1-patch-011-demo-limits.md",
+  "stable_requirement_acceptance_pairs": 44,
+  "directly_affected_acceptance": [
+    "P1-AC-07",
+    "P1-AC-08",
+    "P1-AC-09",
+    "P1-AC-33",
+    "P1-AC-38"
+  ],
+  "delivery_evidence_contributions": [
+    "P1-AC-39",
+    "P1-AC-40",
+    "P1-AC-41",
+    "P1-AC-42",
+    "P1-AC-43",
+    "P1-AC-44"
+  ],
+  "review": {
+    "standards_actionable": 0,
+    "spec_initial_p2": 1,
+    "spec_p2_resolved": true,
+    "independent_focused_recheck_remaining": 0
+  },
+  "runtime": {
+    "backend": "sha256:8f4ea62bac3626d382bee671aca7ce4a365748b2ab32ee86f68a57fc5de606c8",
+    "frontend": "sha256:42f3c88b2d0937660f4a6765626641f0d4c040855a63cac9586af67747d19388",
+    "mail-worker": "sha256:8f4ea62bac3626d382bee671aca7ce4a365748b2ab32ee86f68a57fc5de606c8",
+    "gateway": "sha256:5813f7eb9b94fac4970f9f576695fe1ed1d53d41586fd3eaa350caf7c4627d9c"
+  },
+  "active_demo_counter_reset": false,
+  "local_configuration_applied": true,
+  "production_limits_unchanged": true,
+  "production_phone_authentication_available": false,
+  "external_dependencies_unresolved": [
+    "EXT-01",
+    "EXT-02"
+  ],
+  "professor_acceptance": false,
+  "phase2_started": false,
+  "new_git_commit_or_tag_created": false,
+  "push_or_deployment": false,
+  "limits": "Layer declared delta over exact baseline Git tree. Historical immutable v0.1.0 report/manifest/evidence bytes retained, not relabeled as patch tests. Closure/progress and postassembly verifier/backup metadata excluded to avoid selfreference. No active reset or real SMS ownership verification; owner approval required before commit/tag."
+}

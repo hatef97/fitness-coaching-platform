@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-24T10:17:55.707889+00:00",
+  "finished_utc": "2026-11-24T10:18:06.277329+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "phone-demo-registration.spec.ts",
+    "--project",
+    "chromium",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\nRunning 2 tests using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › real phone demo ATHLETE registration, polished account, reload, logout and returning login (4.3s)\n  ok 2 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › real phone demo COACH registration, polished account, reload, logout and returning login (3.5s)\n\n  2 passed (9.3s)\n",
+  "stderr": "(node:18908) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "source_identity": {
+    "before": {
+      "sha256": "3ae4d702090f80c7faca34b33db80cec715980847ec9ff91be66c40794936b20",
+      "manifest": "docs/verification/source-identities/3ae4d702090f80c7faca34b33db80cec715980847ec9ff91be66c40794936b20.json",
+      "files": 471
+    },
+    "after": {
+      "sha256": "3ae4d702090f80c7faca34b33db80cec715980847ec9ff91be66c40794936b20",
+      "manifest": "docs/verification/source-identities/3ae4d702090f80c7faca34b33db80cec715980847ec9ff91be66c40794936b20.json",
+      "files": 471
+    },
+    "changed_during_command": false
+  }
+}

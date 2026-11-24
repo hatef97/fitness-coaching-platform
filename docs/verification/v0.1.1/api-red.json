@@ -1,0 +1,42 @@
+{
+  "started_utc": "2026-11-24T09:48:50.940462+00:00",
+  "finished_utc": "2026-11-24T09:49:01.612578+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1017-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/public_auth/tests/test_retry_api.py",
+    "-q",
+    "--tb=short",
+    "-o",
+    "cache_dir=/tmp/pytest-cache"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_request_advertises_configured_cooldown_and_returns_server_retry_on_resend _\napps/public_auth/tests/test_retry_api.py:13: in test_request_advertises_configured_cooldown_and_returns_server_retry_on_resend\n    assert accepted.json()[\"resend_after\"] == 30\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   KeyError: 'resend_after'\n=========================== short test summary info ============================\nFAILED apps/public_auth/tests/test_retry_api.py::test_request_advertises_configured_cooldown_and_returns_server_retry_on_resend\n1 failed in 3.55s\n",
+  "stderr": "Container fcp-p1002-tests-redis_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\nContainer fcp-p1002-tests-mailpit_test-1  Running\n",
+  "source_identity": {
+    "before": {
+      "sha256": "5ba7275a9b3dd16732de87d5a68e2676413656f71148b623532faf59a95f02d4",
+      "manifest": "docs/verification/source-identities/5ba7275a9b3dd16732de87d5a68e2676413656f71148b623532faf59a95f02d4.json",
+      "files": 464
+    },
+    "after": {
+      "sha256": "5ba7275a9b3dd16732de87d5a68e2676413656f71148b623532faf59a95f02d4",
+      "manifest": "docs/verification/source-identities/5ba7275a9b3dd16732de87d5a68e2676413656f71148b623532faf59a95f02d4.json",
+      "files": 464
+    },
+    "changed_during_command": false
+  }
+}

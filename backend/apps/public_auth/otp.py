@@ -54,6 +54,7 @@ class RequestAccepted:
     message: str = GENERIC_REQUEST_MESSAGE
     demo_otp: str | None = field(default=None, repr=False)
     demo_mode: bool = True
+    resend_after: int = 60
 
 
 @sensitive_variables()
@@ -74,12 +75,13 @@ def request_challenge(phone, purpose, role, client_ip):
     if not demo.enabled or not demo.accepts_client(client_ip):
         raise PhoneAuthenticationUnavailable()
     phone_scope = f"otp-{purpose.lower()}-phone"
+    limits = demo.request_limits
     enforce_limits([
-        (f"{phone_scope}-cooldown", phone, 60, 1),
-        (phone_scope, phone, 900, 5),
-        (phone_scope, phone, 86400, 20),
-        ("otp-request-ip", client_ip, 900, 20),
-        ("otp-request-ip", client_ip, 86400, 100),
+        (f"{phone_scope}-cooldown", phone, limits.cooldown, 1),
+        (phone_scope, phone, 900, limits.phone_15m),
+        (phone_scope, phone, 86400, limits.phone_day),
+        ("otp-request-ip", client_ip, 900, limits.ip_15m),
+        ("otp-request-ip", client_ip, 86400, limits.ip_day),
     ])
     now = timezone.now()
     code = f"{secrets.randbelow(100_000_000):08d}"
@@ -108,4 +110,5 @@ def request_challenge(phone, purpose, role, client_ip):
             invalidated_at=now, mail_payload_ciphertext=None,
             delivery_status=OTPChallenge.Delivery.INVALIDATED, lease_until=None)
         challenge.save(force_insert=True)
-    return RequestAccepted(challenge.id, demo_otp=code if phone in demo.numbers else None)
+    return RequestAccepted(challenge.id, demo_otp=code if phone in demo.numbers else None,
+                           resend_after=limits.cooldown)

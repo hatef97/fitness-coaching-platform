@@ -1,0 +1,10 @@
+{
+  "new_or_modified_public_text_files_scanned": 103,
+  "known_private_values_compared": 226,
+  "credential_pattern_or_private_value_matches": [],
+  "new_screenshots": 12,
+  "english_ocr_completed": 12,
+  "ocr_findings": [],
+  "usable_otp_values_persisted_in_evidence_detected": false,
+  "limits": "Finite known local values and bounded credential patterns/English OCR, not exhaustive absence proof or human review. Real OTPs remained transient; screenshots taken after code UI disappears. No secret or recognized OCR text printed/saved."
+}

@@ -1,5 +1,7 @@
 # Phase1 local technical delivery
 
+> Current maintenance work is the uncommitted [v0.1.1 candidate](phase-1-v0.1.1-candidate.json), verified with `scripts/verify-phase1-patch.py`. The v0.1.0 manifest/report/checksum below retain their assembly-time provenance and can be verified from the tagged tree; they are not relabeled as checks of changed patch source. See [patch evidence](../verification/v0.1.1/README.md) and [operator commands](../setup/v0.1.1-demo-otp-limits.md). No new tag/commit is authorized.
+
 Current identifier: **FCP-P1-CP1-01-TECHNICAL-20261124**. This identifies local uncommitted contents; it is not a Git tag, publication or deployment.
 
 - `phase-1-acceptance.json`: all44stable scenario sets, exact approved criteria, reviewed clauses, actualcaseIDs/evidence. **42passedtechnical +2technicallyverifiedwithacademicqualifications** (AC36/44).18amended/26regression mappings retained.

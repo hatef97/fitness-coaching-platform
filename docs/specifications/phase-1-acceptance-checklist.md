@@ -1,5 +1,7 @@
 # Fitness Coaching Platform — Phase 1 Acceptance Checklist
 
+> v0.1.1 candidate: retain all44stable mappings. AC07/08/09/33/38 and delivery evidence contributions39..44 receive the approved [demo-limit patch](phase-1-patch-011-demo-limits.md); remaining security behavior requires applicable regression. Table passes below retain v0.1.0 provenance. Current patch verification passed549PG/security,141host,79frontendunit,3retry-browser and2real both-role journeys; counts overlap. Patch results and unchanged44IDs: docs/verification/v0.1.1/.
+
 > **Final CP1-01technical reconciliation2026-11-24:** Ownerhuman018PASS recorded. Current [finalacceptance](../releases/phase-1-acceptance.json) reconciles44stablepairs:42passedtechnical,2technicallyverifiedwithunresolvedacademicqualifications(AC36/44). All18amended/26regression IDs preserved. The historicalstatus/contribution records below are provenance; finalmanifest and deliveryrecord identify the finaltechnicalpackage. EXT-01/02remainunresolved; no professoracceptance orPhase2.
 
 

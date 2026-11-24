@@ -1,0 +1,42 @@
+{
+  "started_utc": "2026-11-24T09:52:10.414223+00:00",
+  "finished_utc": "2026-11-24T09:52:17.948961+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1017-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps/public_auth/tests/test_demo_limit_operator.py",
+    "-q",
+    "--tb=short",
+    "-o",
+    "cache_dir=/tmp/pytest-cache"
+  ],
+  "exit_code": 2,
+  "stdout": "\n==================================== ERRORS ====================================\n_____ ERROR collecting apps/public_auth/tests/test_demo_limit_operator.py ______\nImportError while importing test module '/app/apps/public_auth/tests/test_demo_limit_operator.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.14/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\napps/public_auth/tests/test_demo_limit_operator.py:6: in <module>\n    from shared.demo_otp_limits import operate_request_limits\nE   ModuleNotFoundError: No module named 'shared.demo_otp_limits'\n=========================== short test summary info ============================\nERROR apps/public_auth/tests/test_demo_limit_operator.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.74s\n",
+  "stderr": "Container fcp-p1002-tests-mailpit_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\nContainer fcp-p1002-tests-redis_test-1  Running\n",
+  "source_identity": {
+    "before": {
+      "sha256": "d579b628a56fc8b584fbe955ff808c44a76865d46b2a0e9d86911854fd44dd25",
+      "manifest": "docs/verification/source-identities/d579b628a56fc8b584fbe955ff808c44a76865d46b2a0e9d86911854fd44dd25.json",
+      "files": 466
+    },
+    "after": {
+      "sha256": "d579b628a56fc8b584fbe955ff808c44a76865d46b2a0e9d86911854fd44dd25",
+      "manifest": "docs/verification/source-identities/d579b628a56fc8b584fbe955ff808c44a76865d46b2a0e9d86911854fd44dd25.json",
+      "files": 466
+    },
+    "changed_during_command": false
+  }
+}

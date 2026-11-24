@@ -31,6 +31,7 @@ class RequestAcceptedSerializer(serializers.Serializer):
     expires_in = serializers.IntegerField()
     demo_otp = serializers.CharField(allow_null=True)
     demo_mode = serializers.BooleanField()
+    resend_after = serializers.IntegerField(min_value=10, max_value=120)
 
 
 class ErrorSerializer(serializers.Serializer):
@@ -38,6 +39,10 @@ class ErrorSerializer(serializers.Serializer):
     message = serializers.CharField()
     field_errors = serializers.JSONField(required=False)
     request_id = serializers.UUIDField()
+    retry_after_seconds = serializers.IntegerField(min_value=1, required=False)
+    retry_at = serializers.DateTimeField(required=False)
+    server_time = serializers.DateTimeField(required=False)
+    limit_reason = serializers.ChoiceField(choices=["RESEND_COOLDOWN", "REQUEST_QUOTA"], required=False)
 
 
 class CsrfBootstrapSerializer(serializers.Serializer):

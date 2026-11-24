@@ -1,0 +1,47 @@
+{
+  "started_utc": "2026-11-24T10:01:56.649695+00:00",
+  "finished_utc": "2026-11-24T10:02:33.002079+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1017-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps",
+    "tests/test_security.py",
+    "tests/test_public_contract.py",
+    "tests/test_database_safety.py",
+    "-q",
+    "--tb=short",
+    "--maxfail=1",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/v011-postgresql-security.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "........................................................................ [ 13%]\n...............................F\n=================================== FAILURES ===================================\n_ test_current_phone_matrix_records_real_request_timing_and_generic_shape[missing-registration] _\napps/public_auth/tests/test_phone_acceptance_timing.py:64: in test_current_phone_matrix_records_real_request_timing_and_generic_shape\n    assert shapes[0][\"fields\"] == [\"challenge_id\", \"demo_mode\", \"demo_otp\", \"expires_in\", \"message\"]\nE   AssertionError: assert ['challenge_i...resend_after'] == ['challenge_i...n', 'message']\nE     \nE     Left contains one more item: 'resend_after'\nE     Use -v to get more diff\n=============================== warnings summary ===============================\napps/public_auth/tests/test_phone_acceptance_timing.py::test_current_phone_matrix_records_real_request_timing_and_generic_shape[missing-registration]\n  apps/public_auth/tests/test_phone_acceptance_timing.py:18: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')\n    @pytest.mark.django_db\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED apps/public_auth/tests/test_phone_acceptance_timing.py::test_current_phone_matrix_records_real_request_timing_and_generic_shape[missing-registration]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 103 passed, 1 warning in 23.25s\n",
+  "stderr": "Container fcp-p1002-tests-redis_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\nContainer fcp-p1002-tests-mailpit_test-1  Running\n",
+  "source_identity": {
+    "before": {
+      "sha256": "562834c7f107fafaea779ddd8f9159c6f94072237b353fe3781bd2d2c045d12c",
+      "manifest": "docs/verification/source-identities/562834c7f107fafaea779ddd8f9159c6f94072237b353fe3781bd2d2c045d12c.json",
+      "files": 470
+    },
+    "after": {
+      "sha256": "562834c7f107fafaea779ddd8f9159c6f94072237b353fe3781bd2d2c045d12c",
+      "manifest": "docs/verification/source-identities/562834c7f107fafaea779ddd8f9159c6f94072237b353fe3781bd2d2c045d12c.json",
+      "files": 470
+    },
+    "changed_during_command": false
+  }
+}

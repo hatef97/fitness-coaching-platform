@@ -1,0 +1,6 @@
+{
+  "request_and_verify_namespace_keys": 100,
+  "read_only_dump_aggregate_sha1": "290ecb7e921630002d1e040618fc3858a506acdf",
+  "redis_writes": 0,
+  "otp_requests": 0
+}

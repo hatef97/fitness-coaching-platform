@@ -1,0 +1,32 @@
+{
+  "started_utc": "2026-11-24T09:45:18.522743+00:00",
+  "finished_utc": "2026-11-24T09:45:23.151979+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pytest",
+    "backend/tests/test_demo_request_limits.py",
+    "-q",
+    "--tb=short"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n_________ test_guarded_demo_has_the_approved_practical_request_limits _________\nbackend\\tests\\test_demo_request_limits.py:6: in test_guarded_demo_has_the_approved_practical_request_limits\n    limits = configure_phone_demo(demo_environment(tmp_path)).request_limits\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'PhoneDemo' object has no attribute 'request_limits'\n=========================== short test summary info ===========================\nFAILED backend\\tests\\test_demo_request_limits.py::test_guarded_demo_has_the_approved_practical_request_limits\n1 failed in 0.29s\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "ef798259bca2bd565a28fef0f803c1f45a30cc425d3520ff621c315d44b56aaa",
+      "manifest": "docs/verification/source-identities/ef798259bca2bd565a28fef0f803c1f45a30cc425d3520ff621c315d44b56aaa.json",
+      "files": 462
+    },
+    "after": {
+      "sha256": "ef798259bca2bd565a28fef0f803c1f45a30cc425d3520ff621c315d44b56aaa",
+      "manifest": "docs/verification/source-identities/ef798259bca2bd565a28fef0f803c1f45a30cc425d3520ff621c315d44b56aaa.json",
+      "files": 462
+    },
+    "changed_during_command": false
+  }
+}

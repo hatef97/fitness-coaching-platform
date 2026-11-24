@@ -1,0 +1,31 @@
+{
+  "started_utc": "2026-11-24T10:18:25.493884+00:00",
+  "finished_utc": "2026-11-24T10:18:29.344141+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "scripts/manage-phone-demo-otp-limits.py",
+    "inspect"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"server_time\": \"2026-11-24T10:18:28.983+00:00\",\n  \"action\": \"inspect\",\n  \"dry_run\": true,\n  \"policy\": {\n    \"cooldown\": 30,\n    \"phone_15m\": 10,\n    \"phone_day\": 100,\n    \"ip_15m\": 120,\n    \"ip_day\": 1000\n  },\n  \"matching_request_buckets\": 110,\n  \"removed_buckets\": 0,\n  \"shared_ip\": [\n    {\n      \"scope\": \"otp-request-ip\",\n      \"window_seconds\": 86400,\n      \"limit\": 1000,\n      \"active_count\": 104,\n      \"remaining\": 896,\n      \"blocked\": false,\n      \"enforced_by_current_policy\": true,\n      \"retry_at\": \"2026-11-24T10:18:28.983+00:00\",\n      \"retry_after_seconds\": 0\n    },\n    {\n      \"scope\": \"otp-request-ip\",\n      \"window_seconds\": 900,\n      \"limit\": 120,\n      \"active_count\": 4,\n      \"remaining\": 116,\n      \"blocked\": false,\n      \"enforced_by_current_policy\": true,\n      \"retry_at\": \"2026-11-24T10:18:28.983+00:00\",\n      \"retry_after_seconds\": 0\n    }\n  ],\n  \"phone_request_bucket_count\": 108,\n  \"blocked_phone_bucket_count\": 3,\n  \"verification_and_unrelated_data_modified\": false,\n  \"scope\": \"Only validated phone request/cooldown sorted sets; concurrent requests may consume new capacity.\"\n}\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "b43a00decab4cc3b79a6bfa0aafc265fec2d3468aa92ae0fdf3c40f8b7c56984",
+      "manifest": "docs/verification/source-identities/b43a00decab4cc3b79a6bfa0aafc265fec2d3468aa92ae0fdf3c40f8b7c56984.json",
+      "files": 472
+    },
+    "after": {
+      "sha256": "b43a00decab4cc3b79a6bfa0aafc265fec2d3468aa92ae0fdf3c40f8b7c56984",
+      "manifest": "docs/verification/source-identities/b43a00decab4cc3b79a6bfa0aafc265fec2d3468aa92ae0fdf3c40f8b7c56984.json",
+      "files": 472
+    },
+    "changed_during_command": false
+  }
+}

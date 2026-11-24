@@ -1,0 +1,32 @@
+{
+  "started_utc": "2026-11-24T10:17:11.951965+00:00",
+  "finished_utc": "2026-11-24T10:17:15.685807+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "scripts/manage-phone-demo-otp-limits.py",
+    "reset",
+    "--dry-run"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"server_time\": \"2026-11-24T10:17:15.327+00:00\",\n  \"action\": \"reset\",\n  \"dry_run\": true,\n  \"policy\": {\n    \"cooldown\": 30,\n    \"phone_15m\": 10,\n    \"phone_day\": 100,\n    \"ip_15m\": 120,\n    \"ip_day\": 1000\n  },\n  \"matching_request_buckets\": 100,\n  \"removed_buckets\": 0,\n  \"shared_ip\": [\n    {\n      \"scope\": \"otp-request-ip\",\n      \"window_seconds\": 86400,\n      \"limit\": 1000,\n      \"active_count\": 100,\n      \"remaining\": 900,\n      \"blocked\": false,\n      \"enforced_by_current_policy\": true,\n      \"retry_at\": \"2026-11-24T10:17:15.327+00:00\",\n      \"retry_after_seconds\": 0\n    }\n  ],\n  \"phone_request_bucket_count\": 99,\n  \"blocked_phone_bucket_count\": 0,\n  \"verification_and_unrelated_data_modified\": false,\n  \"scope\": \"Only validated phone request/cooldown sorted sets; concurrent requests may consume new capacity.\"\n}\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "037ee43dae846d79ea0efbff403cefa9d024ad00994b721f91c14dc62804abfa",
+      "manifest": "docs/verification/source-identities/037ee43dae846d79ea0efbff403cefa9d024ad00994b721f91c14dc62804abfa.json",
+      "files": 470
+    },
+    "after": {
+      "sha256": "037ee43dae846d79ea0efbff403cefa9d024ad00994b721f91c14dc62804abfa",
+      "manifest": "docs/verification/source-identities/037ee43dae846d79ea0efbff403cefa9d024ad00994b721f91c14dc62804abfa.json",
+      "files": 470
+    },
+    "changed_during_command": false
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-24T10:17:35.634911+00:00",
+  "finished_utc": "2026-11-24T10:17:39.499941+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "otp-retry-feedback.spec.ts",
+    "--project",
+    "chromium",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\nRunning 3 tests using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › Persian retry feedback reflects REQUEST_QUOTA and server time despite browser clock skew (1.1s)\n  ok 2 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › Persian retry feedback reflects RESEND_COOLDOWN and server time despite browser clock skew (402ms)\n  ok 3 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › 429 without retry metadata does not invent a sixty-second deadline (359ms)\n\n  3 passed (2.9s)\n",
+  "stderr": "(node:10236) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "source_identity": {
+    "before": {
+      "sha256": "037ee43dae846d79ea0efbff403cefa9d024ad00994b721f91c14dc62804abfa",
+      "manifest": "docs/verification/source-identities/037ee43dae846d79ea0efbff403cefa9d024ad00994b721f91c14dc62804abfa.json",
+      "files": 470
+    },
+    "after": {
+      "sha256": "037ee43dae846d79ea0efbff403cefa9d024ad00994b721f91c14dc62804abfa",
+      "manifest": "docs/verification/source-identities/037ee43dae846d79ea0efbff403cefa9d024ad00994b721f91c14dc62804abfa.json",
+      "files": 470
+    },
+    "changed_during_command": false
+  }
+}

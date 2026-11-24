@@ -1,0 +1,35 @@
+{
+  "started_utc": "2026-11-24T10:05:16.464328+00:00",
+  "finished_utc": "2026-11-24T10:05:21.583690+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pytest",
+    "backend/tests/test_demo_limit_console.py",
+    "backend/apps/public_auth/tests/test_retry_api.py",
+    "-k",
+    "not request_advertises and not actual_api and not quota_response",
+    "-q",
+    "--tb=short"
+  ],
+  "exit_code": 0,
+  "stdout": "........................                                                 [100%]\n24 passed, 4 deselected in 0.94s\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "312ec92c611dcff1f95c5f7523de84bd4a020c59958dc01f075897fc90c58ef3",
+      "manifest": "docs/verification/source-identities/312ec92c611dcff1f95c5f7523de84bd4a020c59958dc01f075897fc90c58ef3.json",
+      "files": 470
+    },
+    "after": {
+      "sha256": "312ec92c611dcff1f95c5f7523de84bd4a020c59958dc01f075897fc90c58ef3",
+      "manifest": "docs/verification/source-identities/312ec92c611dcff1f95c5f7523de84bd4a020c59958dc01f075897fc90c58ef3.json",
+      "files": 470
+    },
+    "changed_during_command": false
+  }
+}

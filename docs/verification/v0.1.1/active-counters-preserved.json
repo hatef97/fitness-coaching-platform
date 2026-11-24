@@ -1,0 +1,8 @@
+{
+  "active_counter_keys_before_and_after": 100,
+  "aggregate_dump_digest_unchanged": true,
+  "active_demo_reset_executed": false,
+  "namespace_pepper_and_entries_preserved": true,
+  "new_daily_capacity": 900,
+  "redis_writes_by_inspect_or_dry_run": 0
+}

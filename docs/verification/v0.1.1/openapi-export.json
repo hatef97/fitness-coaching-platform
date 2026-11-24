@@ -1,0 +1,10 @@
+{
+  "actual_http_status": 200,
+  "openapi_operations": 11,
+  "retry_header_operations": 4,
+  "accepted_resend_after_present": true,
+  "retry_metadata_present": true,
+  "cache_control": "no-store, private",
+  "export": "docs/api/phase-1-v0.1.1-openapi.json",
+  "info_version_preserved_from_runtime": "0.0.0"
+}

@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-24T10:23:34.265935+00:00",
+  "finished_utc": "2026-11-24T10:23:34.734444+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "scripts/verify-phase1-patch.py"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\scripts\\verify-phase1-patch.py\", line 75, in <module>\n    main()\n    ~~~~^^\n  File \"C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\scripts\\verify-phase1-patch.py\", line 29, in main\n    assert (ROOT / NAME).is_file(), \"Candidate manifest has not been assembled\"\n           ~~~~~~~~~~~~~~~~~~~~~^^\nAssertionError: Candidate manifest has not been assembled\n",
+  "source_identity": {
+    "before": {
+      "sha256": "061274a3309e4e97d539103cc10cf11868114555d1b101451071a546e8ad4fa3",
+      "manifest": "docs/verification/source-identities/061274a3309e4e97d539103cc10cf11868114555d1b101451071a546e8ad4fa3.json",
+      "files": 473
+    },
+    "after": {
+      "sha256": "061274a3309e4e97d539103cc10cf11868114555d1b101451071a546e8ad4fa3",
+      "manifest": "docs/verification/source-identities/061274a3309e4e97d539103cc10cf11868114555d1b101451071a546e8ad4fa3.json",
+      "files": 473
+    },
+    "changed_during_command": false
+  }
+}

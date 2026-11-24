@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { PendingChallenge, PublicRole, requestRegistration, requestLogin, RequestFailure } from "./otpRequests";
+import { PendingChallenge, PublicRole, requestRegistration, requestLogin, RequestFailure, RetryInfo } from "./otpRequests";
 import styles from "./auth.module.css";
 import { OTPVerification } from "./OTPVerification";
 import { BrowserSessionCleanup } from "./BrowserSessionCleanup";
@@ -23,10 +23,14 @@ export function OTPRequestForm({ mode }: { mode: "registration" | "login" }) {
   const [expired, setExpired] = useState(false);
   const [nextRequestAt, setNextRequestAt] = useState(0);
   const [seconds, setSeconds] = useState(0);
+  const [retry, setRetry] = useState<RetryInfo | null>(null);
   useEffect(() => {
     setReady(true);
     const update = () => {
       setSeconds(Math.max(0, Math.ceil((nextRequestAt - Date.now()) / 1000)));
+      if (nextRequestAt > 0 && Date.now() >= nextRequestAt) {
+        setNextRequestAt(0); setRetry(null); setError("");
+      }
       if (expiresAt && Date.now() >= expiresAt) { setAccepted(null); setExpiresAt(0); setExpired(true); }
     };
     update();
@@ -38,17 +42,24 @@ export function OTPRequestForm({ mode }: { mode: "registration" | "login" }) {
     event.preventDefault();
     if (!ready || pending || Date.now() < nextRequestAt) return;
     setPending(true);
-    setError(""); setPhoneInvalid(false); setAccepted(null); setExpiresAt(0); setExpired(false);
+    setError(""); setRetry(null); setPhoneInvalid(false); setAccepted(null); setExpiresAt(0); setExpired(false);
     try {
       const number = canonicalPhone(phone);
       const result = await (registering ? requestRegistration(number, role) : requestLogin(number));
       setAccepted(result);
       setExpiresAt(Date.now() + result.expires_in * 1000);
-      setNextRequestAt(Date.now() + 60000);
+      setNextRequestAt(Date.now() + result.resend_after * 1000);
     } catch (failure) {
       setPhoneInvalid(failure instanceof PhoneNumberError || failure instanceof RequestFailure && failure.status === 400);
       setError(failure instanceof RequestFailure || failure instanceof PhoneNumberError ? failure.message : "ارتباط با سرویس برقرار نشد. دوباره تلاش کنید.");
-      if (failure instanceof RequestFailure && failure.status === 429) setNextRequestAt(Date.now() + 60000);
+      if (failure instanceof RequestFailure && failure.status === 429 && failure.retry) {
+        setRetry(failure.retry);
+        // The duration is relative to server time, independent of browser clock skew.
+        setNextRequestAt(Date.now() + failure.retry.seconds * 1000);
+        setError(failure.retry.reason === "RESEND_COOLDOWN" ? "برای ارسال دوبارهٔ کد کمی صبر کنید."
+          : failure.retry.reason === "REQUEST_QUOTA" ? "سهمیهٔ درخواست کد در این بازه تکمیل شده است. تا زمان اعلام‌شده صبر کنید."
+          : "تعداد درخواست‌ها بیش از حد مجاز است. تا پایان زمان انتظار صبر کنید.");
+      }
     } finally { setPending(false); }
   }
 
@@ -71,6 +82,12 @@ export function OTPRequestForm({ mode }: { mode: "registration" | "login" }) {
           <label><input type="radio" name="role" value="COACH" checked={role === "COACH"} onChange={() => { setRole("COACH"); setAccepted(null); setExpiresAt(0); }} /><span><strong>مربی</strong><small>حساب اختصاصی مربی</small></span></label>
         </fieldset>}
         <p id="request-error" role="alert" className={styles.error}>{error}</p>
+        {retry && seconds > 0 && <p id="retry-details" role="status" aria-live="polite" className={styles.guidance}>
+          زمان انتظار: {seconds.toLocaleString("fa-IR")} ثانیه.
+          {retry.retryAt && <> زمان مجاز بعدی به وقت دستگاه شما: <time dateTime={retry.retryAt}>
+            {new Date(retry.retryAt).toLocaleString("fa-IR", { hour: "2-digit", minute: "2-digit", second: "2-digit", year: "numeric", month: "2-digit", day: "2-digit" })}
+          </time></>}
+        </p>}
         <button className={styles.primaryButton} disabled={!ready || pending || seconds > 0} type="submit">
           {pending ? "در حال ارسال درخواست…" : seconds > 0 ? `ارسال دوباره پس از ${seconds.toLocaleString("fa-IR")} ثانیه` : accepted ? "ارسال دوبارهٔ کد" : `دریافت کد ${actionLabel}`}
         </button>

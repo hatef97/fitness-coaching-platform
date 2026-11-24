@@ -1,5 +1,7 @@
 # Fitness Coaching Platform — Phase 1 Software Specification
 
+> Approved maintenance amendment v0.1.1 (2026-11-24): only guarded local demo request limits/retry feedback/operator tooling change; see [patch contract](phase-1-patch-011-demo-limits.md). Stable44requirement/acceptance IDs and all other security rules remain. Original v0.1.0 acceptance is historical; patch verification is separate and passed; see docs/verification/v0.1.1/README.md.
+
 > **Delivery status2026-11-24 (normative requirements unchanged):** CP1-01technicalimplementation/reconciliation and ownerhuman018review are complete within their scopes; current acceptance is [42technicalpasses +2academicqualifications](../releases/phase-1-acceptance.json). Historical planning/pending notices below retain provenance and are superseded for implementation status. Q27-A/D18/all44IDs unchanged. EXT-01/02unresolved; no unqualifiedacademic/professoracceptance orPhase2.
 
 > **CP1-01 APPROVED / contractv1.0,2026-11-23:** Owner authorizes the reviewed phone-demo/UI amendment subject to stricter synthetic-only disclosure and legacy cutover safeguards. [Approved addendum](phase-1-amendment-01-phone-ui-proposal.md#binding-approval-addendum--cp1-01-v10) supersedes earlier proposal notices and affected email-only/UI wording. Implementation/evidence are in progress, not acceptance.44stable pairs/D18/Q27-A/Admin security remain;018humanreview and019finalacceptance are pending.

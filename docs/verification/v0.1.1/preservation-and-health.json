@@ -1,0 +1,52 @@
+{
+  "utc": "2026-11-24T10:20:22.769848+00:00",
+  "preserved_account_count_and_content_digests": {
+    "local_database_profiles": 8,
+    "legacy_accounts": 333,
+    "existing_phone_demo_accounts": 69,
+    "existing_rows_unchanged": true,
+    "new_authorized_synthetic_demonstration_accounts": 2,
+    "phone_demo_total_accounts": 71,
+    "cutoff_utc": "2026-11-24T09:40:00+00:00"
+  },
+  "private_local_files_byte_unchanged": 531,
+  "data_operations": "Read-only aggregate queries only; no migration/reset/overwrite. Normal authorized new demo registrations and their profile/session/OTP flows are additive.",
+  "services": [
+    {
+      "service": "gateway",
+      "running": true,
+      "health": "healthy"
+    },
+    {
+      "service": "backend",
+      "running": true,
+      "health": "healthy"
+    },
+    {
+      "service": "frontend",
+      "running": true,
+      "health": "healthy"
+    },
+    {
+      "service": "mail-worker",
+      "running": true,
+      "health": null
+    },
+    {
+      "service": "postgres",
+      "running": true,
+      "health": "healthy"
+    },
+    {
+      "service": "redis",
+      "running": true,
+      "health": "healthy"
+    },
+    {
+      "service": "mailpit",
+      "running": true,
+      "health": "healthy"
+    }
+  ],
+  "active_demo_counter_reset": false
+}

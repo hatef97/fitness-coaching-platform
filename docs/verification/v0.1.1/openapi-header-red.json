@@ -1,0 +1,34 @@
+{
+  "started_utc": "2026-11-24T10:03:31.849245+00:00",
+  "finished_utc": "2026-11-24T10:03:37.877936+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pytest",
+    "backend/apps/public_auth/tests/test_retry_api.py",
+    "-k",
+    "documented",
+    "-q",
+    "--tb=short"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n_____________ test_documented_retry_header_matches_current_schema _____________\nbackend\\apps\\public_auth\\tests\\test_retry_api.py:58: in test_documented_retry_header_matches_current_schema\n    assert schema[\"paths\"][path][\"post\"][\"responses\"][\"429\"][\"headers\"][\"Retry-After\"][\"schema\"][\"type\"] == \"integer\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   KeyError: 'headers'\n=========================== short test summary info ===========================\nFAILED backend\\apps\\public_auth\\tests\\test_retry_api.py::test_documented_retry_header_matches_current_schema\n1 failed, 4 deselected in 1.79s\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "e7b09f895727e69ef4823c456ca52eea6d73700f2fd2fc4310e21f025bb80ab0",
+      "manifest": "docs/verification/source-identities/e7b09f895727e69ef4823c456ca52eea6d73700f2fd2fc4310e21f025bb80ab0.json",
+      "files": 470
+    },
+    "after": {
+      "sha256": "e7b09f895727e69ef4823c456ca52eea6d73700f2fd2fc4310e21f025bb80ab0",
+      "manifest": "docs/verification/source-identities/e7b09f895727e69ef4823c456ca52eea6d73700f2fd2fc4310e21f025bb80ab0.json",
+      "files": 470
+    },
+    "changed_during_command": false
+  }
+}

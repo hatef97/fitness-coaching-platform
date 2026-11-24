@@ -53,7 +53,7 @@ def test_login_account_state_matrix_is_generic_and_binds_only_eligible_public_su
     assert response.status_code == 202
     assert response.json()["message"] == "اگر درخواست واجد شرایط باشد، می‌توانید مرحلهٔ تأیید را ادامه دهید."
     transient_code(response)
-    assert set(response.json()) == {"message", "challenge_id", "expires_in", "demo_mode", "demo_otp"}
+    assert set(response.json()) == {"message", "challenge_id", "expires_in", "demo_mode", "demo_otp", "resend_after"}
     challenge = OTPChallenge.objects.get(pk=response.json()["challenge_id"])
     eligible = state in {"athlete", "coach"}
     assert challenge.eligible is eligible
@@ -92,10 +92,12 @@ def test_registration_and_login_have_distinct_bound_purposes_and_cooldowns():
 
 
 @pytest.mark.django_db
-def test_mapped_ipv4_and_ipv4_gateway_representations_share_one_real_limiter_subject():
+def test_mapped_ipv4_and_ipv4_gateway_representations_share_one_real_limiter_subject(settings):
     # This is a trusted-gateway normalization fixture, not evidence of distinct
     # network peers. The separate Docker gateway probes establish that boundary.
-    for index in range(20):
+    from dataclasses import replace
+    settings.PHONE_DEMO = replace(settings.PHONE_DEMO, request_limits=replace(settings.PHONE_DEMO.request_limits, ip_15m=4))
+    for index in range(4):
         address = "::ffff:127.0.0.1" if index % 2 else "127.0.0.1"
         client = gateway_client()
         client.defaults["HTTP_X_FCP_CLIENT_IP"] = address

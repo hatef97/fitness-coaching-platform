@@ -1,5 +1,7 @@
 # Phase 1 actual API contract
 
+> The approved v0.1.1 candidate [OTP retry supplement](phase-1-v011-otp-retry.md) supersedes only public demo request numerical limits and adds resend/retry metadata. Original v0.1.0 contract/export provenance remains; no route or authorization change.
+
 Current contract revision CP1-01 v1.0, implemented in the isolated phone-demo candidate (P1-021). Supersedes public email inputs from the historical P1-016/checkpoint015 guide. EXT-01/EXT-02 remain unresolved. This records implemented routes, not academic acceptance. The local generated API version0.0.0 is not an established release tag. Broader amended regressions and cumulative delivery remain P1-022/P1-023 work.
 
 ## REST operations

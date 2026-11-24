@@ -1,0 +1,31 @@
+{
+  "started_utc": "2026-11-24T10:29:01.010560+00:00",
+  "finished_utc": "2026-11-24T10:29:02.067589+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "-c",
+    "print('Final source identity after byte-preserving evidence relocation; no application or data operation.')"
+  ],
+  "exit_code": 0,
+  "stdout": "Final source identity after byte-preserving evidence relocation; no application or data operation.\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "22f5cc5fd0221097ec996d0bcaead28ad11e7232ab566791bef4de312d0261bc",
+      "manifest": "docs/verification/source-identities/22f5cc5fd0221097ec996d0bcaead28ad11e7232ab566791bef4de312d0261bc.json",
+      "files": 471
+    },
+    "after": {
+      "sha256": "22f5cc5fd0221097ec996d0bcaead28ad11e7232ab566791bef4de312d0261bc",
+      "manifest": "docs/verification/source-identities/22f5cc5fd0221097ec996d0bcaead28ad11e7232ab566791bef4de312d0261bc.json",
+      "files": 471
+    },
+    "changed_during_command": false
+  }
+}

@@ -1,5 +1,52 @@
 ﻿# Phase 1 implementation checkpoint - CP1-01
 
+## Authorized v0.1.1 local Git checkpoint ? 2026-11-24
+
+The owner reviewed and approved the verified patch and explicitly authorized only a local commit on `main`, message `fix: improve demo OTP limits and retry feedback`, and annotated `v0.1.1`, description `Phase 1 - Demo OTP Usability Patch`. This supersedes the earlier pending-approval statements below and in the assembly-time candidate documents. No active-demo counter reset, new remote, push, history rewrite, deployment or Phase2 is authorized. EXT-01/02 remain unresolved; technical delivery is not professor acceptance.
+
+Precommit audit validates the actual v0.1.0 diff, immutable candidate123file hashes/checksum, recorded549PG/141host/79unit and3+2browser results, independent review resolution, data/private-file/backups and exclusions. No OTP demonstration or application suite is rerun merely for Git checkpointing. All24permanent tickets, setup/operator guides, source/tests/configuration and sanitized evidence are included; private.local/environment/DB/cache/backup files remain excluded. `.gitignore`/`.gitattributes` and all historical report/evidence bytes remain unchanged.
+
+The immutable `phase-1-v0.1.1-candidate.json` retains its truthful assembly-time `committed:false` and original source identities. `scripts/verify-phase1-patch.py` is deliberately a **precommit candidate gate** (it requires baseline HEAD and no staged/new tag); after checkpointing, verify the preserved content hashes and the tagged tree instead of interpreting those lifecycle assertions as an application failure. Read-only committed-content inspection from the repository root:
+
+```powershell
+git show --no-patch v0.1.1
+git rev-parse "v0.1.1^{commit}"
+git rev-parse "v0.1.0^{commit}"
+$FcpManifestPath = 'docs/releases/phase-1-v0.1.1-candidate.json'
+$FcpExpectedDigest = ((Get-Content 'docs/releases/phase-1-v0.1.1-candidate.sha256' -Raw).Trim() -split '\s+')[0]
+if ((Get-FileHash -LiteralPath $FcpManifestPath -Algorithm SHA256).Hash.ToLowerInvariant() -ne $FcpExpectedDigest) { throw 'Manifest checksum mismatch' }
+$FcpManifest = Get-Content -LiteralPath $FcpManifestPath -Raw | ConvertFrom-Json
+foreach ($FcpEntry in $FcpManifest.delta_files) {
+  if ((Get-FileHash -LiteralPath $FcpEntry.path -Algorithm SHA256).Hash.ToLowerInvariant() -ne $FcpEntry.sha256) { throw "Artifact hash mismatch: $($FcpEntry.path)" }
+}
+```
+
+Recover to a **new unused destination**, without extracting over any development/demo data:
+
+```powershell
+git archive --format=zip --output=../hamghadam-phase1-v0.1.1.zip v0.1.1
+Expand-Archive -LiteralPath ../hamghadam-phase1-v0.1.1.zip -DestinationPath ../hamghadam-phase1-v0.1.1-recovered
+```
+
+Use recovered docs/setup/v0.1.1-demo-otp-limits.md and the full phone demonstration guide for fresh private configuration in a separate controlled environment. A public source archive contains neither private credentials nor live database volumes. The exact final commit/tag identity is authoritative in Git; no self-referential commit hash is invented here. Stop after this local checkpoint.
+
+## Historical implementation and review checkpoints
+
+## Current maintenance candidate v0.1.1 ? ready for owner review
+
+Updated2026-11-24UTC. Last scoped completed **P1-024**; no active implementation ticket. Owner review is required before committing/tagging. Original main467868007923545883a345f237191f3b0243c91c / annotatedv0.1.0 object3d4103a658053410de17ee55f714f47793111764 unchanged. No new commit/tag/push/deploy/Phase2 or active-demo reset performed.
+
+- Implemented and applied only locally: guarded bounded30second cooldown,10/100phone and120/1000IP request windows; atomic Redis max retry/header/timestamps; accurate Persian server-relative countdown/local time; exact localDocker transport-pinned host inspection/dry-run/explicit scoped reset. Production original limits/phone unavailability, OTP300s/singleuse/five attempts, verification30/15m, allowlist, CSRF/D18/Q27-A/Admin/MFA remain.
+- Actual verification: **549PostgreSQL/auth/security passed335.22s**, **141host passed67.43s**, **79frontendunit passed**, host and productionDocker type/build passed; **3controlled retrybrowser passed2.9s**, **2genuine both-role registration/login/profile/logout journeys passed9.3s**. Separate overlapping runs, not one summed full suite. Source records stable during commands;98runtime backend productPython files match workspace,317backend/46frontend tested inputs applicable.
+- Review: independentStandards0actionable; Spec1P2remoteDockercontext finding reproduced4RED cases, fixed by endpoint/context/TLS rejection/local transport pinning.34console checks passed, fresh independent recheck0remaining. No unresolved confirmed in-scope finding.
+- Evidence: docs/verification/v0.1.1/README.md/reviews.md; old v0.1.0 reports/manifest/evidence unchanged and not relabeled. Browser command records were initially misplaced underfrontend/docs and relocated byte-identically with explicit hash/provenance record; no test/source/image changes or extraOTPrequests.12real safe screenshots captured only aftercodeUIgone; finite226private-value/credential/EnglishOCR scan found0matches.
+- Preservation: all7candidate services running (6configured health checks healthy; worker has none).8DB account aggregates/content digests retain333legacy+69existingphone accounts;2authorized new synthetic demo users added(total71).531privatefiles unchanged. Existing100Redis limiter keys had identical aggregateDUMPfingerprint afterconfig/inspect/dryrun; no reset/namespace/pepper change.19external backup hashes reverified; original16historical apps/probes remain stopped for2GiBVMcapacity. No migration/engine restart/datareset.
+- Latest quota observation2026-11-24T10:26:13UTC: shared104/1000day(**896available**),4/120shortwindow(**116available**),0blockedphonebuckets; verification cap unchanged. Capacity may change naturally/with legitimate traffic; inspect beforedemo. Do not reset active counters without separate authorization.
+- Candidate manifest docs/releases/phase-1-v0.1.1-candidate.json, SHA256**c4e088986972a7b6ddd9b00285dcc082b3f7c3f4a3e81cda7c98965e163e8f21**; read-onlyvalidator passed123delta files/44stable pairs/28unchanged baseline files. Closure/progress and postassembly verification/backup metadata excluded to avoid self-reference. Externaluncommittedcandidatearchive is byte/CRCverified afterclosure; metadata docs/verification/v0.1.1/external-checkpoint.json.
+- Next action: owner reviews candidate and exactoperator guide docs/setup/v0.1.1-demo-otp-limits.md; wait for explicit commit/tag authority. No active process/reviewer/ownedpreviewtab remains necessary. EXT-01/02unresolved; no professor/academicacceptance or realSMSownershipverification. Stop beforePhase2.
+
+## Historical Phase1 technical baseline
+
 Updated 2026-11-24 UTC. **Phase 1 technical scope is complete; formal academic completion remains qualified and professor acceptance is not recorded.** EXT-01 (12-table interpretation) and EXT-02 (deadline) remain unresolved. Stop before Phase2. No Git release or deployment.
 
 - Last completed ticket: **P1-019**, final technical reconciliation; P1-018 owner human PASS recorded. P1-001 through P1-023 are complete within their approved ticket/amendment scopes; historical email evidence is not phone-authentication proof.
@@ -82,3 +129,5 @@ External023checkpoint created/byteverified3058entries: cumulative/external-check
 019evidenceaudit2026-11-24: independentSpecauditfoundAC08missingcurrentphone timing andAC33authenticatedzoom/keyboard/contrast/reducedmotionobservations. NewtargetedrealPG/Redis/API test12PASSED3.57s,36samples7.445-21.759ms/samegenericshape, noOTPvaluesrecorded,15sexistingbrowseravailabilitybudgetnotnewlatencypolicy. NewauthrenderedtestREDat360CSSzoom2; correctedtestmethodtofullpagezoom-equivalenthalfCSSviewport/doubleraster scale andconfirmedRED180CSSpxheader243width. MinimalmobileheaderwrapfixedandDockerfrontendrebuiltcdf28...; rerunreachedprofileandfound6pxoverflowofsidebarlink. Nowoneadditionalmobilesidebarnavflexwrapapplied; nextpausecandidate/rebuildfrontend/restore/testbothroles. Noauth/businessrulechanges. Rawtestdiagnosticsnumbers/classesonly; privatewholebodyguardactive. Publicdailyrequestbudgetinitial94+4newregistrationattempts=98/100 expected; only2requestsremainingbeforeoldentriesexpire. AvoidnewOTPextra; fullbothrolecheckshouldneed2. Noquotareset/bypass. Candidatecurrentlyrunningfrontendcdf28version; sourcehasnewnavwrapnotyetbuilt. Preservehumanapprovedimmutable46pagepair; finalstatusreport/manifestnotyetcreated.019stillactive, noPhase2.
 
 2026-11-24 FINAL CONTINUATION STATE: last completed019; no active ticket; technical release FCP-P1-CP1-01-TECHNICAL-20261124. All44/eight obligations reconciled and manifest verified;018owner review satisfied, original46page pair preserved, final47page status derivative verified. Independent finalSpec0/Standards0. EXT-01/02 unresolved, no formal academic/professor acceptance, noPhase2. Preserve original7DB/333accounts, private.local and all external backups. Final019archive records exact identity/byte/CRC checks in docs/verification/p1-019/external-checkpoint.json; next human action is external clarification/any later phase authorization, not reimplementation of completed tickets.
+
+2026-11-24 FINAL v0.1.1 CONTINUATION: P1-024 scoped complete, ready-for-human only for owner checkpointreview. Candidate applied and verified, no activeimplementation. Use currenttopcheckpoint and v0.1.1evidence/operatorguide, preserve originaltag/data/backups. Do not rerun liveOTP demonstrations, resetactivecounters or createcommit/tag withoutauthorization. Externalcandidatebackupmetadata is sole postarchive-addedrecord. EXT-01/02unresolved; noPhase2.

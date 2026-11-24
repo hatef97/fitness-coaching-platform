@@ -43,6 +43,15 @@ class CsrfBootstrapView(APIView):
 csrf_bootstrap = never_cache(CsrfBootstrapView.as_view())
 
 
+def rate_limit_response(request, limited):
+    body = error_body(request, "RATE_LIMITED",
+        "برای ارسال دوبارهٔ کد کمی صبر کنید." if limited.limit_reason == "RESEND_COOLDOWN"
+        else "سهمیهٔ درخواست کد در این بازه تکمیل شده است. تا زمان اعلام‌شده صبر کنید.")
+    body.update(retry_after_seconds=limited.retry_after_seconds, retry_at=limited.retry_at.isoformat(),
+                server_time=limited.server_time.isoformat(), limit_reason=limited.limit_reason)
+    return Response(body, status=429, headers={"Retry-After": str(limited.retry_after_seconds)})
+
+
 def csrf_failure(request, reason=""):
     if not request.path.startswith("/api/"):
         return HttpResponse(
@@ -68,8 +77,8 @@ class OTPRequestView(APIView):
         serializer.is_valid(raise_exception=True)
         try:
             accepted = self.issue(**serializer.validated_data, client_ip=request.client_ip)
-        except RateLimited:
-            return Response(error_body(request, "RATE_LIMITED", "تعداد درخواست‌ها بیش از حد مجاز است. کمی بعد دوباره تلاش کنید."), status=429)
+        except RateLimited as limited:
+            return rate_limit_response(request, limited)
         except (SecretUnavailable, DatabaseError, PhoneAuthenticationUnavailable):
             return Response(error_body(request, "SERVICE_UNAVAILABLE", "سرویس موقتاً در دسترس نیست. دوباره تلاش کنید."), status=503)
         return Response(RequestAcceptedSerializer(accepted).data, status=202)
@@ -79,18 +88,21 @@ _REQUEST_RESPONSES = {202: RequestAcceptedSerializer, 400: ErrorSerializer,
                       403: ErrorSerializer, 413: ErrorSerializer, 415: ErrorSerializer,
                       429: ErrorSerializer, 503: ErrorSerializer}
 _CSRF_PARAMETER = OpenApiParameter("X-CSRFToken", str, OpenApiParameter.HEADER, required=True)
-_REQUEST_POLICY = "CP1-01: Iranian mobile input normalizes to canonical E.164. Available only in the explicitly configured isolated loopback university demo; disabled/deployed mode returns503 until a real SMS mechanism is separately approved. Same generic acceptance for every valid account state; never creates a User. Only explicitly allowlisted synthetic numbers receive the actual transient demo_otp; all other numbers receive null. Demo confirmation is not proof of phone ownership. 60-second phone/purpose cooldown; 5/15m and 20/day per phone/purpose, 20/15m and 100/day per trusted client IP. Django CSRF cookie and masked header required."
+_RETRY_PARAMETER = OpenApiParameter("Retry-After", int, OpenApiParameter.HEADER, response=[429],
+    description="Positive seconds until the Redis-authoritative retry boundary; not a reserved request slot.")
+_OTP_PARAMETERS = [_CSRF_PARAMETER, _RETRY_PARAMETER]
+_REQUEST_POLICY = "CP1-01 / v0.1.1 candidate: Iranian mobile input normalizes to E.164. Phone authentication is available only in the guarded loopback synthetic demo; disabled/deployed mode503 pending real SMS. Generic account-state-independent acceptance; only allowlisted synthetic phones receive transient demo_otp, not ownership proof. Bounded demo defaults:30s phone/purpose cooldown,10/15m+100/rolling24h per phone/purpose,120/15m+1000/rolling24h per trusted client IP. Non-demo defaults remain60/5/20/20/100. Accepted responses advertise resend_after. HTTP429 includes Retry-After, retry_after_seconds, retry_at, server_time and generic limit_reason, atomically calculated from Redis time across all blocking buckets. Django CSRF required."
 
 
 @extend_schema_view(post=extend_schema(request=RegistrationRequestSerializer, responses=_REQUEST_RESPONSES,
-                                      parameters=[_CSRF_PARAMETER], description="Request registration OTP. " + _REQUEST_POLICY))
+                                      parameters=_OTP_PARAMETERS, description="Request registration OTP. " + _REQUEST_POLICY))
 class RegistrationRequestView(OTPRequestView):
     serializer_class = RegistrationRequestSerializer
     issue = staticmethod(request_registration)
 
 
 @extend_schema_view(post=extend_schema(request=LoginRequestSerializer, responses=_REQUEST_RESPONSES,
-                                      parameters=[_CSRF_PARAMETER], description="Request login OTP for an existing eligible public account. " + _REQUEST_POLICY))
+                                      parameters=_OTP_PARAMETERS, description="Request login OTP for an existing eligible public account. " + _REQUEST_POLICY))
 class LoginRequestView(OTPRequestView):
     serializer_class = LoginRequestSerializer
     issue = staticmethod(request_login)
@@ -107,7 +119,7 @@ class OTPVerifyView(APIView):
 
     @extend_schema(request=RegistrationVerifySerializer,
                    responses={201: RegistrationVerifiedSerializer, 400: ErrorSerializer, 403: ErrorSerializer,
-                              429: ErrorSerializer, 503: ErrorSerializer}, parameters=[_CSRF_PARAMETER],
+                              429: ErrorSerializer, 503: ErrorSerializer}, parameters=_OTP_PARAMETERS,
                    description="CP1-01: consume an allowlisted synthetic PHONE_DEMO challenge only in the enabled isolated local demo. Creates a phone account without a fabricated email; demo confirmation is not phone ownership. Disabled/deployed mode503. D18: verification is within the existing /api/v1/auth/session/ refresh-cookie scope. Atomically consume registration OTP, create User/matching profile/24h session and revoke only the previous live browser session identified by that cookie. A stale revoked cookie is denied without consumption or a replacement cookie. Failed OTP leaves existing sessions unchanged. Eight digits; five wrong attempts; 30 attempts/15m per trusted IP including malformed JSON. Access token memory only; refresh is HttpOnly/SameSite=Strict, non-rotating, cookie only. Rotates CSRF secret.")
     @sensitive_variables()
     def post(self, request):
@@ -124,8 +136,8 @@ class OTPVerifyView(APIView):
                 return Response(error_body(request, "OTP_INVALID_OR_EXPIRED", "کد یا درخواست تأیید معتبر نیست."), status=400)
             result = {"access_token": issued.access_token, "token_type": "Bearer", "expires_in": 300,
                       "account": own_account(issued.session.user)}
-        except RateLimited:
-            return Response(error_body(request, "RATE_LIMITED", "تعداد تلاش‌ها بیش از حد مجاز است. کمی بعد دوباره تلاش کنید."), status=429)
+        except RateLimited as limited:
+            return rate_limit_response(request, limited)
         except (SecretUnavailable, DatabaseError, PhoneAuthenticationUnavailable):
             return Response(error_body(request, "SERVICE_UNAVAILABLE", "سرویس موقتاً در دسترس نیست. دوباره تلاش کنید."), status=503)
         rotate_token(request)
@@ -141,7 +153,7 @@ class RegistrationVerifyView(OTPVerifyView):
 
 @extend_schema_view(post=extend_schema(request=RegistrationVerifySerializer,
     responses={200: RegistrationVerifiedSerializer, 400: ErrorSerializer, 403: ErrorSerializer,
-               429: ErrorSerializer, 503: ErrorSerializer}, parameters=[_CSRF_PARAMETER],
+               429: ErrorSerializer, 503: ErrorSerializer}, parameters=_OTP_PARAMETERS,
     description="CP1-01: verify the separate PHONE_DEMO LOGIN challenge for its existing bound eligible public account, only in the enabled allowlisted isolated local demo; not phone ownership. Disabled/deployed mode503. Preserves User, category, profile and completion state; never creates an account. D18: within the unchanged narrow refresh-cookie scope, atomically revoke only the previous live browser session and establish its replacement. Revoked stale cookie fails without OTP consumption. Five wrong attempts; shared 30 attempts/15m IP limit including malformed JSON; Django CSRF required and rotated on success. Access JWT is memory only; refresh cookie is HttpOnly/SameSite=Strict, Secure in deployed mode; Q27-A non-rotating 24h absolute sessions."))
 class LoginVerifyView(OTPVerifyView):
     verify = staticmethod(verify_login)

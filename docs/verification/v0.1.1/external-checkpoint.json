@@ -1,0 +1,23 @@
+{
+  "utc": "2026-11-24T10:32:28.437668+00:00",
+  "archive": "C:\\Users\\Asus\\fitness-coaching-checkpoints\\fitness-phase1-v011-candidate-uncommitted-20261124T103148Z.zip",
+  "sha256": "dc7e41115ce7139d74235716fec359ebead54d5e40ec05df59eb2d8477fdf0fd",
+  "entries": 3300,
+  "crc_all_entries_passed": true,
+  "all_entries_byte_verified_against_workspace": true,
+  "hidden_permanent_tickets_and_uncommitted_work_included": true,
+  "ticket_records": 24,
+  "private_local_excluded_and_preserved": true,
+  "existing_external_files_preserved": 19,
+  "baseline_git_bundle": "C:\\Users\\Asus\\fitness-coaching-checkpoints\\fitness-phase1-v010-preserved-before-v011-20261124T103148Z.bundle",
+  "baseline_git_bundle_sha256": "dbf617e372866e0da2d85501fcb6741e0cb161075e8fb1b5c70ac3424f7b0494",
+  "baseline_git_bundle_verify_passed": true,
+  "baseline_git_bundle_refs": [
+    "467868007923545883a345f237191f3b0243c91c refs/heads/main",
+    "3d4103a658053410de17ee55f714f47793111764 refs/tags/v0.1.0"
+  ],
+  "candidate_manifest_sha256": "c4e088986972a7b6ddd9b00285dcc082b3f7c3f4a3e81cda7c98965e163e8f21",
+  "new_commit_or_tag_created": false,
+  "active_demo_reset": false,
+  "scope": "Source/evidence candidate ZIP plus separately verified originalv0.1.0 Git bundle. No private credentials/live database volumes included or modified. This metadata is the sole postarchive-added file; no selfreference. EXT-01/02 unresolved; owner review before commit/tag; no Phase2."
+}

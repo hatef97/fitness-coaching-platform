@@ -1,5 +1,7 @@
 # Fitness Coaching Platform — Phase 1 Technical Plan
 
+> Approved v0.1.1 maintenance addendum: [demo request policy, atomic Redis retry and host-only operator scope](phase-1-patch-011-demo-limits.md). Existing architecture, routes,44IDs, PostgreSQL session authority and production security limits remain. No migration, active-demo reset, commit/tag/deploy or Phase2 is authorized.
+
 > **Delivery status2026-11-24 (normative requirements unchanged):** CP1-01technicalimplementation/reconciliation and ownerhuman018review are complete within their scopes; current acceptance is [42technicalpasses +2academicqualifications](../releases/phase-1-acceptance.json). Historical planning/pending notices below retain provenance and are superseded for implementation status. Q27-A/D18/all44IDs unchanged. EXT-01/02unresolved; no unqualifiedacademic/professoracceptance orPhase2.
 
 > **CP1-01 APPROVED / contractv1.0,2026-11-23:** Owner authorizes the reviewed phone-demo/UI amendment subject to stricter synthetic-only disclosure and legacy cutover safeguards. [Approved addendum](phase-1-amendment-01-phone-ui-proposal.md#binding-approval-addendum--cp1-01-v10) supersedes earlier proposal notices and affected email-only/UI wording. Implementation/evidence are in progress, not acceptance.44stable pairs/D18/Q27-A/Admin security remain;018humanreview and019finalacceptance are pending.

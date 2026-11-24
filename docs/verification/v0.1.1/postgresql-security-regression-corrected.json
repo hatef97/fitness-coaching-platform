@@ -1,0 +1,49 @@
+{
+  "started_utc": "2026-11-24T10:06:27.192452+00:00",
+  "finished_utc": "2026-11-24T10:12:14.646260+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.p1017-test.yaml",
+    "run",
+    "--rm",
+    "test_runner",
+    "pytest",
+    "apps",
+    "tests/test_security.py",
+    "tests/test_public_contract.py",
+    "tests/test_database_safety.py",
+    "-q",
+    "--tb=short",
+    "--maxfail=1",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "-o",
+    "junit_family=legacy",
+    "--junitxml=/evidence/v011-postgresql-security-corrected.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "........................................................................ [ 13%]\n........................................................................ [ 26%]\n........................................................................ [ 39%]\n........................................................................ [ 52%]\n........................................................................ [ 65%]\n........................................................................ [ 78%]\n........................................................................ [ 91%]\n.............................................                            [100%]\n549 passed in 335.22s (0:05:35)\n",
+  "stderr": "Container fcp-p1002-tests-mailpit_test-1  Running\nContainer fcp-p1002-tests-redis_test-1  Running\nContainer fcp-p1002-tests-postgres_test-1  Running\n",
+  "source_identity": {
+    "before": {
+      "sha256": "037ee43dae846d79ea0efbff403cefa9d024ad00994b721f91c14dc62804abfa",
+      "manifest": "docs/verification/source-identities/037ee43dae846d79ea0efbff403cefa9d024ad00994b721f91c14dc62804abfa.json",
+      "files": 470
+    },
+    "after": {
+      "sha256": "037ee43dae846d79ea0efbff403cefa9d024ad00994b721f91c14dc62804abfa",
+      "manifest": "docs/verification/source-identities/037ee43dae846d79ea0efbff403cefa9d024ad00994b721f91c14dc62804abfa.json",
+      "files": 470
+    },
+    "changed_during_command": false
+  }
+}

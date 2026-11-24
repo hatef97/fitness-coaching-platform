@@ -1,0 +1,37 @@
+{
+  "started_utc": "2026-11-24T10:15:33.605113+00:00",
+  "finished_utc": "2026-11-24T10:15:55.521148+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phone-demo/compose.env",
+    "-f",
+    "infra/compose.yaml",
+    "-f",
+    "infra/compose.phone-demo.yaml",
+    "-f",
+    "infra/compose.admin.yaml",
+    "-f",
+    "infra/compose.phone-admin.yaml",
+    "build",
+    "frontend"
+  ],
+  "exit_code": 0,
+  "stdout": "#1 [internal] load build definition from Dockerfile\n#1 transferring dockerfile: 32B done\n#1 DONE 0.0s\n\n#2 [internal] load .dockerignore\n#2 transferring context: 34B done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/library/node:24.22.3-bookworm-slim\n#3 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/library/node:24.22.3-bookworm-slim\n#3 DONE 0.0s\n\n#4 [dependencies 1/4] FROM docker.io/library/node:24.22.3-bookworm-slim\n#4 DONE 0.0s\n\n#5 [internal] load build context\n#5 transferring context: 18.16kB done\n#5 DONE 0.0s\n\n#6 [dependencies 2/4] WORKDIR /app\n#6 CACHED\n\n#7 [dependencies 3/4] COPY package.json package-lock.json ./\n#7 CACHED\n\n#8 [dependencies 4/4] RUN --mount=type=cache,id=fcp-p1001-npm,target=/root/.npm npm ci --fetch-retries=3 --fetch-timeout=600000 --loglevel=info\n#8 CACHED\n\n#9 [build 1/2] COPY . .\n#9 DONE 0.0s\n\n#10 [build 2/2] RUN npm run typecheck && npm run build\n#10 0.978 \n#10 0.978 > fitness-coaching-frontend@0.0.0 typecheck\n#10 0.978 > next typegen && tsc --noEmit\n#10 0.978 \n#10 1.661 Generating route types...\n#10 1.697 ✓ Types generated successfully\n#10 3.791 \n#10 3.791 > fitness-coaching-frontend@0.0.0 build\n#10 3.791 > next build\n#10 3.791 \n#10 4.439 ▲ Next.js 16.4.6 (Turbopack)\n#10 4.625 ✓ Running next.config.ts took 185ms\n#10 4.638 \n#10 4.665   Creating an optimized production build ...\n#10 9.922 ✓ Compiled successfully in 5.3s\n#10 9.930   Running TypeScript ...\n#10 12.72   Finished TypeScript in 2.8s ...\n#10 12.93   Collecting page data using 3 workers ...\n#10 14.18   Generating static pages using 3 workers (0/9) ...\n#10 14.47   Generating static pages using 3 workers (2/9) \n#10 14.48   Generating static pages using 3 workers (4/9) \n#10 14.48   Generating static pages using 3 workers (6/9) \n#10 14.50 ✓ Generating static pages using 3 workers (9/9) in 319ms\n#10 14.52   Finalizing page optimization ...\n#10 17.15 \n#10 17.16 Route (app)\n#10 17.16 ┌ ○ /\n#10 17.16 ├ ○ /_not-found\n#10 17.16 ├ ○ /account/profile\n#10 17.16 ├ ○ /athlete/dashboard\n#10 17.16 ├ ○ /coach/dashboard\n#10 17.16 ├ ○ /complete-profile\n#10 17.16 ├ ○ /register\n#10 17.16 └ ○ /sign-in\n#10 17.16 \n#10 17.16 \n#10 17.16 ○  (Static)  prerendered as static content\n#10 17.16 \n#10 DONE 17.7s\n\n#11 [runtime 3/5] COPY --from=build --chown=node:node /app/public ./public\n#11 CACHED\n\n#12 [runtime 4/5] COPY --from=build --chown=node:node /app/.next/standalone ./\n#12 DONE 1.0s\n\n#13 [runtime 5/5] COPY --from=build --chown=node:node /app/.next/static ./.next/static\n#13 DONE 0.2s\n\n#14 exporting to image\n#14 exporting layers\n#14 exporting layers 0.6s done\n#14 writing image sha256:42f3c88b2d0937660f4a6765626641f0d4c040855a63cac9586af67747d19388 0.0s done\n#14 naming to docker.io/library/fcp-p1001-phone-demo_frontend done\n#14 DONE 0.6s\n",
+  "stderr": "\nUse 'docker scan' to run Snyk tests against images to find vulnerabilities and learn how to fix them\n",
+  "source_identity": {
+    "before": {
+      "sha256": "037ee43dae846d79ea0efbff403cefa9d024ad00994b721f91c14dc62804abfa",
+      "manifest": "docs/verification/source-identities/037ee43dae846d79ea0efbff403cefa9d024ad00994b721f91c14dc62804abfa.json",
+      "files": 470
+    },
+    "after": {
+      "sha256": "037ee43dae846d79ea0efbff403cefa9d024ad00994b721f91c14dc62804abfa",
+      "manifest": "docs/verification/source-identities/037ee43dae846d79ea0efbff403cefa9d024ad00994b721f91c14dc62804abfa.json",
+      "files": 470
+    },
+    "changed_during_command": false
+  }
+}

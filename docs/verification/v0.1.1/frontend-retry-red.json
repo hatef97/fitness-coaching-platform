@@ -1,0 +1,29 @@
+{
+  "started_utc": "2026-11-24T09:50:44.163243+00:00",
+  "finished_utc": "2026-11-24T09:50:53.524719+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "npm.cmd",
+    "--prefix",
+    "frontend",
+    "test",
+    "--",
+    "tests/otpRetry.test.ts"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 test\n> vitest run tests/otpRetry.test.ts\n\n\n RUN  v5.1.1 C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/frontend\n\n ❯ tests/otpRetry.test.ts (1 test | 1 failed) 6ms\n   × keeps a server-authoritative long quota wait instead of inventing sixty seconds 4ms\n\n Test Files  1 failed (1)\n      Tests  1 failed (1)\n   Start at  13:20:52\n   Duration  860ms (import 41%, transform 30%, worker 25%, tests 3%)\n\n",
+  "stderr": "\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  tests/otpRetry.test.ts > keeps a server-authoritative long quota wait instead of inventing sixty seconds\nTypeError: decodeRetryInfo is not a function\n ❯ tests/otpRetry.test.ts:5:10\n      3|\n      4| test(\"keeps a server-authoritative long quota wait instead of inventin…\n      5|   expect(decodeRetryInfo({ retry_after_seconds: 3600, retry_at: \"2026-…\n       |          ^\n      6|     server_time: \"2026-11-24T10:00:00Z\", limit_reason: \"REQUEST_QUOTA\"…\n      7|       seconds: 3600, retryAt: \"2026-11-24T11:00:00Z\", reason: \"REQUEST…\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n",
+  "source_identity": {
+    "before": {
+      "sha256": "a9eb09b0408a96eb708d18608063073b4609c7cc6e8eebf4eeb164ee5c3fd10c",
+      "manifest": "docs/verification/source-identities/a9eb09b0408a96eb708d18608063073b4609c7cc6e8eebf4eeb164ee5c3fd10c.json",
+      "files": 465
+    },
+    "after": {
+      "sha256": "a9eb09b0408a96eb708d18608063073b4609c7cc6e8eebf4eeb164ee5c3fd10c",
+      "manifest": "docs/verification/source-identities/a9eb09b0408a96eb708d18608063073b4609c7cc6e8eebf4eeb164ee5c3fd10c.json",
+      "files": 465
+    },
+    "changed_during_command": false
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "started_utc": "2026-11-24T10:27:10.301159+00:00",
+  "finished_utc": "2026-11-24T10:27:10.622876+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "-c",
+    "print('Final source identity captured; no application or data operation.')"
+  ],
+  "exit_code": 0,
+  "stdout": "Final source identity captured; no application or data operation.\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "89f00068903d21b75315a9a7ed8f260558b5770ccd08eb5d3a812279b95ad894",
+      "manifest": "docs/verification/source-identities/89f00068903d21b75315a9a7ed8f260558b5770ccd08eb5d3a812279b95ad894.json",
+      "files": 473
+    },
+    "after": {
+      "sha256": "89f00068903d21b75315a9a7ed8f260558b5770ccd08eb5d3a812279b95ad894",
+      "manifest": "docs/verification/source-identities/89f00068903d21b75315a9a7ed8f260558b5770ccd08eb5d3a812279b95ad894.json",
+      "files": 473
+    },
+    "changed_during_command": false
+  }
+}

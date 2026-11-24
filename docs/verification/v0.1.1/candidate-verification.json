@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-24T10:29:52.151922+00:00",
+  "finished_utc": "2026-11-24T10:29:55.403925+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "scripts/verify-phase1-patch.py"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"candidate\": \"v0.1.1\", \"delta_files_verified\": 123, \"stable_requirement_acceptance_pairs\": 44, \"baseline_commit_and_tag_unchanged\": true, \"active_demo_reset\": false, \"staged_files\": 0, \"new_tag_created\": false, \"phase2_started\": false, \"status\": \"Candidate consistency passed; owner review required before commit/tag; no professor acceptance.\"}\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "22f5cc5fd0221097ec996d0bcaead28ad11e7232ab566791bef4de312d0261bc",
+      "manifest": "docs/verification/source-identities/22f5cc5fd0221097ec996d0bcaead28ad11e7232ab566791bef4de312d0261bc.json",
+      "files": 471
+    },
+    "after": {
+      "sha256": "22f5cc5fd0221097ec996d0bcaead28ad11e7232ab566791bef4de312d0261bc",
+      "manifest": "docs/verification/source-identities/22f5cc5fd0221097ec996d0bcaead28ad11e7232ab566791bef4de312d0261bc.json",
+      "files": 471
+    },
+    "changed_during_command": false
+  }
+}

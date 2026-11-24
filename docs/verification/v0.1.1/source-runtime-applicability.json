@@ -1,0 +1,14 @@
+{
+  "backend_source_files_match_passing_full_pg_run": 317,
+  "frontend_source_inputs_match_production_build": 46,
+  "frontend_inputs_match_79unit_run": 46,
+  "runtime_backend_product_python_files_match": 98,
+  "runtime_images": {
+    "backend": "sha256:8f4ea62bac3626d382bee671aca7ce4a365748b2ab32ee86f68a57fc5de606c8",
+    "frontend": "sha256:42f3c88b2d0937660f4a6765626641f0d4c040855a63cac9586af67747d19388",
+    "mail-worker": "sha256:8f4ea62bac3626d382bee671aca7ce4a365748b2ab32ee86f68a57fc5de606c8",
+    "gateway": "sha256:5813f7eb9b94fac4970f9f576695fe1ed1d53d41586fd3eaa350caf7c4627d9c"
+  },
+  "dependency_locks_unchanged_from_v010": true,
+  "scope": "Actual product/test/build source applicability; subsequent documentation/candidate packaging is not an application change."
+}

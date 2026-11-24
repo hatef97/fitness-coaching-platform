@@ -1,0 +1,19 @@
+{
+  "reason": "Browser recorder output paths were initially relative to frontend working directory; actual runner records/screenshots already had correct root paths. Command records relocated byte-identically, not edited or rerun. Failed assembly found missing expected paths and created no manifest. Historical source identities retain original command-time paths; runtime/product applicability independently verified.",
+  "records": [
+    {
+      "from": "frontend/docs/verification/v0.1.1/retry-browser.json",
+      "to": "docs/verification/v0.1.1/retry-browser.json",
+      "sha256": "48142052a2ee40de48b743917195b200bf28289968f01861042626d1e5aff162",
+      "bytes_unchanged": true
+    },
+    {
+      "from": "frontend/docs/verification/v0.1.1/real-phone-browser.json",
+      "to": "docs/verification/v0.1.1/real-phone-browser.json",
+      "sha256": "cb953e16196385aa76304e923de6bcc5172ee0bd6c793bcd5bf6448acbd090cd",
+      "bytes_unchanged": true
+    }
+  ],
+  "application_source_or_build_changed": false,
+  "additional_otp_requests": 0
+}
