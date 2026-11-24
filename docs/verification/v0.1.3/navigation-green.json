@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-24T14:41:05.852984+00:00",
+  "finished_utc": "2026-11-24T14:41:10.541725+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "auth-navigation.spec.ts",
+    "--project",
+    "chromium",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\nRunning 2 tests using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › athlete profile logo returns to its dashboard without replacing the session (1.7s)\n  ok 2 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › coach profile logo returns to its dashboard without replacing the session (1.3s)\n\n  2 passed (3.8s)\n",
+  "stderr": "(node:17248) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "source_identity": {
+    "before": {
+      "sha256": "fe91c3df95eb918b12e9219e046844b84aef679772f8755b142c4796936b35c9",
+      "manifest": "docs/verification/source-identities/fe91c3df95eb918b12e9219e046844b84aef679772f8755b142c4796936b35c9.json",
+      "files": 479
+    },
+    "after": {
+      "sha256": "fe91c3df95eb918b12e9219e046844b84aef679772f8755b142c4796936b35c9",
+      "manifest": "docs/verification/source-identities/fe91c3df95eb918b12e9219e046844b84aef679772f8755b142c4796936b35c9.json",
+      "files": 479
+    },
+    "changed_during_command": false
+  }
+}

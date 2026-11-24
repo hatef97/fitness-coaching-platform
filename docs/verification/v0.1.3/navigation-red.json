@@ -1,0 +1,32 @@
+{
+  "started_utc": "2026-11-24T14:37:29.768804+00:00",
+  "finished_utc": "2026-11-24T14:37:40.525356+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "auth-navigation.spec.ts",
+    "--project",
+    "chromium",
+    "--workers=1",
+    "--grep",
+    "athlete profile"
+  ],
+  "exit_code": 1,
+  "stdout": "\nRunning 1 test using 1 worker\n\n  x  1 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › athlete profile logo returns to its dashboard without replacing the session (6.7s)\n\n\n  1) [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › athlete profile logo returns to its dashboard without replacing the session \n\n    Error: Private phone browser regression failed; action details omitted\n\n      16 |     // Playwright strict locator diagnostics can embed matching DOM, even with\n      17 |     // automatic page snapshots disabled. Never propagate the original error.\n    > 18 |     throw new Error(\"Private phone browser regression failed; action details omitted\");\n         |           ^\n      19 |   }\n      20 | }\n      21 |\n        at runPrivatePhoneFlow (C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts:18:11)\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts:24:5\n\n    Error Context: test-results\\auth-navigation-athlete-pr-03484-thout-replacing-the-session-chromium\\error-context.md\n\n  1 failed\n    [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › athlete profile logo returns to its dashboard without replacing the session \n",
+  "stderr": "(node:12952) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "source_identity": {
+    "before": {
+      "sha256": "d5fe3906186e46f9ec756852c15e96e921dac742e9f0069cee79e09bbcdb3a43",
+      "manifest": "docs/verification/source-identities/d5fe3906186e46f9ec756852c15e96e921dac742e9f0069cee79e09bbcdb3a43.json",
+      "files": 476
+    },
+    "after": {
+      "sha256": "d5fe3906186e46f9ec756852c15e96e921dac742e9f0069cee79e09bbcdb3a43",
+      "manifest": "docs/verification/source-identities/d5fe3906186e46f9ec756852c15e96e921dac742e9f0069cee79e09bbcdb3a43.json",
+      "files": 476
+    },
+    "changed_during_command": false
+  }
+}

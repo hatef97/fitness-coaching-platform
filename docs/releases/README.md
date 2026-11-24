@@ -1,5 +1,7 @@
 # Phase1 local technical delivery
 
+> Current uncommitted maintenance candidate: [v0.1.3 authentication-aware navigation](../setup/v0.1.3-auth-navigation.md), P1-026. Verified local correction over immutable v0.1.2; owner review required before commit/tag. Earlier candidate/checkpoint notes below retain their historical context.
+
 > Approved 2026-11-24 local-demo amendment ([current instructions](../setup/v0.1.2-demo-phone-usability.md)) supersedes earlier allowlisted/sample-only phone policy: every valid Iranian mobile may receive its real challenge in the exact guarded local demo. Registration and login still require explicit OTP entry. Production auth remains unavailable; no migration or security-policy relaxation outside this local number restriction. Prior report/test evidence remains historical, with new evidence under docs/verification/v0.1.2/.
 
 > Current maintenance work is the uncommitted [v0.1.1 candidate](phase-1-v0.1.1-candidate.json), verified with `scripts/verify-phase1-patch.py`. The v0.1.0 manifest/report/checksum below retain their assembly-time provenance and can be verified from the tagged tree; they are not relabeled as checks of changed patch source. See [patch evidence](../verification/v0.1.1/README.md) and [operator commands](../setup/v0.1.1-demo-otp-limits.md). No new tag/commit is authorized.

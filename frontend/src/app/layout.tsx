@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "../styles/global.css";
+import { AuthProvider } from "../features/auth/AuthProvider";
 
 const vazirmatn = localFont({
   src: "../../public/fonts/Vazirmatn.woff2",
@@ -15,5 +16,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="fa" dir="rtl" className={vazirmatn.variable}><body>{children}</body></html>;
+  return <html lang="fa" dir="rtl" className={vazirmatn.variable}><body><AuthProvider>{children}</AuthProvider></body></html>;
 }

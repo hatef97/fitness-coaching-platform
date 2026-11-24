@@ -20,9 +20,10 @@ let pendingLogoutBinding: SessionBinding | null = null;
 let refreshPromise: Promise<OwnAccount> | null = null;
 let generation = 0;
 let channel: BroadcastChannel | null = null;
-const listeners = new Set<() => void>();
+type IdentityChangeSource = "local" | "peer";
+const listeners = new Set<(source: IdentityChangeSource) => void>();
 
-function identityChanged() {
+function identityChanged(source: IdentityChangeSource = "local") {
   generation++;
   accessToken = null;
   accountId = null;
@@ -30,20 +31,20 @@ function identityChanged() {
   // A new identity may restore immediately. The old operation still checks its
   // captured generation, and its finalizer must not clear this new slot.
   refreshPromise = null;
-  listeners.forEach(listener => listener());
+  listeners.forEach(listener => listener(source));
 }
 
 function identityChannel() {
   if (!channel && typeof window !== "undefined" && "BroadcastChannel" in window) {
     channel = new BroadcastChannel("fcp-public-identity");
     channel.onmessage = event => {
-      if (event.data === "identity-changed" || event.data === "signed-out") identityChanged();
+      if (event.data === "identity-changed" || event.data === "signed-out") identityChanged("peer");
     };
   }
   return channel;
 }
 
-export function onIdentityChange(listener: () => void): () => void {
+export function onIdentityChange(listener: (source: IdentityChangeSource) => void): () => void {
   identityChannel();
   listeners.add(listener);
   return () => { listeners.delete(listener); };

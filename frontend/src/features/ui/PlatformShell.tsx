@@ -1,12 +1,22 @@
+"use client";
+
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { useAuthentication } from "../auth/AuthProvider";
+import { accountHome } from "../auth/accountHome";
 import styles from "./platform.module.css";
 
 export function Brand({ inverse = false }: { inverse?: boolean }) {
-  return <Link href="/" className={`${styles.brand} ${inverse ? styles.inverse : ""}`} aria-label="هم‌قدم، صفحهٔ نخست">
+  const { phase, account } = useAuthentication();
+  const href = account && (phase === "authenticated_complete" || phase === "authenticated_incomplete")
+    ? accountHome(account) : phase === "anonymous" ? "/" : null;
+  const contents = <>
     <span className={styles.brandMark} aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M8 23V13a5 5 0 0 1 10 0v6a4 4 0 0 0 8 0V9M5 23h6M23 9h6" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /></svg></span>
     <span><strong>هم‌قدم</strong><small>مربیگری تناسب اندام</small></span>
-  </Link>;
+  </>;
+  const className = `${styles.brand} ${inverse ? styles.inverse : ""}`;
+  return href ? <Link href={href} className={className} aria-label="هم‌قدم، صفحهٔ نخست">{contents}</Link>
+    : <span className={className} aria-label="هم‌قدم، صفحهٔ نخست" aria-disabled="true">{contents}</span>;
 }
 
 export function AuthFrame({ children, mode }: { children: ReactNode; mode: "registration" | "login" }) {
@@ -30,7 +40,7 @@ export function AccountShell({ children, title, role, name, complete, view, acti
   children: ReactNode; title: string; role?: "ATHLETE" | "COACH"; name?: string; complete?: boolean;
   view: "complete" | "profile" | "athlete" | "coach"; actions: ReactNode;
 }) {
-  const dashboard = role === "COACH" ? "/coach/dashboard" : "/athlete/dashboard";
+  const dashboard = role && complete ? accountHome({ role, profile_complete: complete }) : "/complete-profile";
   return <div className={styles.workspace}>
     <header className={styles.topbar}><Brand /><span className={styles.topbarNote}>حساب شخصی شما</span><div className={styles.topbarActions}>{actions}</div></header>
     <div className={styles.workspaceGrid}>

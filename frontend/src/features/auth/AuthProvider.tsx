@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useReducer } from "react";
+import { createContext, useCallback, useContext, useEffect, useReducer, useRef } from "react";
 import { OwnAccount, onIdentityChange, readOwnAccount, logoutPublicSession } from "./publicSession";
 import { RequestFailure } from "./otpRequests";
 
@@ -40,24 +40,32 @@ type Authentication = AuthState & {
 };
 const AuthContext = createContext<Authentication | null>(null);
 
-// Protected client views mount this provider. Public OTP forms do not start a
-// competing refresh or serialize authentication data into server-rendered props.
+// One provider spans public and protected navigation. Views explicitly restore
+// through the existing single-flight session module; no identity enters SSR props.
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [state, dispatch] = useReducer(reducer, initialState);
+  const restoration = useRef(0);
   const restore = useCallback(async () => {
+    const attempt = ++restoration.current;
     dispatch({ type: "start" });
     try {
       const account = await readOwnAccount();
+      if (attempt !== restoration.current)
+        throw new RequestFailure(401, "هویت نشست تغییر کرده است. دوباره وارد شوید.", "IDENTITY_CHANGED");
       dispatch({ type: "ready", account });
       return account;
     } catch (failure) {
-      dispatch({ type: "failed", failure });
+      if (attempt === restoration.current) dispatch({ type: "failed", failure });
       throw failure;
     }
   }, []);
-  const acceptProfile = useCallback((account: OwnAccount) => dispatch({ type: "ready", account }), []);
+  const acceptProfile = useCallback((account: OwnAccount) => {
+    restoration.current++;
+    dispatch({ type: "ready", account });
+  }, []);
   const reject = useCallback((failure: unknown) => dispatch({ type: "failed", failure }), []);
   const signOut = useCallback(async () => {
+    restoration.current++;
     dispatch({ type: "signing-out" });
     try {
       await logoutPublicSession(state.account?.id);
@@ -70,7 +78,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       throw failure;
     }
   }, [state.account?.id]);
-  useEffect(() => onIdentityChange(() => dispatch({ type: "identity-lost" })), []);
+  useEffect(() => onIdentityChange(() => {
+    restoration.current++;
+    dispatch({ type: "identity-lost" });
+  }), []);
   return <AuthContext.Provider value={{ ...state, restore, acceptProfile, reject, signOut }}>{children}</AuthContext.Provider>;
 }
 

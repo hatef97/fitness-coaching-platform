@@ -1,10 +1,11 @@
 import styles from "../features/ui/landing.module.css";
 import { Brand } from "../features/ui/PlatformShell";
 import Link from "next/link";
+import { PublicRouteGuard } from "../features/auth/PublicRouteGuard";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
+    <PublicRouteGuard><div className={styles.page}>
       <header className={styles.header}>
         <Brand /><nav aria-label="ورود به هم‌قدم"><Link href="/sign-in">ورود</Link><Link className={styles.join} href="/register">ساخت حساب</Link></nav>
       </header>
@@ -22,6 +23,6 @@ export default function Home() {
         </div>
       </main>
       <footer className={styles.footer}><span>هم‌قدم، سکوی مربیگری تناسب اندام</span><span>نسخهٔ دمو · حساب شخصی ورزشکار و مربی</span></footer>
-    </div>
+    </div></PublicRouteGuard>
   );
 }

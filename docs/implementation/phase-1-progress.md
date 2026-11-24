@@ -1,5 +1,19 @@
 ﻿# Phase 1 implementation checkpoint - CP1-01
 
+## Owner-authorized v0.1.3 local checkpoint
+
+The owner approved the verified navigation patch and authorized a main commit `fix: make navigation authentication-aware and preserve user sessions`, annotatedv0.1.3 `Phase 1 - Authentication Navigation Patch`, and a verified external Git bundle. This supersedes the historical pending-review notes below. See [checkpoint procedure](../releases/phase-1-v0.1.3-git-checkpoint.md). No application changes/test reruns/OTP requests, counter reset or data mutation is needed for checkpointing. Last completed P1-026, no active implementation ticket. All previous commits/tags and immutable artifacts remain preserved; no remote/push/deployment/history rewrite or Phase2. EXT-01/EXT-02 unresolved. Actual identities are authoritative in Git and the final verification receipt; no self-referential hash is invented here. Stop after checkpoint verification.
+
+
+## v0.1.3 candidate: P1-026 complete, ready for owner review
+
+Last completed P1-026; no active implementation ticket. Original main/v0.1.2 b108a1c0b2ef075aaa5b70d3e97dda8cea20b9dc and all previous commits/tags remain unchanged. The existing AuthProvider now spans navigation, shared home routing chooses role/completion, public routes wait/revalidate/replace, and pending brand is noninteractive. Read ordering, peer-only revalidation and departed-view save guards fix all review findings. No backend/API/model/migration/rate/security-policy or unrelated redesign change.
+
+- Actual final verification:571 PostgreSQL/auth/security passed197.13s;141host passed41.77s;83frontendunits; production type/build passed;13Chromium tests passed26.5s (9navigation/race/error plus4real OTP/profile/session regressions). Source stable during commands; final frontend-only corrections leave tested backend inputs unchanged. Original RED/failing intermediate fixtures retained; counts overlap and are not summed.
+- Independent Spec2P2, focusedrecheck1P1+1P2, Standards0hard+1Low advisory all corrected. Fresh final independent recheck0remaining. No unresolved confirmed Critical/High. Final evidence/review/manual steps: docs/verification/v0.1.3/README.md and docs/setup/v0.1.3-auth-navigation.md.
+- Candidate is applied at localhost:8087 after serialized tests/builds. Existing database/private configuration/backups retained, no counter reset/namespace or key change. Original78checkpoint-era account rows preserved, new controlled synthetic journey accounts retained. No destructive cleanup/engine restart/Git mutation/deploy/Phase2.
+- Next action is owner review before any v0.1.3 commit/tag. Candidate manifest and external source checkpoint identify public uncommitted bytes; previous manifests/reports/evidence remain historical and unchanged. EXT-01/EXT-02 unresolved; no new academic/professor acceptance.
+
 ## Owner-authorized local v0.1.2 checkpoint - 2026-11-24
 
 The owner reviewed and approved P1-025/v0.1.2 and explicitly authorized the local main commit `fix: simplify demo phone authentication and update Persian copy`, annotatedv0.1.2 `Phase 1 - Demo Phone Authentication Usability Patch`, and a verified external Git bundle. This supersedes prior pending-review statements below. See [checkpoint procedure](../releases/phase-1-v0.1.2-git-checkpoint.md). Existing v0.1.0/v0.1.1 commits/tag objects and historical reports/evidence remain unchanged. No OTP-consuming rerun/reset, data mutation, remote/push/deploy/history rewrite or Phase2 is authorized or needed for checkpointing. Candidate manifest lifecycle-only update retains all approved product/test/immutable evidence hashes. Actual final identity comes from Git and the final checkpoint report; no self-referential commit hash is invented here. Last completed P1-025, no active implementation ticket, EXT-01/EXT-02 unresolved. Stop after verification; no further phase work.

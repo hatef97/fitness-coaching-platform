@@ -4,17 +4,18 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { OwnAccount, readDashboard } from "./publicSession";
-import { AuthProvider, useAuthentication } from "./AuthProvider";
+import { useAuthentication } from "./AuthProvider";
 import { RequestFailure } from "./otpRequests";
 import { AccountDetails } from "./AccountDetails";
 import { NameForm } from "./NameForm";
 import { LogoutControl } from "./LogoutControl";
 import styles from "./auth.module.css";
 import { AccountShell } from "../ui/PlatformShell";
+import { accountHome } from "./accountHome";
 
 type View = "complete" | "profile" | "athlete" | "coach";
 export function RestrictedAccount({ view = "complete" }: { view?: View }) {
-  return <AuthProvider key={view}><AccountView view={view} /></AuthProvider>;
+  return <AccountView key={view} view={view} />;
 }
 
 function AccountView({ view }: { view: View }) {
@@ -50,7 +51,7 @@ function AccountView({ view }: { view: View }) {
   }, [view, router, restore, acceptProfile, reject, attempt]);
   function saved(result: OwnAccount) {
     acceptProfile(result);
-    if (view === "complete") router.replace(result.role === "ATHLETE" ? "/athlete/dashboard" : "/coach/dashboard");
+    if (view === "complete") router.replace(accountHome(result));
   }
   const dashboard = view === "athlete" || view === "coach";
   return <AccountShell title={view === "complete" ? "تکمیل حساب" : view === "profile" ? "پروفایل من" : view === "athlete" ? "داشبورد ورزشکار" : "داشبورد مربی"}
@@ -69,7 +70,7 @@ function AccountView({ view }: { view: View }) {
         <aside className={styles.actionCard}><h2>{dashboard ? "حساب، به سبک شما" : "همراهی از یک نام شروع می‌شود"}</h2>
           <p>{dashboard ? "نام نمایشی و اطلاعات حساب خود را مرور کنید. همهٔ تغییرات نام در پروفایل شما ذخیره می‌شوند." : "نامی انتخاب کنید که با آن شناخته شوید. نام فارسی، لاتین و ترکیبی پذیرفته می‌شود."}</p>
           {dashboard && <Link className={styles.primaryButton} href="/account/profile">ویرایش پروفایل</Link>}
-          {view === "profile" && account.profile_complete && <Link className={styles.quietLink} href={account.role === "ATHLETE" ? "/athlete/dashboard" : "/coach/dashboard"}>بازگشت به داشبورد</Link>}
+          {view === "profile" && account.profile_complete && <Link className={styles.quietLink} href={accountHome(account)}>بازگشت به داشبورد</Link>}
           {account.role === "COACH" && <p>ساخت حساب مربی به معنی تأیید صلاحیت حرفه‌ای نیست. وضعیت فعلی را در اطلاعات حساب می‌بینید.</p>}
         </aside></div>
       <footer className={styles.accountFooter}>اطلاعات این صفحه متعلق به حساب فعلی شماست.</footer>

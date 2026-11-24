@@ -1,0 +1,9 @@
+{
+  "utc": "2026-11-24T14:57:37.166950+00:00",
+  "candidate_manifest_sha256": "7608557a6d7fe3600c0e917010d13949fb4e83610bbfe7c40f521e95dde3655d",
+  "all_delta_hashes_valid": true,
+  "delta_files": 101,
+  "stable_pairs": 44,
+  "v012_commit_and_tags_preserved": true,
+  "no_staged_files": true
+}

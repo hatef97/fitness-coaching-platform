@@ -1,5 +1,7 @@
 # Fitness Coaching Platform ? Hamghadam
 
+> Current uncommitted maintenance candidate: [v0.1.3 authentication-aware navigation](docs/setup/v0.1.3-auth-navigation.md), P1-026. Verified local correction over immutable v0.1.2; owner review required before commit/tag. Earlier candidate/checkpoint notes below retain their historical context.
+
 > Current approved maintenance candidate: [demo phone usability](docs/setup/v0.1.2-demo-phone-usability.md), P1-025. Every valid Iranian mobile is accepted only in the guarded local demo; explicit OTP entry remains required. v0.1.1 is the existing stable local tag. This prospective v0.1.2 patch is not committed/tagged; earlier candidate and report notes below are historical.
 
 > v0.1.1 candidate: the approved isolated-demo OTP limit/retry/operator correction is implemented and locally applied, pending owner review before any commit/tag. See [patch evidence](docs/verification/v0.1.1/README.md), [operator guide](docs/setup/v0.1.1-demo-otp-limits.md) and [candidate manifest](docs/releases/phase-1-v0.1.1-candidate.json). Stable v0.1.0 and its immutable reports remain preserved; no production/Phase2 release.

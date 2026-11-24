@@ -1,0 +1,14 @@
+{
+  "utc": "2026-11-24T14:58:25.551161+00:00",
+  "archive": "C:\\Users\\Asus\\fitness-coaching-checkpoints\\fitness-phase1-v013-candidate-uncommitted-20261124T145825Z.zip",
+  "sha256": "d1a00ea3dbe041a569586a8f1a93be99f2665c64d191eeec0f0196da343e8159",
+  "entries": 3505,
+  "crc_all_entries_passed": true,
+  "all_entries_byte_verified": true,
+  "permanent_tickets": 26,
+  "private_runtime_and_backups_excluded": true,
+  "candidate_manifest_sha256": "7608557a6d7fe3600c0e917010d13949fb4e83610bbfe7c40f521e95dde3655d",
+  "new_commit_or_tag": false,
+  "active_counter_reset": false,
+  "note": "Public source/evidence checkpoint, not Git release. This postarchive metadata is excluded from manifest self-reference. EXT-01/02 unresolved."
+}

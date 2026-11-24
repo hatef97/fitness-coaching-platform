@@ -1,0 +1,33 @@
+{
+  "started_utc": "2026-11-24T14:47:47.602794+00:00",
+  "finished_utc": "2026-11-24T14:48:33.773874+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pytest",
+    "backend/tests",
+    "-q",
+    "--tb=short",
+    "--maxfail=1"
+  ],
+  "exit_code": 0,
+  "stdout": "........................................................................ [ 51%]\n.....................................................................    [100%]\n141 passed in 41.77s\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "f6e74ba311b9c6e2691988a098a930ea5d23a81075fc157ac93b9d81c0093702",
+      "manifest": "docs/verification/source-identities/f6e74ba311b9c6e2691988a098a930ea5d23a81075fc157ac93b9d81c0093702.json",
+      "files": 479
+    },
+    "after": {
+      "sha256": "f6e74ba311b9c6e2691988a098a930ea5d23a81075fc157ac93b9d81c0093702",
+      "manifest": "docs/verification/source-identities/f6e74ba311b9c6e2691988a098a930ea5d23a81075fc157ac93b9d81c0093702.json",
+      "files": 479
+    },
+    "changed_during_command": false
+  }
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { OwnAccount, updateDisplayName } from "./publicSession";
 import { canonicalDisplayName, trimmedDisplayName, DisplayNameError } from "./displayName";
 import { RequestFailure } from "./otpRequests";
@@ -11,17 +11,23 @@ export function NameForm({ account, onSaved }: { account: OwnAccount; onSaved: (
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
+  const active = useRef(true);
+  useEffect(() => {
+    active.current = true;
+    return () => { active.current = false; };
+  }, []);
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending) return;
     setError(""); setSaved(false); setPending(true);
     try {
       const result = await updateDisplayName(canonicalDisplayName(name), account.id);
+      if (!active.current) return;
       setName(result.profile.display_name); setSaved(true); onSaved(result);
     } catch (failure) {
-      setError(failure instanceof RequestFailure || failure instanceof DisplayNameError
+      if (active.current) setError(failure instanceof RequestFailure || failure instanceof DisplayNameError
         ? failure.message : "ذخیره نام انجام نشد. دوباره تلاش کنید.");
-    } finally { setPending(false); }
+    } finally { if (active.current) setPending(false); }
   }
   return <form className={styles.form} onSubmit={submit} aria-busy={pending}>
     <label htmlFor="display-name">نام نمایشی</label>

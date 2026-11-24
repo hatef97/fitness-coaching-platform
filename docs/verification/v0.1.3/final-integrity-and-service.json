@@ -1,0 +1,85 @@
+{
+  "utc": "2026-11-24T14:56:44.014297+00:00",
+  "services": [
+    {
+      "service": "gateway",
+      "health": "healthy",
+      "image": "sha256:5813f7eb9b94fac4970f9f576695fe1ed1d53d41586fd3eaa350caf7c4627d9c"
+    },
+    {
+      "service": "backend",
+      "health": "healthy",
+      "image": "sha256:c7fd6c6d58875997092560b1097f8270513dbc0528c436ec0b9a20cc3ff233c8"
+    },
+    {
+      "service": "frontend",
+      "health": "healthy",
+      "image": "sha256:a8c34a12deab257eda69fb1510a80d6ef79a89e9f349a3ec4ef957d9d7ab177a"
+    },
+    {
+      "service": "mail-worker",
+      "health": "not-configured",
+      "image": "sha256:c7fd6c6d58875997092560b1097f8270513dbc0528c436ec0b9a20cc3ff233c8"
+    },
+    {
+      "service": "postgres",
+      "health": "healthy",
+      "image": "sha256:39d36505873241b90584a61078c0a3af0a226a363854fcc2d722a72ce7a00500"
+    },
+    {
+      "service": "redis",
+      "health": "healthy",
+      "image": "sha256:d8642290c6a46f22d8ba0de16c5006b66a63b13412e5b8624912aaeecbc7f525"
+    },
+    {
+      "service": "mailpit",
+      "health": "healthy",
+      "image": "sha256:6bee76be921b372f8b452c11321831372a65cab168b57773ee60ca70dc0f3b0e"
+    }
+  ],
+  "existing_account_rows_unchanged": 78,
+  "private_files_unchanged": 110,
+  "external_backups_unchanged": 25,
+  "baseline_backend_infra_reports_evidence_tickets_manifest_files_unchanged": 2991,
+  "passing_applicable_command_checks": [
+    {
+      "record": "backend-security",
+      "passing": true,
+      "applicable_source_files_unchanged": 352
+    },
+    {
+      "record": "host-security",
+      "passing": true,
+      "applicable_source_files_unchanged": 20
+    },
+    {
+      "record": "verified-frontend-unit",
+      "passing": true,
+      "applicable_source_files_unchanged": 50
+    },
+    {
+      "record": "final-frontend-production-build",
+      "passing": true,
+      "applicable_source_files_unchanged": 50
+    },
+    {
+      "record": "final-browser",
+      "passing": true,
+      "applicable_source_files_unchanged": 473
+    }
+  ],
+  "all_prior_git_tag_objects_unchanged": {
+    "v0.1.0": "3d4103a658053410de17ee55f714f47793111764",
+    "v0.1.1": "ac065d96d2b9e269c6f2650c222eb55ac4448f6f",
+    "v0.1.2": "c324c2058c11d082f992677b88e5ac5718dd10f6"
+  },
+  "main_commit_unchanged": true,
+  "staged_files": 0,
+  "active_counter_reset": false,
+  "database_migration": false,
+  "new_commit_or_tag": false,
+  "external_dependencies_unresolved": [
+    "EXT-01",
+    "EXT-02"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-24T14:42:28.557291+00:00",
+  "finished_utc": "2026-11-24T14:42:40.769192+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "auth-navigation.spec.ts",
+    "--project",
+    "chromium",
+    "--workers=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\nRunning 6 tests using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › athlete profile logo returns to its dashboard without replacing the session (3.3s)\n  ok 2 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › coach profile logo returns to its dashboard without replacing the session (3.2s)\n  x  3 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › guest waits for restoration, then logo navigates to public home (296ms)\n  ok 4 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › expired-cookie cannot restore private or public authenticated routes (1.3s)\n  ok 5 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › revoked-session cannot restore private or public authenticated routes (1.2s)\n  x  6 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › restoration outage presents retry without assuming guest identity (226ms)\n\n\n  1) [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › guest waits for restoration, then logo navigates to public home \n\n    Error: route.fulfill: Route is already handled!\n\n       at auth-navigation.spec.ts:88\n\n      86 |   const requested = new Promise<void>(resolve => { observed = resolve; });\n      87 |   await page.route(\"**/api/v1/auth/session/refresh/\", async route => {\n    > 88 |     const response = await route.fetch(); observed(); await held; await route.fulfill({ response });\n         |                                                                               ^\n      89 |   });\n      90 |   try {\n      91 |     await page.goto(\"/sign-in\"); await requested;\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\auth-navigation.spec.ts:88:79\n\n    Error: Private phone browser regression failed; action details omitted\n\n      16 |     // Playwright strict locator diagnostics can embed matching DOM, even with\n      17 |     // automatic page snapshots disabled. Never propagate the original error.\n    > 18 |     throw new Error(\"Private phone browser regression failed; action details omitted\");\n         |           ^\n      19 |   }\n      20 | }\n      21 |\n        at runPrivatePhoneFlow (C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts:18:11)\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts:24:5\n\n    Error Context: test-results\\auth-navigation-guest-wait-b5a2b-go-navigates-to-public-home-chromium\\error-context.md\n\n  2) [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › restoration outage presents retry without assuming guest identity \n\n    Error: Private phone browser regression failed; action details omitted\n\n      16 |     // Playwright strict locator diagnostics can embed matching DOM, even with\n      17 |     // automatic page snapshots disabled. Never propagate the original error.\n    > 18 |     throw new Error(\"Private phone browser regression failed; action details omitted\");\n         |           ^\n      19 |   }\n      20 | }\n      21 |\n        at runPrivatePhoneFlow (C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts:18:11)\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts:24:5\n\n    Error Context: test-results\\auth-navigation-restoratio-9a6f5-out-assuming-guest-identity-chromium\\error-context.md\n\n  2 failed\n    [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › guest waits for restoration, then logo navigates to public home \n    [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › restoration outage presents retry without assuming guest identity \n  4 passed (11.3s)\n",
+  "stderr": "(node:4924) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:17028) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "source_identity": {
+    "before": {
+      "sha256": "c06644b8b0752b1298aeef0d385aff9448cdbd0d1bfe14200bd934eea4cb0ad4",
+      "manifest": "docs/verification/source-identities/c06644b8b0752b1298aeef0d385aff9448cdbd0d1bfe14200bd934eea4cb0ad4.json",
+      "files": 479
+    },
+    "after": {
+      "sha256": "c06644b8b0752b1298aeef0d385aff9448cdbd0d1bfe14200bd934eea4cb0ad4",
+      "manifest": "docs/verification/source-identities/c06644b8b0752b1298aeef0d385aff9448cdbd0d1bfe14200bd934eea4cb0ad4.json",
+      "files": 479
+    },
+    "changed_during_command": false
+  }
+}

@@ -1,0 +1,772 @@
+{
+  "candidate": "v0.1.3",
+  "kind": "layered-local-uncommitted-patch-candidate",
+  "assembled_utc": "2026-11-24T14:57:37.132641+00:00",
+  "committed": false,
+  "baseline_commit": "b108a1c0b2ef075aaa5b70d3e97dda8cea20b9dc",
+  "baseline_annotated_tag": "v0.1.2",
+  "baseline_tag_object": "c324c2058c11d082f992677b88e5ac5718dd10f6",
+  "delta_files": [
+    {
+      "path": ".scratch/phase-1/issues/P1-026-authentication-aware-navigation.md",
+      "sha256": "7d6021683c2670d8e8f001dfedf110119c51f8b919c3ad658d895bc353917c2e",
+      "bytes": 2560
+    },
+    {
+      "path": "README.md",
+      "sha256": "d33f4f3d070278cfcc4e149a232e3d4db1e6572716e8f564fe499416c1a7db69",
+      "bytes": 5282
+    },
+    {
+      "path": "docs/implementation/phase-1-progress.md",
+      "sha256": "5e5855525ca9a6680ea2dd832895b0344e4e4869196cef51a237536e2ace9cdd",
+      "bytes": 50234
+    },
+    {
+      "path": "docs/releases/README.md",
+      "sha256": "9a5e753a37af3ba6c4a6a143b4f92e9dc6e9a2fea261d52523ad0cd8d83e2080",
+      "bytes": 3732
+    },
+    {
+      "path": "docs/releases/phase-1-v0.1.3-git-checkpoint.md",
+      "sha256": "643a1b56ccbe802e2f651b35678e120b7af7131c2616b3f75044a42aceb1f438",
+      "bytes": 3671
+    },
+    {
+      "path": "docs/setup/v0.1.3-auth-navigation.md",
+      "sha256": "89652fe7b6d5594451d17a2281d8867107cab2409f1a895ad7c032c49859819b",
+      "bytes": 5110
+    },
+    {
+      "path": "docs/specifications/phase-1-patch-013-auth-navigation.md",
+      "sha256": "52e8c738bc4ff7330c94607c3d3247f14b1415c24c53ccaf3f18f0899bebfb65",
+      "bytes": 2603
+    },
+    {
+      "path": "docs/verification/p1-017/v013-backend-security.xml",
+      "sha256": "446bd81115515152ae392b3d9924db560e2fbf7958d18200eb6183e7ce0360b2",
+      "bytes": 134526
+    },
+    {
+      "path": "docs/verification/source-identities/041abb269bedd50051157b2f771973eff420556de646b3c12d64ca0baf00bc57.json",
+      "sha256": "301ee99d770d5b67c8404e8c26ef1f164e9621e532ee29984aa3be1b7ba3f280",
+      "bytes": 77954
+    },
+    {
+      "path": "docs/verification/source-identities/8ce28ed74af4be2b001d5059c181a59efc581a2f83ab86f4561e3c6fd312d7e9.json",
+      "sha256": "b714f37cdcf85744a209e9ba75a6a66999a7b55558ce8a89e899421512472783",
+      "bytes": 77954
+    },
+    {
+      "path": "docs/verification/source-identities/8d9ba750f0f680039ebb15d19ab671fbfdec2f2a3dbc496fcf81be6ab71b1dde.json",
+      "sha256": "401677161004154146fcbd80a44c3c39755a3433f0bdc9d2fd52d3c963106d45",
+      "bytes": 77954
+    },
+    {
+      "path": "docs/verification/source-identities/c06644b8b0752b1298aeef0d385aff9448cdbd0d1bfe14200bd934eea4cb0ad4.json",
+      "sha256": "98992ae7358d4d458b8971101585ac64486f83c1185a0ec9e5216ec5ed5c83b3",
+      "bytes": 77954
+    },
+    {
+      "path": "docs/verification/source-identities/d5fe3906186e46f9ec756852c15e96e921dac742e9f0069cee79e09bbcdb3a43.json",
+      "sha256": "503014d92cf43914498b74fe1184d0cdd113a0d9bd0dbd83b245b3fda13098c5",
+      "bytes": 77478
+    },
+    {
+      "path": "docs/verification/source-identities/dc6d9239497723b8e01a184223183944df4565ab20eebd6695fbe3b6270f1aa0.json",
+      "sha256": "cd7202b75b48a841a777dced4596da90a9254a2411b50f58021a0f195af244f1",
+      "bytes": 77954
+    },
+    {
+      "path": "docs/verification/source-identities/f026084d8416adab6e5c2ce7560103520fc950d0609e440a0651bd005e7ba1f7.json",
+      "sha256": "bd2fd6d53b737eb413e19ede80d7647ef9e651d39c926044b2b53b7e73f73a0e",
+      "bytes": 77478
+    },
+    {
+      "path": "docs/verification/source-identities/f6e74ba311b9c6e2691988a098a930ea5d23a81075fc157ac93b9d81c0093702.json",
+      "sha256": "34c5586efd25057a6b1cdc1e78ec083e7d464d2a13d342d5366c48d464ac7bc4",
+      "bytes": 77954
+    },
+    {
+      "path": "docs/verification/source-identities/fe91c3df95eb918b12e9219e046844b84aef679772f8755b142c4796936b35c9.json",
+      "sha256": "ef344db0f4f524619cc3c1a97c83df23eb7dd5a82884ac16713cd85e0875b707",
+      "bytes": 77954
+    },
+    {
+      "path": "docs/verification/v0.1.3/README.md",
+      "sha256": "46b3652f4a0cfdbb517204461a8edf74606eea1b5334a3bec1f1ca63423da833",
+      "bytes": 7649
+    },
+    {
+      "path": "docs/verification/v0.1.3/auth-regression-screenshots/athlete-login-1440.png",
+      "sha256": "a2703165e95b4e21ba7d33a80158f753fc2f035524a3691f3c849eaec7e751ee",
+      "bytes": 333204
+    },
+    {
+      "path": "docs/verification/v0.1.3/auth-regression-screenshots/athlete-login-360.png",
+      "sha256": "7106b964d20a30b78fab49c15b9fdea2e6d1764556825ffb2a58b923fc93c658",
+      "bytes": 108284
+    },
+    {
+      "path": "docs/verification/v0.1.3/auth-regression-screenshots/athlete-login-768.png",
+      "sha256": "6a01c997f6329eb2b58bfbc16477128b788a0f7b8b8fbe496cc3041d6d3170d7",
+      "bytes": 246902
+    },
+    {
+      "path": "docs/verification/v0.1.3/auth-regression-screenshots/athlete-login-verified.png",
+      "sha256": "afdede73d285806f644b3d0838a57e6afb9a6c638a319b299b942f183fde186f",
+      "bytes": 86344
+    },
+    {
+      "path": "docs/verification/v0.1.3/auth-regression-screenshots/athlete-observations.json",
+      "sha256": "9d848fddb482b7c09cb76bdf4f4b14709e8a497d926704f276a7f7dd471186ce",
+      "bytes": 1174
+    },
+    {
+      "path": "docs/verification/v0.1.3/auth-regression-screenshots/athlete-registration-1440.png",
+      "sha256": "02702c6988aad86cffc073b3d724928a6dd0ab10ae182e6db706ec5a61174ee9",
+      "bytes": 297217
+    },
+    {
+      "path": "docs/verification/v0.1.3/auth-regression-screenshots/athlete-registration-360.png",
+      "sha256": "04bd1d8e42777babbc62e8732076f9b77b31741b58f5e3faaba4d87aa35f94e4",
+      "bytes": 91368
+    },
+    {
+      "path": "docs/verification/v0.1.3/auth-regression-screenshots/athlete-registration-768.png",
+      "sha256": "b4b7eb94431976f14860e7e8c2bc74f87a57cfb0a10b7ce88a3306eb04401196",
+      "bytes": 217379
+    },
+    {
+      "path": "docs/verification/v0.1.3/auth-regression-screenshots/athlete-registration-verified.png",
+      "sha256": "afdede73d285806f644b3d0838a57e6afb9a6c638a319b299b942f183fde186f",
+      "bytes": 86344
+    },
+    {
+      "path": "docs/verification/v0.1.3/auth-regression-screenshots/athlete/dashboard-1440.png",
+      "sha256": "99dd2104c9a3aee0fb99b897bdf82507ceb0d4257a303120f41290faca61c1f5",
+      "bytes": 84463
+    },
+    {
+      "path": "docs/verification/v0.1.3/auth-regression-screenshots/athlete/dashboard-360.png",
+      "sha256": "fdc45bb36aa7fb6562d29ab09426294fff49263f84e6db6921ef69ac82c42855",
+      "bytes": 68910
+    },
+    {
+      "path": "docs/verification/v0.1.3/auth-regression-screenshots/athlete/dashboard-768.png",
+      "sha256": "bc0860ef7c4c5614c3de2f6041f943d85d750246a716d30c2004bea5707771ce",
+      "bytes": 81903
+    },
+    {
+      "path": "docs/verification/v0.1.3/auth-regression-screenshots/athlete/observations.json",
+      "sha256": "d10561c7d433419adb4d3e0d7feb34eda453d8c9dcc40eee5a19a10be3d5a4d1",
+      "bytes": 3701
+    },
+    {
+      "path": "docs/verification/v0.1.3/auth-regression-screenshots/athlete/persisted-profile.png",
+      "sha256": "474bf56507974689df96aae549b6a4f08fd7e0c5bc8c6b33174f77c38dc78174",
+      "bytes": 104123
+    },
+    {
+      "path": "docs/verification/v0.1.3/auth-regression-screenshots/athlete/profile-completion.png",
+      "sha256": "0c40acba8d825d852689f2e53dd970f76f2b53d15ef96cd1fc8feac20b9fbdda",
+      "bytes": 39549
+    },
+    {
+      "path": "docs/verification/v0.1.3/auth-regression-screenshots/athlete/returning-dashboard.png",
+      "sha256": "12bbb9d8d61cb0ad32f263af7a9726059ee56d8cbbd9585c89d23595e6c404dc",
+      "bytes": 88871
+    },
+    {
+      "path": "docs/verification/v0.1.3/auth-regression-screenshots/coach-login-1440.png",
+      "sha256": "a2703165e95b4e21ba7d33a80158f753fc2f035524a3691f3c849eaec7e751ee",
+      "bytes": 333204
+    },
+    {
+      "path": "docs/verification/v0.1.3/auth-regression-screenshots/coach-login-360.png",
+      "sha256": "7106b964d20a30b78fab49c15b9fdea2e6d1764556825ffb2a58b923fc93c658",
+      "bytes": 108284
+    },
+    {
+      "path": "docs/verification/v0.1.3/auth-regression-screenshots/coach-login-768.png",
+      "sha256": "6a01c997f6329eb2b58bfbc16477128b788a0f7b8b8fbe496cc3041d6d3170d7",
+      "bytes": 246902
+    },
+    {
+      "path": "docs/verification/v0.1.3/auth-regression-screenshots/coach-login-verified.png",
+      "sha256": "94d8e0fdad2a6f4ec0a703c86917f7482623edcbe11973b69e055749863c765f",
+      "bytes": 92182
+    },
+    {
+      "path": "docs/verification/v0.1.3/auth-regression-screenshots/coach-observations.json",
+      "sha256": "6d640b814aaa9b074d9678aded9e088b461388a480cf44d75175d7c1c98ced56",
+      "bytes": 1172
+    },
+    {
+      "path": "docs/verification/v0.1.3/auth-regression-screenshots/coach-registration-1440.png",
+      "sha256": "02702c6988aad86cffc073b3d724928a6dd0ab10ae182e6db706ec5a61174ee9",
+      "bytes": 297217
+    },
+    {
+      "path": "docs/verification/v0.1.3/auth-regression-screenshots/coach-registration-360.png",
+      "sha256": "04bd1d8e42777babbc62e8732076f9b77b31741b58f5e3faaba4d87aa35f94e4",
+      "bytes": 91368
+    },
+    {
+      "path": "docs/verification/v0.1.3/auth-regression-screenshots/coach-registration-768.png",
+      "sha256": "b4b7eb94431976f14860e7e8c2bc74f87a57cfb0a10b7ce88a3306eb04401196",
+      "bytes": 217379
+    },
+    {
+      "path": "docs/verification/v0.1.3/auth-regression-screenshots/coach-registration-verified.png",
+      "sha256": "94d8e0fdad2a6f4ec0a703c86917f7482623edcbe11973b69e055749863c765f",
+      "bytes": 92182
+    },
+    {
+      "path": "docs/verification/v0.1.3/auth-regression-screenshots/coach/dashboard-1440.png",
+      "sha256": "3e931f3c7960977729148b472e63861f1784a31415aa8c7833e17ebb6c7992e6",
+      "bytes": 94696
+    },
+    {
+      "path": "docs/verification/v0.1.3/auth-regression-screenshots/coach/dashboard-360.png",
+      "sha256": "03f02536298ca1f33748da7cd77d90aaac8d79eabc40730e30dd9893563b8a94",
+      "bytes": 78420
+    },
+    {
+      "path": "docs/verification/v0.1.3/auth-regression-screenshots/coach/dashboard-768.png",
+      "sha256": "198c876b3101db7c41d16494b76e904582d1a65081a7ffc800209352c46f23d7",
+      "bytes": 92508
+    },
+    {
+      "path": "docs/verification/v0.1.3/auth-regression-screenshots/coach/observations.json",
+      "sha256": "80f6a9fc0725dc78822f211b2bb69ebba2fd69d3ae382f7afa221c5222ed7ca1",
+      "bytes": 3695
+    },
+    {
+      "path": "docs/verification/v0.1.3/auth-regression-screenshots/coach/persisted-profile.png",
+      "sha256": "5eff524599ba23c165d3c741476369a1424b9c5df64ef10ea9f531089824eef9",
+      "bytes": 115982
+    },
+    {
+      "path": "docs/verification/v0.1.3/auth-regression-screenshots/coach/profile-completion.png",
+      "sha256": "0c40acba8d825d852689f2e53dd970f76f2b53d15ef96cd1fc8feac20b9fbdda",
+      "bytes": 39549
+    },
+    {
+      "path": "docs/verification/v0.1.3/auth-regression-screenshots/coach/returning-dashboard.png",
+      "sha256": "5c1f97ed1357b6186c90c3d0ee509f756b31efa9549091b80f6965348dcf9899",
+      "bytes": 98900
+    },
+    {
+      "path": "docs/verification/v0.1.3/backend-security.json",
+      "sha256": "4c4fde18c8a255191425e9becf3197f0636bfa407068fa18d1743f916fee3330",
+      "bytes": 2273
+    },
+    {
+      "path": "docs/verification/v0.1.3/final-browser-runner.json",
+      "sha256": "679afc3405c70ab0bbbf6a82302dd786f777a9a37b2bb4a8f3d6f09a34716c23",
+      "bytes": 17668
+    },
+    {
+      "path": "docs/verification/v0.1.3/final-browser.json",
+      "sha256": "4568585cda89e7464fd2232b669d6ca8a9ac6ba2ec66948b9f0d8c4e56e1920d",
+      "bytes": 3365
+    },
+    {
+      "path": "docs/verification/v0.1.3/final-focused-recheck.md",
+      "sha256": "dae5904c977e98e78926202a4c2c9ddb93b4c39e4833d8735fd75fb94d78b3c6",
+      "bytes": 2601
+    },
+    {
+      "path": "docs/verification/v0.1.3/final-frontend-production-build.json",
+      "sha256": "f3243339d8ef8a2801ba96349d53b264b2fbfc5ebe914c62f460913b348b891f",
+      "bytes": 4050
+    },
+    {
+      "path": "docs/verification/v0.1.3/final-frontend-unit.json",
+      "sha256": "3405ecb72163d14f6656c44879bcfcecd6c39510984a0877e9b03f11c9569396",
+      "bytes": 1233
+    },
+    {
+      "path": "docs/verification/v0.1.3/final-integrity-and-service.json",
+      "sha256": "8027a5b05b9fc51406edb91e2e0373e9c0c2ccb4c7daf8f1b8b66c10b73959b2",
+      "bytes": 2551
+    },
+    {
+      "path": "docs/verification/v0.1.3/final-restore-local-demo.json",
+      "sha256": "6c989c6f4cd834d962f995ae0e8ac080828f58c188bd7ee956f502acd7bf374f",
+      "bytes": 2816
+    },
+    {
+      "path": "docs/verification/v0.1.3/focused-recheck.md",
+      "sha256": "40230ac0ee2dec7d7a2a7dcb17ad0b6d919bc9f1b352a0ce2dffe19a7ad487e1",
+      "bytes": 2409
+    },
+    {
+      "path": "docs/verification/v0.1.3/frontend-production-build.json",
+      "sha256": "b30f43d32a8dd0ad59d63d9bc50bf8fbe8e82dfd503d37e156bd9b53c2063f15",
+      "bytes": 4141
+    },
+    {
+      "path": "docs/verification/v0.1.3/frontend-unit.json",
+      "sha256": "5e5ed2018a0a0a2017d791c3aa52522b1ca838f1b9ec616e1e55783ff1aae96e",
+      "bytes": 1217
+    },
+    {
+      "path": "docs/verification/v0.1.3/host-security.json",
+      "sha256": "a8187cb8bd3820c20df00184ccff543b463e5072cfb8c1cb9b869897df9f75e1",
+      "bytes": 1193
+    },
+    {
+      "path": "docs/verification/v0.1.3/navigation-fixture-recheck-runner.json",
+      "sha256": "ecf430d8478b05530102af892b370f2f6efdab71f0774f90cd9b2179b2b8a97f",
+      "bytes": 5278
+    },
+    {
+      "path": "docs/verification/v0.1.3/navigation-fixture-recheck.json",
+      "sha256": "d245bfcd8e5b1c8e14518574c27f3343029560662cce8eb2bb2c5e1f835abcc6",
+      "bytes": 1579
+    },
+    {
+      "path": "docs/verification/v0.1.3/navigation-full-runner.json",
+      "sha256": "095a6fcbff232568d31b84705228627d9725a2fc2a78e19df30016fa79f898f9",
+      "bytes": 17342
+    },
+    {
+      "path": "docs/verification/v0.1.3/navigation-full.json",
+      "sha256": "be4aba12408615a54490a6c034c3521fbe0bdce10038bd938ad8512d43535da3",
+      "bytes": 5156
+    },
+    {
+      "path": "docs/verification/v0.1.3/navigation-green-runner.json",
+      "sha256": "f4b2f6c0e41a699ebd555bac5549065265e4bef0ef3913b296406f401b8a6a7e",
+      "bytes": 5234
+    },
+    {
+      "path": "docs/verification/v0.1.3/navigation-green.json",
+      "sha256": "86bcfb95b21a09a209a1bf9b415a830cc9e7a46a1b25e618420ed8fa2662c68f",
+      "bytes": 1543
+    },
+    {
+      "path": "docs/verification/v0.1.3/navigation-red-confirmed-runner.json",
+      "sha256": "1acf0e37d258b41052124c512b96a54d69437acc996fa206183dbb9245e13b07",
+      "bytes": 7499
+    },
+    {
+      "path": "docs/verification/v0.1.3/navigation-red-confirmed.json",
+      "sha256": "32a05a734e68dde4dff6115bc4ad4ed672ed7f4589397c67de9789c66938bedf",
+      "bytes": 2607
+    },
+    {
+      "path": "docs/verification/v0.1.3/navigation-red-runner.json",
+      "sha256": "f67a9023c04e9633216b7427f9a7f09011e8d5734b3717337880720b36b20445",
+      "bytes": 7302
+    },
+    {
+      "path": "docs/verification/v0.1.3/navigation-red.json",
+      "sha256": "5e176c26e822a51916f3ff11ff5a7dbaebb7423023991397df1c41642e46f0e3",
+      "bytes": 2526
+    },
+    {
+      "path": "docs/verification/v0.1.3/preservation.json",
+      "sha256": "59fb4ed5ded41a575090db2c269ffb88ceb2c50fee79046ba9e92a5fc7fdd140",
+      "bytes": 321
+    },
+    {
+      "path": "docs/verification/v0.1.3/restore-local-demo.json",
+      "sha256": "eff358f3eb33b59dc5f06a16aff7ad25be46d88d88daf57569194014f0040868",
+      "bytes": 2816
+    },
+    {
+      "path": "docs/verification/v0.1.3/review-red-runner.json",
+      "sha256": "f3dff91548e2501e8a2762084baf985583c3c726f0ac2315d7e9bdcd51bd1a01",
+      "bytes": 10125
+    },
+    {
+      "path": "docs/verification/v0.1.3/review-red.json",
+      "sha256": "b5e359ec364aaeb5447ad6da6028e4e5c94a5df8fe75b2cfe03099edf9acfd8b",
+      "bytes": 3946
+    },
+    {
+      "path": "docs/verification/v0.1.3/screenshots/athlete-navigation.json",
+      "sha256": "2d8c0f35da88427265d7a99b5b34fcb69918a07bca6b74e37e56a1a3058011c3",
+      "bytes": 355
+    },
+    {
+      "path": "docs/verification/v0.1.3/screenshots/athlete-profile.png",
+      "sha256": "7d7f0cd15534296dacd579c472059d0cc684ef46c0797c1a485518c10c3e2651",
+      "bytes": 100818
+    },
+    {
+      "path": "docs/verification/v0.1.3/screenshots/coach-navigation.json",
+      "sha256": "3d2565c1be4bd691929f049a0a54616c8c631e05ac7336fa561f08ddf57e7dd0",
+      "bytes": 353
+    },
+    {
+      "path": "docs/verification/v0.1.3/screenshots/coach-profile.png",
+      "sha256": "63a024bc0edd2bdcc67c2e5d18d9b23d7fcbc37d164027cb099d7cf6a6e92f38",
+      "bytes": 109160
+    },
+    {
+      "path": "docs/verification/v0.1.3/security-audit.json",
+      "sha256": "a5c5092749c835e3d7bf57bbd450e181830c7ef5f221e096d918883a48b4be0d",
+      "bytes": 531
+    },
+    {
+      "path": "docs/verification/v0.1.3/spec-review.md",
+      "sha256": "465b47b3fe0fba273efd0f9a6841fccd728e19c23bfbb14b89d68d6269f3c99b",
+      "bytes": 2679
+    },
+    {
+      "path": "docs/verification/v0.1.3/stale-review-red-confirmed-runner.json",
+      "sha256": "3f9a7f11cfd721d7ea55fc9e856defc64e781894647f4685aa1e16f3cd060c4a",
+      "bytes": 7477
+    },
+    {
+      "path": "docs/verification/v0.1.3/stale-review-red-confirmed.json",
+      "sha256": "d8cd6d97a1ae9cce4790da9395405b51354fe284ffed57868328eb24bc9ab0d6",
+      "bytes": 2559
+    },
+    {
+      "path": "docs/verification/v0.1.3/standards-review.md",
+      "sha256": "4f1e85669e1280ce4adbaaf00739c934c807d4b002243c5edd6954de34da6821",
+      "bytes": 2423
+    },
+    {
+      "path": "docs/verification/v0.1.3/stop-apps-for-final-verification.json",
+      "sha256": "6493d3dffbfeff1ed546f890800edde4d0e458583105a53304b53dbb87561e3f",
+      "bytes": 1621
+    },
+    {
+      "path": "docs/verification/v0.1.3/stop-apps-for-verification.json",
+      "sha256": "317ec67fbb4aa462e3711a77cfd57d85165b0f6a15174b95c700e5d6c83817b7",
+      "bytes": 1621
+    },
+    {
+      "path": "docs/verification/v0.1.3/verified-frontend-unit.json",
+      "sha256": "ca9b3a62ae1f9aa400ab8439ad92fded98b94fa72a3b15ff2a08a4ce61d1472f",
+      "bytes": 1233
+    },
+    {
+      "path": "frontend/src/app/layout.tsx",
+      "sha256": "8114cd911ebdf4f2a4e27f07d60ebac12d167136b7db833a64fbcfb52dde5591",
+      "bytes": 731
+    },
+    {
+      "path": "frontend/src/app/page.tsx",
+      "sha256": "d8a1c9225eb1b5ee4494a102cadc723bb4028d9cac714cb1a89eee5e4d4c3bc8",
+      "bytes": 2400
+    },
+    {
+      "path": "frontend/src/app/register/page.tsx",
+      "sha256": "77efec3f3569c7481522c6cf4a703d05531710daec98d5800bc193dceea81dca",
+      "bytes": 274
+    },
+    {
+      "path": "frontend/src/app/sign-in/page.tsx",
+      "sha256": "93bc2ee7875faf325e2b938f629d73366202116d57cfbd8e0a16a5f09fb1d911",
+      "bytes": 261
+    },
+    {
+      "path": "frontend/src/features/auth/AuthProvider.tsx",
+      "sha256": "7de1a31d969822a36481e3f8a5baf2b78659fb96d02deae8f3da3e4746c02007",
+      "bytes": 4375
+    },
+    {
+      "path": "frontend/src/features/auth/NameForm.tsx",
+      "sha256": "d9aaa6a0d4d508c4a511a488936924f5320102d83c8313c40305a1ea7ef582f9",
+      "bytes": 2569
+    },
+    {
+      "path": "frontend/src/features/auth/OTPVerification.tsx",
+      "sha256": "055db596f230f4421440c112bbc62ebbed42153155a52d6047c4d3825aa854e7",
+      "bytes": 3123
+    },
+    {
+      "path": "frontend/src/features/auth/PublicRouteGuard.tsx",
+      "sha256": "bd744fc989869deef4aa415f36acea7268748ffb73a68effb5a30f315d735556",
+      "bytes": 2191
+    },
+    {
+      "path": "frontend/src/features/auth/RestrictedAccount.tsx",
+      "sha256": "d45e7cd66ca4d6642765be8e482714bb5fbe833d7a75a0a179ee3484026d1288",
+      "bytes": 6034
+    },
+    {
+      "path": "frontend/src/features/auth/accountHome.ts",
+      "sha256": "dc466fee0cd36ad9582915013363a7c3b3922251f07674948c272a69f94d6623",
+      "bytes": 288
+    },
+    {
+      "path": "frontend/src/features/auth/publicSession.ts",
+      "sha256": "227d1d12151bf10b8ea82557fed16b8561ce6dd886b6c80f5e10fdc493b44d71",
+      "bytes": 15861
+    },
+    {
+      "path": "frontend/src/features/ui/PlatformShell.tsx",
+      "sha256": "62c42b140266eb1d1a8854c76bfe246d1ab20ef201df0989e1fc9e64e99fe185",
+      "bytes": 5029
+    },
+    {
+      "path": "frontend/tests/accountHome.test.ts",
+      "sha256": "72bb862d1810644dba845152173a2238cad3879baf43c91639a37bb2ff1922c8",
+      "bytes": 438
+    },
+    {
+      "path": "tests/e2e/auth-navigation.spec.ts",
+      "sha256": "5b51bb172a76085febb3efff2265de2973eaec43484efbef81440d17078a5f53",
+      "bytes": 13098
+    }
+  ],
+  "excluded_postassembly_records": [
+    "docs/releases/phase-1-v0.1.3-candidate.json",
+    "docs/releases/phase-1-v0.1.3-candidate.sha256",
+    "docs/verification/v0.1.3/candidate-integrity.json",
+    "docs/verification/v0.1.3/external-checkpoint.json"
+  ],
+  "stable_requirement_acceptance_pairs": [
+    [
+      "P1-AC-01",
+      "P1-FR-01"
+    ],
+    [
+      "P1-AC-02",
+      "P1-FR-02"
+    ],
+    [
+      "P1-AC-03",
+      "P1-FR-03"
+    ],
+    [
+      "P1-AC-04",
+      "P1-FR-04"
+    ],
+    [
+      "P1-AC-05",
+      "P1-FR-05"
+    ],
+    [
+      "P1-AC-06",
+      "P1-FR-06"
+    ],
+    [
+      "P1-AC-07",
+      "P1-FR-07"
+    ],
+    [
+      "P1-AC-08",
+      "P1-FR-08"
+    ],
+    [
+      "P1-AC-09",
+      "P1-FR-09"
+    ],
+    [
+      "P1-AC-10",
+      "P1-FR-10"
+    ],
+    [
+      "P1-AC-11",
+      "P1-FR-11"
+    ],
+    [
+      "P1-AC-12",
+      "P1-FR-12"
+    ],
+    [
+      "P1-AC-13",
+      "P1-FR-13"
+    ],
+    [
+      "P1-AC-14",
+      "P1-FR-14"
+    ],
+    [
+      "P1-AC-15",
+      "P1-FR-15"
+    ],
+    [
+      "P1-AC-16",
+      "P1-FR-16"
+    ],
+    [
+      "P1-AC-17",
+      "P1-FR-17"
+    ],
+    [
+      "P1-AC-18",
+      "P1-FR-18"
+    ],
+    [
+      "P1-AC-19",
+      "P1-FR-19"
+    ],
+    [
+      "P1-AC-20",
+      "P1-FR-20"
+    ],
+    [
+      "P1-AC-21",
+      "P1-FR-21"
+    ],
+    [
+      "P1-AC-22",
+      "P1-FR-22"
+    ],
+    [
+      "P1-AC-23",
+      "P1-FR-23"
+    ],
+    [
+      "P1-AC-24",
+      "P1-FR-24"
+    ],
+    [
+      "P1-AC-25",
+      "P1-FR-25"
+    ],
+    [
+      "P1-AC-26",
+      "P1-FR-26"
+    ],
+    [
+      "P1-AC-27",
+      "P1-FR-27"
+    ],
+    [
+      "P1-AC-28",
+      "P1-FR-28"
+    ],
+    [
+      "P1-AC-29",
+      "P1-FR-29"
+    ],
+    [
+      "P1-AC-30",
+      "P1-FR-30"
+    ],
+    [
+      "P1-AC-31",
+      "P1-NFR-01"
+    ],
+    [
+      "P1-AC-32",
+      "P1-NFR-02"
+    ],
+    [
+      "P1-AC-33",
+      "P1-NFR-03"
+    ],
+    [
+      "P1-AC-34",
+      "P1-NFR-04"
+    ],
+    [
+      "P1-AC-35",
+      "P1-NFR-05"
+    ],
+    [
+      "P1-AC-36",
+      "P1-NFR-06"
+    ],
+    [
+      "P1-AC-37",
+      "P1-NFR-07"
+    ],
+    [
+      "P1-AC-38",
+      "P1-NFR-08"
+    ],
+    [
+      "P1-AC-39",
+      "P1-DEL-01"
+    ],
+    [
+      "P1-AC-40",
+      "P1-DEL-02"
+    ],
+    [
+      "P1-AC-41",
+      "P1-DEL-03"
+    ],
+    [
+      "P1-AC-42",
+      "P1-DEL-04"
+    ],
+    [
+      "P1-AC-43",
+      "P1-DEL-05"
+    ],
+    [
+      "P1-AC-44",
+      "P1-DEL-06"
+    ]
+  ],
+  "test_results": {
+    "postgresql_auth_security": 571,
+    "host": 141,
+    "frontend_unit": 83,
+    "chromium": 13,
+    "counts_overlap_not_combined": true,
+    "production_typecheck_and_build": true
+  },
+  "passing_command_records": [
+    "backend-security.json",
+    "host-security.json",
+    "verified-frontend-unit.json",
+    "final-frontend-production-build.json",
+    "final-browser.json"
+  ],
+  "review": {
+    "initial_spec_P2": 2,
+    "standards_hard_violations": 0,
+    "standards_low_advisory": 1,
+    "focused_recheck_P1": 1,
+    "focused_recheck_P2": 1,
+    "all_findings_corrected": true,
+    "final_fresh_independent_recheck_remaining": 0
+  },
+  "source_applicability": "docs/verification/v0.1.3/final-integrity-and-service.json",
+  "contract": "docs/specifications/phase-1-patch-013-auth-navigation.md",
+  "setup": "docs/setup/v0.1.3-auth-navigation.md",
+  "evidence": "docs/verification/v0.1.3/README.md",
+  "review_evidence": [
+    "spec-review.md",
+    "standards-review.md",
+    "focused-recheck.md",
+    "final-focused-recheck.md"
+  ],
+  "backend_source_and_infrastructure_unchanged": true,
+  "jwt_persistent_storage": false,
+  "local_demo_applied": true,
+  "prior_tags_unchanged": true,
+  "prior_manifests_reports_evidence_unchanged": true,
+  "active_demo_counter_reset": false,
+  "database_migration": false,
+  "production_phone_authentication_available": false,
+  "external_dependencies_unresolved": [
+    "EXT-01",
+    "EXT-02"
+  ],
+  "professor_acceptance": false,
+  "phase2_started": false,
+  "commit_tag_push_deployment": false,
+  "limits": "Browser expired-cookie fixture is not elapsed server expiry proof; backend tests provide that. Controlled503 fixtures are labeled separately. Chromium only rerun. No new human/professor report acceptance. No commit/tag until owner approval.",
+  "checkpoint_documentation_updated_utc": "2026-11-24T20:02:08.039245+00:00",
+  "checkpoint_authorization": {
+    "owner_approved": true,
+    "branch": "main",
+    "commit_message": "fix: make navigation authentication-aware and preserve user sessions",
+    "annotated_tag": "v0.1.3",
+    "tag_description": "Phase 1 - Authentication Navigation Patch",
+    "external_git_bundle": true,
+    "original_reviewed_manifest_sha256": "7608557a6d7fe3600c0e917010d13949fb4e83610bbfe7c40f521e95dde3655d",
+    "modified_candidate_documentation": [
+      ".scratch/phase-1/issues/P1-026-authentication-aware-navigation.md",
+      "docs/implementation/phase-1-progress.md"
+    ],
+    "new_checkpoint_document": "docs/releases/phase-1-v0.1.3-git-checkpoint.md",
+    "application_tests_and_immutable_evidence_unchanged": true,
+    "committed_field_retains_assembly_time_meaning": true
+  }
+}

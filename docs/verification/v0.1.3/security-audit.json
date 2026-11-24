@@ -1,0 +1,15 @@
+{
+  "utc": "2026-11-24T14:56:39.387062+00:00",
+  "status": "completed",
+  "intended_files": 99,
+  "known_private_values_compared": 226,
+  "source_texts": 69,
+  "pdfs": 0,
+  "pdf_pages": 0,
+  "pngs": 30,
+  "english_ocr_completed": 30,
+  "ocr_failed": [],
+  "barcodes_decoded": 0,
+  "findings": [],
+  "limits": "Finite local value comparison, bounded credential patterns, English OCR and barcode decoding are not exhaustive absence proof; no secret/recognized text recorded. All application evidence is unmodified."
+}

@@ -1,0 +1,14 @@
+{
+  "role": "coach",
+  "incompletePublicRoutes": true,
+  "completePublicRoutes": true,
+  "logo": true,
+  "hardRefresh": true,
+  "backForward": true,
+  "noGuestFlash": true,
+  "sameSessionCookie": true,
+  "noAuthenticationMutationsDuringNavigation": true,
+  "logoutBackDenied": true,
+  "boundedRefreshes": 6,
+  "observedUTC": "2026-11-24T14:53:20.381Z"
+}

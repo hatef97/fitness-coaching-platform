@@ -6,6 +6,7 @@ import { normalizeCode, verifyRegistration, verifyLogin } from "./publicSession"
 import { RequestFailure } from "./otpRequests";
 import styles from "./auth.module.css";
 import { demoDisclosureTitle, demoDisclosureExplanation } from "./demoCopy";
+import { accountHome } from "./accountHome";
 
 export function OTPVerification({ challengeId, mode, demoCode, onVerified }: {
   challengeId: string; mode: "registration" | "login"; demoCode: string | null; onVerified: () => void;
@@ -22,7 +23,7 @@ export function OTPVerification({ challengeId, mode, demoCode, onVerified }: {
       const account = await (mode === "registration" ? verifyRegistration(challengeId, code) : verifyLogin(challengeId, code));
       setCode("");
       onVerified();
-      router.replace(!account.profile_complete ? "/complete-profile" : account.role === "ATHLETE" ? "/athlete/dashboard" : "/coach/dashboard");
+      router.replace(accountHome(account));
     } catch (failure) {
       setError(failure instanceof RequestFailure ? failure.message : "ارتباط برقرار نشد. دوباره تلاش کنید.");
       setCode("");

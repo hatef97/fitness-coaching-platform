@@ -1,0 +1,32 @@
+{
+  "started_utc": "2026-11-24T14:43:25.082098+00:00",
+  "finished_utc": "2026-11-24T14:43:27.826699+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend",
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "auth-navigation.spec.ts",
+    "--project",
+    "chromium",
+    "--workers=1",
+    "--grep",
+    "guest waits|restoration outage"
+  ],
+  "exit_code": 0,
+  "stdout": "\nRunning 2 tests using 1 worker\n\n  ok 1 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › guest waits for restoration, then logo navigates to public home (538ms)\n  ok 2 [chromium] › ..\\tests\\e2e\\private-phone-test.ts:23:3 › restoration outage presents retry without assuming guest identity (335ms)\n\n  2 passed (1.8s)\n",
+  "stderr": "(node:11552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "source_identity": {
+    "before": {
+      "sha256": "dc6d9239497723b8e01a184223183944df4565ab20eebd6695fbe3b6270f1aa0",
+      "manifest": "docs/verification/source-identities/dc6d9239497723b8e01a184223183944df4565ab20eebd6695fbe3b6270f1aa0.json",
+      "files": 479
+    },
+    "after": {
+      "sha256": "dc6d9239497723b8e01a184223183944df4565ab20eebd6695fbe3b6270f1aa0",
+      "manifest": "docs/verification/source-identities/dc6d9239497723b8e01a184223183944df4565ab20eebd6695fbe3b6270f1aa0.json",
+      "files": 479
+    },
+    "changed_during_command": false
+  }
+}
