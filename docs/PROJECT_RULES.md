@@ -11,6 +11,8 @@ Use these references together:
 
 Explicit user instructions establish the workflow and delivery contract recorded here. Where the PDFs conflict with each other, apply the phases document for semester scope and schedule. Where a contradiction remains within a document or a business rule is ambiguous, record the question with its source and seek resolution through a future `grill-with-docs` session. Do not silently choose a rule, treat an example as a fixed requirement, or present a proposal as an accepted decision.
 
+The [README](../README.md) is the sole current-project-status entry point. It links the active approved contracts, execution records and stable release evidence; historical candidate/progress records retain their assembly-time meaning. The [approved development workflow](agents/development-workflow.md) governs authorization, autonomous execution, verification tiers and fresh-thread recovery. Neither entry point changes functional requirements or authorizes starting a phase.
+
 ## 2. Engineering workflow and readiness
 
 Use the environment, agent, and ordered AI Hero Skills workflow defined in [AGENTS.md](../AGENTS.md). Apply the following completion conditions to its stages:
@@ -26,12 +28,14 @@ Use the environment, agent, and ordered AI Hero Skills workflow defined in [AGEN
 
 Implementation readiness applies to the affected work: its requirements, dependencies, and acceptance criteria must be sufficiently defined to distinguish correct behavior from incorrect behavior. Unrelated open questions may remain recorded, but a blocking ambiguity must be resolved before dependent implementation starts. When evidence changes a requirement, return to the relevant earlier stage and update the specification and tasks.
 
+Read recorded decisions before asking grouped consequential questions; resolve ordinary technical details autonomously. After the specification, acceptance criteria, technical plan and tickets are approved, one explicit implementation authorization covers eligible tickets and normal in-scope review/test corrections. Follow the workflow's independent review and escalation rules; approval is not required between routine tickets. Skill steps never override explicit authorization boundaries or required human delivery gates.
+
 Read applicable skill instructions when executing a stage. If a required skill cannot be found or used, report the limitation rather than silently substituting a different workflow. Installed skills remain unchanged unless the user explicitly authorizes their modification. Skill availability does not authorize using Spec Kit, Claude Code, or another AI development agent.
 
 ## 3. Semester scope and architecture
 
 - Use a **Modular Monolith** with clear service and module boundaries. Keep users, coaching, engagements, programs, communications, finance, and scoring responsibilities distinct within that architecture.
-- Keep the technology stack open until architecture review. The specification proposes Next.js/React/TypeScript/Tailwind, NestJS, PostgreSQL, Redis, Socket.IO, and private object storage. It explicitly offers Django/DRF/Channels as a backend alternative and choices such as Prisma/TypeORM, MinIO/S3, and Caddy/Nginx. These are documented candidates, not selections made by this rules task.
+- Architecture review established the Phase 1 baseline: Django/DRF, Next.js/React/TypeScript/CSS Modules/Vazirmatn, PostgreSQL, Redis and Caddy in a Modular Monolith. Preserve the [delivered architecture](architecture/phase-1-delivered-architecture.md), subject to the later approved amendments linked from the README. Earlier PDF technology alternatives are historical candidates, not a reason to reopen the stack or introduce future components before their requirements are approved.
 - Exclude maps and location-based coach discovery for the entire current semester. This includes the spatial discovery module, PostGIS, Leaflet, map rendering, and proximity searches. Do not reintroduce them through the older specification or its defense checklist.
 - Enforce authentication, authorization, and resource ownership on the backend for HTTP requests, socket events, and file access. Frontend visibility controls do not establish permission.
 - Protect sensitive athlete information through the assessment/access separation, consent, private file storage, validated uploads, appropriate auditing, and restricted access described in the references. Resolve ambiguous access and retention policies before implementing dependent behavior.
@@ -136,6 +140,8 @@ Preserve Git history and existing user work. Do not rewrite history or discard w
 
 Explicit user approval covering the action is required before committing, tagging, pushing, or publishing. Do not infer approval from a completed task, a request to prepare a release, or these standing rules. Reuse approval already granted within its stated scope.
 
+For subsequent academic phases, use a dedicated development branch and prefer meaningful commits at coherent verified milestones, once those Git operations are explicitly authorized. Use annotated tags for verified academic releases and verified external recovery checkpoints at important releases. Preserve stable tags and published history; do not rewrite history, push or deploy without explicit covering authorization. These workflow rules authorize no Git mutation by themselves. See [Git workflow](agents/development-workflow.md#git-and-release-workflow).
+
 Prepare the release contents and evidence for review before requesting any necessary final approval. Identify a proposed version separately from an established release checkpoint. Record the actual source revision and artifact/version identifiers when established; do not invent a commit hash, tag, publication, or approval. A release checkpoint need not be a Git tag, but it must identify reproducible delivered contents. If an intended checkpoint action is awaiting approval, report it as pending.
 
 Record known defects and limitations alongside the checkpoint. Keep demo/staging credentials and synthetic sample data distinct from production credentials and real sensitive athlete data.
@@ -154,6 +160,8 @@ do not reopen the requirements interview or imply implemented/verified behavior.
 Later-phase policy portions remain open. D04/EXT-01 (12-table interpretation) and
 D06/EXT-02 (academic deadline) remain unresolved. Retain the original conflicts
 below as their provenance and resolve actual blockers before dependent work.
+
+Current-status qualification, approved by the owner after the Phase 1 retrospective: EXT-01 and EXT-02 are owner-controlled academic matters and **are not technical blockers to Phase 2 development**. Do not invent a table-count requirement, deadline or professor approval. The table below preserves decisions at their recorded stage: public email was superseded by CP1-01, sample-phone membership by v0.1.2, and the implemented v0.1.1–v0.1.3 patches are now stable tagged releases. Use the README's current-contract links and actual Git state rather than treating historical candidate/Git-prohibition wording as a new unresolved decision or permission.
 
 | ID | Decision / open question | Source and reason |
 | --- | --- | --- |

@@ -4,6 +4,8 @@ Phase 1 tickets are permanent project records stored locally.
 No external tracker, service authentication or repository publication
 is required.
 
+Current project state is indexed in [README.md](../../README.md); execution and authorization follow [development-workflow.md](development-workflow.md). This document's `P1-` IDs, 44 mappings, directories and VS-00–VS-07 labels are Phase 1 conventions. For a later phase, establish phase-appropriate tracker conventions during its separately authorized `to-tickets` stage, reusing the structured fields and evidence discipline below. Do not create Phase 2 tickets or infer implementation authorization from this process update.
+
 ## Authoritative inputs
 
 Use these existing documents without duplicating or relocating them:
@@ -39,7 +41,7 @@ Record cross-slice dependencies explicitly.
 
 ## Required structured fields
 
-Each future ticket must contain:
+Each Phase 1 ticket must contain:
 
 - ID and descriptive title.
 - Status: one triage state from `triage-labels.md`.
