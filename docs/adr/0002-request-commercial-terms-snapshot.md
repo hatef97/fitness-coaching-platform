@@ -1,0 +1,3 @@
+# Preserve commercial terms selected at request submission
+
+Accepted by the owner on 2026-11-25 in [P2-Q05](../requirements/phase-2-clarification.md#approved-round-2-decisions): snapshot a package's commercial terms when the athlete submits an engagement request, instead of repricing from the live package at acceptance or payment. Later package changes must not alter an existing engagement's terms or invoice amount; previously used packages remain historically traceable and can be deactivated rather than permanently deleted. This preserves the offer the athlete selected without adding a negotiation/reconfirmation step; actual program delivery and promised-revision workflows still belong to Phase 3.

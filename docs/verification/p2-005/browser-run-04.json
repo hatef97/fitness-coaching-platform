@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-26T15:14:40.705874+00:00",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "phase2-coaches.spec.ts",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test phase2-coaches.spec.ts --workers=1\n\n\nRunning 5 tests using 1 worker\n\n  ok 1 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-coaches.spec.ts:32:1 \u00e2\u20ac\u061b guest sees real eligible coach, honest provenance and responsive Persian profile (1.1s)\n  ok 2 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-coaches.spec.ts:46:1 \u00e2\u20ac\u061b coach edits owned profile through real session restoration and persisted backend (1.9s)\n  ok 3 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-coaches.spec.ts:65:1 \u00e2\u20ac\u061b athlete receives no coach editing controls (794ms)\n  ok 4 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-coaches.spec.ts:76:1 \u00e2\u20ac\u061b a retired StrictMode profile load cannot overwrite current unsaved input (760ms)\n  ok 5 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-coaches.spec.ts:100:1 \u00e2\u20ac\u061b catalog network failure has Persian feedback and retry returns real backend data (534ms)\n\n  5 passed (9.4s)\n",
+  "stderr": "(node:20824) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "source_sha256": {
+    "tests/e2e/phase2-coaches.spec.ts": "c7adb2d375bdf93fa78d505291f9e4d1e1568959b30510721aebb63018844880",
+    "frontend/src/features/coaching/CoachProfessionalProfile.tsx": "4a8253531bb57a79337776def489667e5334be472ad3becd9001483324d042a5",
+    "frontend/src/features/coaching/CoachDirectory.tsx": "acb0cbd9aad3227aaca3d19acd3347827a8785fa981245af1f8de3f10cec4823",
+    "backend/apps/coaching/api.py": "727d192c7243920932b4c9a5e9a3363c4add73f23a38c5573f2fc7aa6418f8c5"
+  }
+}

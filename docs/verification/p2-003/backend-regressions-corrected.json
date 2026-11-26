@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-26T16:26:30.434786+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "-v",
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\docs\\verification\\p2-003:/evidence",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests",
+    "apps/admin_security/tests/test_gate.py",
+    "apps/admin_security/tests/test_enrollment.py",
+    "tests/test_phase2_configuration.py",
+    "tests/test_phase2_build.py",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/backend-regressions-corrected.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "........................................................................ [ 91%]\n.......                                                                  [100%]\n79 passed in 24.45s\n",
+  "stderr": "time=\"2026-11-26T19:55:58+03:30\" level=warning msg=\"Found orphan containers ([fcp-p1002-tests-mailpit_test-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"\n",
+  "source_sha256": {
+    "backend/apps/assessments/encryption.py": "0dd24588d72f981b15beba69e590c657fa4994a4f3d7ae056e1815918f3ad607",
+    "scripts/verify-phase2-encryption.py": "6d8308a5b27c8ee74aaffd6b759ffc834b7cc9e6c5d787aadbd6981d695dfd78",
+    "infra/compose.phase2-test.yaml": "68e48bcae79d32d8f9fbd33e34a91e220758fc9b54f8527c5ce943edf5cc41f2",
+    "infra/compose.phase2-core-test.yaml": "e1c631ade1e9602b184538b8de0216e041d3c736e86963e46a7ca3cf2f0d1c0a"
+  },
+  "source_changed_during_run": false
+}

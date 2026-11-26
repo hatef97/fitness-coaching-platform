@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-26T16:14:43.533475+00:00",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "phase2-capacity.spec.ts",
+    "phase2-coaches.spec.ts",
+    "phase2-packages.spec.ts",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test phase2-capacity.spec.ts phase2-coaches.spec.ts phase2-packages.spec.ts --workers=1\n\n\nRunning 8 tests using 1 worker\n\n  ok 1 [chromium] \u203a ..\\tests\\e2e\\phase2-capacity.spec.ts:20:1 \u203a coach edits shared capacity using real backend and current revision (2.9s)\n  ok 2 [chromium] \u203a ..\\tests\\e2e\\phase2-coaches.spec.ts:32:1 \u203a guest sees real eligible coach, honest provenance and responsive Persian profile (2.0s)\n  ok 3 [chromium] \u203a ..\\tests\\e2e\\phase2-coaches.spec.ts:46:1 \u203a coach edits owned profile through real session restoration and persisted backend (2.3s)\n  ok 4 [chromium] \u203a ..\\tests\\e2e\\phase2-coaches.spec.ts:65:1 \u203a athlete receives no coach editing controls (829ms)\n  ok 5 [chromium] \u203a ..\\tests\\e2e\\phase2-coaches.spec.ts:76:1 \u203a a retired StrictMode profile load cannot overwrite current unsaved input (994ms)\n  ok 6 [chromium] \u203a ..\\tests\\e2e\\phase2-coaches.spec.ts:100:1 \u203a catalog network failure has Persian feedback and retry returns real backend data (841ms)\n  ok 7 [chromium] \u203a ..\\tests\\e2e\\phase2-packages.spec.ts:31:1 \u203a coach creates and edits exact-price package and public profile uses persisted terms (2.8s)\n  ok 8 [chromium] \u203a ..\\tests\\e2e\\phase2-packages.spec.ts:59:1 \u203a a failed package list is unavailable rather than empty and retry preserves the draft (1.3s)\n\n  8 passed (15.8s)\n",
+  "stderr": "(node:4188) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

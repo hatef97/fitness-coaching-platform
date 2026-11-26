@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-26T11:27:12.824434+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phase2-test/compose.env",
+    "-f",
+    "infra/compose.phase2-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "foundations"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"database\": {\"isolated_marker\": true, \"migrator_create_schema\": true, \"runtime_create_schema\": false, \"version\": 170012}, \"dependencies\": {\"Django\": \"5.2.19\", \"Pillow\": \"13.0.0\", \"cryptography\": \"50.0.2\", \"jsonschema\": \"4.26.0\", \"minio\": \"7.2.20\", \"pikepdf\": \"10.18.2\", \"psycopg\": \"3.3.9\", \"redis\": \"8.1.0\"}, \"image_and_pdf_codecs\": true, \"json_schema_and_aead\": true, \"redis\": \"8.10.3\", \"storage\": \"not evaluated; separate P2-004 qualification required\"}\n",
+  "stderr": "",
+  "source_sha256": {
+    "scripts\\verify-phase2-services.py": "f3329baf3986a138106573ec68638467145422faa9cae3f78b2fea78e39f7999",
+    "infra\\compose.phase2-test.yaml": "38dcb746f6a5ceeb8f65a298aa55ffe5bae9ec5e75463ea7f32659057a07ce93",
+    "infra\\phase2-redis.acl": "53c5c70281b423d193d1c532ad7a60b0b8c01f02f0ef9f0c38260994c4aed57d"
+  },
+  "preservation": "Only owned synthetic test Redis configuration recreated; existing named volume retained; no flush/delete or unrelated service operation"
+}

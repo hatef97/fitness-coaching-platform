@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="10" time="8.501" timestamp="2026-11-26T11:35:42.594089+00:00" hostname="2122d0457400"><testcase classname="apps.engagements.tests.test_business_audit" name="test_business_audit_accepts_typed_metadata_but_rejects_payload_and_sql_mutation" time="1.484" /><testcase classname="apps.engagements.tests.test_commands" name="test_committed_command_replays_opaque_reference_without_repeating_effect" time="0.166" /><testcase classname="apps.engagements.tests.test_commands" name="test_revoked_session_cannot_replay_prior_command" time="0.148" /><testcase classname="apps.engagements.tests.test_commands" name="test_simultaneous_same_key_commands_have_one_committed_effect" time="0.178" /><testcase classname="apps.engagements.tests.test_commands" name="test_gate_clock_is_sampled_after_actual_postgres_lock_wait" time="5.159"><failure message="AssertionError: The other PG connection did not wait on the gate&#10;assert 65993.8647233 &lt; 65993.8602476&#10; +  where 65993.8647233 = &lt;built-in function monotonic&gt;()&#10; +    where &lt;built-in function monotonic&gt; = &lt;module 'time' (built-in)&gt;.monotonic">@pytest.mark.django_db(transaction=True)
+    def test_gate_clock_is_sampled_after_actual_postgres_lock_wait():
+        import time
+        from concurrent.futures import ThreadPoolExecutor
+        from django.db import connections, transaction
+        application = "p2-clock-" + uuid4().hex
+    
+        def operation():
+            try:
+                with connection.cursor() as cursor:
+                    cursor.execute("SELECT set_config('application_name', %s, false)", [application])
+                observed = []
+                execute_command(operation="EXPIRE_ENGAGEMENT", request_key=uuid4(), payload={},
+                    apply=lambda context: observed.append(context.now) or CommandResult("engagement", uuid4()))
+                return observed[0]
+            finally:
+                connections.close_all()
+    
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            with transaction.atomic():
+                with connection.cursor() as cursor:
+                    cursor.execute("SELECT pg_advisory_xact_lock(21472,2)")
+                future = pool.submit(operation)
+                end = time.monotonic() + 5
+                while True:
+                    with connection.cursor() as cursor:
+                        cursor.execute("SELECT EXISTS(SELECT FROM pg_stat_activity WHERE application_name=%s AND wait_event='advisory')", [application])
+                        waiting = cursor.fetchone()[0]
+                    if waiting:
+                        break
+&gt;                   assert time.monotonic() &lt; end, "The other PG connection did not wait on the gate"
+E                   AssertionError: The other PG connection did not wait on the gate
+E                   assert 65993.8647233 &lt; 65993.8602476
+E                    +  where 65993.8647233 = &lt;built-in function monotonic&gt;()
+E                    +    where &lt;built-in function monotonic&gt; = &lt;module 'time' (built-in)&gt;.monotonic
+
+apps/engagements/tests/test_commands.py:118: AssertionError</failure></testcase><testcase classname="apps.engagements.tests.test_commands" name="test_retired_receipt_cannot_reexecute_or_recover_its_request_fingerprint" time="0.143" /><testcase classname="apps.engagements.tests.test_commands" name="test_failed_command_rolls_back_business_change_and_receipt" time="0.135" /><testcase classname="apps.engagements.tests.test_work" name="test_worker_rejects_a_second_process_and_recovers_interrupted_work" time="0.208" /><testcase classname="apps.engagements.tests.test_work" name="test_unimplemented_domain_work_is_truthfully_blocked_without_claiming_success" time="0.166" /><testcase classname="apps.engagements.tests.test_work" name="test_command_line_worker_reports_truthful_work_count" time="0.272" /></testsuite></testsuites>

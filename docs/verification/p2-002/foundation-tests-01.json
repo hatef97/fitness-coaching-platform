@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-26T11:35:51.575227+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/engagements/tests",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/foundation-tests-01.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "....F.....                                                               [100%]\n=================================== FAILURES ===================================\n__________ test_gate_clock_is_sampled_after_actual_postgres_lock_wait __________\n\n    @pytest.mark.django_db(transaction=True)\n    def test_gate_clock_is_sampled_after_actual_postgres_lock_wait():\n        import time\n        from concurrent.futures import ThreadPoolExecutor\n        from django.db import connections, transaction\n        application = \"p2-clock-\" + uuid4().hex\n    \n        def operation():\n            try:\n                with connection.cursor() as cursor:\n                    cursor.execute(\"SELECT set_config('application_name', %s, false)\", [application])\n                observed = []\n                execute_command(operation=\"EXPIRE_ENGAGEMENT\", request_key=uuid4(), payload={},\n                    apply=lambda context: observed.append(context.now) or CommandResult(\"engagement\", uuid4()))\n                return observed[0]\n            finally:\n                connections.close_all()\n    \n        with ThreadPoolExecutor(max_workers=1) as pool:\n            with transaction.atomic():\n                with connection.cursor() as cursor:\n                    cursor.execute(\"SELECT pg_advisory_xact_lock(21472,2)\")\n                future = pool.submit(operation)\n                end = time.monotonic() + 5\n                while True:\n                    with connection.cursor() as cursor:\n                        cursor.execute(\"SELECT EXISTS(SELECT FROM pg_stat_activity WHERE application_name=%s AND wait_event='advisory')\", [application])\n                        waiting = cursor.fetchone()[0]\n                    if waiting:\n                        break\n>                   assert time.monotonic() < end, \"The other PG connection did not wait on the gate\"\nE                   AssertionError: The other PG connection did not wait on the gate\nE                   assert 65993.8647233 < 65993.8602476\nE                    +  where 65993.8647233 = <built-in function monotonic>()\nE                    +    where <built-in function monotonic> = <module 'time' (built-in)>.monotonic\n\napps/engagements/tests/test_commands.py:118: AssertionError\n=========================== short test summary info ============================\nFAILED apps/engagements/tests/test_commands.py::test_gate_clock_is_sampled_after_actual_postgres_lock_wait\n1 failed, 9 passed in 8.49s\n",
+  "stderr": "time=\"2026-11-26T15:05:37+03:30\" level=warning msg=\"Found orphan containers ([fcp-p1002-tests-mailpit_test-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"\n"
+}

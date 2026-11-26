@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-26T16:12:30.749375+00:00",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "../tests/e2e/phase2-capacity.spec.ts",
+    "--project=chromium",
+    "--workers=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test ../tests/e2e/phase2-capacity.spec.ts --project=chromium --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [chromium] \u203a ..\\tests\\e2e\\phase2-capacity.spec.ts:14:1 \u203a coach edits shared capacity using real backend and current revision (8.5s)\n\n\n  1) [chromium] \u203a ..\\tests\\e2e\\phase2-capacity.spec.ts:14:1 \u203a coach edits shared capacity using real backend and current revision \n\n    Error: expect(locator).toBeVisible() failed\n\n    Locator: getByLabel('\u0638\u0631\u0641\u06cc\u062a \u06a9\u0644 \u0647\u0645\u06a9\u0627\u0631\u06cc', { exact: true })\n    Expected: visible\n    Timeout: 5000ms\n    Error: element(s) not found\n\n    Call log:\n      - Expect \"toBeVisible\" getByLabel('\u0638\u0631\u0641\u06cc\u062a \u06a9\u0644 \u0647\u0645\u06a9\u0627\u0631\u06cc', { exact: true }) with timeout 5000ms\n      - waiting for getByLabel('\u0638\u0631\u0641\u06cc\u062a \u06a9\u0644 \u0647\u0645\u06a9\u0627\u0631\u06cc', { exact: true })\n\n\n      17 |   catch { throw new Error(\"Private session setup failed; credentials omitted\"); }\n      18 |   await page.goto(\"/coach/capacity\");\n    > 19 |   await expect(page.getByLabel(\"\u0638\u0631\u0641\u06cc\u062a \u06a9\u0644 \u0647\u0645\u06a9\u0627\u0631\u06cc\", { exact: true })).toBeVisible();\n         |                                                                     ^\n      20 |   await page.getByLabel(\"\u0638\u0631\u0641\u06cc\u062a \u06a9\u0644 \u0647\u0645\u06a9\u0627\u0631\u06cc\", { exact: true }).fill(\"\u06f3\");\n      21 |   await page.getByRole(\"button\", { name: \"\u0630\u062e\u06cc\u0631\u0647\u0654 \u0638\u0631\u0641\u06cc\u062a\", exact: true }).click();\n      22 |   await expect(page.getByText(\"\u0638\u0631\u0641\u06cc\u062a \u0630\u062e\u06cc\u0631\u0647 \u0634\u062f.\", { exact: true })).toBeVisible();\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-capacity.spec.ts:19:69\n\n    Error Context: test-results\\phase2-capacity-coach-edit-6f134-ackend-and-current-revision-chromium\\error-context.md\n\n  1 failed\n    [chromium] \u203a ..\\tests\\e2e\\phase2-capacity.spec.ts:14:1 \u203a coach edits shared capacity using real backend and current revision \n",
+  "stderr": "(node:23368) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

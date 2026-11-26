@@ -1,0 +1,251 @@
+# Phase2 published requirement, acceptance and story ownership
+
+**Current owner authority:** Owner final approval2026-11-26: CP2-01 v0.2.1 including C01-C07 and both C07 corrections is APPROVED. Consolidated implementation authorization RESUMED for eligible independent tickets. Storage qualification/adoption remains separately blocked; do not resume specialized SILO investigation. Stop at P2-026 or when no eligible independent work remains. Final release/tag/merge/push/deployment require separate authority.
+
+**CP2-01 v0.2:** in-principle approval with owner conditions; final review/implementation hold. [Amended authority](../../docs/specifications/phase-2-amendment-01-academic-simplification.md). No AC/story passed.
+
+Date2026-11-26. **Owner-approved coverage for28 published local tickets, not passing acceptance evidence.** Read [approved proposal](breakdown-proposal.md), [published tracker entry](README.md), [approved acceptance](../../docs/specifications/phase-2-acceptance-checklist.md), [specification](../../docs/specifications/phase-2-specification.md) and [technical coverage](../../docs/verification/phase-2-technical-coverage.md). P2-001 has partial infrastructure implementation and is blocked/incomplete; all other implementation remains not-started. All final acceptance verification remains Not implemented / Not verified.
+
+Primary owns implementation of the required behavior; contributors implement named cross-cutting/adjacent parts. Every referenced AC retains its complete original observable positive/negative/boundary/concurrency cases, not merely the focus label. The final verifier owns complete case reconciliation: P2-023 for AC001-091 except085/089/090, and094; P2-024 for085/089/090/092/093/095; P2-026 for096 exact human-reviewed report pair; P2-027 for097; P2-028 for098 actual authorized stable checkpoint. No partial contributor or isolated test can mark the whole set passed. All published tickets carry their primary **and contributing** requirement/AC/story references from this map. The corrected introductory summary matches already-approved row-level owners; publication changed no mapping. [Publication checks](../../docs/verification/phase-2-ticket-publication.md).
+
+## All98 requirement-to-ticket and acceptance-to-ticket pairs
+
+| Requirement | AC | Original focus | Primary | Contributors | Final verification owner | Required categories | Approved provenance | Initial verification |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| P2-FR-001 | P2-AC-001 | Public eligible-coach discovery: | P2-005 | P2-006, P2-012 | P2-023 | B,A | Q01,Q05,Q17; P2; S2; R3 | Not implemented / Not verified |
+| P2-FR-002 | P2-AC-002 | Minimal public professional profile: | P2-005 | — | P2-023 | B,A | Q01,Q02,Q05; S2; R3 | Not implemented / Not verified |
+| P2-FR-003 | P2-AC-003 | Owned professional information: | P2-005 | — | P2-023 | B,A | Q01,Q05; Q09; R3; BASE | Not implemented / Not verified |
+| P2-FR-004 | P2-AC-004 | Controlled eligible-demo-coach provisioning: | P2-005 | P2-001, P2-002 | P2-023 | O,A,B | Q01,Q05,Q17; R3; ADR1; BASE | Not implemented / Not verified |
+| P2-FR-005 | P2-AC-005 | Public availability remains current: | P2-006 | P2-005, P2-008, P2-012 | P2-023 | B,A | Q05,Q17; R3; ADR2 | Not implemented / Not verified |
+| P2-FR-006 | P2-AC-006 | Package contents and supported services: | P2-006 | — | P2-023 | B,A,U | Q02,Q05,Q10; S5; R3 | Not implemented / Not verified |
+| P2-FR-007 | P2-AC-007 | Package ownership and management: | P2-006 | — | P2-023 | B,A | Q05; R3; BASE | Not implemented / Not verified |
+| P2-FR-008 | P2-AC-008 | Historically used packages: | P2-006 | P2-008 | P2-023 | B,A,P | Q05; ADR2; R9 | Not implemented / Not verified |
+| P2-FR-009 | P2-AC-009 | Request-time Commercial Terms Snapshot: | P2-008 | P2-006 | P2-023 | B,A,P | Q03,Q05; ADR1,ADR2; S5 | Not implemented / Not verified |
+| P2-FR-010 | P2-AC-010 | Snapshot independence: | P2-008 | P2-006, P2-016 | P2-023 | A,P,B | Q05,Q10,Q12,Q14; ADR2,ADR4 | Not implemented / Not verified |
+| P2-FR-011 | P2-AC-011 | Single-package financial unit: | P2-009 | P2-008, P2-013 | P2-023 | B,A,P | Q03,Q06; ADR1; S5 | Not implemented / Not verified |
+| P2-FR-012 | P2-AC-012 | Authorized request submission: | P2-008 | P2-003, P2-007 | P2-023 | B,A,P | Q01,Q03,Q06,Q09; BASE; M1-T01 | Not implemented / Not verified |
+| P2-FR-013 | P2-AC-013 | Authoritative response deadline: | P2-009 | P2-002, P2-008 | P2-023 | B,A,P | Q07; S3; R7; M1-T02,T05 | Not implemented / Not verified |
+| P2-FR-014 | P2-AC-014 | Coach acceptance: | P2-009 | P2-007 | P2-023 | B,A,P | Q04,Q06,Q07; S3; M1-T02 | Not implemented / Not verified |
+| P2-FR-015 | P2-AC-015 | Reasoned coach rejection: | P2-009 | — | P2-023 | B,A,P | Q04,Q08,Q14; M1-T03 | Not implemented / Not verified |
+| P2-FR-016 | P2-AC-016 | Athlete request withdrawal: | P2-008 | P2-012 | P2-023 | B,A,P | Q08,Q13,Q14; M1-T04 | Not implemented / Not verified |
+| P2-FR-017 | P2-AC-017 | Response expiration: | P2-009 | P2-008 | P2-023 | A,P,B | Q06,Q07,Q14; M1-T05 | Not implemented / Not verified |
+| P2-FR-018 | P2-AC-018 | Awaiting-payment deadline: | P2-009 | P2-002, P2-012 | P2-023 | A,P,B | Q06,Q07,Q11; M1-T06,T07 | Not implemented / Not verified |
+| P2-FR-019 | P2-AC-019 | Activation and contractual duration: | P2-013 | P2-010, P2-012 | P2-023 | B,A,P | Q04,Q07,Q09,Q11; M1-T06 | Not implemented / Not verified |
+| P2-FR-020 | P2-AC-020 | Accepted pre-payment cancellation: | P2-009 | P2-012, P2-014 | P2-023 | B,A,P | Q08,Q11; M1-T08 | Not implemented / Not verified |
+| P2-FR-021 | P2-AC-021 | Active pre-delivery cancellation: | P2-012 | P2-011, P2-014 | P2-023 | B,A,P,M | Q04,Q08,Q11,Q15; M1-T09 | Not implemented / Not verified |
+| P2-FR-022 | P2-AC-022 | Unfulfilled period end: | P2-012 | P2-011, P2-014 | P2-023 | B,A,P,M | Q04,Q07,Q08,Q11,Q14; M1-T11; ADR1 | Not implemented / Not verified |
+| P2-FR-023 | P2-AC-023 | Participation eligibility loss: | P2-012 | P2-005, P2-008, P2-009, P2-018 | P2-023 | A,P,M,O | Q17,Q11,Q14; M1-T10 | Not implemented / Not verified |
+| P2-FR-024 | P2-AC-024 | Terminal-state permanence: | P2-012 | P2-008, P2-009, P2-014 | P2-023 | A,P,B | Q04,Q06,Q11,Q17; ADR3; M1-T14 | Not implemented / Not verified |
+| P2-FR-025 | P2-AC-025 | Transition authorization and retry outcomes: | P2-009 | P2-002, P2-008, P2-012, P2-014 | P2-023 | A,P | Q04,Q06,Q07,Q08,Q11,Q13,Q17; R3,R7 | Not implemented / Not verified |
+| P2-FR-026 | P2-AC-026 | Concurrent coaching and open uniqueness: | P2-008 | P2-007 | P2-023 | B,A,P | Q03,Q06; S3,S5; M3 | Not implemented / Not verified |
+| P2-FR-027 | P2-AC-027 | One shared coach capacity: | P2-009 | P2-007, P2-013 | P2-023 | B,A,P | Q06,Q11; M3 | Not implemented / Not verified |
+| P2-FR-028 | P2-AC-028 | Full-capacity gates and contention: | P2-009 | P2-007, P2-008 | P2-023 | A,P,B | Q06,Q07; M3 | Not implemented / Not verified |
+| P2-FR-029 | P2-AC-029 | Capacity release: | P2-012 | P2-009, P2-011, P2-014 | P2-023 | A,P | Q06,Q07,Q08,Q11,Q17; M3 | Not implemented / Not verified |
+| P2-FR-030 | P2-AC-030 | Owned capacity changes: | P2-007 | — | P2-023 | B,A,P | Q05,Q06; M3 | Not implemented / Not verified |
+| P2-FR-031 | P2-AC-031 | Renewal by new cooperation: | P2-008 | P2-012 | P2-023 | B,A | Q03,Q05,Q06,Q09,Q17; ADR1,ADR2 | Not implemented / Not verified |
+| P2-FR-032 | P2-AC-032 | Required Initial Assessment schema: | P2-008 | P2-003 | P2-023 | B,A,P,U | Q09; P3; S2,S5; M6 | Not implemented / Not verified |
+| P2-FR-033 | P2-AC-033 | Private editable drafts: | P2-016 | P2-003, P2-008 | P2-023 | B,A,M | Q09,Q12,Q16; M6 | Not implemented / Not verified |
+| P2-FR-034 | P2-AC-034 | Optional general fields and minimization: | P2-008 | P2-016 | P2-023 | B,A,U | Q02,Q09; S7; R3; M6 | Not implemented / Not verified |
+| P2-FR-035 | P2-AC-035 | Optional Sensitive Assessment: | P2-016 | P2-013 | P2-023 | B,A,M | Q09,Q13; P4; M6 | Not implemented / Not verified |
+| P2-FR-036 | P2-AC-036 | Explicit section-scoped sharing consent: | P2-008 | P2-003, P2-016 | P2-023 | B,A | Q09,Q12,Q13; S7; M2,M6 | Not implemented / Not verified |
+| P2-FR-037 | P2-AC-037 | Fixed reviewed assessment before activation: | P2-008 | P2-016 | P2-023 | B,A,P | Q05,Q09,Q12; M6 | Not implemented / Not verified |
+| P2-FR-038 | P2-AC-038 | Active assessment replacement: | P2-016 | P2-003, P2-018 | P2-023 | B,A,M,P | Q12,Q13,Q15; ADR4; M6 | Not implemented / Not verified |
+| P2-FR-039 | P2-AC-039 | Sensitive-consent withdrawal: | P2-016 | P2-018 | P2-023 | B,A,M,P | Q09,Q13,Q15; M7 | Not implemented / Not verified |
+| P2-FR-040 | P2-AC-040 | Essential-consent withdrawal: | P2-012 | P2-008, P2-016 | P2-023 | B,A,P,M | Q08,Q11,Q13; M1-T12; M7 | Not implemented / Not verified |
+| P2-FR-041 | P2-AC-041 | Withdrawal, deletion and re-sharing are distinct: | P2-016 | P2-012, P2-017, P2-019 | P2-023 | B,A,M | Q12,Q13,Q14; approved reconciliation; M7,M9 | Not implemented / Not verified |
+| P2-FR-042 | P2-AC-042 | Adult participation without account destruction: | P2-008 | P2-012, P2-016 | P2-023 | B,A,P | Q09,Q14,Q17; BASE; M2,M10 | Not implemented / Not verified |
+| P2-FR-043 | P2-AC-043 | Owned engagement invoices: | P2-009 | P2-013 | P2-023 | B,A,P | Q03,Q05,Q10; S5; M4 | Not implemented / Not verified |
+| P2-FR-044 | P2-AC-044 | Exact currency and no Phase 2 deductions: | P2-006 | P2-009, P2-010, P2-013 | P2-023 | B,A,P,U | Q10; S5; M4 | Not implemented / Not verified |
+| P2-FR-045 | P2-AC-045 | Mock adapter and authoritative verification: | P2-010 | P2-013, P2-014 | P2-023 | B,A,P | Q04,Q11; P3; S5; M4 | Not implemented / Not verified |
+| P2-FR-046 | P2-AC-046 | Eligible payment attempts and definitive failure: | P2-013 | P2-010, P2-014 | P2-023 | B,A,P | Q07,Q08,Q11; M4,M5 | Not implemented / Not verified |
+| P2-FR-047 | P2-AC-047 | Uncertain payment result: | P2-013 | P2-010, P2-014 | P2-023 | B,A,P | Q07,Q11; ADR3; M4,M5 | Not implemented / Not verified |
+| P2-FR-048 | P2-AC-048 | Cancellation and payment ordering: | P2-014 | P2-010, P2-011, P2-012, P2-013 | P2-023 | A,P,B | Q07,Q08,Q11; ADR3; M5 | Not implemented / Not verified |
+| P2-FR-049 | P2-AC-049 | Late payments never restore service: | P2-014 | P2-010, P2-011, P2-012, P2-013 | P2-023 | A,P,B,M | Q11,Q17; ADR3; M4,M5 | Not implemented / Not verified |
+| P2-FR-050 | P2-AC-050 | Duplicate callbacks and additional confirmed payments: | P2-014 | P2-010, P2-011, P2-013 | P2-023 | A,P | Q11; P3; S5; M4 | Not implemented / Not verified |
+| P2-FR-051 | P2-AC-051 | Immutable financial history: | P2-010 | P2-011, P2-014, P2-002 | P2-023 | A,P,O | Q04,Q11,Q14,Q16; P3; S5; M4 | Not implemented / Not verified |
+| P2-FR-052 | P2-AC-052 | Escrow remains held until genuine fulfillment: | P2-010 | P2-011, P2-012, P2-014 | P2-023 | B,A,P | Q04,Q08,Q10,Q11; P3; ADR1; M4 | Not implemented / Not verified |
+| P2-FR-053 | P2-AC-053 | Full refund cases: | P2-011 | P2-012, P2-014 | P2-023 | B,A,P | Q04,Q08,Q10,Q11,Q13,Q17; M4,M5 | Not implemented / Not verified |
+| P2-FR-054 | P2-AC-054 | Durable Refund Obligation and pending truth: | P2-011 | P2-012, P2-014 | P2-023 | B,A,P,M,O | Q11; ADR3; M4,M5 | Not implemented / Not verified |
+| P2-FR-055 | P2-AC-055 | Financial reconciliation and conserved history: | P2-014 | P2-010, P2-011, P2-020, P2-022 | P2-023 | A,P,O | Q11,Q14,Q16; R7; ADR3; M4; CP2-01 v0.2 | Not implemented / Not verified |
+| P2-FR-056 | P2-AC-056 | Allowed optional attachment uses: | P2-017 | P2-004, P2-018 | P2-023 | B,A,M | Q02,Q09,Q15; P3; M8 | Not implemented / Not verified |
+| P2-FR-057 | P2-AC-057 | Concurrent upload quotas: | P2-017 | P2-004, P2-018 | P2-023 | A,M,P,B | Q15; M8 | Not implemented / Not verified |
+| P2-FR-058 | P2-AC-058 | Private MinIO storage and content validation: | P2-017 | P2-004 | P2-023 | B,A,M | Q15; P3; S7; R3; M8 | Not implemented / Not verified |
+| P2-FR-059 | P2-AC-059 | Attachment ownership and binding: | P2-017 | P2-018 | P2-023 | A,M,B | Q09,Q12,Q13,Q15; M2,M8 | Not implemented / Not verified |
+| P2-FR-060 | P2-AC-060 | Signed access with current revocation: | P2-018 | P2-004, P2-012, P2-016, P2-017 | P2-023 | B,A,M | Q12,Q13,Q15,Q17; P4; ADR4; M2,M8; CP2-01 v0.2 | Not implemented / Not verified |
+| P2-FR-061 | P2-AC-061 | Upload and storage-failure behavior: | P2-017 | P2-004, P2-019, P2-020 | P2-023 | A,M,P,O | Q11,Q14,Q15; R3,R7; M8,M9 | Not implemented / Not verified |
+| P2-FR-062 | P2-AC-062 | Owned attachment deletion: | P2-017 | P2-018, P2-019 | P2-023 | B,A,M,O | Q13,Q14,Q15; M8,M9 | Not implemented / Not verified |
+| P2-FR-063 | P2-AC-063 | Post-closure access and retention: | P2-019 | P2-003, P2-012, P2-018 | P2-023 | B,A,M,O | Q14,Q17; M2,M9 | Not implemented / Not verified |
+| P2-FR-064 | P2-AC-064 | Explicit all-version assessment deletion: | P2-019 | P2-003, P2-016, P2-017, P2-018 | P2-023 | B,A,M,P | Q12,Q13,Q14; ADR4; M9 | Not implemented / Not verified |
+| P2-FR-065 | P2-AC-065 | Durable cleanup and verified deletion status: | P2-019 | P2-003, P2-017, P2-020 | P2-023 | B,A,M,O | Q14; ADR4; M9 | Not implemented / Not verified |
+| P2-FR-066 | P2-AC-066 | Encrypted assessment-data backup age-out: | P2-021 | P2-003, P2-020 | P2-023 | O,M,D | Q14; S7; ADR4; M9; CP2-01 v0.2; C07 v0.2.1 | Not implemented / Not verified |
+| P2-FR-067 | P2-AC-067 | Restore must reapply deletion records: | P2-022 | P2-003, P2-020, P2-021 | P2-023 | O,M,A,P | Q14; ADR4; M9; CP2-01 v0.2; C07 v0.2.1 | Not implemented / Not verified |
+| P2-FR-068 | P2-AC-068 | Read-only authorized administration: | P2-015 | P2-002 | P2-023 | B,A,O | Q16; BASE; M2 | Not implemented / Not verified |
+| P2-FR-069 | P2-AC-069 | No Administrator medical or mutation bypass: | P2-015 | P2-004, P2-018, P2-023 | P2-023 | A,B,O | Q16; ADR4; BASE; M2 | Not implemented / Not verified |
+| P2-FR-070 | P2-AC-070 | Non-sensitive attributable audit: | P2-015 | P2-002, P2-004, P2-008, P2-010, P2-011, P2-012, P2-017, P2-018, P2-019, P2-020 | P2-023 | A,P,M,O | Q04,Q11,Q12,Q13,Q14,Q15,Q17; R3,R7 | Not implemented / Not verified |
+| P2-FR-071 | P2-AC-071 | Guest and existing authentication journey: | P2-005 | P2-013, P2-023 | P2-023 | B | Q01,Q05; BASE; R4 | Not implemented / Not verified |
+| P2-FR-072 | P2-AC-072 | Complete Athlete journey: | P2-023 | P2-008, P2-009, P2-012, P2-013, P2-014, P2-016, P2-017, P2-018, P2-019 | P2-023 | B,A,M | Q01–Q17; R4 | Not implemented / Not verified |
+| P2-FR-073 | P2-AC-073 | Complete Coach journey: | P2-023 | P2-005, P2-006, P2-007, P2-009, P2-012, P2-014, P2-015, P2-018 | P2-023 | B,A,M | Q01,Q05,Q06,Q08,Q09,Q12–Q17; R4 | Not implemented / Not verified |
+| P2-FR-074 | P2-AC-074 | Honest interface states and consequences: | P2-023 | P2-005, P2-006, P2-007, P2-008, P2-009, P2-012, P2-013, P2-014, P2-016, P2-017, P2-018, P2-019 | P2-023 | B,A | Q07,Q08,Q11,Q13,Q14; BASE; R4 | Not implemented / Not verified |
+| P2-NFR-001 | P2-AC-075 | Authentication and session continuity: | P2-023 | P2-002, P2-004, P2-012, P2-013, P2-015, P2-016, P2-018 | P2-023 | B,A,P,O | BASE; R3; Q09,Q16,Q17 | Not implemented / Not verified |
+| P2-NFR-002 | P2-AC-076 | Complete object-level authorization: | P2-023 | P2-005, P2-006, P2-007, P2-008, P2-009, P2-012, P2-013, P2-015, P2-016, P2-017, P2-018, P2-019 | P2-023 | A,B,M,O | Q06,Q09,Q11–Q17; P4; R3 | Not implemented / Not verified |
+| P2-NFR-003 | P2-AC-077 | CSRF and shared-origin boundary: | P2-004 | P2-002, P2-008, P2-013, P2-017, P2-018 | P2-023 | B,A,O | BASE; R3; S7 | Not implemented / Not verified |
+| P2-NFR-004 | P2-AC-078 | Consistent durable business outcomes: | P2-002 | P2-003, P2-009, P2-010, P2-011, P2-012, P2-013, P2-017, P2-019, P2-020, P2-022 | P2-023 | A,P,M,O | Q06,Q08,Q11,Q14,Q15,Q17; R7 | Not implemented / Not verified |
+| P2-NFR-005 | P2-AC-079 | Concurrency and idempotency correctness: | P2-002 | P2-007, P2-008, P2-009, P2-010, P2-011, P2-012, P2-014, P2-016, P2-017, P2-018, P2-019, P2-020, P2-022 | P2-023 | A,P,M,O | Q06,Q11–Q15,Q17; P3; R7 | Not implemented / Not verified |
+| P2-NFR-006 | P2-AC-080 | Authoritative time and centralized policy: | P2-002 | P2-003, P2-009, P2-012, P2-019, P2-021, P2-022 | P2-023 | A,P,M,B,O | Q07,Q14,Q15; R7 | Not implemented / Not verified |
+| P2-NFR-007 | P2-AC-081 | Validation and medical-data minimization: | P2-008 | P2-003, P2-006, P2-016, P2-017 | P2-023 | A,B,P,U | Q02,Q05,Q09,Q12,Q14; S7; R3 | Not implemented / Not verified |
+| P2-NFR-008 | P2-AC-082 | Private storage and secret protection: | P2-003 | P2-001, P2-004, P2-017, P2-021, P2-022 | P2-023 | A,M,O,D | Q14,Q15; S7; BASE; R3 | Not implemented / Not verified |
+| P2-NFR-009 | P2-AC-083 | Truthful safe errors and retry feedback: | P2-013 | P2-002, P2-008, P2-009, P2-012, P2-014, P2-016, P2-017, P2-019 | P2-023 | B,A,M | Q07,Q11,Q14,Q15; BASE; R7 | Not implemented / Not verified |
+| P2-NFR-010 | P2-AC-084 | Hamghadam RTL and accessibility continuity: | P2-005 | P2-006, P2-007, P2-008, P2-009, P2-012, P2-013, P2-014, P2-016, P2-017, P2-018, P2-019 | P2-023 | B,D | BASE; Q05,Q13; R4 | Not implemented / Not verified |
+| P2-NFR-011 | P2-AC-085 | Maintainable existing architecture: | P2-002 | P2-001, P2-003, P2-004, P2-010, P2-024 | P2-024 | D,A | BASE; R3; Q01–Q17 | Not implemented / Not verified |
+| P2-NFR-012 | P2-AC-086 | Isolated real integration verification: | P2-001 | P2-002, P2-003, P2-004, P2-017, P2-018, P2-022, P2-023 | P2-023 | B,A,P,M,O,D | Owner testing-seam approval; Q14,Q15; BASE; R7 | Not implemented / Not verified |
+| P2-NFR-013 | P2-AC-087 | Recovery without medical resurrection: | P2-022 | P2-003, P2-021 | P2-023 | O,M,A,P | Q14; ADR4; R7; CP2-01 v0.2; C07 v0.2.1 | Not implemented / Not verified |
+| P2-NFR-014 | P2-AC-088 | Non-sensitive observability: | P2-020 | P2-002, P2-011, P2-015, P2-019, P2-022, P2-023 | P2-023 | A,O,D | Q11,Q12,Q14,Q15,Q16; R6,R7 | Not implemented / Not verified |
+| P2-NFR-015 | P2-AC-089 | Cumulative data and account compatibility: | P2-007 | P2-002, P2-003, P2-005, P2-008, P2-009, P2-010, P2-016, P2-017, P2-023, P2-024 | P2-024 | P,O,D | BASE; Q09,Q14,Q17; R8,R9 | Not implemented / Not verified |
+| P2-NFR-016 | P2-AC-090 | Reproducible local operation: | P2-001 | P2-004, P2-020, P2-021, P2-022, P2-024 | P2-024 | O,B,M,D | BASE; R4,R7,R8; Q01,Q14,Q15 | Not implemented / Not verified |
+| P2-DEL-001 | P2-AC-091 | Runnable cumulative application: | P2-023 | P2-001, P2-002, P2-003, P2-004, P2-005, P2-006, P2-007, P2-008, P2-009, P2-010, P2-011, P2-012, P2-013, P2-014, P2-015, P2-016, P2-017, P2-018, P2-019, P2-020, P2-021, P2-022 | P2-023 | B,A,D | R5.1,R5.2,R8; Q01–Q17; P3 | Not implemented / Not verified |
+| P2-DEL-002 | P2-AC-092 | Updated requirements and technical documentation: | P2-024 | P2-001, P2-002, P2-003, P2-004, P2-005, P2-006, P2-007, P2-008, P2-009, P2-010, P2-011, P2-012, P2-013, P2-014, P2-015, P2-016, P2-017, P2-018, P2-019, P2-020, P2-021, P2-022 | P2-024 | D,A | R5.3,R8; P3; BASE | Not implemented / Not verified |
+| P2-DEL-003 | P2-AC-093 | Database and migration documentation: | P2-024 | P2-002, P2-003, P2-005, P2-006, P2-007, P2-008, P2-009, P2-010, P2-017, P2-023 | P2-024 | P,D | R5.3,R8; BASE; P3 | Not implemented / Not verified |
+| P2-DEL-004 | P2-AC-094 | Executed verification and independent review evidence: | P2-023 | P2-001, P2-002, P2-003, P2-004, P2-005, P2-006, P2-007, P2-008, P2-009, P2-010, P2-011, P2-012, P2-013, P2-014, P2-015, P2-016, P2-017, P2-018, P2-019, P2-020, P2-021, P2-022 | P2-023 | B,A,P,M,O,U,D | R5.4,R7,R8; P3; BASE | Not implemented / Not verified |
+| P2-DEL-005 | P2-AC-095 | Reproducible professor demonstration: | P2-024 | P2-001, P2-005, P2-013, P2-014, P2-018, P2-020, P2-022, P2-023 | P2-024 | B,O,M,D | R5.6,R8; Q01,Q14; BASE | Not implemented / Not verified |
+| P2-DEL-006 | P2-AC-096 | Self-contained Persian report and print: | P2-025 | P2-024, P2-026 | P2-026 | D,B | R5.5,R6,R8; BASE | Not implemented / Not verified |
+| P2-DEL-007 | P2-AC-097 | Acceptance reconciliation: | P2-027 | P2-023, P2-024, P2-025, P2-026 | P2-027 | D | R5,R7,R8; Q01–Q17 | Not implemented / Not verified |
+| P2-DEL-008 | P2-AC-098 | Verified stable source and release checkpoint: | P2-028 | P2-027 | P2-028 | O,D | R5.8,R9; BASE | Not implemented / Not verified |
+
+## All72 approved user stories
+
+Story numbers refer exactly to the approved specification's numbered User Stories; this creates no alternative product story. The complete text is retained to make ownership assessable. Implementation tickets listed contribute actual behavior, not title-only coverage; final integration owner exercises the original journey and applicable alternatives.
+
+| Specification story | Approved user story | Implementation contributors | Final verification owner | Initial state |
+| --- | --- | --- | --- | --- |
+| 1 | As a Guest, I want to browse eligible Coaches and available packages, so that I can choose an actual supported coaching offer. | P2-005, P2-006 | P2-023 | Not implemented / Not verified |
+| 2 | As a Guest, I want to see honest qualification provenance without public contact data, so that I can understand the demo boundary without exposing private identities. | P2-005 | P2-023 | Not implemented / Not verified |
+| 3 | As a Guest, I want to enter existing account authentication for protected actions, so that I can use the same secure identity journey. | P2-005, P2-013 | P2-023 | Not implemented / Not verified |
+| 4 | As a Coach, I want to maintain my professional introduction and supported specialties, so that I can describe my own online services. | P2-005 | P2-023 | Not implemented / Not verified |
+| 5 | As a Coach, I want to remain unqualified after ordinary registration, so that I can avoid an unsupported claim of credential approval. | P2-005 | P2-023 | Not implemented / Not verified |
+| 6 | As an Authorized Deployment Operator, I want to provision only eligible synthetic demo coaches with provenance, so that I can run an honest reproducible academic demonstration. | P2-005 | P2-023 | Not implemented / Not verified |
+| 7 | As a Coach, I want to create training and nutrition Service Packages, so that I can offer the approved online service types. | P2-006 | P2-023 | Not implemented / Not verified |
+| 8 | As a Coach, I want to set package description, duration, price and promised revisions, so that I can state clear commercial terms. | P2-006 | P2-023 | Not implemented / Not verified |
+| 9 | As a Coach, I want to edit or deactivate my own package, so that I can manage future availability while preserving past obligations. | P2-006, P2-008 | P2-023 | Not implemented / Not verified |
+| 10 | As an Athlete, I want to see the terms I selected preserved at request submission, so that I can avoid later repricing of my cooperation. | P2-008 | P2-023 | Not implemented / Not verified |
+| 11 | As an Athlete, I want to have each selected package form its own Engagement and invoice, so that I can understand each independent purchase. | P2-008, P2-009, P2-013 | P2-023 | Not implemented / Not verified |
+| 12 | As an Athlete, I want to complete only my own required Initial Assessment, so that I can give the intended Coach enough context to review my request. | P2-008 | P2-023 | Not implemented / Not verified |
+| 13 | As an Athlete, I want to declare age in years without supplying my birth date, so that I can meet the adult-participation rule with minimal data. | P2-008, P2-012 | P2-023 | Not implemented / Not verified |
+| 14 | As an Otherwise-active underage Athlete, I want to retain Phase 1 account and session functions, so that I can manage my account while coaching participation is unavailable. | P2-008, P2-012, P2-023 | P2-023 | Not implemented / Not verified |
+| 15 | As an Athlete, I want to keep editable assessment drafts private, so that I can prepare information without sharing it unintentionally. | P2-008, P2-016 | P2-023 | Not implemented / Not verified |
+| 16 | As an Athlete, I want to provide service-specific required fields and omit optional fields, so that I can avoid unnecessary medical disclosure. | P2-008, P2-016 | P2-023 | Not implemented / Not verified |
+| 17 | As an Athlete, I want to give informed recipient-, purpose- and duration-specific consent, so that I can control who can see each assessment section. | P2-008, P2-016, P2-018 | P2-023 | Not implemented / Not verified |
+| 18 | As an Athlete, I want to submit a request to a currently eligible available offer, so that I can start a permitted coaching relationship. | P2-008 | P2-023 | Not implemented / Not verified |
+| 19 | As an Athlete, I want to see the authoritative response deadline and request status, so that I can know whether my request can still be accepted. | P2-008, P2-009 | P2-023 | Not implemented / Not verified |
+| 20 | As a Coach, I want to review only the necessary consented initial summary of my request, so that I can decide without premature medical access. | P2-008, P2-009 | P2-023 | Not implemented / Not verified |
+| 21 | As a Coach, I want to accept an eligible request with available capacity, so that I can reserve a real place for that Engagement. | P2-009 | P2-023 | Not implemented / Not verified |
+| 22 | As a Coach, I want to reject a request with a reason, so that I can communicate a clear terminal outcome. | P2-009 | P2-023 | Not implemented / Not verified |
+| 23 | As an Athlete, I want to withdraw an unanswered request, so that I can stop a cooperation before acceptance. | P2-008 | P2-023 | Not implemented / Not verified |
+| 24 | As an Athlete, I want to see unanswered or unpaid requests expire on time, so that I can avoid indefinite obligations or reservations. | P2-009 | P2-023 | Not implemented / Not verified |
+| 25 | As an Athlete, I want to pay only the invoice amount from my package snapshot, so that I can avoid surprise charges or deductions. | P2-009, P2-013 | P2-023 | Not implemented / Not verified |
+| 26 | As an Athlete, I want to see mock-provider payment confirmed by the backend, so that I can know that a browser return cannot invent success. | P2-010, P2-013 | P2-023 | Not implemented / Not verified |
+| 27 | As an Athlete, I want to see pending verification when the provider result is unknown, so that I can avoid making another uncertain charge. | P2-013, P2-014 | P2-023 | Not implemented / Not verified |
+| 28 | As an Athlete, I want to retry a definitively failed payment only while eligible, so that I can recover without bypassing deadlines. | P2-013, P2-014 | P2-023 | Not implemented / Not verified |
+| 29 | As an Athlete, I want to start the contracted period only after valid payment confirmation, so that I can receive the selected number of full 24-hour days. | P2-012, P2-013 | P2-023 | Not implemented / Not verified |
+| 30 | As an Athlete, I want to activate without optional sensitive fields or attachments, so that I can participate with minimal disclosure. | P2-013, P2-016 | P2-023 | Not implemented / Not verified |
+| 31 | As an Athlete, I want to use different Coaches and separate training/nutrition Engagements, so that I can choose independent services. | P2-007, P2-008 | P2-023 | Not implemented / Not verified |
+| 32 | As a Coach, I want to have one total capacity across my online services, so that I can avoid accidental overbooking. | P2-007, P2-009 | P2-023 | Not implemented / Not verified |
+| 33 | As a Coach, I want to reserve one slot on acceptance and keep it during active service, so that I can manage real commitments. | P2-007, P2-009, P2-013 | P2-023 | Not implemented / Not verified |
+| 34 | As a Coach, I want to avoid reservations for merely pending requests, so that I can review candidates without hidden occupancy. | P2-007, P2-008 | P2-023 | Not implemented / Not verified |
+| 35 | As a Coach, I want to change my capacity without reducing it below occupied slots, so that I can keep existing commitments consistent. | P2-007 | P2-023 | Not implemented / Not verified |
+| 36 | As an Athlete, I want to avoid duplicate open cooperation for the same Coach and service type, so that I can avoid accidental overlapping purchases. | P2-007, P2-008 | P2-023 | Not implemented / Not verified |
+| 37 | As an Athlete, I want to create a fresh renewal after closure, so that I can review new terms and consent separately. | P2-008, P2-012, P2-014 | P2-023 | Not implemented / Not verified |
+| 38 | As an Athlete, I want to update assessment sections during active service with fresh sharing consent, so that I can provide current information deliberately. | P2-016 | P2-023 | Not implemented / Not verified |
+| 39 | As a Coach, I want to see only the latest explicitly shared assessment content, so that I can avoid using stale or unconsented data. | P2-016, P2-018 | P2-023 | Not implemented / Not verified |
+| 40 | As an Athlete, I want to share relevant optional body images or medical documents, so that I can give the associated Coach additional context when I choose. | P2-017, P2-018 | P2-023 | Not implemented / Not verified |
+| 41 | As an Athlete, I want to have private uploads validated and limited safely, so that I can avoid unsafe or excessive attachment storage. | P2-004, P2-017 | P2-023 | Not implemented / Not verified |
+| 42 | As an Athlete, I want to control each attachment's engagement ownership, so that I can prevent sharing with another Coach by identifier substitution. | P2-017, P2-018 | P2-023 | Not implemented / Not verified |
+| 43 | As a Coach, I want to open only currently authorized private attachments, so that I can respect current cooperation and consent boundaries. | P2-018 | P2-023 | Not implemented / Not verified |
+| 44 | As an Athlete, I want to withdraw sensitive sharing while keeping the Engagement active, so that I can stop optional disclosure without losing the service. | P2-016, P2-018 | P2-023 | Not implemented / Not verified |
+| 45 | As an Athlete, I want to understand that withdrawing essential sharing closes cooperation, so that I can make an informed choice about cancellation and refund. | P2-008, P2-012, P2-016 | P2-023 | Not implemented / Not verified |
+| 46 | As an Athlete, I want to delete an optional field or file without cancelling, so that I can exercise data control independently from the contract. | P2-016, P2-017, P2-018 | P2-023 | Not implemented / Not verified |
+| 47 | As an Athlete, I want to have old signed links fail after revocation or replacement, so that I can prevent continued application access to old content. | P2-004, P2-016, P2-018 | P2-023 | Not implemented / Not verified |
+| 48 | As an Athlete, I want to understand downloaded recipient copies cannot be recalled, so that I can have truthful privacy expectations. | P2-016, P2-017, P2-018 | P2-023 | Not implemented / Not verified |
+| 49 | As an Athlete, I want to cancel an accepted or active no-delivery Engagement under the agreed rules, so that I can end cooperation without an unapproved penalty. | P2-009, P2-012 | P2-023 | Not implemented / Not verified |
+| 50 | As a Coach, I want to cancel eligible cooperation with a recorded reason, so that I can end an unsuitable commitment transparently. | P2-009, P2-012 | P2-023 | Not implemented / Not verified |
+| 51 | As an Athlete, I want to receive a full mock refund when cooperation ends without delivery, so that I can avoid paying for an unfulfilled service. | P2-011, P2-012 | P2-023 | Not implemented / Not verified |
+| 52 | As a Coach, I want to have capacity released when service closes even if refund is pending, so that I can avoid a financial outage retaining unavailable service slots. | P2-009, P2-012 | P2-023 | Not implemented / Not verified |
+| 53 | As an Athlete, I want to see a durable pending-refund status until provider confirmation, so that I can avoid mistaking an obligation for returned funds. | P2-011, P2-014 | P2-023 | Not implemented / Not verified |
+| 54 | As an Athlete, I want to have late payments refunded without reopening old cooperation, so that I can avoid unexpected renewed access or obligations. | P2-010, P2-014 | P2-023 | Not implemented / Not verified |
+| 55 | As an Athlete, I want to have repeated callbacks and independent extra payments handled accurately, so that I can avoid duplicate money effects or lost financial history. | P2-010, P2-014 | P2-023 | Not implemented / Not verified |
+| 56 | As an Athlete, I want to have unfulfilled period end distinguished from successful completion, so that I can receive an honest outcome without fake delivery. | P2-012 | P2-023 | Not implemented / Not verified |
+| 57 | As an Athlete, I want to retain authenticated access to my unremoved assessment for up to 30 days after closure, so that I can review or delete my own information. | P2-019 | P2-023 | Not implemented / Not verified |
+| 58 | As an Athlete, I want to have all application-controlled deleted content versions cleaned up, so that I can avoid hidden retained medical copies. | P2-003, P2-017, P2-019 | P2-023 | Not implemented / Not verified |
+| 59 | As an Athlete, I want to see deletion pending until physical cleanup is verified, so that I can understand the true state of my deletion request. | P2-017, P2-019 | P2-023 | Not implemented / Not verified |
+| 60 | As an Athlete, I want to have deleted assessment backups age out within seven days, so that I can limit recovery copies under the approved policy. | P2-021 | P2-023 | Not implemented / Not verified |
+| 61 | As an Athlete, I want to have deletion records applied before restored service becomes available, so that I can avoid recovery resurrecting deleted information. | P2-003, P2-022 | P2-023 | Not implemented / Not verified |
+| 62 | As an Administrator, I want to inspect only specifically authorized read-only commercial/financial/audit metadata, so that I can verify the academic financial workflow safely. | P2-015 | P2-023 | Not implemented / Not verified |
+| 63 | As an Athlete, I want to have application Administrator privilege excluded from medical access, so that I can keep the approved medical-data boundary intact. | P2-015, P2-018, P2-023 | P2-023 | Not implemented / Not verified |
+| 64 | As an Infrastructure Operator, I want to have operational access described separately from application permissions, so that I can avoid misleading security claims. | P2-015, P2-022 | P2-023 | Not implemented / Not verified |
+| 65 | As an Athlete, I want to have eligibility loss close affected open cooperation safely, so that I can prevent unauthorized continuation or data access. | P2-005, P2-008, P2-009, P2-012 | P2-023 | Not implemented / Not verified |
+| 66 | As an Athlete, I want to have restored eligibility require a new request, so that I can avoid reopening a previously closed contract. | P2-012, P2-014 | P2-023 | Not implemented / Not verified |
+| 67 | As a Public user, I want to receive clear Persian RTL validation, empty, loading, denial and failure states, so that I can understand real application outcomes on my device. | P2-005, P2-006, P2-007, P2-008, P2-009, P2-012, P2-013, P2-014, P2-016, P2-017, P2-018, P2-019 | P2-023 | Not implemented / Not verified |
+| 68 | As a Maintainer, I want to verify concurrency, authorization and actual MinIO behavior in isolated synthetic environments, so that I can protect existing application data while testing. | P2-001, P2-002, P2-003, P2-004, P2-007, P2-010, P2-011, P2-014, P2-017, P2-018, P2-020, P2-022, P2-023 | P2-023 | Not implemented / Not verified |
+| 69 | As a Professor, I want to run the cumulative real application and reproduce the documented journeys, so that I can evaluate actual delivered behavior. | P2-023, P2-024 | P2-024 | Not implemented / Not verified |
+| 70 | As a Professor, I want to inspect updated SRS, APIs, database diagrams, tests and independent review, so that I can trace implementation to the approved contract. | P2-024 | P2-024 | Not implemented / Not verified |
+| 71 | As a Professor, I want to read a standalone Persian RTL report with real screenshots and print output, so that I can evaluate the identified release without relying on the conversation. | P2-024, P2-025, P2-026 | P2-026 | Not implemented / Not verified |
+| 72 | As an Owner, I want to see source-bound acceptance, qualifications and authorized checkpoint identity, so that I can approve a truthful academic delivery without implicit Git or implementation authorization. | P2-026, P2-027, P2-028 | P2-028 | Not implemented / Not verified |
+
+## All17 approved decisions
+
+The requirement/source cells above preserve original PDF/rule/ADR/BASE traceability and all approved clarifications; Q coverage is derived from those cells, including ranges. Subsequent upload clarification preserves existing TP8/TP13 and is owned by P2-004/P2-017, not a replacement Q.
+
+| Decision | Implementation responsibility | Referenced acceptance sets | Final reconciliation |
+| --- | --- | --- | --- |
+| Q01 | P2-001, P2-002, P2-003, P2-004, P2-005, P2-006, P2-007, P2-008, P2-009, P2-010, P2-011, P2-012, P2-013, P2-014, P2-015, P2-016, P2-017, P2-018, P2-019, P2-020, P2-021, P2-022, P2-023, P2-024, P2-025, P2-026, P2-027 | P2-AC-001, P2-AC-002, P2-AC-003, P2-AC-004, P2-AC-012, P2-AC-071, P2-AC-072, P2-AC-073, P2-AC-085, P2-AC-090, P2-AC-091, P2-AC-095, P2-AC-097 | P2-023 technical verification; P2-027 final evidence reconciliation |
+| Q02 | P2-001, P2-002, P2-003, P2-004, P2-005, P2-006, P2-007, P2-008, P2-009, P2-010, P2-011, P2-012, P2-013, P2-014, P2-015, P2-016, P2-017, P2-018, P2-019, P2-020, P2-021, P2-022, P2-023, P2-024, P2-025, P2-026, P2-027 | P2-AC-002, P2-AC-006, P2-AC-034, P2-AC-056, P2-AC-072, P2-AC-081, P2-AC-085, P2-AC-091, P2-AC-097 | P2-023 technical verification; P2-027 final evidence reconciliation |
+| Q03 | P2-001, P2-002, P2-003, P2-004, P2-005, P2-006, P2-007, P2-008, P2-009, P2-010, P2-011, P2-012, P2-013, P2-014, P2-015, P2-016, P2-017, P2-018, P2-019, P2-020, P2-021, P2-022, P2-023, P2-024, P2-025, P2-026, P2-027 | P2-AC-009, P2-AC-011, P2-AC-012, P2-AC-026, P2-AC-031, P2-AC-043, P2-AC-072, P2-AC-085, P2-AC-091, P2-AC-097 | P2-023 technical verification; P2-027 final evidence reconciliation |
+| Q04 | P2-001, P2-002, P2-003, P2-004, P2-005, P2-006, P2-007, P2-008, P2-009, P2-010, P2-011, P2-012, P2-013, P2-014, P2-015, P2-016, P2-017, P2-018, P2-019, P2-020, P2-021, P2-022, P2-023, P2-024, P2-025, P2-026, P2-027 | P2-AC-014, P2-AC-015, P2-AC-019, P2-AC-021, P2-AC-022, P2-AC-024, P2-AC-025, P2-AC-045, P2-AC-051, P2-AC-052, P2-AC-053, P2-AC-070, P2-AC-072, P2-AC-085, P2-AC-091, P2-AC-097 | P2-023 technical verification; P2-027 final evidence reconciliation |
+| Q05 | P2-001, P2-002, P2-003, P2-004, P2-005, P2-006, P2-007, P2-008, P2-009, P2-010, P2-011, P2-012, P2-013, P2-014, P2-015, P2-016, P2-017, P2-018, P2-019, P2-020, P2-021, P2-022, P2-023, P2-024, P2-025, P2-026, P2-027 | P2-AC-001, P2-AC-002, P2-AC-003, P2-AC-004, P2-AC-005, P2-AC-006, P2-AC-007, P2-AC-008, P2-AC-009, P2-AC-010, P2-AC-030, P2-AC-031, P2-AC-037, P2-AC-043, P2-AC-071, P2-AC-072, P2-AC-073, P2-AC-081, P2-AC-084, P2-AC-085, P2-AC-091, P2-AC-097 | P2-023 technical verification; P2-027 final evidence reconciliation |
+| Q06 | P2-001, P2-002, P2-003, P2-004, P2-005, P2-006, P2-007, P2-008, P2-009, P2-010, P2-011, P2-012, P2-013, P2-014, P2-015, P2-016, P2-017, P2-018, P2-019, P2-020, P2-021, P2-022, P2-023, P2-024, P2-025, P2-026, P2-027 | P2-AC-011, P2-AC-012, P2-AC-014, P2-AC-017, P2-AC-018, P2-AC-024, P2-AC-025, P2-AC-026, P2-AC-027, P2-AC-028, P2-AC-029, P2-AC-030, P2-AC-031, P2-AC-072, P2-AC-073, P2-AC-076, P2-AC-078, P2-AC-079, P2-AC-085, P2-AC-091, P2-AC-097 | P2-023 technical verification; P2-027 final evidence reconciliation |
+| Q07 | P2-001, P2-002, P2-003, P2-004, P2-005, P2-006, P2-007, P2-008, P2-009, P2-010, P2-011, P2-012, P2-013, P2-014, P2-015, P2-016, P2-017, P2-018, P2-019, P2-020, P2-021, P2-022, P2-023, P2-024, P2-025, P2-026, P2-027 | P2-AC-013, P2-AC-014, P2-AC-017, P2-AC-018, P2-AC-019, P2-AC-022, P2-AC-025, P2-AC-028, P2-AC-029, P2-AC-046, P2-AC-047, P2-AC-048, P2-AC-072, P2-AC-074, P2-AC-080, P2-AC-083, P2-AC-085, P2-AC-091, P2-AC-097 | P2-023 technical verification; P2-027 final evidence reconciliation |
+| Q08 | P2-001, P2-002, P2-003, P2-004, P2-005, P2-006, P2-007, P2-008, P2-009, P2-010, P2-011, P2-012, P2-013, P2-014, P2-015, P2-016, P2-017, P2-018, P2-019, P2-020, P2-021, P2-022, P2-023, P2-024, P2-025, P2-026, P2-027 | P2-AC-015, P2-AC-016, P2-AC-020, P2-AC-021, P2-AC-022, P2-AC-025, P2-AC-029, P2-AC-040, P2-AC-046, P2-AC-048, P2-AC-052, P2-AC-053, P2-AC-072, P2-AC-073, P2-AC-074, P2-AC-078, P2-AC-085, P2-AC-091, P2-AC-097 | P2-023 technical verification; P2-027 final evidence reconciliation |
+| Q09 | P2-001, P2-002, P2-003, P2-004, P2-005, P2-006, P2-007, P2-008, P2-009, P2-010, P2-011, P2-012, P2-013, P2-014, P2-015, P2-016, P2-017, P2-018, P2-019, P2-020, P2-021, P2-022, P2-023, P2-024, P2-025, P2-026, P2-027 | P2-AC-003, P2-AC-012, P2-AC-019, P2-AC-031, P2-AC-032, P2-AC-033, P2-AC-034, P2-AC-035, P2-AC-036, P2-AC-037, P2-AC-039, P2-AC-042, P2-AC-056, P2-AC-059, P2-AC-072, P2-AC-073, P2-AC-075, P2-AC-076, P2-AC-081, P2-AC-085, P2-AC-089, P2-AC-091, P2-AC-097 | P2-023 technical verification; P2-027 final evidence reconciliation |
+| Q10 | P2-001, P2-002, P2-003, P2-004, P2-005, P2-006, P2-007, P2-008, P2-009, P2-010, P2-011, P2-012, P2-013, P2-014, P2-015, P2-016, P2-017, P2-018, P2-019, P2-020, P2-021, P2-022, P2-023, P2-024, P2-025, P2-026, P2-027 | P2-AC-006, P2-AC-010, P2-AC-043, P2-AC-044, P2-AC-052, P2-AC-053, P2-AC-072, P2-AC-085, P2-AC-091, P2-AC-097 | P2-023 technical verification; P2-027 final evidence reconciliation |
+| Q11 | P2-001, P2-002, P2-003, P2-004, P2-005, P2-006, P2-007, P2-008, P2-009, P2-010, P2-011, P2-012, P2-013, P2-014, P2-015, P2-016, P2-017, P2-018, P2-019, P2-020, P2-021, P2-022, P2-023, P2-024, P2-025, P2-026, P2-027 | P2-AC-018, P2-AC-019, P2-AC-020, P2-AC-021, P2-AC-022, P2-AC-023, P2-AC-024, P2-AC-025, P2-AC-027, P2-AC-029, P2-AC-040, P2-AC-045, P2-AC-046, P2-AC-047, P2-AC-048, P2-AC-049, P2-AC-050, P2-AC-051, P2-AC-052, P2-AC-053, P2-AC-054, P2-AC-055, P2-AC-061, P2-AC-070, P2-AC-072, P2-AC-074, P2-AC-076, P2-AC-078, P2-AC-079, P2-AC-083, P2-AC-085, P2-AC-088, P2-AC-091, P2-AC-097 | P2-023 technical verification; P2-027 final evidence reconciliation |
+| Q12 | P2-001, P2-002, P2-003, P2-004, P2-005, P2-006, P2-007, P2-008, P2-009, P2-010, P2-011, P2-012, P2-013, P2-014, P2-015, P2-016, P2-017, P2-018, P2-019, P2-020, P2-021, P2-022, P2-023, P2-024, P2-025, P2-026, P2-027 | P2-AC-010, P2-AC-033, P2-AC-036, P2-AC-037, P2-AC-038, P2-AC-041, P2-AC-059, P2-AC-060, P2-AC-064, P2-AC-070, P2-AC-072, P2-AC-073, P2-AC-076, P2-AC-079, P2-AC-081, P2-AC-085, P2-AC-088, P2-AC-091, P2-AC-097 | P2-023 technical verification; P2-027 final evidence reconciliation |
+| Q13 | P2-001, P2-002, P2-003, P2-004, P2-005, P2-006, P2-007, P2-008, P2-009, P2-010, P2-011, P2-012, P2-013, P2-014, P2-015, P2-016, P2-017, P2-018, P2-019, P2-020, P2-021, P2-022, P2-023, P2-024, P2-025, P2-026, P2-027 | P2-AC-016, P2-AC-025, P2-AC-035, P2-AC-036, P2-AC-038, P2-AC-039, P2-AC-040, P2-AC-041, P2-AC-053, P2-AC-059, P2-AC-060, P2-AC-062, P2-AC-064, P2-AC-070, P2-AC-072, P2-AC-073, P2-AC-074, P2-AC-076, P2-AC-079, P2-AC-084, P2-AC-085, P2-AC-091, P2-AC-097 | P2-023 technical verification; P2-027 final evidence reconciliation |
+| Q14 | P2-001, P2-002, P2-003, P2-004, P2-005, P2-006, P2-007, P2-008, P2-009, P2-010, P2-011, P2-012, P2-013, P2-014, P2-015, P2-016, P2-017, P2-018, P2-019, P2-020, P2-021, P2-022, P2-023, P2-024, P2-025, P2-026, P2-027 | P2-AC-010, P2-AC-015, P2-AC-016, P2-AC-017, P2-AC-022, P2-AC-023, P2-AC-041, P2-AC-042, P2-AC-051, P2-AC-055, P2-AC-061, P2-AC-062, P2-AC-063, P2-AC-064, P2-AC-065, P2-AC-066, P2-AC-067, P2-AC-070, P2-AC-072, P2-AC-073, P2-AC-074, P2-AC-076, P2-AC-078, P2-AC-079, P2-AC-080, P2-AC-081, P2-AC-082, P2-AC-083, P2-AC-085, P2-AC-086, P2-AC-087, P2-AC-088, P2-AC-089, P2-AC-090, P2-AC-091, P2-AC-095, P2-AC-097 | P2-023 technical verification; P2-027 final evidence reconciliation |
+| Q15 | P2-001, P2-002, P2-003, P2-004, P2-005, P2-006, P2-007, P2-008, P2-009, P2-010, P2-011, P2-012, P2-013, P2-014, P2-015, P2-016, P2-017, P2-018, P2-019, P2-020, P2-021, P2-022, P2-023, P2-024, P2-025, P2-026, P2-027 | P2-AC-021, P2-AC-038, P2-AC-039, P2-AC-056, P2-AC-057, P2-AC-058, P2-AC-059, P2-AC-060, P2-AC-061, P2-AC-062, P2-AC-070, P2-AC-072, P2-AC-073, P2-AC-076, P2-AC-078, P2-AC-079, P2-AC-080, P2-AC-082, P2-AC-083, P2-AC-085, P2-AC-086, P2-AC-088, P2-AC-090, P2-AC-091, P2-AC-097 | P2-023 technical verification; P2-027 final evidence reconciliation |
+| Q16 | P2-001, P2-002, P2-003, P2-004, P2-005, P2-006, P2-007, P2-008, P2-009, P2-010, P2-011, P2-012, P2-013, P2-014, P2-015, P2-016, P2-017, P2-018, P2-019, P2-020, P2-021, P2-022, P2-023, P2-024, P2-025, P2-026, P2-027 | P2-AC-033, P2-AC-051, P2-AC-055, P2-AC-068, P2-AC-069, P2-AC-072, P2-AC-073, P2-AC-075, P2-AC-076, P2-AC-085, P2-AC-088, P2-AC-091, P2-AC-097 | P2-023 technical verification; P2-027 final evidence reconciliation |
+| Q17 | P2-001, P2-002, P2-003, P2-004, P2-005, P2-006, P2-007, P2-008, P2-009, P2-010, P2-011, P2-012, P2-013, P2-014, P2-015, P2-016, P2-017, P2-018, P2-019, P2-020, P2-021, P2-022, P2-023, P2-024, P2-025, P2-026, P2-027 | P2-AC-001, P2-AC-004, P2-AC-005, P2-AC-023, P2-AC-024, P2-AC-025, P2-AC-029, P2-AC-031, P2-AC-042, P2-AC-049, P2-AC-053, P2-AC-060, P2-AC-063, P2-AC-070, P2-AC-072, P2-AC-073, P2-AC-075, P2-AC-076, P2-AC-078, P2-AC-079, P2-AC-085, P2-AC-089, P2-AC-091, P2-AC-097 | P2-023 technical verification; P2-027 final evidence reconciliation |
+
+## Model and operational ownership
+
+| Approved new/modified responsibility | Initial schema/mechanism owner | Integrated behavior/verification owners |
+| --- | --- | --- |
+| Athlete participation/audit additive columns, CommandReceipt, WorkItem | P2-002 | P2-008/009/012/015/020/023 |
+| CoachOffering | P2-005 | P2-006/007/008/012 |
+| ServicePackage | P2-006 | P2-008/009/013 |
+| Engagement/state/counter constraints | P2-007 | P2-008/009/012/013/014 |
+| AssessmentSection/ConsentGrant physical models | P2-008 | simple crypto helper P2-003; actual schema/consent contracts P2-008; active P2-016; purge P2-019 |
+| Invoice | P2-009 | P2-010/013/014/015 |
+| PaymentAttempt/ProviderEvent/LedgerPosting/RefundObligation/MockTransaction | P2-010 | P2-011/012/013/014/015/022 |
+| Attachment single-request IO status/quotas | P2-017 | adapter/ASGI P2-004; sharing P2-018; purge/orphan P2-019/020 |
+| Actual ledger function/runtime immutability/conservation proof | P2-010 | P2-023 cumulative verification; no early prototype blocks catalog |
+| Simple local data/backup encryption helper; operator manifest recovery owned by021/022 | P2-003 | P2-004/008/012/016–022 |
+| Singleton worker with durable pending/retry state | P2-002 | expiry008/009/012; provider/refund011/014; cleanup017/019/020; restore022 |
+| Daily backup encryption/7day age-out; matched application+ALL-Mock checkpoint and verified current privacy manifest | P2-021/P2-022 | P2-023 operational cumulative proof |
+
+This totals14 new tables, preserving18 existing tables and the32-table proposed cumulative inventory; actual migrations/catalog must be verified, not claimed delivered now. No artificial academic table target.
+
+## All eight academic obligations
+
+P2-DEL001 runnable cumulative app: all feature tickets +P2-023. DEL002 current SRS/API/technical docs: incremental every affected ticket, consolidated P2-024. DEL003 actual schema/migrations/cumulativeERD: schema-owning tickets, P2-023 execution and P2-024 catalog reconciliation. DEL004 real tests and independent review: every implementation ticket, consolidated P2-023. DEL005 reproducible professor demo/real screenshots: P2-024. DEL006 offline professional PersianRTL HTML/requiredPDF: P2-025 plus actual human gate P2-026. DEL007 acceptance reconciliation: P2-027. DEL008 actual authorized stable checkpoint: preparation P2-027, separate authorization and verification P2-028. The final98-set ledger preserves failures and EXT01/02 qualifications; no table count/deadline/professor approval is invented.
+
+
+## CP2-01 transfer and final-verification ownership
+
+- P2-001 owns only PG/Redis/runtime isolation and ordinary dependency/setup proof toward AC086/090; P2-004 owns the transferred actual storage evaluation/qualification/provenance/licensing/compatibility gate and private adapter. These existing multi-ticket ACs are not complete when001 closes.
+- P2-010 owns the actual ledger SQL/runtime immutability and conservation proof formerly prototyped in002. No ownership gap or early duplicate proof gate.
+- P2-018 owns AC060 new-request authorization and documented allowed in-flight completion; contributors004/012/016/017 retain their parts.
+- P2-021 owns AC066 daily encrypted matched backups/7day physical expiry and the authenticated current-state export format; P2-022 owns AC055 recovery contribution and AC067/087 integrity, source/target environment/checkpoint binding, current deletion/consent-revocation application and private-access fail-closed. A valid signature alone is not freshness evidence.
+- Final technical verification owners remain P2-023 (and024 for its existing documentation/setup sets);026 exact report human approval and028 separate release authority are unchanged. All98 requirements/ACs,72 stories,Q1-Q17 and8 delivery obligations retain stable IDs and identifiable ownership; no redefinition is a passing result. SILO evaluation is not substitution/adoption.
+
+### C07 independent-review corrections v0.2.1
+
+Existing ownership is unchanged: P2-021 implements AC066 effective-deletion expiry (including new backups during pending physical cleanup) and the manifest export; P2-022 implements AC067/087 complete current denial for engagement closure, eligibility loss, superseded shared assessment versions, consent withdrawal and explicit deletion. Missing coverage/currentness keeps private access disabled; no superseded-version fallback. P2-023 retains final integration verification. All98 pairs/72 stories/17 decision rows/8 delivery records and ticket predecessors/classifications remain unchanged; no acceptance pass is claimed.

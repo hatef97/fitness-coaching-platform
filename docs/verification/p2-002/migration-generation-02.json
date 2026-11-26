@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-26T11:31:11.829803+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "-v",
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\\apps\\engagements\\migrations:/app/apps/engagements/migrations:rw",
+    "test_runner",
+    "python",
+    "manage.py",
+    "makemigrations",
+    "engagements",
+    "--noinput"
+  ],
+  "exit_code": 0,
+  "stdout": "Migrations for 'engagements':\n  apps/engagements/migrations/0001_initial.py\n    + Create model WorkItem\n    + Create model CommandReceipt\n",
+  "stderr": "time=\"2026-11-26T15:01:06+03:30\" level=warning msg=\"Found orphan containers ([fcp-p1002-tests-mailpit_test-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"\n"
+}

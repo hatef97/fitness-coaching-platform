@@ -42,7 +42,7 @@ def authorize_operator(operator_id, credential, action):
             raise OperatorDenied()
         permissions = row.get("permissions")
         if (not isinstance(permissions, list) or
-                not all(value in {"provision_admin", "reset_admin_password", "reset_admin_mfa"} for value in permissions) or
+                not all(value in {"provision_admin", "reset_admin_password", "reset_admin_mfa", "provision_demo_coach"} for value in permissions) or
                 action not in permissions):
             raise OperatorDenied(operator_id)
         return VerifiedOperator(operator_id, action)

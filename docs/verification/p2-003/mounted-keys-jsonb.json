@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-26T16:23:48.040658+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phase2-test/compose.env",
+    "-f",
+    "infra/compose.phase2-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "encryption_probe"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"assessment_models_not_claimed\": true, \"mounted_original_keys_preserved\": true, \"runtime_role_jsonb_roundtrip\": true, \"storage_used\": false, \"temporary_table_only\": true}\n",
+  "stderr": "time=\"2026-11-26T19:53:45+03:30\" level=warning msg=\"Found orphan containers ([fcp-p2-test-backend_browser-1 fcp-p2-test-frontend_browser-1 fcp-p2-test-gateway_browser-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"\n"
+}

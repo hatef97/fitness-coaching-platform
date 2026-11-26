@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-26T15:17:44.524832+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/coaching/tests/test_profiles.py",
+    "tests/test_operations_configuration.py",
+    "-q",
+    "-k",
+    "provisioning_requires or each_eligibility_audit or new_operator_store",
+    "-o",
+    "cache_dir=/tmp/pytest-cache"
+  ],
+  "exit_code": 1,
+  "stdout": "..F                                                                      [100%]\n=================================== FAILURES ===================================\n_ test_new_operator_store_has_explicit_permissions_and_never_overwrites_existing _\n\ntmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_new_operator_store_has_ex0')\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f1f4b0b47c0>\ncapsys = <_pytest.capture.CaptureFixture object at 0x7f1f4b0d3230>\n\n    def test_new_operator_store_has_explicit_permissions_and_never_overwrites_existing(tmp_path, monkeypatch, capsys):\n        import importlib.util\n        import json\n        import secrets\n        import sys\n        import pytest\n        from django.contrib.auth.hashers import check_password\n        root = Path(__file__).resolve().parents[2]\n        spec = importlib.util.spec_from_file_location(\"prepare_operator\", root / \"scripts/prepare-operator.py\")\n        setup = importlib.util.module_from_spec(spec)\n>       spec.loader.exec_module(setup)\n\ntests/test_operations_configuration.py:17: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n<frozen importlib._bootstrap_external>:759: in exec_module\n    ???\n<frozen importlib._bootstrap_external>:896: in get_code\n    ???\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <_frozen_importlib_external.SourceFileLoader object at 0x7f1f4af45790>\npath = '/scripts/prepare-operator.py'\n\n>   ???\nE   FileNotFoundError: [Errno 2] No such file or directory: '/scripts/prepare-operator.py'\n\n<frozen importlib._bootstrap_external>:954: FileNotFoundError\n=========================== short test summary info ============================\nFAILED tests/test_operations_configuration.py::test_new_operator_store_has_explicit_permissions_and_never_overwrites_existing\n1 failed, 2 passed, 12 deselected in 4.44s\n",
+  "stderr": "time=\"2026-11-26T18:47:35+03:30\" level=warning msg=\"Found orphan containers ([fcp-p1002-tests-mailpit_test-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"\n"
+}

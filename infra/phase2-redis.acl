@@ -1,0 +1,4 @@
+# Internal isolated fixture only; this is an identity marker, not a secret or
+# a production authentication boundary. Preserve normal private Redis behavior.
+user default on nopass ~* &* +@all
+user fcp_phase2_isolated_v1 off

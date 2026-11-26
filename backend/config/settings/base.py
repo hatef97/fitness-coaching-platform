@@ -32,6 +32,10 @@ INSTALLED_APPS = [
     "apps.accounts.apps.AccountsConfig",
     "apps.public_auth.apps.PublicAuthConfig",
     "apps.security_audit.apps.SecurityAuditConfig",
+    "apps.coaching.apps.CoachingConfig",
+    "apps.engagements.apps.EngagementsConfig",
+    "apps.assessments.apps.AssessmentsConfig",
+    "apps.finance.apps.FinanceConfig",
 ]
 MIDDLEWARE = [
     "shared.middleware.PrivateResponseMiddleware",

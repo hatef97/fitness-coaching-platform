@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-26T11:55:50.152432+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phase2-test/compose.env",
+    "-f",
+    "infra/compose.phase2-test.yaml",
+    "-f",
+    "infra/compose.phase2-browser.yaml",
+    "up",
+    "-d",
+    "--no-deps",
+    "backend_browser",
+    "frontend_browser",
+    "gateway_browser"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Error response from daemon: i/o timeout\n"
+}

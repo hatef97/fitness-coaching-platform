@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-26T11:56:53.733835+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phase2-test/compose.env",
+    "-f",
+    "infra/compose.phase2-test.yaml",
+    "-f",
+    "infra/compose.phase2-browser.yaml",
+    "up",
+    "-d",
+    "--no-deps",
+    "backend_browser",
+    "frontend_browser",
+    "gateway_browser"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "Network fcp-p2-test_phase2_browser_edge  Creating\nNetwork fcp-p2-test_phase2_browser_edge  Created\nContainer fcp-p2-test-backend_browser-1  Creating\nContainer fcp-p2-test-gateway_browser-1  Creating\nContainer fcp-p2-test-frontend_browser-1  Creating\nContainer fcp-p2-test-gateway_browser-1  Created\nContainer fcp-p2-test-frontend_browser-1  Created\nContainer fcp-p2-test-backend_browser-1  Created\nContainer fcp-p2-test-backend_browser-1  Starting\nContainer fcp-p2-test-gateway_browser-1  Starting\nContainer fcp-p2-test-frontend_browser-1  Starting\nContainer fcp-p2-test-gateway_browser-1  Started\nContainer fcp-p2-test-frontend_browser-1  Started\nContainer fcp-p2-test-backend_browser-1  Started\n"
+}

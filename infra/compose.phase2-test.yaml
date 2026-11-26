@@ -1,0 +1,160 @@
+name: fcp-p2-test
+services:
+  postgres_test:
+    image: postgres:17.12-bookworm
+    command: ["postgres", "-c", "shared_buffers=16MB", "-c", "max_connections=30"]
+    environment:
+      POSTGRES_DB: fcp_phase2_test
+      POSTGRES_USER: fcp_phase2_bootstrap
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets: [postgres_password, database_password, migration_password]
+    volumes:
+      - phase2_postgres_data:/var/lib/postgresql/data
+      - ./postgres-init.sql:/docker-entrypoint-initdb.d/01-application-role.sql:ro
+      - ./phase2-test-init.sql:/docker-entrypoint-initdb.d/02-isolated-marker.sql:ro
+    networks: [phase2_private]
+    mem_limit: 192m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fcp_phase2_bootstrap -d fcp_phase2_test"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    security_opt: ["no-new-privileges:true"]
+  redis_test:
+    image: redis:8.10.3-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "32mb", "--maxmemory-policy", "noeviction", "--aclfile", "/run/phase2-redis.acl"]
+    volumes:
+      - phase2_redis_data:/data
+      - ./phase2-redis.acl:/run/phase2-redis.acl:ro
+    networks: [phase2_private]
+    mem_limit: 64m
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    security_opt: ["no-new-privileges:true"]
+  minio:
+    # Historical rejected candidate, retained for evidence only. Never started
+    # by foundation commands; P2-004 must qualify a replacement before use.
+    profiles: [unapproved-storage]
+    image: fcp-phase2-minio:7aac2a2-go1.26.11
+    environment:
+      MINIO_ROOT_USER_FILE: /run/secrets/minio_root_user
+      MINIO_ROOT_PASSWORD_FILE: /run/secrets/minio_root_password
+      MINIO_BROWSER: "off"
+      GOMAXPROCS: "2"
+      GOMEMLIMIT: 256MiB
+    secrets: [minio_root_user, minio_root_password]
+    volumes: [phase2_minio_data:/data]
+    networks: [phase2_private]
+    mem_limit: 384m
+    security_opt: ["no-new-privileges:true"]
+  storage_bootstrap:
+    profiles: [unapproved-storage]
+    image: fcp-phase2-backend-test
+    build:
+      context: ../backend
+      target: test
+    command: ["python", "/probe/verify-phase2-services.py", "--bootstrap"]
+    environment:
+      FCP_PHASE2_PROFILE: phase2-test
+      PYTHONDONTWRITEBYTECODE: "1"
+    secrets: [minio_root_user, minio_root_password, minio_app_access, minio_app_secret]
+    volumes:
+      - ../scripts:/probe:ro
+      - ${FCP_STATE_DIR:?}/target.json:/run/phase2-target.json:ro
+    networks: [phase2_private]
+    mem_limit: 192m
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    security_opt: ["no-new-privileges:true"]
+  migration_rehearsal:
+    profiles: [compatibility]
+    image: fcp-phase2-backend-test
+    command: ["python", "/probe/verify-phase2-migrations.py"]
+    environment:
+      FCP_PHASE2_PROFILE: phase2-test
+      PYTHONDONTWRITEBYTECODE: "1"
+    secrets: [database_password, migration_password, django_secret]
+    volumes:
+      - ../scripts:/probe:ro
+      - ${FCP_STATE_DIR:?}/target.json:/run/phase2-target.json:ro
+    networks: [phase2_private]
+    mem_limit: 256m
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    depends_on:
+      postgres_test: {condition: service_healthy}
+    security_opt: ["no-new-privileges:true"]
+  compatibility:
+    profiles: [unapproved-storage]
+    image: fcp-phase2-backend-test
+    command: ["python", "/probe/verify-phase2-services.py"]
+    environment:
+      FCP_PHASE2_PROFILE: phase2-test
+      PYTHONDONTWRITEBYTECODE: "1"
+    secrets: [database_password, migration_password, minio_app_access, minio_app_secret, assessment_key]
+    volumes:
+      - ../scripts:/probe:ro
+      - ${FCP_STATE_DIR:?}/target.json:/run/phase2-target.json:ro
+    networks: [phase2_private]
+    mem_limit: 256m
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    depends_on:
+      postgres_test: {condition: service_healthy}
+      redis_test: {condition: service_healthy}
+    security_opt: ["no-new-privileges:true"]
+  encryption_probe:
+    profiles: [encryption-probe]
+    image: fcp-phase2-backend-test
+    command: ["python", "/probe/verify-phase2-encryption.py"]
+    environment:
+      FCP_PHASE2_PROFILE: phase2-test
+      FCP_DATA_ENVIRONMENT_ID: fcp-p2-test
+      FCP_ASSESSMENT_KEY_FILE: /run/secrets/assessment_key
+      FCP_BACKUP_KEY_FILE: /run/secrets/backup_key
+      PYTHONDONTWRITEBYTECODE: "1"
+    secrets: [database_password, assessment_key, backup_key]
+    volumes:
+      - ../backend:/app:ro
+      - ../scripts:/probe:ro
+      - ${FCP_STATE_DIR:?}/target.json:/run/phase2-target.json:ro
+    networks: [phase2_private]
+    mem_limit: 192m
+    tmpfs: ["/tmp:size=24m,mode=1777"]
+    security_opt: ["no-new-privileges:true"]
+  foundations:
+    profiles: [foundations]
+    image: fcp-phase2-backend-test
+    command: ["python", "/probe/verify-phase2-services.py", "--foundations"]
+    environment:
+      FCP_PHASE2_PROFILE: phase2-test
+      PYTHONDONTWRITEBYTECODE: "1"
+    secrets: [database_password, migration_password, assessment_key]
+    volumes:
+      - ../scripts:/probe:ro
+      - ${FCP_STATE_DIR:?}/target.json:/run/phase2-target.json:ro
+    networks: [phase2_private]
+    mem_limit: 256m
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    depends_on:
+      postgres_test: {condition: service_healthy}
+      redis_test: {condition: service_healthy}
+    security_opt: ["no-new-privileges:true"]
+networks:
+  phase2_private:
+    internal: true
+volumes:
+  phase2_postgres_data: {}
+  phase2_redis_data: {}
+  phase2_minio_data: {}
+secrets:
+  postgres_password: {file: "${FCP_STATE_DIR:?}/secrets/postgres_password"}
+  database_password: {file: "${FCP_STATE_DIR:?}/secrets/database_password"}
+  migration_password: {file: "${FCP_STATE_DIR:?}/secrets/migration_password"}
+  minio_root_user: {file: "${FCP_STATE_DIR:?}/secrets/minio_root_user"}
+  minio_root_password: {file: "${FCP_STATE_DIR:?}/secrets/minio_root_password"}
+  minio_app_access: {file: "${FCP_STATE_DIR:?}/secrets/minio_app_access"}
+  minio_app_secret: {file: "${FCP_STATE_DIR:?}/secrets/minio_app_secret"}
+  assessment_key: {file: "${FCP_STATE_DIR:?}/secrets/assessment_key"}
+  backup_key: {file: "${FCP_STATE_DIR:?}/secrets/backup_key"}
+  django_secret: {file: "${FCP_STATE_DIR:?}/secrets/django_secret"}

@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-26T16:25:10.652030+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "-v",
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\docs\\verification\\p2-003:/evidence",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests",
+    "apps/admin_security/tests/test_gate.py",
+    "apps/admin_security/tests/test_enrollment.py",
+    "tests/test_phase2_configuration.py",
+    "tests/test_phase2_build.py",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/backend-regressions.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "........................................................................ [ 91%]\nFF.....                                                                  [100%]\n=================================== FAILURES ===================================\n___ test_isolated_storage_has_no_published_ports_or_bootstrap_keys_in_probe ____\n\n    def test_isolated_storage_has_no_published_ports_or_bootstrap_keys_in_probe():\n>       config = yaml.safe_load((ROOT / \"infra/compose.phase2-test.yaml\").read_text())\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_phase2_configuration.py:34: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n/usr/local/lib/python3.14/pathlib/__init__.py:787: in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = PosixPath('/infra/compose.phase2-test.yaml'), mode = 'r', buffering = -1\nencoding = 'locale', errors = None, newline = None\n\n    def open(self, mode='r', buffering=-1, encoding=None,\n             errors=None, newline=None):\n        \"\"\"\n        Open the file pointed to by this path and return a file object, as\n        the built-in open() function does.\n        \"\"\"\n        if \"b\" not in mode:\n            encoding = io.text_encoding(encoding)\n>       return io.open(self, mode, buffering, encoding, errors, newline)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       FileNotFoundError: [Errno 2] No such file or directory: '/infra/compose.phase2-test.yaml'\n\n/usr/local/lib/python3.14/pathlib/__init__.py:771: FileNotFoundError\n__ test_foundations_can_run_without_starting_or_mounting_unqualified_storage ___\n\n    def test_foundations_can_run_without_starting_or_mounting_unqualified_storage():\n>       config = yaml.safe_load((ROOT / \"infra/compose.phase2-test.yaml\").read_text())\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_phase2_configuration.py:49: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n/usr/local/lib/python3.14/pathlib/__init__.py:787: in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = PosixPath('/infra/compose.phase2-test.yaml'), mode = 'r', buffering = -1\nencoding = 'locale', errors = None, newline = None\n\n    def open(self, mode='r', buffering=-1, encoding=None,\n             errors=None, newline=None):\n        \"\"\"\n        Open the file pointed to by this path and return a file object, as\n        the built-in open() function does.\n        \"\"\"\n        if \"b\" not in mode:\n            encoding = io.text_encoding(encoding)\n>       return io.open(self, mode, buffering, encoding, errors, newline)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       FileNotFoundError: [Errno 2] No such file or directory: '/infra/compose.phase2-test.yaml'\n\n/usr/local/lib/python3.14/pathlib/__init__.py:771: FileNotFoundError\n=========================== short test summary info ============================\nFAILED tests/test_phase2_configuration.py::test_isolated_storage_has_no_published_ports_or_bootstrap_keys_in_probe\nFAILED tests/test_phase2_configuration.py::test_foundations_can_run_without_starting_or_mounting_unqualified_storage\n2 failed, 77 passed in 26.67s\n",
+  "stderr": "time=\"2026-11-26T19:54:38+03:30\" level=warning msg=\"Found orphan containers ([fcp-p1002-tests-mailpit_test-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"\n",
+  "source_sha256": {
+    "backend/apps/assessments/encryption.py": "0dd24588d72f981b15beba69e590c657fa4994a4f3d7ae056e1815918f3ad607",
+    "backend/apps/assessments/tests/test_encryption.py": "9bbd162840e904715c098fcae08169509e9c8e20fae864b68de77e29a638b76b",
+    "scripts/verify-phase2-encryption.py": "6d8308a5b27c8ee74aaffd6b759ffc834b7cc9e6c5d787aadbd6981d695dfd78",
+    "infra/compose.phase2-test.yaml": "68e48bcae79d32d8f9fbd33e34a91e220758fc9b54f8527c5ce943edf5cc41f2"
+  },
+  "source_changed_during_run": false
+}

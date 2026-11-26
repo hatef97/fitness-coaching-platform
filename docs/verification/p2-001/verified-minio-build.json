@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-25T22:14:45.247014+00:00",
+  "finished_utc": "2026-11-25T22:21:19.620657+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "python",
+    "scripts/build-phase2-storage.py"
+  ],
+  "exit_code": 1,
+  "stdout": "Verifying pinned toolchain archive and extracted files\nVerifying pinned MinIO source archive and extracted files\nVerifying cached Go modules before compilation\n",
+  "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\scripts\\build-phase2-storage.py\", line 163, in <module>\n    subprocess.run([\"docker\", \"build\", \"--network=none\", \"-f\", str(ROOT / \"infra/minio/Dockerfile\"), \"-t\", pins[\"image\"], str(context)], check=True)\n    ^^^^^^\n  File \"C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\scripts\\build-phase2-storage.py\", line 152, in main\n    owned_build_path(context)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^\n  File \"C:\\Users\\Asus\\AppData\\Roaming\\uv\\python\\cpython-3.14.10-windows-x86_64-none\\Lib\\subprocess.py\", line 578, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['C:\\\\Users\\\\Asus\\\\Desktop\\\\my projects\\\\fitness-coaching-platform\\\\.tools\\\\phase2-build\\\\toolchain\\\\go\\\\bin\\\\go.exe', 'mod', 'verify']' returned non-zero exit status 4294967295.\n",
+  "source_identity": {
+    "before": {
+      "sha256": "14af96642634f0da76d0fbb359b1764518ec22314e24545070057e020f61bb38",
+      "manifest": "docs/verification/source-identities/14af96642634f0da76d0fbb359b1764518ec22314e24545070057e020f61bb38.json",
+      "files": 491
+    },
+    "after": {
+      "sha256": "bf05333bf0b3c454c88ea864a1dc7a068390ac7a06363d6d7c53140d64bc5026",
+      "manifest": "docs/verification/source-identities/bf05333bf0b3c454c88ea864a1dc7a068390ac7a06363d6d7c53140d64bc5026.json",
+      "files": 491
+    },
+    "changed_during_command": true
+  }
+}

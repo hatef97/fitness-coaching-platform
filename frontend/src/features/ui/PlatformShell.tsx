@@ -38,7 +38,7 @@ export function AuthFrame({ children, mode }: { children: ReactNode; mode: "regi
 
 export function AccountShell({ children, title, role, name, complete, view, actions }: {
   children: ReactNode; title: string; role?: "ATHLETE" | "COACH"; name?: string; complete?: boolean;
-  view: "complete" | "profile" | "athlete" | "coach"; actions: ReactNode;
+  view: "complete" | "profile" | "athlete" | "coach" | "professional" | "packages" | "capacity"; actions: ReactNode;
 }) {
   const dashboard = role && complete ? accountHome({ role, profile_complete: complete }) : "/complete-profile";
   return <div className={styles.workspace}>
@@ -47,7 +47,11 @@ export function AccountShell({ children, title, role, name, complete, view, acti
       <aside className={styles.sidebar} aria-label="ناوبری حساب">
         <div className={styles.identity}><span className={styles.avatar} aria-hidden="true">{Array.from(name?.trim() || "ه")[0]}</span><strong><bdi>{name || "به هم‌قدم خوش آمدید"}</bdi></strong><small>{role ? role === "ATHLETE" ? "حساب ورزشکار" : "حساب مربی" : "در حال دریافت حساب"}</small></div>
         <nav aria-label="بخش‌های حساب">{role && complete && <Link href={dashboard} aria-current={view === "athlete" || view === "coach" ? "page" : undefined}><span aria-hidden="true">◈</span> داشبورد من</Link>}
-          <Link href={complete ? "/account/profile" : "/complete-profile"} aria-current={view === "profile" || view === "complete" ? "page" : undefined}><span aria-hidden="true">◎</span> {complete ? "پروفایل من" : "تکمیل حساب"}</Link></nav>
+          <Link href={complete ? "/account/profile" : "/complete-profile"} aria-current={view === "profile" || view === "complete" ? "page" : undefined}><span aria-hidden="true">◎</span> {complete ? "پروفایل من" : "تکمیل حساب"}</Link>
+          <Link href="/coaches">مربیان هم‌قدم</Link>
+          {role === "COACH" && complete && <><Link href="/coach/professional-profile" aria-current={view === "professional" ? "page" : undefined}>معرفی حرفه‌ای من</Link>
+            <Link href="/coach/packages" aria-current={view === "packages" ? "page" : undefined}>بسته‌های خدمت من</Link>
+            <Link href="/coach/capacity" aria-current={view === "capacity" ? "page" : undefined}>ظرفیت همکاری</Link></>}</nav>
         <p className={styles.sidebarFoot}>یک قدم کوچک،<br />شروع یک همراهی بهتر.</p>
       </aside>
       <main className={styles.workspaceMain}><div className={styles.pageHeading}><p className={styles.eyebrow}>هم‌قدم / حساب شخصی</p><h1>{title}</h1></div>{children}</main>

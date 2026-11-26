@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-26T15:35:35.493897+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "-v",
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\docs\\verification\\p2-006:/evidence",
+    "test_runner",
+    "pytest",
+    "apps/coaching/tests",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/coaching-01.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "..............................                                           [100%]\n30 passed in 10.44s\n",
+  "stderr": "time=\"2026-11-26T19:05:17+03:30\" level=warning msg=\"Found orphan containers ([fcp-p1002-tests-mailpit_test-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"\n"
+}

@@ -26,3 +26,46 @@ def record_event(action, outcome, *, reason, target=None, target_reference=None,
     return Event.objects.create(action=action, outcome=outcome, reason=audit_reason(reason),
         target=target, target_reference=target.pk if target is not None else target_reference,
         operator_id=operator_id, unverified_operator_claim=claim, administrator_actor=administrator)
+
+
+BUSINESS_ACTIONS = frozenset({
+    "COACH_PROFILE_UPDATED", "COACH_PROVISIONED", "COACH_ELIGIBILITY_REVOKED",
+    "PACKAGE_CREATED", "PACKAGE_UPDATED", "CAPACITY_CHANGED", "ENGAGEMENT_REQUESTED",
+    "ENGAGEMENT_ACCEPTED", "ENGAGEMENT_REJECTED", "ENGAGEMENT_CLOSED", "ENGAGEMENT_ACTIVATED",
+    "ASSESSMENT_SHARED", "CONSENT_WITHDRAWN", "ASSESSMENT_DELETED", "PAYMENT_OBSERVED",
+    "REFUND_CONFIRMED", "FILE_UPLOADED", "FILE_ACCESSED", "FILE_DELETED", "ELIGIBILITY_CHANGED",
+})
+BUSINESS_RESOURCES = frozenset({"coach_offering", "service_package", "engagement",
+    "assessment_section", "attachment", "invoice", "payment_attempt", "refund", "user"})
+BUSINESS_STATES = frozenset({"REQUESTED", "ACCEPTED", "ACTIVE", "REJECTED", "RESPONSE_EXPIRED",
+    "PAYMENT_EXPIRED", "CANCELLED", "UNFULFILLED"})
+BUSINESS_REASONS = frozenset({"ATHLETE_WITHDRAWAL", "COACH_REJECTION", "PARTY_CANCELLATION",
+    "ESSENTIAL_CONSENT_WITHDRAWN", "ATHLETE_INACTIVE", "COACH_INACTIVE", "COACH_ELIGIBILITY_REVOKED",
+    "UNDERAGE_DISCOVERED", "RESPONSE_DEADLINE", "PAYMENT_DEADLINE", "TERM_UNFULFILLED", "USER_REASON"})
+
+
+def record_business_event(action, *, actor=None, resource_kind, resource_id, metadata=None, operator_id=""):
+    """Separate finite business interface: never accept text bodies or arbitrary metadata."""
+    from uuid import UUID
+    if action not in BUSINESS_ACTIONS or resource_kind not in BUSINESS_RESOURCES:
+        raise ValueError("Unsupported business audit type")
+    if operator_id and not operator_identifier(operator_id):
+        raise ValueError("Invalid verified business operator identifier")
+    metadata = {} if metadata is None else dict(metadata)
+    if set(metadata) - {"revision", "state", "reason_code", "section_id", "file_id", "old_limit", "new_limit"}:
+        raise ValueError("Unsupported business audit metadata")
+    if "revision" in metadata and (type(metadata["revision"]) is not int or metadata["revision"] < 0):
+        raise ValueError("Invalid audit revision")
+    for key in ("old_limit", "new_limit"):
+        if key in metadata and (action != "CAPACITY_CHANGED" or type(metadata[key]) is not int or not 0 <= metadata[key] <= 2147483647):
+            raise ValueError("Invalid capacity audit metadata")
+    if "state" in metadata and metadata["state"] not in BUSINESS_STATES:
+        raise ValueError("Invalid audit state")
+    if "reason_code" in metadata and metadata["reason_code"] not in BUSINESS_REASONS:
+        raise ValueError("Invalid audit reason")
+    for key in ("section_id", "file_id"):
+        if key in metadata:
+            metadata[key] = str(UUID(str(metadata[key])))
+    return Event.objects.create(action="P2_" + action, outcome="SUCCESS", actor_user=actor,
+        resource_kind=resource_kind, resource_reference=UUID(str(resource_id)),
+        metadata=metadata, operator_id=operator_id, reason="Phase2 business outcome")

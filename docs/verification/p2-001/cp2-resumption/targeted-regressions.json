@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-26T11:26:50.214179+00:00",
+  "command": [
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "backend/tests/test_phase2_configuration.py",
+    "backend/tests/test_phase2_build.py",
+    "backend/tests/test_infrastructure.py",
+    "backend/tests/test_database_safety.py",
+    "-q"
+  ],
+  "cwd": null,
+  "exit_code": 0,
+  "stdout": "................                                                         [100%]\n16 passed in 10.41s\n",
+  "stderr": "",
+  "baseline_head": "319f718de53822ef48b11b6d94992b13d92e08b3",
+  "limitation": "Targeted foundation verification, not final Phase2 acceptance"
+}

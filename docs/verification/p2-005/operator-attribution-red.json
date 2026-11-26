@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-26T12:00:16.790351+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/coaching/tests/test_profiles.py",
+    "-q",
+    "-k",
+    "each_eligibility_audit",
+    "-o",
+    "cache_dir=/tmp/pytest-cache"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n___________ test_each_eligibility_audit_keeps_its_verified_operator ____________\n\ndemo_operator = None\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f6c5deca9e0>\n\n    @pytest.mark.django_db(transaction=True)\n    def test_each_eligibility_audit_keeps_its_verified_operator(demo_operator, monkeypatch):\n        import os\n        from pathlib import Path\n        from django.contrib.auth.hashers import make_password\n        from apps.security_audit.models import Event\n        _, _, _, user_id = coach_browser()\n        call_command(\"provision_phase2_demo_coach\", user_id=user_id, operator_id=\"synthetic-operator\", confirm_synthetic=True)\n        granted = Event.objects.get(action=\"P2_COACH_PROVISIONED\")\n>       assert granted.operator_id == \"synthetic-operator\"\nE       AssertionError: assert '' == 'synthetic-operator'\nE         \nE         - synthetic-operator\n\napps/coaching/tests/test_profiles.py:119: AssertionError\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 255aa28c-2734-4baa-919d-bf74c8aa90d8; eligibility updated, credentials remain unverified.\n=========================== short test summary info ============================\nFAILED apps/coaching/tests/test_profiles.py::test_each_eligibility_audit_keeps_its_verified_operator\n1 failed, 10 deselected in 5.93s\n",
+  "stderr": "time=\"2026-11-26T15:30:00+03:30\" level=warning msg=\"Found orphan containers ([fcp-p1002-tests-mailpit_test-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"\n"
+}

@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-26T16:00:12.451787+00:00",
+  "command": [
+    "npm.cmd",
+    "run",
+    "typecheck"
+  ],
+  "cwd": "frontend",
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 typecheck\n> next typegen && tsc --noEmit\n\nGenerating route types...\n\u00e2\u0153\u201c Types generated successfully\n",
+  "stderr": "",
+  "source_sha256": {
+    "backend/apps/coaching/api.py": "98cb64e5b5a745491eb057c8c12f4f7cec4f1d9f24e397d128f8d2eb6c14d9d1",
+    "backend/apps/coaching/apps.py": "5ed9c5a6595a1c8c7ad971a7bc4b4e4ad5191892264a196b764418c50b06a9f9",
+    "backend/apps/coaching/models.py": "f9150709e3cbae309415bed111296f02f2479546adeba7363ced598d66a140c1",
+    "backend/apps/coaching/services.py": "3b7835a4da0d1ba7286681611ff2b3eaa5be19d16589c2c8825ddc3778316d07",
+    "backend/apps/coaching/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/coaching/management/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "backend/apps/coaching/migrations/0001_initial.py": "d1bf0352ddefe5487522da88e99fe7d1877997aeb7719eda421ae361ae0d4f8a",
+    "backend/apps/coaching/migrations/0002_servicepackage.py": "3c73e0d0bc0e425b3dee5c535c6a7b5c8074069a7d8d5ded8de5cbe12e6eb489",
+    "backend/apps/coaching/migrations/0003_package_identity_guard.py": "109a20e2f65af7acaee819ff1ef2daa8d598c9562f37672cc8533e47668d6ee7",
+    "backend/apps/coaching/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/coaching/tests/test_packages.py": "cd9d660b772b3667c1225aaaeac87447d2aa2291727451966cbb3b3b6fe37c98",
+    "backend/apps/coaching/tests/test_profiles.py": "335eab0a3e4dc69ea1891d97adc24d487b84342b9d923d4e0c8e7de163a14bfa",
+    "backend/apps/coaching/tests/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "backend/apps/coaching/management/commands/provision_phase2_demo_coach.py": "c204dffcedf88e59ef0008cb1f91568023f22babda4f93c6dc90455f2d48a21a",
+    "backend/apps/coaching/management/commands/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "frontend/src/features/coaching/api.ts": "4102054cdb95ca3441d03e8c394ae8ca3d7342c396655fcf19a7a7830ff0efbb",
+    "frontend/src/features/coaching/CoachDirectory.tsx": "b06693b22549227172592185bd2990f135bb5c3b86cab343420bec9b2efe4bea",
+    "frontend/src/features/coaching/coaching.module.css": "8b34fb72248e3f75ff332485732f4f68a793832b689544c7eab8c361290a50f9",
+    "frontend/src/features/coaching/CoachProfessionalProfile.tsx": "6382a39c613fd153b30003b02c3d0d2f257639ae082fe2cf6534a73b220d0804",
+    "frontend/src/features/coaching/money.ts": "83ed21bc23227dba84d17b5bedd0d310c11ebfe373366054baa24690b6e52ce8",
+    "frontend/src/features/coaching/PackageCard.tsx": "1f0b57183e885bdf1f6abc233dcda2219462f8eeb1ea782f004d1402871f5a12",
+    "frontend/src/features/coaching/PackageManager.tsx": "dca530d90330b2eb50dc63ffd1bc3d13229dcb602a7f69ff212f42307724fdee"
+  },
+  "source_changed_during_run": false
+}

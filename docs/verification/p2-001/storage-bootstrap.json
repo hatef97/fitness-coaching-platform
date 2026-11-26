@@ -1,0 +1,33 @@
+{
+  "started_utc": "2026-11-25T22:13:14.170283+00:00",
+  "finished_utc": "2026-11-25T22:13:21.050032+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phase2-test/compose.env",
+    "-f",
+    "infra/compose.phase2-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "storage_bootstrap"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"bootstrap\": \"private bucket and separate restricted application identity configured\"}\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "44b876d80b29247ec20f54096170b715163c8057cb46a9ef01046715578b2345",
+      "manifest": "docs/verification/source-identities/44b876d80b29247ec20f54096170b715163c8057cb46a9ef01046715578b2345.json",
+      "files": 491
+    },
+    "after": {
+      "sha256": "44b876d80b29247ec20f54096170b715163c8057cb46a9ef01046715578b2345",
+      "manifest": "docs/verification/source-identities/44b876d80b29247ec20f54096170b715163c8057cb46a9ef01046715578b2345.json",
+      "files": 491
+    },
+    "changed_during_command": false
+  }
+}

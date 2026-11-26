@@ -1,0 +1,39 @@
+{
+  "started_utc": "2026-11-25T21:57:54.858025+00:00",
+  "finished_utc": "2026-11-25T21:58:07.346955+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "backend",
+    "--frozen",
+    "pip-audit",
+    "-r",
+    ".local/phase2-test/dependency-audit.txt",
+    "--no-deps",
+    "--disable-pip",
+    "--progress-spinner",
+    "off",
+    "-f",
+    "json",
+    "-o",
+    "docs/verification/p2-001/dependency-audit.json"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "WARNING:pip_audit._cli:--no-deps is supported, but users are encouraged to fully hash their pinned dependencies\nWARNING:pip_audit._cli:Consider using a tool like `pip-compile`: https://pip-tools.readthedocs.io/en/latest/#using-hashes\nNo known vulnerabilities found\n",
+  "source_identity": {
+    "before": {
+      "sha256": "3de1b548ed8570bbe4e7d0d918da11c1cf0739116f9ab929a5cb199419b22ae0",
+      "manifest": "docs/verification/source-identities/3de1b548ed8570bbe4e7d0d918da11c1cf0739116f9ab929a5cb199419b22ae0.json",
+      "files": 490
+    },
+    "after": {
+      "sha256": "3de1b548ed8570bbe4e7d0d918da11c1cf0739116f9ab929a5cb199419b22ae0",
+      "manifest": "docs/verification/source-identities/3de1b548ed8570bbe4e7d0d918da11c1cf0739116f9ab929a5cb199419b22ae0.json",
+      "files": 490
+    },
+    "changed_during_command": false
+  }
+}

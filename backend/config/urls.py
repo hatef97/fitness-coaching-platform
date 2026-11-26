@@ -6,10 +6,19 @@ from apps.admin_security.views import administration_unavailable
 from apps.public_auth.api import RegistrationRequestView, LoginRequestView
 from apps.public_auth.api import RegistrationVerifyView, LoginVerifyView, RefreshView, LogoutView, OwnAccountView, DashboardView
 from apps.accounts.api import OwnProfileView
+from apps.coaching.api import (CoachListView, CoachDetailView, OwnProfessionalProfileView,
+    PublicPackageListView, OwnedPackageListView, OwnedPackageDetailView, OwnCapacityView)
 from django.conf import settings
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
 urlpatterns = [
+    path("api/v1/coaches/", CoachListView.as_view(), name="coach-list"),
+    path("api/v1/coaches/<uuid:coach_id>/", CoachDetailView.as_view(), name="coach-detail"),
+    path("api/v1/coach/professional-profile/", OwnProfessionalProfileView.as_view(), name="own-professional-profile"),
+    path("api/v1/coaches/<uuid:coach_id>/packages/", PublicPackageListView.as_view(), name="coach-public-packages"),
+    path("api/v1/coach/packages/", OwnedPackageListView.as_view(), name="own-packages"),
+    path("api/v1/coach/packages/<uuid:package_id>/", OwnedPackageDetailView.as_view(), name="own-package-detail"),
+    path("api/v1/coach/capacity/", OwnCapacityView.as_view(), name="own-capacity"),
     path("api/v1/auth/csrf/", csrf_bootstrap, name="csrf-bootstrap"),
     path("api/v1/auth/registration/request/", RegistrationRequestView.as_view(), name="registration-request"),
     path("api/v1/auth/login/request/", LoginRequestView.as_view(), name="login-request"),

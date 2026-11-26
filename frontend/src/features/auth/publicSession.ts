@@ -249,6 +249,21 @@ export async function readDashboard(role: "athlete" | "coach"): Promise<OwnAccou
   return result.account;
 }
 
+/** Existing memory-only session, generation and refresh safeguards for new owned APIs. */
+export async function requestAccountResource<T>(path: string, expectedAccountId: string,
+  mutation?: { body: unknown; revision?: number; requestKey: string; method?: "PATCH" | "POST" }): Promise<T> {
+  if (!path.startsWith("/api/v1/")) throw new Error("Same-origin API path required");
+  const expected = generation;
+  if (!mutation) return authorizedRequest(path, {}, expectedAccountId);
+  const csrf = await withNetworkBudget(signal => prepareBrowser(signal));
+  requireGeneration(expected);
+  return authorizedRequest(path, { method: mutation.method ?? "PATCH", headers: {
+    "X-CSRFToken": csrf, "Content-Type": "application/json",
+    ...(mutation.revision !== undefined ? { "If-Match": `"${mutation.revision}"` } : {}),
+    "Idempotency-Key": mutation.requestKey,
+  }, body: JSON.stringify(mutation.body) }, expectedAccountId);
+}
+
 export async function logoutPublicSession(expectedAccountId?: string): Promise<void> {
   const binding = accountId && sessionId ? { accountId, sessionId } : pendingLogoutBinding;
   if (expectedAccountId && binding?.accountId !== expectedAccountId)

@@ -18,6 +18,11 @@ class Event(models.Model):
                                             related_name="performed_security_events")
     correlation_id = models.UUIDField(default=uuid.uuid4)
     reason = models.CharField(max_length=240)
+    actor_user = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL,
+        related_name="phase2_business_events")
+    resource_kind = models.CharField(max_length=32, default="", blank=True)
+    resource_reference = models.UUIDField(null=True)
+    metadata = models.JSONField(default=dict)
 
     class Meta:
         indexes = [models.Index(fields=["occurred_at"], name="audit_occurred_idx"),

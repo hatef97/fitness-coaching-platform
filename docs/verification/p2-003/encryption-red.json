@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-26T16:20:35.706569+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_encryption.py",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n___ test_validated_assessment_json_roundtrips_and_has_no_plaintext_envelope ____\n\n    def test_validated_assessment_json_roundtrips_and_has_no_plaintext_envelope():\n        import json\n>       from apps.assessments.encryption import AssessmentCipher, ContentContext\nE       ModuleNotFoundError: No module named 'apps.assessments.encryption'\n\napps/assessments/tests/test_encryption.py:6: ModuleNotFoundError\n=========================== short test summary info ============================\nFAILED apps/assessments/tests/test_encryption.py::test_validated_assessment_json_roundtrips_and_has_no_plaintext_envelope\n1 failed in 0.23s\n",
+  "stderr": "time=\"2026-11-26T19:50:27+03:30\" level=warning msg=\"Found orphan containers ([fcp-p1002-tests-mailpit_test-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"\n"
+}

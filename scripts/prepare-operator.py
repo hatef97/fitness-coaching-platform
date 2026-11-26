@@ -27,7 +27,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--operator", required=True)
     parser.add_argument("--permission", action="append", required=True,
-        choices=["provision_admin", "reset_admin_password", "reset_admin_mfa"])
+        choices=["provision_admin", "reset_admin_password", "reset_admin_mfa", "provision_demo_coach"])
     parser.add_argument("--output", required=True, help="New private file in an existing restricted directory.")
     args = parser.parse_args()
     if not operator_identifier(args.operator):

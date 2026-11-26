@@ -1,0 +1,11 @@
+{
+  "source_commit": "7aac2a2c5b7c882e68c1ce017d8256be2feea27f",
+  "source_url": "https://codeload.github.com/minio/minio/tar.gz/7aac2a2c5b7c882e68c1ce017d8256be2feea27f",
+  "source_sha256": "71794c2df26aad0cc99e8421c58b7aa2dd55969f979b0e7d1e931042e9fabcd6",
+  "go_version": "go1.26.11",
+  "go_windows_url": "https://go.dev/dl/go1.26.11.windows-amd64.zip",
+  "go_windows_sha256": "71ae086f0137e665f855a811cc119152b6a783e0bbc1b906e709f46d80141eb0",
+  "go_linux_url": "https://go.dev/dl/go1.26.11.linux-amd64.tar.gz",
+  "go_linux_sha256": "9849f4e04ee35303714e34fbc3ac8ab44ea3e448a95aa182f91e3b9b79c710ec",
+  "image": "fcp-phase2-minio:7aac2a2-go1.26.11"
+}

@@ -1,0 +1,12 @@
+services:
+  test_runner:
+    image: fcp-phase2-backend-test
+    mem_limit: 320m
+    tmpfs: ["/tmp:size=48m,mode=1777"]
+    environment:
+      REDIS_URL: redis://redis_test:6379/0
+    volumes:
+      - ../scripts:/scripts:ro
+      - ../infra:/infra:ro
+      - ../docs/verification/p2-002:/evidence
+    command: ["pytest", "apps/engagements/tests", "-q", "-o", "cache_dir=/tmp/pytest-cache"]

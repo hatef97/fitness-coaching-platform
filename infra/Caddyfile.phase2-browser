@@ -1,0 +1,32 @@
+{
+    admin off
+    auto_https off
+}
+:8080 {
+    @untrusted_host not host localhost 127.0.0.1
+    respond @untrusted_host "Invalid host" 400
+    @nonlocal not remote_ip 127.0.0.1 ::1 172.29.196.1
+    respond @nonlocal "Local synthetic browser test only" 403
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy strict-origin-when-cross-origin
+        -Server
+    }
+    handle /api/* {
+        header Cache-Control "no-store, private"
+        reverse_proxy backend_browser:8000 {
+            header_up -Forwarded
+            header_up -X-Real-IP
+            header_up X-Forwarded-For {remote_host}
+            header_up X-FCP-Client-IP {remote_host}
+            header_up X-Forwarded-Proto {scheme}
+        }
+    }
+    handle /admin* {
+        respond "Not part of this browser fixture" 404
+    }
+    handle {
+        reverse_proxy frontend_browser:3000
+    }
+}

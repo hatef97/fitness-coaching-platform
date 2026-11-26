@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-26T16:06:46.218194+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/coaching/tests/test_capacity.py",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n________ test_coach_owns_one_versioned_shared_capacity_and_retries_once ________\n\n    @pytest.mark.django_db(transaction=True)\n    def test_coach_owns_one_versioned_shared_capacity_and_retries_once():\n        client, csrf, headers, _ = coach_browser()\n        initial = client.get('/api/v1/coach/capacity/', **headers)\n        assert initial.status_code == 200\n        assert initial.json()['limit'] == initial.json()['occupied'] == 0\n        key = str(uuid4())\n        args = dict(content_type='application/json', HTTP_X_CSRFTOKEN=csrf,\n            HTTP_IF_MATCH='\"0\"', HTTP_IDEMPOTENCY_KEY=key, **headers)\n        saved = client.patch('/api/v1/coach/capacity/', {'limit': 3}, **args)\n>       assert saved.status_code == 200\nE       assert 503 == 200\nE        +  where 503 = <Response status_code=503, \"application/json\">.status_code\n\napps/coaching/tests/test_capacity.py:18: AssertionError\n------------------------------ Captured log call -------------------------------\nERROR    django.request:log.py:293 Service Unavailable: /api/v1/coach/capacity/\n=========================== short test summary info ============================\nFAILED apps/coaching/tests/test_capacity.py::test_coach_owns_one_versioned_shared_capacity_and_retries_once\n1 failed in 2.54s\n",
+  "stderr": "time=\"2026-11-26T19:36:39+03:30\" level=warning msg=\"Found orphan containers ([fcp-p1002-tests-mailpit_test-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"\n"
+}

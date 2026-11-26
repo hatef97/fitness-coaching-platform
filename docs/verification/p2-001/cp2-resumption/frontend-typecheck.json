@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-26T11:27:01.026030+00:00",
+  "command": [
+    "npm.cmd",
+    "run",
+    "typecheck"
+  ],
+  "cwd": "frontend",
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 typecheck\n> next typegen && tsc --noEmit\n\nGenerating route types...\n\u00e2\u0153\u201c Types generated successfully\n",
+  "stderr": "",
+  "baseline_head": "319f718de53822ef48b11b6d94992b13d92e08b3",
+  "limitation": "Targeted foundation verification, not final Phase2 acceptance"
+}

@@ -1,0 +1,197 @@
+{
+  "config": {
+    "argv": [
+      "C:\\nvm4w\\nodejs\\node.exe",
+      "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "phase2-coaches.spec.ts",
+      "--workers=1",
+      "-g",
+      "retired StrictMode"
+    ],
+    "configFile": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\playwright.config.ts",
+    "rootDir": "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e",
+        "snapshotDir": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:8082",
+          "trace": "off",
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\docs\\verification\\p2-005\\stale-load-red-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "phase2-coaches.spec.ts",
+      "file": "phase2-coaches.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "a retired StrictMode profile load cannot overwrite current unsaved input",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-coaches.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6417,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByLabel('معرفی حرفه‌ای', { exact: true })\nExpected: \u001b[32m\"\u001b[7mپیش‌نویس\u001b[27m ذخیره‌\u001b[7mن\u001b[27mشده\u001b[7mٔ فعلی\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mمعرفی مصنوعی\u001b[27m ذخیره‌شده\u001b[7m از مسیر واقعی مرورگر\u001b[27m\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" getByLabel('معرفی حرفه‌ای', { exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByLabel('معرفی حرفه‌ای', { exact: true })\u001b[22m\n\u001b[2m    14 × locator resolved to <textarea dir=\"auto\" required=\"\" maxlength=\"2000\" id=\"professional-introduction\">معرفی مصنوعی ذخیره‌شده از مسیر واقعی مرورگر</textarea>\u001b[22m\n\u001b[2m       - unexpected value \"معرفی مصنوعی ذخیره‌شده از مسیر واقعی مرورگر\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByLabel('معرفی حرفه‌ای', { exact: true })\nExpected: \u001b[32m\"\u001b[7mپیش‌نویس\u001b[27m ذخیره‌\u001b[7mن\u001b[27mشده\u001b[7mٔ فعلی\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mمعرفی مصنوعی\u001b[27m ذخیره‌شده\u001b[7m از مسیر واقعی مرورگر\u001b[27m\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" getByLabel('معرفی حرفه‌ای', { exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByLabel('معرفی حرفه‌ای', { exact: true })\u001b[22m\n\u001b[2m    14 × locator resolved to <textarea dir=\"auto\" required=\"\" maxlength=\"2000\" id=\"professional-introduction\">معرفی مصنوعی ذخیره‌شده از مسیر واقعی مرورگر</textarea>\u001b[22m\n\u001b[2m       - unexpected value \"معرفی مصنوعی ذخیره‌شده از مسیر واقعی مرورگر\"\u001b[22m\n\n    at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-coaches.spec.ts:88:23",
+                    "location": {
+                      "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-coaches.spec.ts",
+                      "column": 23,
+                      "line": 88
+                    },
+                    "snippet": " \u001b[90m 86 |\u001b[39m   \u001b[36mawait\u001b[39m (\u001b[36mawait\u001b[39m received)\u001b[33m.\u001b[39mfinished()\u001b[33m;\u001b[39m\n \u001b[90m 87 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m<\u001b[39m\u001b[36mvoid\u001b[39m\u001b[33m>\u001b[39m(done \u001b[33m=>\u001b[39m requestAnimationFrame(() \u001b[33m=>\u001b[39m requestAnimationFrame(() \u001b[33m=>\u001b[39m done()))))\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 88 |\u001b[39m   \u001b[36mawait\u001b[39m expect(field)\u001b[33m.\u001b[39mtoHaveValue(\u001b[32m\"پیش‌نویس ذخیره‌نشدهٔ فعلی\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 89 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 90 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-coaches.spec.ts",
+                        "column": 23,
+                        "line": 88
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByLabel('معرفی حرفه‌ای', { exact: true })\nExpected: \u001b[32m\"\u001b[7mپیش‌نویس\u001b[27m ذخیره‌\u001b[7mن\u001b[27mشده\u001b[7mٔ فعلی\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mمعرفی مصنوعی\u001b[27m ذخیره‌شده\u001b[7m از مسیر واقعی مرورگر\u001b[27m\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" getByLabel('معرفی حرفه‌ای', { exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByLabel('معرفی حرفه‌ای', { exact: true })\u001b[22m\n\u001b[2m    14 × locator resolved to <textarea dir=\"auto\" required=\"\" maxlength=\"2000\" id=\"professional-introduction\">معرفی مصنوعی ذخیره‌شده از مسیر واقعی مرورگر</textarea>\u001b[22m\n\u001b[2m       - unexpected value \"معرفی مصنوعی ذخیره‌شده از مسیر واقعی مرورگر\"\u001b[22m\n\n\n  86 |   await (await received).finished();\n  87 |   await page.evaluate(() => new Promise<void>(done => requestAnimationFrame(() => requestAnimationFrame(() => done()))));\n> 88 |   await expect(field).toHaveValue(\"پیش‌نویس ذخیره‌نشدهٔ فعلی\");\n     |                       ^\n  89 | });\n  90 |\n    at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-coaches.spec.ts:88:23"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-26T11:59:10.437Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-coaches.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\test-results\\phase2-coaches-a-retired-S-84480-write-current-unsaved-input-chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-coaches.spec.ts",
+                    "column": 23,
+                    "line": 88
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "0b437223a2deb2cdf29c-6b214a7a42e9af7dfd4a",
+          "file": "phase2-coaches.spec.ts",
+          "line": 67,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-26T11:59:08.929Z",
+    "duration": 8234.343,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

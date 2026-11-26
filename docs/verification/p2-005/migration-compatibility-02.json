@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-26T15:13:01.487030+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "-v",
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\docs\\verification\\p2-005:/evidence",
+    "test_runner",
+    "pytest",
+    "apps/accounts/tests/test_phone_migration.py",
+    "apps/coaching/tests/test_profiles.py",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/migration-compatibility-02.xml"
+  ],
+  "exit_code": 0,
+  "stdout": ".............                                                            [100%]\n13 passed in 7.57s\n",
+  "stderr": "time=\"2026-11-26T18:42:45+03:30\" level=warning msg=\"Found orphan containers ([fcp-p1002-tests-mailpit_test-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"\n",
+  "change": "Only new uncommitted CoachOffering migration dependency uses its true minimum accounts0004; historical Phase1 source/migrations/assertions unchanged"
+}

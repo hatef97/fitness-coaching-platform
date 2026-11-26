@@ -1,0 +1,84 @@
+# Phase2 delivered increments
+
+2026-11-26. This document distinguishes actual increments from the [approved proposed design](../specifications/phase-2-technical-plan.md). [README](../../README.md) remains the sole current-status entry point. No Phase2 academic release is complete.
+
+## Foundation increment: P2-001 / P2-002
+
+The existing Django/DRF and Next.js shared-origin modular monolith is preserved. Four new Django app configs are installed; coaching, assessments and finance are currently scaffolds. Engagements supplies the short transaction gate, opaque command receipts, approved duration constants and one finite management worker. Existing public JWT/refresh/CSRF and separate Administrator security boundaries remain.
+
+The real isolated synthetic database upgraded from18 to20 tables: the existing Phase1 inventory plus `engagements_commandreceipt` and `engagements_workitem`. `security_audit_event` gained nullable actor/resource references, resource kind and non-medical JSONB metadata. Existing accounts, sessions, factors and profiles are preserved. The [Phase1 physical catalog](../database/phase-1-physical-erd.md) describes the unchanged18-table baseline; the other12 proposed Phase2 tables are not delivered yet.
+
+```mermaid
+flowchart LR
+  Session[Existing public session] --> Command[Phase2 command service]
+  Command --> Gate[Short PostgreSQL transaction gate]
+  Gate --> Receipt[Opaque CommandReceipt]
+  Gate --> Audit[Typed append-only business audit]
+  Worker[Singleton management worker] --> Work[Durable finite WorkItem]
+  Work --> Handler[Implemented owning-domain handler only]
+```
+
+Reproducible targeted verification, exact commands, limitations and independent review are in [P2-001 evidence](../verification/p2-001/cp2-resumption/README.md) and [P2-002 evidence](../verification/p2-002/README.md). Source-matched tests cover actual PostgreSQL locks/concurrency/idempotency, migration preservation, real Redis and affected Phase1 regressions. These results contribute to acceptance; they do not pass complete final acceptance sets.
+
+No Phase2 product routes/UI, program delivery, payments or file feature is claimed here. MinIO qualification/substitution remains unresolved; SILO is unadopted and its specialized evaluation remains suspended. Storage-dependent implementation and final cumulative acceptance remain blocked separately.
+
+## Coach profile increment: P2-005
+
+Public Coach discovery/detail and owned professional-profile editing now have real API and Persian RTL frontend routes, linked from existing navigation. The existing operator store authorizes explicit synthetic provisioning/revocation and each immutable event preserves verified operator identity; account registration never grants eligibility or verified credentials. All existing Phase1 account/phone/session/Admin behaviors remain.
+
+The controlled synthetic database now has21 tables: the18-table Phase1 baseline,2 foundation support tables and `coaching_coachoffering` (one per existing CoachProfile). Its public text, JSONB specialties, readonly eligibility/provenance, revision and capacity fields match the approved schema. Actual capacity operations and service packages are not implemented in this increment.
+
+```mermaid
+erDiagram
+  accounts_coachprofile ||--o| coaching_coachoffering : professional_offering
+  coaching_coachoffering {
+    uuid id PK
+    uuid coach_profile_id FK
+    text introduction
+    jsonb specialties
+    text collaboration_conditions
+    varchar eligibility
+    varchar provenance_code
+    bigint revision
+  }
+```
+
+See the [actual API](../api/phase-2-delivered-contract.md), [P2-005 test/review/screenshot evidence](../verification/p2-005/README.md) and the unchanged proposed physical inventory for fields not shown in the incremental diagram. This is no claim of a delivered32-table schema. The isolated browser stack uses synthetic legacy test sessions without changing the existing guarded phone-auth setup. No storage candidate was adopted or evaluated.
+
+## Service-package increment: P2-006
+
+The real owned package API/forms and available public projections are integrated; exact integer toman/IRR conversion uses backend integers, decimal-string DTOs and frontend BigInt. Additive migrations introduce `coaching_servicepackage`, restrictive offering FK, service/duration/money checks and an immutable identity/owner trigger. Actual populated schema is22 tables; package changes are versioned, command-idempotent and audited without sensitive data. Historical deactivation preserves rows. Engagement snapshots follow in dependent tickets; no request or delivery operation exists yet.
+
+```mermaid
+erDiagram
+  coaching_coachoffering ||--o{ coaching_servicepackage : owns
+  coaching_servicepackage {
+    uuid id PK
+    uuid offering_id FK
+    varchar service_type
+    bigint price_irr
+    integer duration_days
+    integer revision_count
+    boolean is_available
+    bigint revision
+  }
+```
+
+[P2-006 evidence](../verification/p2-006/README.md) records actual PostgreSQL races/checks, preserved Phase1 regression, current-source Linux production build and real S01 browser integration. No storage or financial capability is implied.
+
+## Capacity and state foundations: P2-007
+
+Actual schema now has23 tables including `engagements_engagement`, with the complete proposed commercial/state/timestamp fields, restrictive relationships, partial one-open-triple uniqueness and insertion-time package/snapshot association. Counter updates use a fixed-search-path SECURITY DEFINER trigger; runtime cannot execute that function directly or assign occupied_count. Triggers try the approved gate before aggregate work and reject inverted writers. Allowed edges, effective deadline checks, immutable terms and chronology are enforced in SQL. Later tickets add consent/invoice/payment/eligibility domain guards and public operations; SQL fixtures are not a real activation product flow.
+
+```mermaid
+erDiagram
+  accounts_athleteprofile ||--o{ engagements_engagement : owns
+  coaching_coachoffering ||--o{ engagements_engagement : associates
+  coaching_servicepackage ||--o{ engagements_engagement : historically_selected
+```
+
+The owned capacity API/UI, real race checks and populated upgrade are recorded in [P2-007 evidence](../verification/p2-007/README.md). Public requests remain unavailable until initial assessment/consent is integrated. Storage remains separately blocked.
+
+## Local encryption helper: P2-003
+
+The small `assessments.encryption` module validates logical JSON before/after AES-256-GCM encryption and binds environment/engagement/section/kind/revision/purpose (plus file identity) into AAD. It reads separate existing local data/backup keys, with fail-closed errors and no generation/rotation/journal infrastructure. No schema/table or public medical endpoint is added. Real mounted-key/transient JSONB and affected Administrator security regressions are recorded in [P2-003 evidence](../verification/p2-003/README.md); [local key setup](../implementation/phase-2-local-keys.md) states actual configuration and future recovery limits. Actual physical count remains23.

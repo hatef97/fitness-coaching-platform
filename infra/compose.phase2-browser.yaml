@@ -1,0 +1,87 @@
+services:
+  backend_browser:
+    profiles: [browser]
+    image: fcp-phase2-backend-test
+    command: ["uvicorn", "config.asgi:application", "--host", "0.0.0.0", "--port", "8000", "--no-proxy-headers"]
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.local
+      FCP_ENVIRONMENT: test
+      FCP_PHASE2_PROFILE: phase2-test
+      DATABASE_HOST: postgres_test
+      DATABASE_NAME: fcp_phase2_test
+      DATABASE_USER: fcp_app
+      DATABASE_PASSWORD_FILE: /run/secrets/database_password
+      DJANGO_SECRET_KEY_FILE: /run/secrets/django_secret
+      PUBLIC_JWT_KEY_FILE: /run/secrets/browser_jwt_key
+      LIMITER_PEPPER_FILE: /run/secrets/browser_limiter_pepper
+      REDIS_URL: redis://redis_test:6379/0
+      FCP_LIMITER_PREFIX: fcp:phase2-browser:limits
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+      DJANGO_CSRF_TRUSTED_ORIGINS: http://localhost:8089,http://127.0.0.1:8089
+      FCP_TRUSTED_PROXY_IPS: 172.29.196.2
+      FCP_PHONE_DEMO_ENABLED: "0"
+    secrets: [database_password, django_secret, browser_jwt_key, browser_limiter_pepper]
+    volumes:
+      - ../backend:/app:ro
+    networks: [phase2_private, phase2_browser_edge]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1',8000),3).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    mem_limit: 192m
+    tmpfs: ["/tmp:size=24m,mode=1777"]
+    security_opt: ["no-new-privileges:true"]
+  frontend_browser:
+    profiles: [browser]
+    # Reuse the existing dependency image. Package/lock must match before reuse;
+    # new hosts build the existing frontend Dockerfile development target.
+    image: fcp-p1001-development_frontend
+    build: {context: ../frontend, target: development}
+    environment:
+      NEXT_TELEMETRY_DISABLED: "1"
+      NODE_OPTIONS: --max-old-space-size=512
+    volumes:
+      - ../frontend/src:/app/src:ro
+      - ../frontend/public:/app/public:ro
+    networks: [phase2_browser_edge]
+    mem_limit: 768m
+    security_opt: ["no-new-privileges:true"]
+  gateway_browser:
+    profiles: [browser]
+    image: caddy:2.11.9-alpine
+    ports: ["127.0.0.1:8089:8080"]
+    volumes:
+      - ./Caddyfile.phase2-browser:/etc/caddy/Caddyfile:ro
+    networks:
+      phase2_browser_edge: {ipv4_address: 172.29.196.2}
+    mem_limit: 64m
+    depends_on:
+      backend_browser: {condition: service_healthy}
+    security_opt: ["no-new-privileges:true"]
+  browser_fixture:
+    profiles: [browser-setup]
+    image: fcp-phase2-backend-test
+    command: ["python", "/probe/prepare-phase2-browser.py"]
+    environment:
+      FCP_PHASE2_PROFILE: phase2-test
+      PYTHONDONTWRITEBYTECODE: "1"
+    secrets: [database_password, django_secret, browser_jwt_key, browser_limiter_pepper]
+    volumes:
+      - ../backend:/app:ro
+      - ../scripts:/probe:ro
+      - ${FCP_STATE_DIR:?}/target.json:/run/phase2-target.json:ro
+      - ${FCP_STATE_DIR:?}/browser:/private
+    networks: [phase2_private]
+    mem_limit: 192m
+    tmpfs: ["/tmp:size=24m,mode=1777"]
+    security_opt: ["no-new-privileges:true"]
+networks:
+  phase2_browser_edge:
+    ipam:
+      config:
+        - subnet: 172.29.196.0/24
+          ip_range: 172.29.196.128/25
+secrets:
+  browser_jwt_key: {file: "${FCP_STATE_DIR:?}/secrets/browser_jwt_key"}
+  browser_limiter_pepper: {file: "${FCP_STATE_DIR:?}/secrets/browser_limiter_pepper"}

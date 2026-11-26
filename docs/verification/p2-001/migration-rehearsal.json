@@ -1,0 +1,33 @@
+{
+  "started_utc": "2026-11-25T22:10:17.803944+00:00",
+  "finished_utc": "2026-11-25T22:10:18.991606+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phase2-test/compose.env",
+    "-f",
+    "infra/compose.phase2-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "migration_rehearsal"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Error response from daemon: invalid mount path: 'mode=1777' mount path must be absolute\n",
+  "source_identity": {
+    "before": {
+      "sha256": "87e7fcf13fec0331ceb8b1d005af0b699d51b75410c0646f681e51f7b181a603",
+      "manifest": "docs/verification/source-identities/87e7fcf13fec0331ceb8b1d005af0b699d51b75410c0646f681e51f7b181a603.json",
+      "files": 491
+    },
+    "after": {
+      "sha256": "87e7fcf13fec0331ceb8b1d005af0b699d51b75410c0646f681e51f7b181a603",
+      "manifest": "docs/verification/source-identities/87e7fcf13fec0331ceb8b1d005af0b699d51b75410c0646f681e51f7b181a603.json",
+      "files": 491
+    },
+    "changed_during_command": false
+  }
+}

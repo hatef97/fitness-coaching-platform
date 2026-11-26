@@ -1,0 +1,33 @@
+{
+  "started_utc": "2026-11-25T22:30:54.182554+00:00",
+  "finished_utc": "2026-11-25T22:30:58.447133+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/silo-evaluation/compose.env",
+    "-f",
+    "infra/compose.silo-evaluation.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "probe"
+  ],
+  "exit_code": 1,
+  "stdout": "{\"verification\": \"failed\", \"error\": \"TypeError\"}\n",
+  "stderr": "Exception ignored while calling deallocator <function MinioAdmin.__del__ at 0x7fbe0caddfe0>:\nTraceback (most recent call last):\n  File \"/opt/venv/lib/python3.14/site-packages/minio/minioadmin.py\", line 163, in __del__\n    self._http.clear()\nAttributeError: 'MinioAdmin' object has no attribute '_http'\n",
+  "source_identity": {
+    "before": {
+      "sha256": "7ffed5397195ffff8d76387aa5f593aff47c602f23721fb9252e91d2e04b414d",
+      "manifest": "docs/verification/source-identities/7ffed5397195ffff8d76387aa5f593aff47c602f23721fb9252e91d2e04b414d.json",
+      "files": 493
+    },
+    "after": {
+      "sha256": "7ffed5397195ffff8d76387aa5f593aff47c602f23721fb9252e91d2e04b414d",
+      "manifest": "docs/verification/source-identities/7ffed5397195ffff8d76387aa5f593aff47c602f23721fb9252e91d2e04b414d.json",
+      "files": 493
+    },
+    "changed_during_command": false
+  }
+}

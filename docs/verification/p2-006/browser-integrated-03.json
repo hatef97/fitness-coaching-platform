@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-26T15:56:17.300596+00:00",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "phase2-coaches.spec.ts",
+    "phase2-packages.spec.ts",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test phase2-coaches.spec.ts phase2-packages.spec.ts --workers=1\n\n\nRunning 7 tests using 1 worker\n\n  ok 1 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-coaches.spec.ts:32:1 \u00e2\u20ac\u061b guest sees real eligible coach, honest provenance and responsive Persian profile (979ms)\n  ok 2 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-coaches.spec.ts:46:1 \u00e2\u20ac\u061b coach edits owned profile through real session restoration and persisted backend (1.6s)\n  ok 3 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-coaches.spec.ts:65:1 \u00e2\u20ac\u061b athlete receives no coach editing controls (633ms)\n  ok 4 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-coaches.spec.ts:76:1 \u00e2\u20ac\u061b a retired StrictMode profile load cannot overwrite current unsaved input (695ms)\n  ok 5 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-coaches.spec.ts:100:1 \u00e2\u20ac\u061b catalog network failure has Persian feedback and retry returns real backend data (552ms)\n  ok 6 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-packages.spec.ts:31:1 \u00e2\u20ac\u061b coach creates and edits exact-price package and public profile uses persisted terms (1.7s)\n  ok 7 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-packages.spec.ts:59:1 \u00e2\u20ac\u061b a failed package list is unavailable rather than empty and retry preserves the draft (784ms)\n\n  7 passed (8.3s)\n",
+  "stderr": "(node:7804) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

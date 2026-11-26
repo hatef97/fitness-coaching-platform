@@ -132,3 +132,9 @@ working directory; a copy inside it is not an independent backup.
 
 This configuration does not create a backup, schedule a backup job,
 create tickets or authorize commits, tags, pushes or deployment.
+
+## Phase 2 decomposition review
+
+The owner approved Phase2 requirements/specification/technical design, then the exact28-record decomposition and publication. [All28 published Phase2 tickets](../../.scratch/phase-2/README.md) use permanent P2-NNN IDs and S00–S06, one file per approved record under .scratch/phase-2/issues/. The installed skill step4 breakdown approval was explicitly fulfilled; no repeat approval is needed for publication.26 records are ready-for-agent and2 ready-for-human using existing triage vocabulary; initial publication had all implementation not-started; actual current status is linked from README. CP2-01 v0.2.1 is finally approved; eligible implementation is resumed under consolidated owner authorization. P2-001 is the independent PG/Redis/runtime foundation frontier with partial evidence; storage qualification/adoption remains a P2-004 external blocker. 026 is report-artifact judgment and028 separate Git authority. Preserve Phase1 IDs/status/evidence. Root README remains the sole current-status authority; local publication creates no Git commit/backup or implementation permission.
+
+CP2-01 retains28 IDs,26 agent classifications and2 human classifications. Recommended non-numeric scheduling and staged foundation/storage milestones are in the Phase2 index; direct predecessor edges are preserved. Conditions within004 require separate storage substitution approval after demonstrated qualification, not an extra human-classified ticket. No triage label or doc update completes a ticket or resumes implementation.

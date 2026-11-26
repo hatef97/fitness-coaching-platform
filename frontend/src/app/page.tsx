@@ -7,7 +7,7 @@ export default function Home() {
   return (
     <PublicRouteGuard><div className={styles.page}>
       <header className={styles.header}>
-        <Brand /><nav aria-label="ورود به هم‌قدم"><Link href="/sign-in">ورود</Link><Link className={styles.join} href="/register">ساخت حساب</Link></nav>
+        <Brand /><nav aria-label="ورود به هم‌قدم"><Link href="/coaches">مربیان</Link><Link href="/sign-in">ورود</Link><Link className={styles.join} href="/register">ساخت حساب</Link></nav>
       </header>
       <main className={styles.hero}>
         <section aria-labelledby="welcome">

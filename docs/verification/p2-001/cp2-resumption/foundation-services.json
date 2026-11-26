@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-26T11:23:21.021607+00:00",
+  "baseline_head": "319f718de53822ef48b11b6d94992b13d92e08b3",
+  "contract": "CP2-01 v0.2.1 finally approved; P2-001 foundations only",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phase2-test/compose.env",
+    "-f",
+    "infra/compose.phase2-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "foundations"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"database\": {\"isolated_marker\": true, \"migrator_create_schema\": true, \"runtime_create_schema\": false, \"version\": 170012}, \"dependencies\": {\"Django\": \"5.2.19\", \"Pillow\": \"13.0.0\", \"cryptography\": \"50.0.2\", \"jsonschema\": \"4.26.0\", \"minio\": \"7.2.20\", \"pikepdf\": \"10.18.2\", \"psycopg\": \"3.3.9\", \"redis\": \"8.1.0\"}, \"image_and_pdf_codecs\": true, \"json_schema_and_aead\": true, \"redis\": \"8.10.3\", \"storage\": \"not evaluated; separate P2-004 qualification required\"}\n",
+  "stderr": "",
+  "source_sha256": {
+    "infra\\compose.phase2-test.yaml": "e6f605f18b73e21adc3c2875070fc2968ac3ba66b7f524b66c571d9222557542",
+    "scripts\\verify-phase2-services.py": "185b17e121b8ce13fbb1c268fb95bed6867d4b11f398c15ed621d77e8f2a97f1",
+    "scripts\\phase2_test_target.py": "7f7efc2555657df3446f7896726cd8608af740d2cd9b4b5d1b6be839a2b6b129",
+    "scripts\\verify-phase2-migrations.py": "ad5cbb2cd092c9d2fb61cc86b7d4267589fa385e71b2878c1b9a9adee3ae8c55",
+    "backend\\uv.lock": "dec32e4958a0bd9cd978021e2cdc78d457e63332402f37bc8a35828939d64163"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "started_utc": "2026-11-25T22:12:48.049898+00:00",
+  "finished_utc": "2026-11-25T22:12:56.987656+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phase2-test/compose.env",
+    "-f",
+    "infra/compose.phase2-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "migration_rehearsal"
+  ],
+  "exit_code": 0,
+  "stdout": "Operations to perform:\n  Apply all migrations: accounts, admin, admin_security, auth, contenttypes, public_auth, security_audit, sessions\nRunning migrations:\n  No migrations to apply.\nOperations to perform:\n  Apply all migrations: accounts, admin, admin_security, auth, contenttypes, public_auth, security_audit, sessions\nRunning migrations:\n  No migrations to apply.\n{\"fresh_or_repeated_rehearsal\": true, \"limitation\": \"Delivered Phase1 baseline only; each future Phase2 migration requires populated upgrade verification\", \"migration_noop\": true, \"physical_table_count\": 18, \"populated_identity_sessions_profiles_mfa_preserved\": true, \"private_fixture_preserved\": true, \"synthetic_fixture_created\": false}\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "44b876d80b29247ec20f54096170b715163c8057cb46a9ef01046715578b2345",
+      "manifest": "docs/verification/source-identities/44b876d80b29247ec20f54096170b715163c8057cb46a9ef01046715578b2345.json",
+      "files": 491
+    },
+    "after": {
+      "sha256": "44b876d80b29247ec20f54096170b715163c8057cb46a9ef01046715578b2345",
+      "manifest": "docs/verification/source-identities/44b876d80b29247ec20f54096170b715163c8057cb46a9ef01046715578b2345.json",
+      "files": 491
+    },
+    "changed_during_command": false
+  }
+}

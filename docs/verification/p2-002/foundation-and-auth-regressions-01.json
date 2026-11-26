@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-26T11:39:10.856667+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/engagements/tests",
+    "apps/accounts/tests/test_profile_api.py",
+    "apps/public_auth/tests/test_refresh.py",
+    "apps/public_auth/tests/test_logout.py",
+    "apps/public_auth/tests/test_phone_session_contract.py",
+    "apps/admin_security/tests/test_gate.py",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/foundation-and-auth-regressions-01.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "........................................................................ [ 67%]\n...................................                                      [100%]\n107 passed in 25.75s\n",
+  "stderr": "time=\"2026-11-26T15:08:39+03:30\" level=warning msg=\"Found orphan containers ([fcp-p1002-tests-mailpit_test-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"\n"
+}

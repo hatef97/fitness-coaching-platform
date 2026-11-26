@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-26T11:23:26.041478+00:00",
+  "baseline_head": "319f718de53822ef48b11b6d94992b13d92e08b3",
+  "contract": "CP2-01 v0.2.1 finally approved; P2-001 foundations only",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phase2-test/compose.env",
+    "-f",
+    "infra/compose.phase2-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "migration_rehearsal"
+  ],
+  "exit_code": 0,
+  "stdout": "Operations to perform:\n  Apply all migrations: accounts, admin, admin_security, auth, contenttypes, public_auth, security_audit, sessions\nRunning migrations:\n  No migrations to apply.\nOperations to perform:\n  Apply all migrations: accounts, admin, admin_security, auth, contenttypes, public_auth, security_audit, sessions\nRunning migrations:\n  No migrations to apply.\n{\"fresh_or_repeated_rehearsal\": true, \"limitation\": \"Delivered Phase1 baseline only; each future Phase2 migration requires populated upgrade verification\", \"migration_noop\": true, \"physical_table_count\": 18, \"populated_identity_sessions_profiles_mfa_preserved\": true, \"private_fixture_preserved\": true, \"synthetic_fixture_created\": false}\n",
+  "stderr": "",
+  "source_sha256": {
+    "infra\\compose.phase2-test.yaml": "e6f605f18b73e21adc3c2875070fc2968ac3ba66b7f524b66c571d9222557542",
+    "scripts\\verify-phase2-services.py": "185b17e121b8ce13fbb1c268fb95bed6867d4b11f398c15ed621d77e8f2a97f1",
+    "scripts\\phase2_test_target.py": "7f7efc2555657df3446f7896726cd8608af740d2cd9b4b5d1b6be839a2b6b129",
+    "scripts\\verify-phase2-migrations.py": "ad5cbb2cd092c9d2fb61cc86b7d4267589fa385e71b2878c1b9a9adee3ae8c55",
+    "backend\\uv.lock": "dec32e4958a0bd9cd978021e2cdc78d457e63332402f37bc8a35828939d64163"
+  }
+}

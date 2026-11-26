@@ -1,0 +1,67 @@
+"""Controlled synthetic browser fixture; real existing refresh-session authority.
+
+Writes credentials only to a new ignored private fixture file, never stdout.
+Does not enable phone authentication, access live data, or select storage.
+"""
+import json
+import os
+from pathlib import Path
+import sys
+from uuid import uuid4
+
+import psycopg
+from phase2_test_target import EXPECTED, require_target
+
+
+def main():
+    require_target("/run/phase2-target.json")
+    password = Path("/run/secrets/database_password").read_text().strip()
+    with psycopg.connect(host="postgres_test", dbname=EXPECTED["database"], user="fcp_app", password=password, connect_timeout=5) as conn:
+        actual = conn.execute("SELECT current_database(),current_user,shobj_description(oid,'pg_database') FROM pg_database WHERE datname=current_database()").fetchone()
+        if actual != (EXPECTED["database"], "fcp_app", "fcp-phase2-isolated-v1"):
+            raise RuntimeError("Browser fixture database identity mismatch")
+    os.environ.update(DJANGO_SETTINGS_MODULE="config.settings.local", FCP_ENVIRONMENT="test",
+        DATABASE_HOST="postgres_test", DATABASE_NAME=EXPECTED["database"], DATABASE_USER="fcp_app",
+        DATABASE_PASSWORD_FILE="/run/secrets/database_password", DJANGO_SECRET_KEY_FILE="/run/secrets/django_secret",
+        PUBLIC_JWT_KEY_FILE="/run/secrets/browser_jwt_key", DJANGO_ALLOWED_HOSTS="localhost,127.0.0.1",
+        DJANGO_CSRF_TRUSTED_ORIGINS="http://localhost:8089", FCP_TRUSTED_PROXY_IPS="172.29.196.2")
+    sys.path.insert(0, "/app")
+    import django
+    django.setup()
+    from django.db import transaction
+    from apps.accounts.services import create_public_account
+    from apps.public_auth.sessions import create_session
+    from apps.coaching.models import CoachOffering
+    from apps.coaching.services import provision_demo_coach
+    from apps.admin_security.operators import VerifiedOperator
+    records = {}
+    # These are legacy test identities, created only in the named fixture DB.
+    # No real email verification or phone ownership claim is made by the fixture.
+    with transaction.atomic():
+        for key, role in (("coach", "COACH"), ("athlete", "ATHLETE"), ("package_coach", "COACH")):
+            user = create_public_account(f"phase2-browser-{uuid4().hex}@example.test", role)
+            user.display_name = "مربی نمایشی هم‌قدم" if role == "COACH" else "ورزشکار نمایشی هم‌قدم"
+            user.save(update_fields=["display_name"])
+            issued = create_session(user)
+            records[key] = {"user_id": str(user.pk), "refresh": issued.refresh}
+            if role == "COACH":
+                CoachOffering.objects.create(coach_profile=user.coach_profile, introduction="معرفی مصنوعی برای نمایش دانشگاهی",
+                    collaboration_conditions="شرایط همکاری نمایشی", specialties=["TRAINING", "NUTRITION"])
+    for key in ("coach", "package_coach"):
+        result = provision_demo_coach(user_id=records[key]["user_id"],
+            operator=VerifiedOperator("controlled-browser-fixture", "provision_demo_coach"), request_key=uuid4())
+        records[key]["offering_id"] = str(result.resource_id)
+    destination = Path("/private") / ("fixture-" + uuid4().hex + ".json")
+    with destination.open("x", encoding="utf-8") as output:
+        os.chmod(destination, 0o600)
+        json.dump({"purpose": "phase2-isolated-browser-synthetic", "environment": "phase2-test",
+            "base_url": "http://localhost:8089", **records}, output)
+    return {"fixture_file": destination.name, "credentials": "written only to private ignored file"}
+
+
+if __name__ == "__main__":
+    try:
+        print(json.dumps(main()))
+    except Exception as error:
+        print(json.dumps({"error": type(error).__name__, "fixture": "failed"}))
+        sys.exit(1)

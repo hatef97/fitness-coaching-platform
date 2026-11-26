@@ -1,0 +1,33 @@
+{
+  "started_utc": "2026-11-25T22:13:33.353584+00:00",
+  "finished_utc": "2026-11-25T22:13:40.053890+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phase2-test/compose.env",
+    "-f",
+    "infra/compose.phase2-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "compatibility"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"actual_object_versions_absent_after_delete\": true, \"anonymous_denied\": true, \"database\": {\"isolated_marker\": true, \"migrator_create_schema\": true, \"runtime_create_schema\": false, \"version\": 170012}, \"dependencies\": {\"Django\": \"5.2.19\", \"Pillow\": \"13.0.0\", \"cryptography\": \"50.0.2\", \"jsonschema\": \"4.26.0\", \"minio\": \"7.2.20\", \"pikepdf\": \"10.18.2\", \"psycopg\": \"3.3.9\", \"redis\": \"8.1.0\"}, \"image_and_pdf_codecs\": true, \"json_schema_and_aead\": true, \"private_minio_put_get\": true, \"redis\": \"8.10.3\", \"restricted_app_identity\": true}\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "44b876d80b29247ec20f54096170b715163c8057cb46a9ef01046715578b2345",
+      "manifest": "docs/verification/source-identities/44b876d80b29247ec20f54096170b715163c8057cb46a9ef01046715578b2345.json",
+      "files": 491
+    },
+    "after": {
+      "sha256": "44b876d80b29247ec20f54096170b715163c8057cb46a9ef01046715578b2345",
+      "manifest": "docs/verification/source-identities/44b876d80b29247ec20f54096170b715163c8057cb46a9ef01046715578b2345.json",
+      "files": 491
+    },
+    "changed_during_command": false
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-26T16:25:35.743085+00:00",
+  "branch": "phase-2",
+  "baseline": "319f718de53822ef48b11b6d94992b13d92e08b3",
+  "scope": "actual current reviewed source; no secret files",
+  "files": {
+    "backend/apps/assessments/apps.py": "c2f28e834298f1c3f25ad611494cbd3c09eb7d4edb34a03cf94240ca31f690a5",
+    "backend/apps/assessments/encryption.py": "0dd24588d72f981b15beba69e590c657fa4994a4f3d7ae056e1815918f3ad607",
+    "backend/apps/assessments/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/assessments/tests/test_encryption.py": "9bbd162840e904715c098fcae08169509e9c8e20fae864b68de77e29a638b76b",
+    "backend/apps/assessments/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scripts/verify-phase2-encryption.py": "6d8308a5b27c8ee74aaffd6b759ffc834b7cc9e6c5d787aadbd6981d695dfd78",
+    "infra/compose.phase2-test.yaml": "68e48bcae79d32d8f9fbd33e34a91e220758fc9b54f8527c5ce943edf5cc41f2"
+  }
+}

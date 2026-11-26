@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-26T16:15:18.248507+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/engagements/tests/test_engagement_constraints.py::test_cancellation_cannot_invent_acceptance_or_activation_history",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_______ test_cancellation_cannot_invent_acceptance_or_activation_history _______\n\n    @pytest.mark.django_db(transaction=True)\n    def test_cancellation_cannot_invent_acceptance_or_activation_history():\n        from apps.engagements.models import Engagement\n        _, requests = synthetic_requests()\n        now = timezone.now()\n>       with pytest.raises(IntegrityError), transaction.atomic():\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE IntegrityError\n\napps/engagements/tests/test_engagement_constraints.py:160: Failed\n=========================== short test summary info ============================\nFAILED apps/engagements/tests/test_engagement_constraints.py::test_cancellation_cannot_invent_acceptance_or_activation_history\n1 failed in 2.38s\n",
+  "stderr": "time=\"2026-11-26T19:45:10+03:30\" level=warning msg=\"Found orphan containers ([fcp-p1002-tests-mailpit_test-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"\n"
+}

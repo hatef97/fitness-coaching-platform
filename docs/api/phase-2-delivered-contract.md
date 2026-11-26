@@ -1,0 +1,44 @@
+# Phase2 delivered API increments
+
+2026-11-26. This is actual incremental behavior, not a claim that the complete [approved API design](phase-2-proposed-contract.md) is delivered. Root README and the execution checkpoint establish current completion. Preserve all Phase1 authentication/session/API guarantees and the original `/api/v1/` boundary.
+
+## P2-005 professional profiles and directory
+
+| Method and route | Actual behavior |
+| --- | --- |
+| GET `/api/v1/coaches/` | Guest-safe eligible, active Coach cards; no contact/provisioning-operator fields, fabricated history or ratings. Cursor order is `(created_at, UUID)`; cursor is signed and opaque. Default20/max50 records; optional service type is TRAINING/NUTRITION. No available packages exist until P2-006, so the available-service filter currently finds none. Response has items/next_cursor/server_now |
+| GET `/api/v1/coaches/{offering_id}/` | Current public detail or404 when unavailable/revoked/inactive; professional introduction, specialties, collaboration conditions, explicit synthetic provenance and currently empty packages |
+| GET `/api/v1/coach/professional-profile/` | Existing authenticated, complete Coach account only. Read-only eligibility/provenance; owned editable text. Before an offering exists, returns an honest default draft with id=null and revision0 without inserting on GET. ETag carries revision |
+| PATCH `/api/v1/coach/professional-profile/` | Existing live session/role/profile and CSRF; required UUID Idempotency-Key and If-Match revision. Only introduction/conditions (nonblank,max2000, safe text) and distinct TRAINING/NUTRITION specialties (max2). First edit persists the offering; current revision increments. No owner/eligibility/credential/contact mutation. Stale409, missing version428, invalid input400, unavailable503. Replays reauthorize and return current safe projection |
+
+The profile id is a `CoachOffering` UUID, distinct from User/CoachProfile IDs. Currency/packages/engagement operations are not claimed by this increment. Backend authorization applies to direct API access; hidden UI is not a permission boundary. Unverified Coaches may edit their own profile but cannot grant themselves public eligibility. Projections remain `no-store, private` under existing API middleware. Swagger metadata describes these delivered request/response/header boundaries.
+
+The controlled `provision_phase2_demo_coach` management command requires an explicitly synthetic, non-production local operations context, hidden operator credential and `provision_demo_coach` permission in the existing host operator store. The generator accepts that permission without granting Administrator powers. New stores are created with explicit permissions, never overwriting an existing store:
+
+`python scripts/prepare-operator.py --operator <operator-id> --permission provision_demo_coach --output <new-private-store-path>`
+
+Run the management command in the existing guarded local phone-demo operations profile with `--user-id <uuid> --operator-id <id> --confirm-synthetic`, optionally `--revoke` and stable `--request-key`. Mount the private store read-only through the existing operations setup; never pass credentials as command arguments or publish them. This does not approve real credential verification. Each immutable provisioning/revocation event retains the verified operator ID; `credential_verified` is unchanged. Later engagement tickets extend eligibility-loss closure; there are no engagements in this increment.
+
+## Frontend and verification
+
+Actual routes are `/coaches`, `/coaches/{offering_id}` and `/coach/professional-profile`, linked from existing public/account navigation. Persian RTL, current-session restoration, memory-only JWT capability, per-load async cancellation, loading/error/retry/empty feedback and honest synthetic provenance are implemented. No purchase, delivery or rating action is fabricated.
+
+[P2-005 evidence](../verification/p2-005/README.md) records real API/PG verification, browser flows, snapshots and independent findings/corrections. The isolated browser overlay uses real Django/Next/Caddy/PG/Redis and genuine synthetic legacy refresh sessions, in a dedicated test browser context; it does not change or claim to verify production phone ownership. Its fresh ignored private fixture files must never enter Git/evidence. The existing phone-demo authentication guard remains unchanged. Storage remains unqualified/unadopted and unused.
+
+## P2-006 packages (supersedes the earlier empty-package increment)
+
+| Method and route | Actual behavior |
+| --- | --- |
+| GET `/api/v1/coaches/{coach_id}/packages/` | Current eligible public Coach and available packages only; signed composite cursor, type filter, default20/max50. Coach list/detail now project real available packages and the service-type filter uses actual available offerings |
+| GET/POST `/api/v1/coach/packages/` | Coach-owned paginated list (type/availability filters); create requires existing session/role/CSRF and UUID Idempotency-Key |
+| GET/PATCH `/api/v1/coach/packages/{package_id}/` | Current owner only; unrelated Coach404, wrong role403. PATCH requires CSRF, UUID Idempotency-Key and If-Match. Stale revision409; unsupported/forged fields400. No DELETE |
+
+Fields: title, description, TRAINING/NUTRITION service_type, positive duration_days (24h days), positive integer `price_toman`, nonnegative revision_count and is_available. Money responses contain decimal-string price_irr and price_toman plus explicit IRR currency; exact multiply/divide by10 without floats. Database checks enforce valid service/duration/whole-toman IRR; identity/owner SQL guard prevents reassignment. Deactivation keeps the historical row. Future Engagement snapshot/FK behavior remains P2-007/008/009 work.
+
+The actual `/coach/packages` form uses the same current-session provider, generation guards and Persian RTL components. It distinguishes unavailable list data from successful empty results, offers retry preserving drafts, handles stale edits and displays current stored terms publicly. No payment/delivery function is fabricated. [P2-006 evidence](../verification/p2-006/README.md) includes S01 shared-origin integration and production-build verification.
+
+## P2-007 capacity
+
+GET `/api/v1/coach/capacity/` returns `{limit,occupied,effective_available,revision,server_now}` for the current Coach only, initially zero without creating a row. PATCH accepts only `{limit:<integer 0..2147483647>}` with CSRF, UUID Idempotency-Key and If-Match. Below occupied409; stale409; missing revision428; forged fields400; wrong role403; no live session401. Replay reauthorizes and returns the current projection, without a second increment. Revision shares the owned offering revision. The audit records only old/new counts and revision.
+
+`/coach/capacity` integrates current actual values, Persian whole-number input, pending/success/error/reload states and existing account navigation. Capacity counts stored ACCEPTED/ACTIVE states; effective-expiry integration is P2-009 and no public request/payment transition is exposed yet. [P2-007 evidence](../verification/p2-007/README.md) records SQL, role, concurrency, browser and migration results.

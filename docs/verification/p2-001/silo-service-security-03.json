@@ -1,0 +1,33 @@
+{
+  "started_utc": "2026-11-25T22:31:59.020404+00:00",
+  "finished_utc": "2026-11-25T22:32:35.204234+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/silo-evaluation/compose.env",
+    "-f",
+    "infra/compose.silo-evaluation.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "probe"
+  ],
+  "exit_code": 1,
+  "stdout": "{\"verification\": \"failed\", \"error\": \"RuntimeError\"}\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "b38bd90e366c85784fdab5c457edfac6276ebe3f3e42e2834742c1f483ec2e87",
+      "manifest": "docs/verification/source-identities/b38bd90e366c85784fdab5c457edfac6276ebe3f3e42e2834742c1f483ec2e87.json",
+      "files": 493
+    },
+    "after": {
+      "sha256": "b38bd90e366c85784fdab5c457edfac6276ebe3f3e42e2834742c1f483ec2e87",
+      "manifest": "docs/verification/source-identities/b38bd90e366c85784fdab5c457edfac6276ebe3f3e42e2834742c1f483ec2e87.json",
+      "files": 493
+    },
+    "changed_during_command": false
+  }
+}

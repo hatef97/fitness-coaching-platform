@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-26T16:07:39.511094+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/engagements/tests/test_engagement_constraints.py",
+    "apps/coaching/tests/test_capacity.py",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache"
+  ],
+  "exit_code": 1,
+  "stdout": "F.                                                                       [100%]\n=================================== FAILURES ===================================\n___ test_open_triple_and_snapshots_are_preserved_and_capacity_follows_states ___\n\n    @pytest.mark.django_db(transaction=True)\n    def test_open_triple_and_snapshots_are_preserved_and_capacity_follows_states():\n        from apps.accounts.services import create_public_account\n        from apps.coaching.models import CoachOffering, ServicePackage\n>       from apps.engagements.models import Engagement\nE       ImportError: cannot import name 'Engagement' from 'apps.engagements.models' (/app/apps/engagements/models.py). Did you mean: 'engagements'?\n\napps/engagements/tests/test_engagement_constraints.py:13: ImportError\n=========================== short test summary info ============================\nFAILED apps/engagements/tests/test_engagement_constraints.py::test_open_triple_and_snapshots_are_preserved_and_capacity_follows_states\n1 failed, 1 passed in 2.88s\n",
+  "stderr": "time=\"2026-11-26T19:37:31+03:30\" level=warning msg=\"Found orphan containers ([fcp-p1002-tests-mailpit_test-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"\n"
+}

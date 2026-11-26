@@ -1,0 +1,26 @@
+{
+  "started_utc": "2026-11-25T22:17:37.537533+00:00",
+  "finished_utc": "2026-11-25T22:17:38.987897+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "node",
+    "--test",
+    "tests/operations/phase2-prepare.test.mjs"
+  ],
+  "exit_code": 0,
+  "stdout": "TAP version 13\n# Subtest: an unsupported profile is rejected before creating any local state\nok 1 - an unsupported profile is rejected before creating any local state\n  ---\n  duration_ms: 15.7104\n  type: 'test'\n  ...\n# Subtest: preparation creates a dedicated marker and preserves existing credentials on repeat\nok 2 - preparation creates a dedicated marker and preserves existing credentials on repeat\n  ---\n  duration_ms: 101.7744\n  type: 'test'\n  ...\n# Subtest: a mismatched target marker cannot be adopted or overwrite credentials\nok 3 - a mismatched target marker cannot be adopted or overwrite credentials\n  ---\n  duration_ms: 85.5818\n  type: 'test'\n  ...\n# Subtest: an initialized target with a missing encryption key fails without regenerating secrets\nok 4 - an initialized target with a missing encryption key fails without regenerating secrets\n  ---\n  duration_ms: 101.9231\n  type: 'test'\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 4\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 555.5525\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "df7d45679aa1197e1b33d91160a8303734df65578d5044a522bcf3c2cb3922db",
+      "manifest": "docs/verification/source-identities/df7d45679aa1197e1b33d91160a8303734df65578d5044a522bcf3c2cb3922db.json",
+      "files": 491
+    },
+    "after": {
+      "sha256": "df7d45679aa1197e1b33d91160a8303734df65578d5044a522bcf3c2cb3922db",
+      "manifest": "docs/verification/source-identities/df7d45679aa1197e1b33d91160a8303734df65578d5044a522bcf3c2cb3922db.json",
+      "files": 491
+    },
+    "changed_during_command": false
+  }
+}

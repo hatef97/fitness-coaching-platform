@@ -1,0 +1,33 @@
+{
+  "started_utc": "2026-11-25T22:11:46.608944+00:00",
+  "finished_utc": "2026-11-25T22:11:54.339203+00:00",
+  "cwd": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phase2-test/compose.env",
+    "-f",
+    "infra/compose.phase2-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "migration_rehearsal"
+  ],
+  "exit_code": 1,
+  "stdout": "Operations to perform:\n  Apply all migrations: accounts, admin, admin_security, auth, contenttypes, public_auth, security_audit, sessions\nRunning migrations:\n  No migrations to apply.\nOperations to perform:\n  Apply all migrations: accounts, admin, admin_security, auth, contenttypes, public_auth, security_audit, sessions\nRunning migrations:\n  No migrations to apply.\n{\"error\": \"RuntimeError\", \"verification\": \"failed\"}\n",
+  "stderr": "",
+  "source_identity": {
+    "before": {
+      "sha256": "3a7e56237f75d1fa5350a01266fefdaec64a6fd0432434f5cf37caf2f99b689e",
+      "manifest": "docs/verification/source-identities/3a7e56237f75d1fa5350a01266fefdaec64a6fd0432434f5cf37caf2f99b689e.json",
+      "files": 491
+    },
+    "after": {
+      "sha256": "3a7e56237f75d1fa5350a01266fefdaec64a6fd0432434f5cf37caf2f99b689e",
+      "manifest": "docs/verification/source-identities/3a7e56237f75d1fa5350a01266fefdaec64a6fd0432434f5cf37caf2f99b689e.json",
+      "files": 491
+    },
+    "changed_during_command": false
+  }
+}
