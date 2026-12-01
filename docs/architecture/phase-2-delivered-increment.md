@@ -157,3 +157,29 @@ The WorkItem relation is an opaque resource UUID plus unique dedupe key, not a p
 The existing singleton worker scans a bounded set of debts missing work, then invokes the finance owner operation. It commits RUNNING before provider IO, queries the stable refund merchant identity before initialization, and reconciles actual provider confirmation under the ordered domain gate. Interrupted RUNNING work resumes at singleton startup. Unknown/outage retains full debt and RETRY work; after10 failed attempts the work is truthfully BLOCKED while debt remains owed. Existing BLOCKED work is not silently rearmed by scans. The maintenance command below can requeue it after diagnosis without changing amounts, grants or provider facts. The current full Mock refund identity is one per charge; a terminal failed provider refund remains pending/blocked for diagnosis, never replaced with invented success.
 
 Actual31-table forward/no-op rehearsal preserves8existing identity/security tables. Runtime fcp_app verification rejects9 SQL mutations/2 ORM ledger updates and refund amount mutation, executes a full held-to-due-to-confirmed-return path, checks deferred constraints and rolls back all synthetic fixtures. [Evidence](../verification/p2-011/README.md) records source identity, applicable tests and review state. Public funded closure012 and checkout013 remain the following integrated capabilities; no operational backup/restore acceptance is implied.
+
+## P2-012 paid closure (reviewed completed increment)
+
+No new model/table:31observed tables remain. Forward finance0010 adds the restricted `fcp_close_financial_obligations(uuid)` helper. It refuses open cooperation, derives each full held charge's idempotent move from verified history and creates the matching debt/work; no amount, payout, provider success or discretionary refund input exists. Forward assessments0004 extends the existing restricted eligibility-trigger signature to paid engagements, preserves deadline precedence and non-sensitive audit/retention effects, and invokes that same financial helper. New-request privacy continues to depend on current account/eligibility/effective state, not stored grants alone.
+
+`close_engagement`, `expire_engagement_due` and `expire_offering_due` replace their unpaid-only intermediate names. Cancellation/expiry/initial-consent withdrawal use the normal gate/ordered aggregate transaction; the SQL eligibility defense handles four loss causes without leaving active access/capacity behind. Every relevant due incumbent is materialized before request/accept/capacity reduction, including ended ACTIVE rows. The expiration worker now materializes UNFULFILLED. Restored eligibility cannot reopen terminal history. Full held money becomes owed atomically, while actual refund confirmation remains an independent worker operation.
+
+```mermaid
+sequenceDiagram
+  participant B as Shared-origin browser
+  participant D as Django domain operation
+  participant P as PostgreSQL
+  participant W as Singleton worker
+  B->>D: Authenticated cancel / acknowledged INITIAL withdrawal
+  D->>P: Session, gate, sorted actors/aggregates, assessment and finance locks
+  D->>P: Terminal state, capacity, revoked grants, full debt/work, safe audit
+  P-->>D: One committed outcome
+  D-->>B: Closed + truthful Refund Pending
+  W->>P: Read durable debt outside business transaction
+  W->>W: Query actual stable-key Mock result
+  W->>P: Verified return/event/posting under gate
+```
+
+The Mock remains same-database authority with separately committed operations, not a production service or disaster-recovery guarantee. [P2-012 evidence](../verification/p2-012/README.md) records actual API/concurrency/SQL/shared-origin results and review corrections. Public checkout013 and actual private-file access018 remain subsequent work; no successful program delivery is created.
+
+The Low TP5 review correction is delivered through ordered section/current-grant prelocks in the owning assessment helper and forward assessments0005 in the SQL eligibility path; finance follows those locks, including multi-engagement expiry and potentially closing charge reconciliation. [202 affected/current-source tests and final verification](../verification/p2-012/README.md#reviewed-closure) distinguish the corrected source from pre-review evidence.

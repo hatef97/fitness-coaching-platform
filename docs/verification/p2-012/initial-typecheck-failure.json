@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-01T21:29:58.392375+00:00",
+  "command": [
+    "npm.cmd",
+    "run",
+    "typecheck"
+  ],
+  "cwd": "frontend",
+  "exit_code": 1,
+  "observed_error": "EngagementPages.tsx(177,16) TS2339: account_category does not exist on OwnAccount; corrected to existing role field.",
+  "source": "Parent tool observation; not a saved raw process log."
+}

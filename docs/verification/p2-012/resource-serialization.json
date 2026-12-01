@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-01T21:39:03.960710+00:00",
+  "owned_stateless_frontend": "fcp-p2-test-frontend_browser-1",
+  "initial_running": true,
+  "stop_exit": 0,
+  "restore_exit": 0,
+  "reason": "Serialize cumulative backend verification on2GiB Docker VM; no volumes/data deleted or unrelated services stopped"
+}

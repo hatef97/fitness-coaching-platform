@@ -77,7 +77,7 @@ def engagement_projection(engagement, user, *, summary=False):
         actions=[]
         if state=='REQUESTED':
             actions=['withdraw'] if user.account_category=='ATHLETE' else ['accept','reject']
-        elif state=='ACCEPTED':actions=['cancel']
+        elif state in ('ACCEPTED','ACTIVE'):actions=['cancel']
         result.update(revision=engagement.version, accepted_at=engagement.accepted_at, activated_at=engagement.activated_at,
             closed_at=closed_at,available_actions=actions,financial=financial_summary(engagement),
             commercial_terms={**engagement.commercial_snapshot,'package_id':str(engagement.package_id),
@@ -86,13 +86,18 @@ def engagement_projection(engagement, user, *, summary=False):
     return result
 
 
-def close_unpaid(engagement, *, state, reason, closed_at, actor=None):
-    """Caller owns gate and ordered Offering/Engagement locks; finance extends in P2-012."""
-    if engagement.state not in ('REQUESTED','ACCEPTED'):
+def close_engagement(engagement, *, state, reason, closed_at, actor=None):
+    """Caller owns gate and ordered Offering/Engagement locks; provider IO is later."""
+    if engagement.state not in OPEN_STATES:
         raise CommandError('TRANSITION_UNAVAILABLE',503)
+    from apps.assessments.services import lock_assessment_rows
+    lock_assessment_rows([engagement.pk])
     engagement.state, engagement.closure_reason, engagement.closed_at = state, reason, closed_at
     engagement.version += 1
     engagement.save(update_fields=['state','closure_reason','closed_at','version','updated_at'])
+    from django.db import connection
+    with connection.cursor() as cursor:
+        cursor.execute('SELECT public.fcp_close_financial_obligations(%s)',[engagement.pk])
     ConsentGrant.objects.filter(section__engagement=engagement,revoked_at__isnull=True).update(revoked_at=closed_at, revocation_reason=reason)
     from django.db.models import F
     AssessmentSection.objects.filter(engagement=engagement).update(access_epoch=F('access_epoch')+1,
@@ -103,17 +108,20 @@ def close_unpaid(engagement, *, state, reason, closed_at, actor=None):
         metadata={'state':state,'reason_code':reason,'revision':engagement.version})
 
 
-def expire_unpaid(engagement, now):
+def expire_engagement_due(engagement, now):
     state, cutoff, reason = effective_lifecycle(engagement,now)
-    if state in ('RESPONSE_EXPIRED','PAYMENT_EXPIRED') and engagement.state in ('REQUESTED','ACCEPTED'):
-        close_unpaid(engagement,state=state,reason=reason,closed_at=cutoff)
+    if state in ('RESPONSE_EXPIRED','PAYMENT_EXPIRED','UNFULFILLED') and engagement.state in OPEN_STATES:
+        close_engagement(engagement,state=state,reason=reason,closed_at=cutoff)
 
 
-def expire_offering_unpaid(offering):
+def expire_offering_due(offering):
     """Caller holds the domain gate and Offering lock before ordered row locks."""
-    for engagement in Engagement.objects.select_for_update().filter(offering=offering,
-            state__in=['REQUESTED','ACCEPTED']).order_by('pk'):
-        expire_unpaid(engagement,database_now())
+    engagements=list(Engagement.objects.select_for_update().filter(offering=offering,
+            state__in=OPEN_STATES).order_by('pk'))
+    from apps.assessments.services import lock_assessment_rows
+    lock_assessment_rows([engagement.pk for engagement in engagements])
+    for engagement in engagements:
+        expire_engagement_due(engagement,database_now())
     offering.refresh_from_db(fields=['occupied_count','capacity_limit'])
 
 
@@ -125,9 +133,8 @@ def materialize_expiration(engagement_id):
         CoachOffering.objects.select_for_update().get(pk=selected.offering_id)
         engagement=Engagement.objects.select_for_update().get(pk=engagement_id)
         now=database_now()
-        expire_unpaid(engagement,now)
-        # Paid term closure belongs to P2-012, before public activation ships.
-        return not (engagement.state=='ACTIVE' and now>=engagement.ends_at)
+        expire_engagement_due(engagement,now)
+        return True
 
 
 def record_underage(*, user, session_id, request_key, age):
@@ -142,9 +149,9 @@ def record_underage(*, user, session_id, request_key, age):
         list(CoachOffering.objects.select_for_update().filter(pk__in=rows.values('offering_id')).order_by('pk'))
         for engagement in rows.select_for_update().order_by('pk'):
             now=database_now()
-            expire_unpaid(engagement,now)
+            expire_engagement_due(engagement,now)
             if engagement.state in OPEN_STATES:
-                close_unpaid(engagement,state='CANCELLED',reason='UNDERAGE_DISCOVERED',closed_at=now,actor=context.actor)
+                close_engagement(engagement,state='CANCELLED',reason='UNDERAGE_DISCOVERED',closed_at=now,actor=context.actor)
         record_business_event('ELIGIBILITY_CHANGED',actor=context.actor,resource_kind='user',resource_id=context.actor.pk)
         return CommandResult('user',context.actor.pk)
     execute_command(actor_id=user.pk,session_id=session_id,operation='CHANGE_ELIGIBILITY',request_key=request_key,
@@ -187,7 +194,7 @@ def submit_request(*, user, session_id, request_key, data):
         schema=validate_initial(payload,package.service_type)
         if cipher is None:raise ContentEncryptionError()
         encrypted=cipher.encrypt_json(payload,schema=schema,context=ContentContext(engagement_id,section_id,'INITIAL',1))
-        expire_offering_unpaid(offering)
+        expire_offering_due(offering)
         if offering.occupied_count >= offering.capacity_limit:raise CommandError('CAPACITY_EXHAUSTED')
         if Engagement.objects.filter(athlete_profile__user=context.actor,offering=offering,service_type=package.service_type,state__in=OPEN_STATES).exists():
             raise CommandError('OPEN_ENGAGEMENT_EXISTS')

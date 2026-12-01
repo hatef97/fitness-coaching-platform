@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-01T21:13:38.113850+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/engagements/tests/test_active_closure.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/active-term-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "...FFF                                                                   [100%]\n=================================== FAILURES ===================================\n_ test_ended_active_term_is_unfulfilled_with_full_debt_and_no_success[WORKER] __\napps/engagements/tests/test_active_closure.py:102: in test_ended_active_term_is_unfulfilled_with_full_debt_and_no_success\n    assert materialize_expiration(engagement_id) is True\nE   AssertionError: assert False is True\nE    +  where False = <function materialize_expiration at 0x7f58a3cd4510>('c31d13ed-6656-46d5-b8dd-5f01992408f8')\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 39adb28d-377d-4268-a51d-5e05e2c4399f; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Forbidden: /api/v1/engagements/c31d13ed-6656-46d5-b8dd-5f01992408f8/assessment/\n_ test_ended_active_term_is_unfulfilled_with_full_debt_and_no_success[LATE_CANCEL] _\napps/engagements/tests/test_active_closure.py:114: in test_ended_active_term_is_unfulfilled_with_full_debt_and_no_success\n    assert engagement.state=='UNFULFILLED' and engagement.closure_reason=='TERM_UNFULFILLED' and engagement.closed_at==due\nE   AssertionError: assert ('ACTIVE' == 'UNFULFILLED'\nE     \nE     - UNFULFILLED\nE     + ACTIVE)\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 106a5836-f4b2-4032-88aa-60709bfe0162; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Forbidden: /api/v1/engagements/f1f4b3dc-c684-4ece-a4cc-1dca71b433d8/assessment/\nWARNING  django.request:log.py:293 Conflict: /api/v1/engagements/f1f4b3dc-c684-4ece-a4cc-1dca71b433d8/cancel/\n_ test_ended_active_term_is_unfulfilled_with_full_debt_and_no_success[CAPACITY_UPDATE] _\napps/engagements/tests/test_active_closure.py:112: in test_ended_active_term_is_unfulfilled_with_full_debt_and_no_success\n    assert reply.status_code==200\nE   assert 405 == 200\nE    +  where 405 = <Response status_code=405, \"application/json\">.status_code\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering efa49884-4eff-4d3e-937d-d33b2cfd827f; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Forbidden: /api/v1/engagements/c3cf4ee3-8c62-4ddb-8d75-64aa72dd9f95/assessment/\nWARNING  django.request:log.py:293 Method Not Allowed: /api/v1/coach/capacity/\n=========================== short test summary info ============================\nFAILED apps/engagements/tests/test_active_closure.py::test_ended_active_term_is_unfulfilled_with_full_debt_and_no_success[WORKER]\nFAILED apps/engagements/tests/test_active_closure.py::test_ended_active_term_is_unfulfilled_with_full_debt_and_no_success[LATE_CANCEL]\nFAILED apps/engagements/tests/test_active_closure.py::test_ended_active_term_is_unfulfilled_with_full_debt_and_no_success[CAPACITY_UPDATE]\n3 failed, 3 passed in 12.09s\n",
+  "stderr": ""
+}

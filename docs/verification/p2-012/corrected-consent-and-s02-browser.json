@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-01T21:45:04.305481+00:00",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "phase2-coaches.spec.ts",
+    "phase2-packages.spec.ts",
+    "phase2-capacity.spec.ts",
+    "phase2-requests.spec.ts",
+    "phase2-consent.spec.ts",
+    "--workers=1"
+  ],
+  "cwd": "frontend",
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test phase2-coaches.spec.ts phase2-packages.spec.ts phase2-capacity.spec.ts phase2-requests.spec.ts phase2-consent.spec.ts --workers=1\n\n\nRunning 11 tests using 1 worker\n\n  ok  1 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-capacity.spec.ts:20:1 \u00e2\u20ac\u061b coach edits shared capacity using real backend and current revision (3.8s)\n  ok  2 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-coaches.spec.ts:32:1 \u00e2\u20ac\u061b guest sees real eligible coach, honest provenance and responsive Persian profile (1.2s)\n  ok  3 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-coaches.spec.ts:46:1 \u00e2\u20ac\u061b coach edits owned profile through real session restoration and persisted backend (1.5s)\n  ok  4 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-coaches.spec.ts:65:1 \u00e2\u20ac\u061b athlete receives no coach editing controls (556ms)\n  ok  5 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-coaches.spec.ts:76:1 \u00e2\u20ac\u061b a retired StrictMode profile load cannot overwrite current unsaved input (657ms)\n  ok  6 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-coaches.spec.ts:100:1 \u00e2\u20ac\u061b catalog network failure has Persian feedback and retry returns real backend data (620ms)\n  ok  7 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-consent.spec.ts:15:1 \u00e2\u20ac\u061b athlete knowingly withdraws initial consent; accepted cooperation closes and coach loses assessment (4.1s)\n  ok  8 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-packages.spec.ts:31:1 \u00e2\u20ac\u061b coach creates and edits exact-price package and public profile uses persisted terms (1.6s)\n  ok  9 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-packages.spec.ts:59:1 \u00e2\u20ac\u061b a failed package list is unavailable rather than empty and retry preserves the draft (768ms)\n  ok 10 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-requests.spec.ts:15:1 \u00e2\u20ac\u061b athlete submits reviewed terms and initial consent; associated coach reads real initial assessment (4.3s)\n  ok 11 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-requests.spec.ts:113:1 \u00e2\u20ac\u061b nutrition requests use their own schema and remain independent of training (1.4s)\n\n  11 passed (22.4s)\n",
+  "stderr": "(node:8540) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "synthetic_fixture": "fixture-ff27c874132a4fee9d7847b6a93183b5.json"
+}

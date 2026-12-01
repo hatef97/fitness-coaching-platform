@@ -8,7 +8,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.assessments.encryption import ContentEncryptionError
-from apps.assessments.services import read_assessment
+from apps.assessments.services import read_assessment,withdraw_initial_consent
 from apps.coaching.api import projected_page, mutation_headers, MUTATION_HEADERS, WholeNumberField, StrictBooleanField
 from apps.public_auth.authentication import PublicJWTAuthentication, PublicAuthError
 from apps.public_auth.serializers import StrictSerializer, ErrorSerializer
@@ -192,6 +192,29 @@ class AssessmentView(EngagementAPIView):
 
 class TransitionSerializer(StrictSerializer):
     expected_revision=WholeNumberField(min_value=0)
+
+
+class InitialConsentWithdrawalSerializer(StrictSerializer):
+    consent_id=serializers.UUIDField()
+    expected_revision=WholeNumberField(min_value=1)
+    acknowledge_closure=StrictBooleanField()
+
+
+class ConsentWithdrawalResultSerializer(serializers.Serializer):
+    engagement=EngagementDetailSerializer()
+    consent_id=serializers.UUIDField()
+    revoked=serializers.BooleanField()
+
+
+@method_decorator(csrf_protect,name='dispatch')
+class InitialConsentWithdrawalView(EngagementAPIView):
+    @extend_schema(request=InitialConsentWithdrawalSerializer,responses={200:ConsentWithdrawalResultSerializer,
+        400:ErrorSerializer,401:ErrorSerializer,403:ErrorSerializer,404:ErrorSerializer,409:ErrorSerializer},parameters=MUTATION_HEADERS)
+    def post(self,request,engagement_id):
+        serializer=InitialConsentWithdrawalSerializer(data=request.data);serializer.is_valid(raise_exception=True)
+        key,_=mutation_headers(request)
+        return Response(withdraw_initial_consent(user=request.user,session_id=request.auth.pk,request_key=key,
+            engagement_id=engagement_id,**serializer.validated_data))
 
 
 @method_decorator(csrf_protect,name='dispatch')

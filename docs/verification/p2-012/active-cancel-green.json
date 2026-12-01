@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-01T21:11:36.098100+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/engagements/tests/test_active_closure.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/active-cancel-green.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "FF                                                                       [100%]\n=================================== FAILURES ===================================\n_ test_active_cancellation_closes_access_and_capacity_before_actual_refund[ATHLETE] _\napps/engagements/tests/test_active_closure.py:46: in test_active_cancellation_closes_access_and_capacity_before_actual_refund\n    assert response.status_code==200\nE   assert 503 == 200\nE    +  where 503 = <Response status_code=503, \"application/json\">.status_code\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering b57858d4-745a-4e73-b14e-9416c3fa2454; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nERROR    django.request:log.py:293 Service Unavailable: /api/v1/engagements/c22f7259-b4e4-473c-98e4-40b330f689d6/cancel/\n_ test_active_cancellation_closes_access_and_capacity_before_actual_refund[COACH] _\napps/engagements/tests/test_active_closure.py:46: in test_active_cancellation_closes_access_and_capacity_before_actual_refund\n    assert response.status_code==200\nE   assert 503 == 200\nE    +  where 503 = <Response status_code=503, \"application/json\">.status_code\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 7b2cf381-bab4-4bfc-97c0-97e6502b7bd8; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nERROR    django.request:log.py:293 Service Unavailable: /api/v1/engagements/e86ce196-9108-4f1a-8efe-3df418f1de22/cancel/\n=========================== short test summary info ============================\nFAILED apps/engagements/tests/test_active_closure.py::test_active_cancellation_closes_access_and_capacity_before_actual_refund[ATHLETE]\nFAILED apps/engagements/tests/test_active_closure.py::test_active_cancellation_closes_access_and_capacity_before_actual_refund[COACH]\n2 failed in 7.70s\n",
+  "stderr": ""
+}

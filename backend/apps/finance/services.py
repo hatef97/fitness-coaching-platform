@@ -10,7 +10,7 @@ from apps.coaching.models import CoachOffering
 from apps.coaching.services import public_offerings
 from apps.engagements.commands import database_now,domain_transaction
 from apps.engagements.models import Engagement
-from apps.engagements.services import expire_unpaid
+from apps.engagements.services import expire_engagement_due
 from apps.security_audit.services import record_business_event
 from .models import Invoice,PaymentAttempt,ProviderEvent
 from .mock_gateway import get_charge,get_refund
@@ -83,6 +83,8 @@ def reconcile_mock_charge(*,invoice_id,provider_transaction_id,attempt_id=None):
     with domain_transaction(related_user_ids=parties):
         offering=CoachOffering.objects.select_for_update().get(pk=selected.engagement.offering_id)
         engagement=Engagement.objects.select_for_update().select_related('athlete_profile__user').get(pk=selected.engagement_id)
+        from apps.assessments.services import lock_assessment_rows
+        lock_assessment_rows([engagement.pk])  # A due closure must precede finance locks.
         invoice=Invoice.objects.select_for_update().get(pk=invoice_id)
         attempts=PaymentAttempt.objects.select_for_update()
         attempt=attempts.filter(pk=attempt_id).first() if attempt_id else attempts.filter(provider_request_key=fact.merchant_request_key).first()
@@ -103,7 +105,7 @@ def reconcile_mock_charge(*,invoice_id,provider_transaction_id,attempt_id=None):
                 attempt.updated_at=now
                 attempt.save(update_fields=['status','provider_charge_id','last_checked_at','next_check_at','updated_at'])
             return None
-        expire_unpaid(engagement,now)
+        expire_engagement_due(engagement,now)
         event=ProviderEvent.objects.create(provider_transaction_id=fact.transaction_id,event_kind='CHARGE_CONFIRMED',
             disposition='NORMAL' if fact.amount_irr==invoice.amount_irr else 'REFUND_ONLY',invoice=invoice,attempt=attempt,
             amount_irr=fact.amount_irr,currency=fact.currency,provider_confirmed_at=fact.confirmed_at)

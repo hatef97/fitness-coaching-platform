@@ -1,0 +1,69 @@
+{
+  "baseline": "40c5e43cf6c8492f625abdb4e98e0de4db4ac576",
+  "files": [
+    {
+      "path": "backend/apps/assessments/migrations/0004_paid_eligibility_closure.py",
+      "sha256": "5ed5359c9721af79b8befe445f29bae0e6a5074bd47dfbc7ce335245bf533c74"
+    },
+    {
+      "path": "backend/apps/assessments/migrations/0005_paid_closure_lock_order.py",
+      "sha256": "7956f0d87ddbcd01baff15a5bba6f4d672af8755c695d92ffd95a241d8d597e0"
+    },
+    {
+      "path": "backend/apps/assessments/services.py",
+      "sha256": "012afe630916a39356292335c855393385b77910187c254955902454fbd43e62"
+    },
+    {
+      "path": "backend/apps/coaching/services.py",
+      "sha256": "f2cc255ff0436d01f7bb734e17e1803444eb4de4aac1d68fca41a104cf97986c"
+    },
+    {
+      "path": "backend/apps/engagements/api.py",
+      "sha256": "4940f5bcbea4d38b1069d4d4328e078fb21a8df80871b8b9f7b0e61284129286"
+    },
+    {
+      "path": "backend/apps/engagements/services.py",
+      "sha256": "55bf8b4102c0da5ba7ecfe8710db83c4e59b193fd49644a4f7874653b1144735"
+    },
+    {
+      "path": "backend/apps/engagements/tests/test_active_closure.py",
+      "sha256": "8cbbbfffa5c6c8aec9f0828f83bc207dd565559d5e28d6a25d7cbbc21cc42a6d"
+    },
+    {
+      "path": "backend/apps/engagements/transitions.py",
+      "sha256": "d95d2b07f29c68e706cc1845c5fb54d21f206475ebab05b46f517fb3a5b13264"
+    },
+    {
+      "path": "backend/apps/finance/migrations/0010_closed_engagement_refund.py",
+      "sha256": "dbeccb0dd38225d911144f597f899b6fb63487f415376e6f78114fdb1287ddaa"
+    },
+    {
+      "path": "backend/apps/finance/services.py",
+      "sha256": "a0393858d605aca32d6cf8b142d7fcc7556b84596de4e3f6d98bfce95a228d33"
+    },
+    {
+      "path": "backend/config/urls.py",
+      "sha256": "943c2572a9ae0f35e42122d37e794c2e1416a5f108d8ee2288bfb652324070e2"
+    },
+    {
+      "path": "frontend/src/features/coaching/coaching.module.css",
+      "sha256": "26a65c8c228952ba69adb0d2f757af7d0209e09170bd49000324a8f9ce6fbf4a"
+    },
+    {
+      "path": "frontend/src/features/engagements/EngagementPages.tsx",
+      "sha256": "740ed7835de4d5920db1a1733f2b10c8f085dae7fdce780babeebb5055c7dad9"
+    },
+    {
+      "path": "frontend/src/features/engagements/api.ts",
+      "sha256": "53c24e0d65f47911017da0a19233f19c302797935aab63d2808f8b744b332ad9"
+    },
+    {
+      "path": "scripts/verify-phase2-finance.py",
+      "sha256": "7d05ca4e89c74cb601ce1e20a15e2c0334fc59d7e47440f7fc46eda41aba1acf"
+    },
+    {
+      "path": "tests/e2e/phase2-consent.spec.ts",
+      "sha256": "236bb9519c8d2af83c4d1b5d3db073ba6853dd7482942e339c16fe3166eb4017"
+    }
+  ]
+}

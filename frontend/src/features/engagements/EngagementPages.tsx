@@ -6,8 +6,9 @@ import { OwnAccount } from "../auth/publicSession";
 import { RequestFailure } from "../auth/otpRequests";
 import { AuthorizedWorkspace } from "../ui/AuthorizedWorkspace";
 import { formatToman } from "../coaching/money";
-import { EngagementDetail, EngagementSummary, Section, TransitionAction, TransitionBody, transitionEngagement, readAssessment, readEngagement, readEngagements, stateLabel } from "./api";
+import { EngagementDetail, EngagementSummary, Section, TransitionAction, TransitionBody, InitialConsentWithdrawal, transitionEngagement, withdrawInitialConsent, readAssessment, readEngagement, readEngagements, stateLabel } from "./api";
 import styles from "../coaching/coaching.module.css";
+import authStyles from "../auth/auth.module.css";
 
 type Role="ATHLETE"|"COACH";
 const home=(role:Role)=>role==="ATHLETE"?"/athlete/engagements":"/coach/engagements";
@@ -32,13 +33,13 @@ function List({account,role}:{account:OwnAccount;role:Role}) {
     return()=>{current=false;};
   },[account.id,role,cursor,reload]);
   return <>
-    <button onClick={()=>setReload(value=>value+1)}>به‌روزرسانی وضعیت</button>
+    <button className={authStyles.quietButton} onClick={()=>setReload(value=>value+1)}>به‌روزرسانی وضعیت</button>
     {loading?<p role="status">در حال دریافت همکاری‌ها…</p>:error?<p role="alert" className={styles.error}>{error}</p>:
       items.length===0?<p className={styles.panel}>هنوز همکاری ثبت‌شده‌ای ندارید.</p>:<div className={styles.grid}>
         {items.map(item=><article key={item.id} className={styles.card}><h2>{item.package_title}</h2><p><bdi>{item.other_party.display_name}</bdi></p>
           <p>{stateLabel(item.effective_state)}</p><Link href={`${home(role)}/${item.id}`}>مشاهدهٔ جزئیات همکاری</Link></article>)}</div>}
-    {next&&<button onClick={()=>setCursor(next)}>صفحهٔ بعد</button>}
-    {cursor&&<button onClick={()=>setCursor(undefined)}>صفحهٔ نخست</button>}
+    {next&&<button className={authStyles.quietButton} onClick={()=>setCursor(next)}>صفحهٔ بعد</button>}
+    {cursor&&<button className={authStyles.quietButton} onClick={()=>setCursor(undefined)}>صفحهٔ نخست</button>}
   </>;
 }
 
@@ -58,15 +59,18 @@ function Detail({account,id}:{account:OwnAccount;id:string}) {
   const [actionError,setActionError]=useState("");
   const [saved,setSaved]=useState(false);
   const [confirmCancel,setConfirmCancel]=useState(false);
+  const [confirmWithdrawal,setConfirmWithdrawal]=useState(false);
+  const [acknowledgeWithdrawal,setAcknowledgeWithdrawal]=useState(false);
   const mounted=useRef(true);
   const loadEpoch=useRef(0);
   const loadStarted=useRef(0);
   const retry=useRef<{action:TransitionAction;body:TransitionBody;key:string}|null>(null);
+  const withdrawalRetry=useRef<{body:InitialConsentWithdrawal;key:string}|null>(null);
   useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;};},[]);
 
   function refresh() {
     loadEpoch.current+=1; // Fence pending private reads before React effect cleanup.
-    setValue(null);setSections([]);setConfirmCancel(false);setLoading(true);setReload(n=>n+1);
+    setValue(null);setSections([]);setConfirmCancel(false);setConfirmWithdrawal(false);setAcknowledgeWithdrawal(false);setLoading(true);setReload(n=>n+1);
   }
   useEffect(()=>{
     const onFocus=()=>refresh();
@@ -88,11 +92,11 @@ function Detail({account,id}:{account:OwnAccount;id:string}) {
   },[account.id,id,reload]);
   useEffect(()=>{
     const cutoff=value?.effective_state==="REQUESTED"?value.response_due_at:
-      value?.effective_state==="ACCEPTED"?value.payment_due_at:null;
+      value?.effective_state==="ACCEPTED"?value.payment_due_at:value?.effective_state==="ACTIVE"?value.ends_at:null;
     if(!cutoff||!value)return;
     // Server-relative, conservative display timer. Backend guards remain authoritative.
     const remaining=Date.parse(cutoff)-Date.parse(value.server_now)-(performance.now()-loadStarted.current);
-    const timer=window.setTimeout(()=>refresh(),Math.max(0,remaining));
+    const timer=window.setTimeout(()=>refresh(),Math.min(2147483647,Math.max(0,remaining)));
     return()=>window.clearTimeout(timer);
   },[value]);
 
@@ -109,9 +113,22 @@ function Detail({account,id}:{account:OwnAccount;id:string}) {
     } catch(failure){if(mounted.current){setActionError(failureText(failure));refresh();}}
     finally{if(mounted.current)setSaving(false);}
   }
+  async function withdrawConsent(section:Section) {
+    if(!value||!section.consent||saving||loading||!acknowledgeWithdrawal)return;
+    const body:InitialConsentWithdrawal={consent_id:section.consent.id,expected_revision:section.shared_revision,acknowledge_closure:true};
+    const prior=withdrawalRetry.current;
+    const command=prior&&JSON.stringify(prior.body)===JSON.stringify(body)?prior:{body,key:crypto.randomUUID()};
+    withdrawalRetry.current=command;setSaving(true);setActionError("");setSaved(false);
+    try{
+      await withdrawInitialConsent(account.id,id,body,command.key);
+      if(mounted.current){withdrawalRetry.current=null;setSaved(true);refresh();}
+    }catch(failure){if(mounted.current){setActionError(failureText(failure));refresh();}}
+    finally{if(mounted.current)setSaving(false);}
+  }
   if(loading)return <p role="status">در حال دریافت وضعیت همکاری…</p>;
-  if(!value)return <section className={styles.panel}><p role="alert" className={styles.error}>{error}</p><button onClick={refresh}>دریافت دوبارهٔ وضعیت</button></section>;
+  if(!value)return <section className={styles.panel}><p role="alert" className={styles.error}>{error}</p><button className={authStyles.quietButton} onClick={refresh}>دریافت دوبارهٔ وضعیت</button></section>;
   const terms=value.commercial_terms;
+  const initial=sections.find(section=>section.kind==="INITIAL"&&section.consent&&!section.consent.revoked_at);
   return <>
     <section className={styles.panel}><p>{stateLabel(value.effective_state)}</p><h2>{terms.title}</h2>
       <p>طرف همکاری: <bdi>{value.other_party.display_name}</bdi></p><p>{formatToman(terms.price_toman)} تومان</p>
@@ -122,23 +139,24 @@ function Detail({account,id}:{account:OwnAccount;id:string}) {
       {value.ends_at&&<p>پایان دوره: <bdi>{date(value.ends_at)}</bdi></p>}
       {value.closed_at&&<p>زمان بسته‌شدن: <bdi>{date(value.closed_at)}</bdi></p>}
       <p>شرایط این همکاری هنگام ارسال ثبت شده است؛ ویرایش بعدی بسته آن را تغییر نمی‌دهد.</p>
-      <button disabled={saving} onClick={refresh}>به‌روزرسانی وضعیت</button>
+      <button className={authStyles.quietButton} disabled={saving} onClick={refresh}>به‌روزرسانی وضعیت</button>
       {actionError&&<p role="alert" className={styles.error}>{actionError}</p>}
       {saved&&<p role="status">وضعیت همکاری به‌روز شد.</p>}
-      {value.available_actions.length>0&&<fieldset disabled={saving} aria-busy={saving} className={styles.form}>
+      {value.available_actions.length>0&&<fieldset disabled={saving} aria-busy={saving} className={`${styles.form} ${styles.controlGroup}`}>
         {value.available_actions.some(action=>action==="reject"||action==="cancel")&&<>
           <label htmlFor="engagement-reason">دلیل لغو یا رد (اختیاری)</label>
           <textarea id="engagement-reason" maxLength={2000} value={reason} onChange={event=>setReason(event.target.value)}/>
           <p>این اقدام به درخواست خود شما ثبت می‌شود. در توضیح اختیاری، اطلاعات پزشکی ننویسید.</p>
         </>}
-        {value.available_actions.includes("accept")&&<button onClick={()=>void act("accept")}>پذیرش درخواست</button>}
-        {value.available_actions.includes("reject")&&<button onClick={()=>void act("reject")}>رد درخواست</button>}
-        {value.available_actions.includes("withdraw")&&<button onClick={()=>void act("withdraw")}>انصراف از درخواست</button>}
+        {value.available_actions.includes("accept")&&<button className={authStyles.primaryButton} onClick={()=>void act("accept")}>پذیرش درخواست</button>}
+        {value.available_actions.includes("reject")&&<button className={authStyles.quietButton} onClick={()=>void act("reject")}>رد درخواست</button>}
+        {value.available_actions.includes("withdraw")&&<button className={authStyles.quietButton} onClick={()=>void act("withdraw")}>انصراف از درخواست</button>}
         {value.available_actions.includes("cancel")&&<>
-          {!confirmCancel?<button onClick={()=>setConfirmCancel(true)}>لغو همکاری</button>:<div role="group" aria-label="تأیید لغو">
+          {!confirmCancel?<button className={authStyles.quietButton} onClick={()=>setConfirmCancel(true)}>لغو همکاری</button>:<div className={styles.confirmation} role="group" aria-label="تأیید لغو">
             <p>با لغو، همکاری بسته و دسترسی مربی به ارزیابی قطع می‌شود. صورتحساب در تاریخچه باقی می‌ماند.</p>
-            <button onClick={()=>void act("cancel")}>تأیید لغو همکاری</button>
-            <button onClick={()=>setConfirmCancel(false)}>بازگشت</button>
+            <p>اگر وجهی تأیید شده باشد، بازپرداخت کامل ثبت می‌شود؛ تکمیل آن به تأیید درگاه نمایشی وابسته است.</p>
+            <button className={authStyles.primaryButton} onClick={()=>void act("cancel")}>تأیید لغو همکاری</button>
+            <button className={authStyles.quietButton} onClick={()=>setConfirmCancel(false)}>بازگشت</button>
           </div>}
         </>}
         {saving&&<p role="status">در حال ثبت درخواست…</p>}
@@ -147,11 +165,26 @@ function Detail({account,id}:{account:OwnAccount;id:string}) {
     {value.financial&&<section className={styles.panel}><h2>صورتحساب همکاری</h2>
       <p>مبلغ صورتحساب: {formatToman(value.commercial_terms.price_toman)} تومان</p>
       {value.financial.payment_status==="UNPAID"&&<p>پرداختی تأیید نشده است.</p>}
+      {value.financial.payment_status==="CONFIRMED"&&<p>پرداخت نمایشی تأیید شده است.</p>}
+      {value.financial.payment_status==="PENDING_VERIFICATION"&&<p role="status">نتیجهٔ پرداخت در انتظار بررسی است؛ موفقیت آن هنوز تأیید نشده است.</p>}
+      {value.financial.payment_status==="FAILED"&&<p>تلاش پرداخت نتیجهٔ قطعی ناموفق دارد.</p>}
+      {value.financial.refund_status==="PENDING"&&<p role="status">بازپرداخت وجه در انتظار تأیید درگاه نمایشی است. ثبت تعهد به‌معنای برگشت تأییدشدهٔ وجه نیست.</p>}
+      {value.financial.refund_status==="CONFIRMED"&&<p role="status">بازپرداخت تأییدشده در تاریخچه ثبت شده است.</p>}
       <p>صورتحساب جزئی از تاریخچهٔ تجاری این همکاری است. پذیرش درخواست به‌معنای پرداخت یا شروع دوره نیست.</p>
     </section>}
     <section className={styles.panel}><h2>ارزیابی اولیهٔ مجاز</h2>
       {assessmentError?<p role="alert" className={styles.error}>{assessmentError}</p>:sections.length===0?<p>ارزیابی قابل‌نمایشی در دسترس نیست.</p>:
         sections.map(section=><AssessmentSummary key={section.id} section={section}/>)}
+      {account.role==="ATHLETE"&&initial&&["REQUESTED","ACCEPTED","ACTIVE"].includes(value.effective_state)&&
+        <fieldset disabled={saving} aria-busy={saving} className={`${styles.form} ${styles.controlGroup}`}>
+          {!confirmWithdrawal?<button className={authStyles.quietButton} onClick={()=>setConfirmWithdrawal(true)}>پس‌گرفتن رضایت ارزیابی اولیه</button>:<div className={styles.confirmation} role="group" aria-label="تأیید پس‌گرفتن رضایت اولیه">
+            <p>با پس‌گرفتن رضایت، همکاری بسته، دسترسی مربی قطع و ظرفیت آزاد می‌شود. وجه پرداخت تأییدشده کامل برای بازپرداخت ثبت می‌شود؛ تکمیل آن به تأیید درگاه نمایشی وابسته است.</p>
+            <p>این اقدام محتوای متعلق به شما را حذف نمی‌کند. نسخه‌های قبلاً دریافت‌شده را نمی‌توان از دستگاه گیرنده پس گرفت یا پاک کرد.</p>
+            <label className={styles.acknowledgment}><input type="checkbox" checked={acknowledgeWithdrawal} onChange={event=>setAcknowledgeWithdrawal(event.target.checked)}/> پیامد بستن همکاری و بازپرداخت را می‌پذیرم</label>
+            <button className={authStyles.primaryButton} disabled={!acknowledgeWithdrawal} onClick={()=>void withdrawConsent(initial)}>تأیید پس‌گرفتن رضایت</button>
+            <button className={authStyles.quietButton} onClick={()=>{setConfirmWithdrawal(false);setAcknowledgeWithdrawal(false);}}>بازگشت</button>
+          </div>}
+        </fieldset>}
       <p className={styles.notice}>اطلاعات حساس اختیاری فقط پس از فعال‌شدن همکاری و رضایت جداگانه در دسترس قرار می‌گیرد.</p>
     </section>
   </>;

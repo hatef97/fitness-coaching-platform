@@ -215,8 +215,8 @@ def update_capacity(*, user, session_id, request_key, expected_revision, limit):
         offering, _ = CoachOffering.objects.select_for_update().get_or_create(coach_profile=context.actor.coach_profile)
         if offering.revision != expected_revision:
             raise CommandError("STALE_REVISION")
-        from apps.engagements.services import expire_offering_unpaid
-        expire_offering_unpaid(offering)
+        from apps.engagements.services import expire_offering_due
+        expire_offering_due(offering)
         if limit < offering.occupied_count:
             raise CommandError("CAPACITY_BELOW_OCCUPANCY")
         old_limit = offering.capacity_limit

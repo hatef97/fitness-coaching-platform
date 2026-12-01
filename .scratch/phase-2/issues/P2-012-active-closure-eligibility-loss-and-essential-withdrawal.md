@@ -5,8 +5,8 @@
 **ID:** P2-012
 **Publication:** owner-approved breakdown, published locally2026-11-26.
 **Execution authorization:** Owner final approval2026-11-26: CP2-01 v0.2.1 including C01-C07 and both C07 corrections is APPROVED. Consolidated implementation authorization RESUMED for eligible independent tickets. Storage qualification/adoption remains separately blocked; do not resume specialized SILO investigation. Stop at P2-026 or when no eligible independent work remains. Final release/tag/merge/push/deployment require separate authority.
-**Implementation evidence:** None; implementation not started.
-**Verification evidence:** Not executed; no acceptance set passed.
+**Implementation evidence:** [Reviewed paid closure and INITIAL consent](../../../docs/verification/p2-012/README.md): active cancellation, unfulfilled expiry, eligibility loss, atomic full debt/capacity/access closure, owner consent API and real RTL controls. Public checkout013 and file018 integration remain subsequent.
+**Verification evidence:** [Executed results](../../../docs/verification/p2-012/README.md):778pre-review backend passes;202affected passes after Low lock-order correction;11current-source shared-origin browser passes;89frontend/typecheck/Linux build;31-table populated/runtime-role proof. Independent Standards+Spec review complete; all98 final ACs unverified.
 
 **CP2-01 v0.2 contract:** approved in principle with owner conditions; synchronized for final review, not implementation. [Exact conditions](../../../docs/specifications/phase-2-amendment-01-academic-simplification.md), [ADR0009](../../../docs/adr/0009-cp2-01-academic-operational-boundaries.md). Every new file request reauthorizes; already-authorized response may finish. Restore application+ALL-Mock checkpoint together, discard later synthetic activity; CURRENT privacy manifest must have verified integrity/environment/checkpoint and established current deletion/consent-revocation state, otherwise private access stays disabled.30day retention/7day expiry remain.
 
@@ -43,8 +43,8 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 **Priority:** high
 **Vertical slice:** S03
 **Execution classification:** autonomous integrated capability/delivery after authorization
-**Implementation status:** not-started
-**Dependency eligibility:** Actual predecessor outcomes remain required under resumed implementation authority. Storage-dependent work additionally requires separate storage qualification/adoption; triage is not proof of prerequisite completion.
+**Implementation status:** complete
+**Dependency eligibility:** P2-011 actually verified complete; eligible under resumed consolidated authority. Storage-dependent work additionally requires separate storage qualification/adoption; triage is not proof of prerequisite completion.
 
 **Scope and integration:** Integrate cancellation/unfulfilled/eligibility-loss/essential-consent closure in normal PostgreSQL transactions with capacity release, current-access revocation, full-refund obligations and non-sensitive audit. No privacy journal barrier.
 
@@ -56,13 +56,13 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 
 **Acceptance criteria:**
 
-- [ ] All approved closure causes/terminal ordering and exact deadlines revoke NEW protected access and free only occupied slots; retries do not duplicate refunds/effects.
-- [ ] Restored account/demo eligibility never reopens closed service; Phase1 accounts/auth remain intact. An already-authorized file response may finish; later requests cannot.
-- [ ] Applicable preserved role/ownership/state/consent/CSRF/deadline checks, actual targeted verification, independent review/corrections, incremental documentation and durable status evidence satisfy the common completion contract. No final multi-ticket AC is marked passed prematurely.
+- [x] All approved closure causes/terminal ordering and exact deadlines revoke NEW protected access and free only occupied slots; retries do not duplicate refunds/effects.
+- [x] Restored account/demo eligibility never reopens closed service; Phase1 accounts/auth remain intact. An already-authorized file response may finish; later requests cannot.
+- [x] Applicable preserved role/ownership/state/consent/CSRF/deadline checks, actual targeted verification, independent review/corrections, incremental documentation and durable status evidence satisfy the common completion contract. No final multi-ticket AC is marked passed prematurely.
 
 **Verification:** Targeted tests at the actual changed application seam; ordinary role/ownership/IDOR/CSRF and relevant financial/concurrency/error/retry checks. Real isolated PG/Redis and separately qualified storage where required; new-request file access and operator-controlled matched-checkpoint/current-manifest restore cases as applicable. No vulnerability reproduction/exploit generation or specialized third-party research. Cumulative formal verification remains P2-023, with026/028 human gates.
 
-**Completion evidence:** actual implemented behavior; executed applicable tests and outcomes; independent review and corrected findings/affected reruns; incremental documentation; updated durable progress/next frontier. None exists yet. P2-026 additionally needs actual owner artifact judgment; P2-028 additionally needs separate covering Git authority and real object/checkpoint verification. No other routine ticket needs inter-ticket owner approval.
+**Completion evidence:** [Actual reviewed closure/handoff](../../../docs/verification/p2-012/README.md#reviewed-closure). Confirmed Low correction verified; no final AC or phase completion claimed. Next013;015 also eligible.026/028 remain mandatory human gates.
 
 ## Comments
 
@@ -73,3 +73,5 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 - 2026-11-26 final CP2-01 approval/resumption: C01-C07 and both C07 corrections approved; eligible implementation resumed. Existing historical comments remain scoped to their date/state. Storage qualification/adoption and mandatory026/028 gates remain separate.
 
 - 2026-12-01 integration guidance from P2-008: P2-008 introduces unpaid eligibility-closure SQL helpers/triggers and close_unpaid for REQUESTED/ACCEPTED to prevent revoked initial access returning on reactivation. Extend/replace these through the canonical paid/refund-aware transition path before P2-013 exposes ACTIVE. The existing SQL helper deliberately rejects ACTIVE until that financial path is implemented; do not retain this intermediate guard as final behavior. Preserve exact deadlines, epochs, consent revocation, capacity, immutable audit and retention work in the extension.
+
+- 2026-12-02: P2-012 reviewed complete;1Low lock-order finding corrected with forward migration and202affected passes.778pre-review backend/11corrected browser/89frontend/typecheck/build and actual31-table/runtime proof recorded. Public checkout013 is next, file018 remains storage-dependent, all98final ACs unverified.

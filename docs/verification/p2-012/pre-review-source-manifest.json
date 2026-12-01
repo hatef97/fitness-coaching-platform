@@ -1,0 +1,61 @@
+{
+  "baseline": "40c5e43cf6c8492f625abdb4e98e0de4db4ac576",
+  "files": [
+    {
+      "path": "backend/apps/assessments/migrations/0004_paid_eligibility_closure.py",
+      "sha256": "5ed5359c9721af79b8befe445f29bae0e6a5074bd47dfbc7ce335245bf533c74"
+    },
+    {
+      "path": "backend/apps/assessments/services.py",
+      "sha256": "3b4d6985246a990b276bea562a31728bd1bb14793b41401086b9aecb9670694d"
+    },
+    {
+      "path": "backend/apps/coaching/services.py",
+      "sha256": "f2cc255ff0436d01f7bb734e17e1803444eb4de4aac1d68fca41a104cf97986c"
+    },
+    {
+      "path": "backend/apps/engagements/api.py",
+      "sha256": "4940f5bcbea4d38b1069d4d4328e078fb21a8df80871b8b9f7b0e61284129286"
+    },
+    {
+      "path": "backend/apps/engagements/services.py",
+      "sha256": "4a6cea57d829179dc3ae8011ed77a39d26c69032836b43a0ed37993a69f3cd52"
+    },
+    {
+      "path": "backend/apps/engagements/tests/test_active_closure.py",
+      "sha256": "8cbbbfffa5c6c8aec9f0828f83bc207dd565559d5e28d6a25d7cbbc21cc42a6d"
+    },
+    {
+      "path": "backend/apps/engagements/transitions.py",
+      "sha256": "d95d2b07f29c68e706cc1845c5fb54d21f206475ebab05b46f517fb3a5b13264"
+    },
+    {
+      "path": "backend/apps/finance/migrations/0010_closed_engagement_refund.py",
+      "sha256": "dbeccb0dd38225d911144f597f899b6fb63487f415376e6f78114fdb1287ddaa"
+    },
+    {
+      "path": "backend/apps/finance/services.py",
+      "sha256": "2b48984fc30a7c326fe1d03f1fcd721dde8326ccb5e4cb1e83851c11b7a4a723"
+    },
+    {
+      "path": "backend/config/urls.py",
+      "sha256": "943c2572a9ae0f35e42122d37e794c2e1416a5f108d8ee2288bfb652324070e2"
+    },
+    {
+      "path": "frontend/src/features/engagements/EngagementPages.tsx",
+      "sha256": "4cfbd1a99a9bdb213b8cebad98dd306f1dfa1414a7aa1a6e4e53995b214d7f1f"
+    },
+    {
+      "path": "frontend/src/features/engagements/api.ts",
+      "sha256": "53c24e0d65f47911017da0a19233f19c302797935aab63d2808f8b744b332ad9"
+    },
+    {
+      "path": "scripts/verify-phase2-finance.py",
+      "sha256": "7d05ca4e89c74cb601ce1e20a15e2c0334fc59d7e47440f7fc46eda41aba1acf"
+    },
+    {
+      "path": "tests/e2e/phase2-consent.spec.ts",
+      "sha256": "236bb9519c8d2af83c4d1b5d3db073ba6853dd7482942e339c16fe3166eb4017"
+    }
+  ]
+}

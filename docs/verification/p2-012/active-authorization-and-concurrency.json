@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-01T21:26:33.923076+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/engagements/tests",
+    "apps/finance/tests",
+    "apps/coaching/tests",
+    "apps/assessments/tests",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/active-authorization-and-concurrency.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "........................................................................ [ 36%]\n........................................................................ [ 72%]\n.......................................................                  [100%]\n199 passed in 108.38s (0:01:48)\n",
+  "stderr": ""
+}

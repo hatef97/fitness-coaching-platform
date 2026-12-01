@@ -113,10 +113,17 @@ def main():
                 if getattr(error.__cause__,'sqlstate',None)!='42501':raise RuntimeError('Unexpected ORM denial') from None
                 orm_denied+=1
             else:raise RuntimeError('Immutable finance ORM update was permitted')
+        try:
+            with transaction.atomic(),connection.cursor() as cursor:
+                cursor.execute('SELECT public.fcp_close_financial_obligations(%s)',[engagement.pk])
+        except IntegrityError as error:
+            if getattr(error.__cause__,'sqlstate',None)!='23514':raise RuntimeError('Unexpected closure denial') from None
+        else:raise RuntimeError('Open cooperation financial closure was permitted')
         engagement.state='CANCELLED';engagement.closure_reason='PARTY_CANCELLATION'
         engagement.closed_at=database_now();engagement.version=2
         engagement.save(update_fields=['state','closure_reason','closed_at','version'])
-        post_transfer(kind='HOLD_TO_REFUND_DUE',charge_event_id=event.pk,closure_reference=engagement.pk)
+        with connection.cursor() as cursor:
+            cursor.execute('SELECT public.fcp_close_financial_obligations(%s)',[engagement.pk])
         debt=RefundObligation.objects.get(charge_event=event)
         if debt.state!='PENDING' or debt.amount_irr!=1000000:
             raise RuntimeError('Runtime closure did not preserve full durable debt')
@@ -140,6 +147,7 @@ def main():
     return {'runtime_role':'fcp_app','marked_target':EXPECTED['database'],'sql_mutations_denied':denied,
         'orm_updates_denied':orm_denied,'narrow_posting_actual_success':True,'deferred_constraints_checked':True,
         'refund_obligation_identity_denied':True,'refund_obligation_actual_full_return':True,
+        'closure_helper_open_guard_denied':True,'closure_helper_runtime_success':True,
         'all_fixture_rows_rolled_back':True,'scope':'Runtime financial SQL/ORM permissions; not public payment or operational backup acceptance'}
 
 

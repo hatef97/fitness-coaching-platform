@@ -23,6 +23,10 @@ export const transitionEngagement=(accountId:string,id:string,action:TransitionA
 export type Section = { id: string; kind: "INITIAL" | "SENSITIVE"; schema_version: number; shared_revision: number;
   payload: Record<string, unknown>; consent: { id: string; purpose: string; recipient_display_name: string;
     notice_version: number; granted_at: string; access_until: string | null; revoked_at: string | null } | null };
+export type InitialConsentWithdrawal={consent_id:string;expected_revision:number;acknowledge_closure:boolean};
+export const withdrawInitialConsent=(accountId:string,id:string,body:InitialConsentWithdrawal,requestKey:string)=>
+  requestAccountResource<{engagement:EngagementDetail;consent_id:string;revoked:boolean}>(
+    `/api/v1/engagements/${encodeURIComponent(id)}/assessment/INITIAL/withdraw-consent/`,accountId,{body,requestKey,method:"POST"});
 export const submitRequest = (accountId: string, body: RequestSubmission, requestKey: string) =>
   requestAccountResource<EngagementDetail>("/api/v1/athlete/engagements/", accountId, { body, requestKey, method: "POST" });
 export const readEngagement = (accountId: string, id: string) =>

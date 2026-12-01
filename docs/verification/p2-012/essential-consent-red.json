@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-01T21:21:03.354923+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/engagements/tests/test_active_closure.py::test_essential_consent_withdrawal_requires_acknowledgement_and_closes_paid_service",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/essential-consent-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_essential_consent_withdrawal_requires_acknowledgement_and_closes_paid_service _\napps/engagements/tests/test_active_closure.py:171: in test_essential_consent_withdrawal_requires_acknowledgement_and_closes_paid_service\n    assert denied.status_code==400\nE   assert 404 == 400\nE    +  where 404 = <HttpResponseNotFound status_code=404, \"text/html; charset=utf-8\">.status_code\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 6ca2099a-65c3-49b2-81bb-6fb627338727; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Not Found: /api/v1/engagements/7d7294d6-ebc2-46d3-a5df-5f96fcab14d6/assessment/INITIAL/withdraw-consent/\n=========================== short test summary info ============================\nFAILED apps/engagements/tests/test_active_closure.py::test_essential_consent_withdrawal_requires_acknowledgement_and_closes_paid_service\n1 failed in 4.77s\n",
+  "stderr": ""
+}

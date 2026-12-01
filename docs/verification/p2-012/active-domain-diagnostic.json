@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-01T21:12:18.582054+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/engagements/tests/test_active_closure.py::test_paid_domain_closure_records_full_refund_before_commit",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/active-domain-diagnostic.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n__________ test_paid_domain_closure_records_full_refund_before_commit __________\n/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:105: in _execute\n    return self.cursor.execute(sql, params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/venv/lib/python3.14/site-packages/psycopg/cursor.py:117: in execute\n    raise ex.with_traceback(None)\nE   psycopg.errors.AmbiguousColumn: column reference \"engagement_id\" is ambiguous\nE   LINE 1: ...OM public.finance_invoice i WHERE i.engagement_id=engagement...\nE                                                                ^\nE   DETAIL:  It could refer to either a PL/pgSQL variable or a table column.\nE   QUERY:  SELECT 1 FROM public.finance_invoice i WHERE i.engagement_id=engagement_id ORDER BY i.id FOR UPDATE\nE   CONTEXT:  PL/pgSQL function fcp_close_financial_obligations(uuid) line 11 at PERFORM\n\nThe above exception was the direct cause of the following exception:\napps/engagements/tests/test_active_closure.py:68: in test_paid_domain_closure_records_full_refund_before_commit\n    close_engagement(engagement,state='CANCELLED',reason='PARTY_CANCELLATION',closed_at=database_now())\napps/engagements/services.py:98: in close_engagement\n    cursor.execute('SELECT public.fcp_close_financial_obligations(%s)',[engagement.pk])\n/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:79: in execute\n    return self._execute_with_wrappers(\n/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:92: in _execute_with_wrappers\n    return executor(sql, params, many, context)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:100: in _execute\n    with self.db.wrap_database_errors:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/venv/lib/python3.14/site-packages/django/db/utils.py:91: in __exit__\n    raise dj_exc_value.with_traceback(traceback) from exc_value\n/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:105: in _execute\n    return self.cursor.execute(sql, params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/venv/lib/python3.14/site-packages/psycopg/cursor.py:117: in execute\n    raise ex.with_traceback(None)\nE   django.db.utils.ProgrammingError: column reference \"engagement_id\" is ambiguous\nE   LINE 1: ...OM public.finance_invoice i WHERE i.engagement_id=engagement...\nE                                                                ^\nE   DETAIL:  It could refer to either a PL/pgSQL variable or a table column.\nE   QUERY:  SELECT 1 FROM public.finance_invoice i WHERE i.engagement_id=engagement_id ORDER BY i.id FOR UPDATE\nE   CONTEXT:  PL/pgSQL function fcp_close_financial_obligations(uuid) line 11 at PERFORM\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 1ff29d6b-b9ba-41e8-a2a1-ec7c5f102af2; eligibility updated, credentials remain unverified.\n=========================== short test summary info ============================\nFAILED apps/engagements/tests/test_active_closure.py::test_paid_domain_closure_records_full_refund_before_commit\n1 failed in 7.07s\n",
+  "stderr": ""
+}

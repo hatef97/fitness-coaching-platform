@@ -12,9 +12,9 @@ from apps.coaching.services import public_offerings
 from apps.finance.models import Invoice
 from apps.security_audit.services import record_business_event
 from .commands import CommandError, CommandResult, database_now, execute_command
-from .models import Engagement
+from .models import Engagement,OPEN_STATES
 from .policy import PAYMENT_HOURS
-from .services import own_engagement, expire_offering_unpaid, engagement_projection, close_unpaid, effective_lifecycle, materialize_expiration
+from .services import own_engagement, expire_offering_due, engagement_projection, close_engagement, effective_lifecycle, materialize_expiration
 from .work import enqueue_work
 
 
@@ -29,7 +29,7 @@ def accept_request(*,user,session_id,request_key,engagement_id,expected_revision
     def apply(context):
         authorize(context,'engagement',engagement_id)
         offering=CoachOffering.objects.select_for_update().get(pk=selected.offering_id)
-        expire_offering_unpaid(offering)
+        expire_offering_due(offering)
         engagement=Engagement.objects.select_for_update().select_related('athlete_profile__user').get(pk=engagement_id)
         if engagement.state!='REQUESTED':raise CommandError('INVALID_TRANSITION')
         if engagement.version!=expected_revision:raise CommandError('STALE_REVISION')
@@ -64,9 +64,9 @@ def accept_request(*,user,session_id,request_key,engagement_id,expected_revision
 def close_by_party(*, user, session_id, request_key, engagement_id, expected_revision,
                    action, reason_code=None, reason_text=''):
     selected=own_engagement(user,engagement_id)
-    rules={'reject':('COACH','REQUESTED','REJECTED','COACH_REJECTION','REJECT_REQUEST'),
-        'withdraw':('ATHLETE','REQUESTED','CANCELLED','ATHLETE_WITHDRAWAL','WITHDRAW_REQUEST'),
-        'cancel':(None,'ACCEPTED','CANCELLED','PARTY_CANCELLATION','CANCEL_ENGAGEMENT')}
+    rules={'reject':('COACH',('REQUESTED',),'REJECTED','COACH_REJECTION','REJECT_REQUEST'),
+        'withdraw':('ATHLETE',('REQUESTED',),'CANCELLED','ATHLETE_WITHDRAWAL','WITHDRAW_REQUEST'),
+        'cancel':(None,('ACCEPTED','ACTIVE'),'CANCELLED','PARTY_CANCELLATION','CANCEL_ENGAGEMENT')}
     role,source,state,reason,operation=rules[action]
     cipher=None
     if reason_text:
@@ -82,9 +82,9 @@ def close_by_party(*, user, session_id, request_key, engagement_id, expected_rev
         authorize(context,'engagement',engagement_id)
         CoachOffering.objects.select_for_update().get(pk=selected.offering_id)
         engagement=Engagement.objects.select_for_update().get(pk=engagement_id)
-        if engagement.state!=source:raise CommandError('INVALID_TRANSITION')
+        if engagement.state not in source:raise CommandError('INVALID_TRANSITION')
         if engagement.version!=expected_revision:raise CommandError('STALE_REVISION')
-        if effective_lifecycle(engagement,database_now())[0]!=source:raise CommandError('ENGAGEMENT_EXPIRED')
+        if effective_lifecycle(engagement,database_now())[0]!=engagement.state:raise CommandError('ENGAGEMENT_EXPIRED')
         if action!='withdraw' and reason_code!='USER_REASON':raise CommandError('INVALID_REASON',400)
         if reason_text:
             from apps.assessments.encryption import ContentContext, ContentEncryptionError
@@ -94,7 +94,7 @@ def close_by_party(*, user, session_id, request_key, engagement_id, expected_rev
                     'required':['text'],'additionalProperties':False},
                 context=ContentContext(engagement.pk,engagement.pk,'PRIVATE_REASON',engagement.version+1))
             engagement.save(update_fields=['private_reason','updated_at'])
-        close_unpaid(engagement,state=state,reason=reason,closed_at=database_now(),actor=context.actor)
+        close_engagement(engagement,state=state,reason=reason,closed_at=database_now(),actor=context.actor)
         if action=='reject':
             record_business_event('ENGAGEMENT_REJECTED',actor=context.actor,resource_kind='engagement',
                 resource_id=engagement.pk,metadata={'state':state,'reason_code':reason,'revision':engagement.version})
@@ -122,11 +122,11 @@ def execute_party_transition(*, selected, **command):
         if isinstance(error,IntegrityError) and getattr(error.__cause__,'sqlstate',None)!='23514':
             raise
         current=Engagement.objects.get(pk=selected.pk)
-        if current.state in ('REQUESTED','ACCEPTED') and effective_lifecycle(current,database_now())[0]!=current.state:
+        if current.state in OPEN_STATES and effective_lifecycle(current,database_now())[0]!=current.state:
             materialize_expiration(current.pk)
             raise CommandError('ENGAGEMENT_EXPIRED') from None
         raise
     current=Engagement.objects.get(pk=selected.pk)
-    if current.state in ('REQUESTED','ACCEPTED') and effective_lifecycle(current,database_now())[0]!=current.state:
+    if current.state in OPEN_STATES and effective_lifecycle(current,database_now())[0]!=current.state:
         materialize_expiration(current.pk)
     return result

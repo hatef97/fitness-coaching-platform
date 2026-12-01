@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-01T21:30:09.700452+00:00",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "phase2-consent.spec.ts",
+    "--workers=1"
+  ],
+  "cwd": "frontend",
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test phase2-consent.spec.ts --workers=1\n\n\nRunning 1 test using 1 worker\n\n  ok 1 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-consent.spec.ts:15:1 \u00e2\u20ac\u061b athlete knowingly withdraws initial consent; accepted cooperation closes and coach loses assessment (3.3s)\n\n  1 passed (4.0s)\n",
+  "stderr": "(node:8056) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "synthetic_fixture": "fixture-d4ac6abefe2d47fe9c03160f1dccde8b.json"
+}
