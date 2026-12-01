@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-01T14:16:38.320763+00:00",
+  "branch": "phase-2",
+  "HEAD": "50c4a0e5f4d6a4294b324b7f1d01ee161756545b",
+  "status": "P2-009 partial/unverified; runtime blocker",
+  "source_sha256": {
+    "backend/apps/finance/apps.py": "a500043546cee5d90f3888dd3ee9405ca05d94c19e6df8518bce5147fd6df119",
+    "backend/apps/finance/models.py": "81b21ab45455445850cb6059d8b288bca86b83a2c98329023a00d8fcda6c96ae",
+    "backend/apps/finance/services.py": "a3c1dd16fcd3f8bdfb8e368da36548549592c7375e3639927dbd6c96a7ede348",
+    "backend/apps/finance/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/finance/migrations/0001_initial.py": "91b3eff93c0d1959fdcbd546c21f6b08a95a16aa0e2fa5ab3180e29794e76777",
+    "backend/apps/finance/migrations/0002_invoice_integrity.py": "8aecea1899155eb31383699379d35166073adbb69104da3c3b620b1ae33de51f",
+    "backend/apps/finance/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/engagements/transitions.py": "f459c3a58e38e643d4f746dff1f61dc78af6382a4c8e65dde87f7bb3dbbf5b95",
+    "backend/apps/engagements/tests/test_responses.py": "11ec4b32d27e295abd1a4e41402541160ec3c503576625edd286a8e5ddff7ebe"
+  },
+  "python_syntax": "parsed only, not application verification"
+}

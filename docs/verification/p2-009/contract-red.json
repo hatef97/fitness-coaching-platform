@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-01T14:50:33.665248+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/engagements/tests/test_responses.py",
+    "-k",
+    "transition_capabilities or requires_atomic",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/contract-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "FF                                                                       [100%]\n=================================== FAILURES ===================================\n____ test_invoice_and_transition_capabilities_are_current_and_party_scoped _____\n\ndemo_operator = None, assessment_keys = None\n\n    @pytest.mark.django_db(transaction=True)\n    def test_invoice_and_transition_capabilities_are_current_and_party_scoped(demo_operator,assessment_keys):\n        from apps.coaching.tests.test_profiles import coach_browser\n        athlete,csrf,headers,coach,coach_headers,body=request_scenario()\n        submitted=athlete.post('/api/v1/athlete/engagements/',body,content_type='application/json',\n            HTTP_X_CSRFTOKEN=csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**headers).json()\n        url=f'/api/v1/engagements/{submitted[\"id\"]}/'\n>       assert submitted['available_actions']==['withdraw']\nE       AssertionError: assert [] == ['withdraw']\nE         \nE         Right contains one more item: 'withdraw'\nE         Use -v to get more diff\n\napps/engagements/tests/test_responses.py:140: AssertionError\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 796a1442-6420-40c0-a0c1-31ba657b9bf5; eligibility updated, credentials remain unverified.\n___________ test_accepted_contract_requires_atomic_matching_invoice ____________\n\n    @pytest.mark.django_db(transaction=True)\n    def test_accepted_contract_requires_atomic_matching_invoice():\n        from django.db import IntegrityError,transaction\n        from apps.engagements.tests.test_engagement_constraints import synthetic_requests\n        from apps.engagements.commands import database_now\n        from apps.engagements.models import Engagement\n        offering,requests=synthetic_requests()\n        now=database_now()\n>       with pytest.raises(IntegrityError),transaction.atomic():\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE IntegrityError\n\napps/engagements/tests/test_responses.py:167: Failed\n=========================== short test summary info ============================\nFAILED apps/engagements/tests/test_responses.py::test_invoice_and_transition_capabilities_are_current_and_party_scoped\nFAILED apps/engagements/tests/test_responses.py::test_accepted_contract_requires_atomic_matching_invoice\n2 failed, 8 deselected in 4.61s\n",
+  "stderr": ""
+}

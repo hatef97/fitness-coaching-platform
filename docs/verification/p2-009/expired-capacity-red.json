@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-01T14:56:40.783906+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/engagements/tests/test_responses.py",
+    "-k",
+    "capacity_reduction",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/expired-capacity-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n__________ test_expired_reservation_does_not_block_capacity_reduction __________\n\ndemo_operator = None, assessment_keys = None\n\n    @pytest.mark.django_db(transaction=True)\n    def test_expired_reservation_does_not_block_capacity_reduction(demo_operator,assessment_keys):\n        athlete,csrf,headers,coach,coach_headers,body=request_scenario()\n        submitted=athlete.post('/api/v1/athlete/engagements/',body,content_type='application/json',\n            HTTP_X_CSRFTOKEN=csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**headers).json()\n        coach_csrf=coach.get('/api/v1/auth/csrf/').json()['csrfToken']\n        assert coach.post(f'/api/v1/engagements/{submitted[\"id\"]}/accept/',{'expected_revision':0},content_type='application/json',\n            HTTP_X_CSRFTOKEN=coach_csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**coach_headers).status_code==200\n        move_synthetic_deadline(submitted['id'],state='ACCEPTED')\n        capacity=coach.get('/api/v1/coach/capacity/',**coach_headers).json()\n>       assert capacity['occupied']==0 and capacity['effective_available']==2\nE       assert (1 == 0)\n\napps/engagements/tests/test_responses.py:185: AssertionError\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering e4a6c502-d04c-463b-8389-9680815cf859; eligibility updated, credentials remain unverified.\n=========================== short test summary info ============================\nFAILED apps/engagements/tests/test_responses.py::test_expired_reservation_does_not_block_capacity_reduction\n1 failed, 10 deselected in 4.54s\n",
+  "stderr": ""
+}

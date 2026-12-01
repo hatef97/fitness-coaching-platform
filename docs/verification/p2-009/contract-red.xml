@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="4.621" timestamp="2026-12-01T14:50:28.539027+00:00" hostname="589db3c6a26d"><testcase classname="apps.engagements.tests.test_responses" name="test_invoice_and_transition_capabilities_are_current_and_party_scoped" time="3.469"><failure message="AssertionError: assert [] == ['withdraw']&#10;  &#10;  Right contains one more item: 'withdraw'&#10;  Use -v to get more diff">demo_operator = None, assessment_keys = None
+
+    @pytest.mark.django_db(transaction=True)
+    def test_invoice_and_transition_capabilities_are_current_and_party_scoped(demo_operator,assessment_keys):
+        from apps.coaching.tests.test_profiles import coach_browser
+        athlete,csrf,headers,coach,coach_headers,body=request_scenario()
+        submitted=athlete.post('/api/v1/athlete/engagements/',body,content_type='application/json',
+            HTTP_X_CSRFTOKEN=csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**headers).json()
+        url=f'/api/v1/engagements/{submitted["id"]}/'
+&gt;       assert submitted['available_actions']==['withdraw']
+E       AssertionError: assert [] == ['withdraw']
+E         
+E         Right contains one more item: 'withdraw'
+E         Use -v to get more diff
+
+apps/engagements/tests/test_responses.py:140: AssertionError</failure></testcase><testcase classname="apps.engagements.tests.test_responses" name="test_accepted_contract_requires_atomic_matching_invoice" time="0.324"><failure message="Failed: DID NOT RAISE IntegrityError">@pytest.mark.django_db(transaction=True)
+    def test_accepted_contract_requires_atomic_matching_invoice():
+        from django.db import IntegrityError,transaction
+        from apps.engagements.tests.test_engagement_constraints import synthetic_requests
+        from apps.engagements.commands import database_now
+        from apps.engagements.models import Engagement
+        offering,requests=synthetic_requests()
+        now=database_now()
+&gt;       with pytest.raises(IntegrityError),transaction.atomic():
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE IntegrityError
+
+apps/engagements/tests/test_responses.py:167: Failed</failure></testcase></testsuite></testsuites>

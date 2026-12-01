@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-01T14:05:30.454632+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "python",
+    "-c",
+    "print(\"phase2-cli-probe-complete\")"
+  ],
+  "status": "client timed out after20s",
+  "stdout": "",
+  "elapsed_seconds": 20.01
+}

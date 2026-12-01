@@ -13,7 +13,7 @@ from apps.assessments.schemas import validate_initial, declared_age
 from apps.coaching.models import CoachOffering, ServicePackage
 from apps.coaching.services import public_offerings
 from apps.security_audit.services import record_business_event
-from .commands import CommandError, CommandResult, database_now, execute_command
+from .commands import CommandError, CommandResult, database_now, execute_command, domain_transaction
 from .models import Engagement, EngagementState, OPEN_STATES, WorkItem
 from .policy import RESPONSE_HOURS, RETENTION_DAYS
 
@@ -73,8 +73,13 @@ def engagement_projection(engagement, user, *, summary=False):
         'response_due_at':engagement.response_due_at,'payment_due_at':engagement.payment_due_at,
         'ends_at':engagement.ends_at,'server_now':now}
     if not summary:
+        from apps.finance.services import financial_summary
+        actions=[]
+        if state=='REQUESTED':
+            actions=['withdraw'] if user.account_category=='ATHLETE' else ['accept','reject']
+        elif state=='ACCEPTED':actions=['cancel']
         result.update(revision=engagement.version, accepted_at=engagement.accepted_at, activated_at=engagement.activated_at,
-            closed_at=closed_at,available_actions=[],financial=None,
+            closed_at=closed_at,available_actions=actions,financial=financial_summary(engagement),
             commercial_terms={**engagement.commercial_snapshot,'package_id':str(engagement.package_id),
                 'duration_days':engagement.duration_days,'price_irr':str(engagement.price_irr),
                 'price_toman':str(engagement.price_irr//10),'currency':'IRR','revision_count':engagement.revision_count})
@@ -102,6 +107,27 @@ def expire_unpaid(engagement, now):
     state, cutoff, reason = effective_lifecycle(engagement,now)
     if state in ('RESPONSE_EXPIRED','PAYMENT_EXPIRED') and engagement.state in ('REQUESTED','ACCEPTED'):
         close_unpaid(engagement,state=state,reason=reason,closed_at=cutoff)
+
+
+def expire_offering_unpaid(offering):
+    """Caller holds the domain gate and Offering lock before ordered row locks."""
+    for engagement in Engagement.objects.select_for_update().filter(offering=offering,
+            state__in=['REQUESTED','ACCEPTED']).order_by('pk'):
+        expire_unpaid(engagement,database_now())
+    offering.refresh_from_db(fields=['occupied_count','capacity_limit'])
+
+
+def materialize_expiration(engagement_id):
+    """Idempotent system operation; an overdue permission never waits for this job."""
+    selected=Engagement.objects.select_related('athlete_profile','offering__coach_profile').filter(pk=engagement_id).first()
+    if selected is None:return True
+    with domain_transaction(related_user_ids=[selected.athlete_profile.user_id,selected.offering.coach_profile.user_id]):
+        CoachOffering.objects.select_for_update().get(pk=selected.offering_id)
+        engagement=Engagement.objects.select_for_update().get(pk=engagement_id)
+        now=database_now()
+        expire_unpaid(engagement,now)
+        # Paid term closure belongs to P2-012, before public activation ships.
+        return not (engagement.state=='ACTIVE' and now>=engagement.ends_at)
 
 
 def record_underage(*, user, session_id, request_key, age):
@@ -161,9 +187,7 @@ def submit_request(*, user, session_id, request_key, data):
         schema=validate_initial(payload,package.service_type)
         if cipher is None:raise ContentEncryptionError()
         encrypted=cipher.encrypt_json(payload,schema=schema,context=ContentContext(engagement_id,section_id,'INITIAL',1))
-        incumbents=Engagement.objects.select_for_update().filter(offering=offering,state__in=['REQUESTED','ACCEPTED']).order_by('pk')
-        for incumbent in incumbents:expire_unpaid(incumbent,database_now())
-        offering.refresh_from_db(fields=['occupied_count','capacity_limit'])
+        expire_offering_unpaid(offering)
         if offering.occupied_count >= offering.capacity_limit:raise CommandError('CAPACITY_EXHAUSTED')
         if Engagement.objects.filter(athlete_profile__user=context.actor,offering=offering,service_type=package.service_type,state__in=OPEN_STATES).exists():
             raise CommandError('OPEN_ENGAGEMENT_EXISTS')

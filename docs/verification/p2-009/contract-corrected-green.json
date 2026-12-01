@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-01T14:53:35.566824+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/engagements/tests/test_responses.py",
+    "apps/engagements/tests/test_engagement_constraints.py",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/contract-corrected-green.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "..................                                                       [100%]\n18 passed in 11.68s\n",
+  "stderr": ""
+}

@@ -1,0 +1,7 @@
+{
+  "before_running": true,
+  "stopped_own_stateless_frontend": true,
+  "reason": "Serialize broad PostgreSQL regressions and Linux production build on2GiB VM; preserve all data/unrelated services",
+  "restored_exit": 0,
+  "restored_at": "2026-12-01T15:10:03.807352+00:00"
+}

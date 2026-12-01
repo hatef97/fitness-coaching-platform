@@ -8,7 +8,8 @@ from apps.public_auth.api import RegistrationVerifyView, LoginVerifyView, Refres
 from apps.accounts.api import OwnProfileView
 from apps.coaching.api import (CoachListView, CoachDetailView, OwnProfessionalProfileView,
     PublicPackageListView, OwnedPackageListView, OwnedPackageDetailView, OwnCapacityView)
-from apps.engagements.api import AthleteEngagementListView, CoachEngagementListView, EngagementDetailView, AssessmentView
+from apps.engagements.api import (AthleteEngagementListView, CoachEngagementListView, EngagementDetailView,
+    AssessmentView, AcceptEngagementView, CloseEngagementView, WithdrawEngagementView, EngagementFinancialView, EngagementInvoiceView)
 from django.conf import settings
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
@@ -17,6 +18,12 @@ urlpatterns = [
     path('api/v1/coach/engagements/',CoachEngagementListView.as_view(),name='coach-engagements'),
     path('api/v1/engagements/<uuid:engagement_id>/',EngagementDetailView.as_view(),name='engagement-detail'),
     path('api/v1/engagements/<uuid:engagement_id>/assessment/',AssessmentView.as_view(),name='engagement-assessment'),
+    path('api/v1/engagements/<uuid:engagement_id>/accept/',AcceptEngagementView.as_view(),name='engagement-accept'),
+    path('api/v1/engagements/<uuid:engagement_id>/reject/',CloseEngagementView.as_view(action='reject'),name='engagement-reject'),
+    path('api/v1/engagements/<uuid:engagement_id>/withdraw/',WithdrawEngagementView.as_view(),name='engagement-withdraw'),
+    path('api/v1/engagements/<uuid:engagement_id>/cancel/',CloseEngagementView.as_view(action='cancel'),name='engagement-cancel'),
+    path('api/v1/engagements/<uuid:engagement_id>/invoice/',EngagementInvoiceView.as_view(),name='engagement-invoice'),
+    path('api/v1/engagements/<uuid:engagement_id>/financial-summary/',EngagementFinancialView.as_view(),name='engagement-financial-summary'),
     path("api/v1/coaches/", CoachListView.as_view(), name="coach-list"),
     path("api/v1/coaches/<uuid:coach_id>/", CoachDetailView.as_view(), name="coach-detail"),
     path("api/v1/coach/professional-profile/", OwnProfessionalProfileView.as_view(), name="own-professional-profile"),

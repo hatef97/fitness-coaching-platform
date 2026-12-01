@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-01T14:38:02.536218+00:00",
+  "records": [
+    {
+      "cmd": [
+        "docker",
+        "run",
+        "--name",
+        "fcp-p2-restart-health-b51740c7",
+        "--network=none",
+        "--memory=128m",
+        "--entrypoint",
+        "python",
+        "fcp-phase2-backend-test",
+        "-c",
+        "print(\"phase2-restart-probe-complete\")"
+      ],
+      "exit": 0,
+      "out": "phase2-restart-probe-complete\n",
+      "err": ""
+    },
+    {
+      "probe_state": "{\"Status\":\"exited\",\"Running\":false,\"Paused\":false,\"Restarting\":false,\"OOMKilled\":false,\"Dead\":false,\"Pid\":0,\"ExitCode\":0,\"Error\":\"\",\"StartedAt\":\"2026-12-01T14:38:02.0059169Z\",\"FinishedAt\":\"2026-12-01T14:38:02.0918738Z\"}\n"
+    },
+    {
+      "remove_own_exited_probe": 0
+    },
+    {
+      "running": "job-board-website_db_1|Up 46 seconds\n",
+      "exit": 0
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-01T14:59:33.109334+00:00",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "phase2-requests.spec.ts",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test phase2-requests.spec.ts --workers=1\n\n\nRunning 2 tests using 1 worker\n\n  ok 1 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-requests.spec.ts:15:1 \u00e2\u20ac\u061b athlete submits reviewed terms and initial consent; associated coach reads real initial assessment (5.6s)\n  ok 2 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-requests.spec.ts:91:1 \u00e2\u20ac\u061b nutrition requests use their own schema and remain independent of training (1.2s)\n\n  2 passed (7.9s)\n",
+  "stderr": "(node:5900) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

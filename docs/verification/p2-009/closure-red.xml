@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="5.718" timestamp="2026-12-01T14:40:44.304607+00:00" hostname="559dbb5a2a5e"><testcase classname="apps.engagements.tests.test_responses" name="test_unpaid_closure_revokes_initial_access_and_preserves_history[reject-REJECTED]" time="3.568"><failure message="assert (404 == 200)&#10; +  where 404 = &lt;HttpResponseNotFound status_code=404, &quot;text/html; charset=utf-8&quot;&gt;.status_code">action = 'reject', expected_state = 'REJECTED', demo_operator = None
+assessment_keys = None
+
+    @pytest.mark.django_db(transaction=True)
+    @pytest.mark.parametrize('action,expected_state',[('reject','REJECTED'),('withdraw','CANCELLED'),('cancel','CANCELLED')])
+    def test_unpaid_closure_revokes_initial_access_and_preserves_history(action,expected_state,demo_operator,assessment_keys):
+        athlete,csrf,headers,coach,coach_headers,body=request_scenario()
+        submitted=athlete.post('/api/v1/athlete/engagements/',body,content_type='application/json',
+            HTTP_X_CSRFTOKEN=csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**headers).json()
+        coach_csrf=coach.get('/api/v1/auth/csrf/').json()['csrfToken']
+        version=0
+        if action=='cancel':
+            assert coach.post(f'/api/v1/engagements/{submitted["id"]}/accept/',{'expected_revision':0},content_type='application/json',
+                HTTP_X_CSRFTOKEN=coach_csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**coach_headers).status_code==200
+            version=1
+        client,token,actor_headers=(coach,coach_csrf,coach_headers) if action=='reject' else (athlete,csrf,headers)
+        payload={'expected_revision':version}
+        if action!='withdraw':payload.update(reason_code='USER_REASON',reason_text='Synthetic non-medical explanation')
+        args=dict(content_type='application/json',HTTP_X_CSRFTOKEN=token,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**actor_headers)
+        response=client.post(f'/api/v1/engagements/{submitted["id"]}/{action}/',payload,**args)
+&gt;       assert response.status_code==200 and response.json()['effective_state']==expected_state
+E       assert (404 == 200)
+E        +  where 404 = &lt;HttpResponseNotFound status_code=404, "text/html; charset=utf-8"&gt;.status_code
+
+apps/engagements/tests/test_responses.py:62: AssertionError</failure></testcase><testcase classname="apps.engagements.tests.test_responses" name="test_unpaid_closure_revokes_initial_access_and_preserves_history[withdraw-CANCELLED]" time="0.540"><failure message="assert (404 == 200)&#10; +  where 404 = &lt;HttpResponseNotFound status_code=404, &quot;text/html; charset=utf-8&quot;&gt;.status_code">action = 'withdraw', expected_state = 'CANCELLED', demo_operator = None
+assessment_keys = None
+
+    @pytest.mark.django_db(transaction=True)
+    @pytest.mark.parametrize('action,expected_state',[('reject','REJECTED'),('withdraw','CANCELLED'),('cancel','CANCELLED')])
+    def test_unpaid_closure_revokes_initial_access_and_preserves_history(action,expected_state,demo_operator,assessment_keys):
+        athlete,csrf,headers,coach,coach_headers,body=request_scenario()
+        submitted=athlete.post('/api/v1/athlete/engagements/',body,content_type='application/json',
+            HTTP_X_CSRFTOKEN=csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**headers).json()
+        coach_csrf=coach.get('/api/v1/auth/csrf/').json()['csrfToken']
+        version=0
+        if action=='cancel':
+            assert coach.post(f'/api/v1/engagements/{submitted["id"]}/accept/',{'expected_revision':0},content_type='application/json',
+                HTTP_X_CSRFTOKEN=coach_csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**coach_headers).status_code==200
+            version=1
+        client,token,actor_headers=(coach,coach_csrf,coach_headers) if action=='reject' else (athlete,csrf,headers)
+        payload={'expected_revision':version}
+        if action!='withdraw':payload.update(reason_code='USER_REASON',reason_text='Synthetic non-medical explanation')
+        args=dict(content_type='application/json',HTTP_X_CSRFTOKEN=token,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**actor_headers)
+        response=client.post(f'/api/v1/engagements/{submitted["id"]}/{action}/',payload,**args)
+&gt;       assert response.status_code==200 and response.json()['effective_state']==expected_state
+E       assert (404 == 200)
+E        +  where 404 = &lt;HttpResponseNotFound status_code=404, "text/html; charset=utf-8"&gt;.status_code
+
+apps/engagements/tests/test_responses.py:62: AssertionError</failure></testcase><testcase classname="apps.engagements.tests.test_responses" name="test_unpaid_closure_revokes_initial_access_and_preserves_history[cancel-CANCELLED]" time="0.807"><failure message="assert (404 == 200)&#10; +  where 404 = &lt;HttpResponseNotFound status_code=404, &quot;text/html; charset=utf-8&quot;&gt;.status_code">action = 'cancel', expected_state = 'CANCELLED', demo_operator = None
+assessment_keys = None
+
+    @pytest.mark.django_db(transaction=True)
+    @pytest.mark.parametrize('action,expected_state',[('reject','REJECTED'),('withdraw','CANCELLED'),('cancel','CANCELLED')])
+    def test_unpaid_closure_revokes_initial_access_and_preserves_history(action,expected_state,demo_operator,assessment_keys):
+        athlete,csrf,headers,coach,coach_headers,body=request_scenario()
+        submitted=athlete.post('/api/v1/athlete/engagements/',body,content_type='application/json',
+            HTTP_X_CSRFTOKEN=csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**headers).json()
+        coach_csrf=coach.get('/api/v1/auth/csrf/').json()['csrfToken']
+        version=0
+        if action=='cancel':
+            assert coach.post(f'/api/v1/engagements/{submitted["id"]}/accept/',{'expected_revision':0},content_type='application/json',
+                HTTP_X_CSRFTOKEN=coach_csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**coach_headers).status_code==200
+            version=1
+        client,token,actor_headers=(coach,coach_csrf,coach_headers) if action=='reject' else (athlete,csrf,headers)
+        payload={'expected_revision':version}
+        if action!='withdraw':payload.update(reason_code='USER_REASON',reason_text='Synthetic non-medical explanation')
+        args=dict(content_type='application/json',HTTP_X_CSRFTOKEN=token,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**actor_headers)
+        response=client.post(f'/api/v1/engagements/{submitted["id"]}/{action}/',payload,**args)
+&gt;       assert response.status_code==200 and response.json()['effective_state']==expected_state
+E       assert (404 == 200)
+E        +  where 404 = &lt;HttpResponseNotFound status_code=404, "text/html; charset=utf-8"&gt;.status_code
+
+apps/engagements/tests/test_responses.py:62: AssertionError</failure></testcase></testsuite></testsuites>

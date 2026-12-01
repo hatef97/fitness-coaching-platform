@@ -1,0 +1,13 @@
+[
+  {
+    "cmd": [
+      "docker",
+      "exec",
+      "fcp-p1002-tests-postgres_test-1",
+      "pg_isready"
+    ],
+    "exit": 0,
+    "out": "/var/run/postgresql:5432 - accepting connections\n",
+    "err": ""
+  }
+]

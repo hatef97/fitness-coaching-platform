@@ -11,9 +11,15 @@ export type EngagementSummary = { id: string; other_party: { id: string; display
   service_type: "TRAINING" | "NUTRITION"; package_title: string; effective_state: string; closure_reason: string | null;
   requested_at: string; response_due_at: string; payment_due_at: string | null; ends_at: string | null; server_now: string };
 export type EngagementDetail = EngagementSummary & { revision: number; accepted_at: string | null; activated_at: string | null;
-  closed_at: string | null; available_actions: string[]; financial: unknown | null;
+  closed_at: string | null; available_actions: string[]; financial: FinancialSummary | null;
   commercial_terms: { package_id: string; package_revision: number; title: string; description: string;
     collaboration_conditions: string; duration_days: number; price_irr: string; price_toman: string; currency: "IRR"; revision_count: number } };
+export type FinancialSummary={invoice_id:string;invoice_amount_irr:string;currency:"IRR";payment_status:string;
+  held_irr:string;refund_due_irr:string;refunded_irr:string;refund_status:string;confirmed_charge_count:number;server_now:string};
+export type TransitionAction="accept"|"reject"|"withdraw"|"cancel";
+export type TransitionBody={expected_revision:number;reason_code?:"USER_REASON";reason_text?:string};
+export const transitionEngagement=(accountId:string,id:string,action:TransitionAction,body:TransitionBody,requestKey:string)=>
+  requestAccountResource<EngagementDetail>(`/api/v1/engagements/${encodeURIComponent(id)}/${action}/`,accountId,{body,requestKey,method:"POST"});
 export type Section = { id: string; kind: "INITIAL" | "SENSITIVE"; schema_version: number; shared_revision: number;
   payload: Record<string, unknown>; consent: { id: string; purpose: string; recipient_display_name: string;
     notice_version: number; granted_at: string; access_until: string | null; revoked_at: string | null } | null };

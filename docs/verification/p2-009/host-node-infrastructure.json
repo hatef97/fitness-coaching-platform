@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-01T16:07:54.136648+00:00",
+  "command": [
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "tests/test_infrastructure.py",
+    "-q",
+    "-o",
+    "cache_dir=C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\.local\\phase2-test\\host-pytest-cache"
+  ],
+  "exit_code": 0,
+  "stdout": "...                                                                      [100%]\n3 passed in 0.85s\n",
+  "stderr": ""
+}

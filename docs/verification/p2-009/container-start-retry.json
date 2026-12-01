@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-01T14:13:35.719605+00:00",
+  "command": [
+    "docker",
+    "run",
+    "--name",
+    "fcp-p2-start-retry-0b284ad7",
+    "--network=none",
+    "--memory=128m",
+    "fcp-phase2-backend-test",
+    "python",
+    "-c",
+    "print(\"phase2-direct-start-complete\")"
+  ],
+  "status": "timeout15s",
+  "observed_state": {
+    "Status": "created",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "0001-01-01T00:00:00Z",
+    "FinishedAt": "0001-01-01T00:00:00Z"
+  },
+  "owned_probe_cleanup_exit_code": 0
+}

@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-01T14:56:12.805987+00:00",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "phase2-requests.spec.ts",
+    "--grep",
+    "athlete submits",
+    "--workers=1"
+  ],
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test phase2-requests.spec.ts --grep athlete submits --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-requests.spec.ts:15:1 \u00e2\u20ac\u061b athlete submits reviewed terms and initial consent; associated coach reads real initial assessment (30.0s)\n\n\n  1) [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-requests.spec.ts:15:1 \u00e2\u20ac\u061b athlete submits reviewed terms and initial consent; associated coach reads real initial assessment \n\n    Test timeout of 30000ms exceeded.\n\n    Error: browserContext.close: Target page, context or browser has been closed\n\n      76 |     await expect(coach.getByText(\"\u0638\u2021\u0637\u00af\u0638\u067e \u0638\u2026\u0637\u00b5\u0638\u2020\u0638\u02c6\u0637\u00b9\u063a\u0152 \u0637\u00a8\u0637\u00b1\u0637\u00a7\u063a\u0152 \u0637\u00a2\u0637\u00b2\u0638\u2026\u0638\u02c6\u0638\u2020 \u0637\u00af\u0637\u00a7\u0638\u2020\u0637\u00b4\u0639\u00af\u0637\u00a7\u0638\u2021\u063a\u0152\",{exact:true})).toHaveCount(0);\n      77 |     await expect(coach.getByText(\"\u0637\u00af\u0637\u00b3\u0637\u06be\u0637\u00b1\u0637\u00b3\u063a\u0152 \u0637\u00a7\u0637\u00b4\u0637\u06be\u0637\u00b1\u0637\u00a7\u0639\u00a9 \u0637\u00a7\u0637\u00b1\u0637\u00b2\u063a\u0152\u0637\u00a7\u0637\u00a8\u063a\u0152 \u0638\u00be\u0637\u00a7\u063a\u0152\u0637\u00a7\u0638\u2020 \u063a\u0152\u0637\u00a7\u0638\u067e\u0637\u06be\u0638\u2021 \u0637\u00a7\u0637\u00b3\u0637\u06be.\",{exact:true})).toBeVisible();\n    > 78 |   } finally { await coachContext.close(); }\n         |               ^\n      79 | });\n      80 |\n      81 | test(\"nutrition requests use their own schema and remain independent of training\",async({page,context})=>{\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-requests.spec.ts:78:15\n\n    Error Context: test-results\\phase2-requests-athlete-su-e2378-ads-real-initial-assessment-chromium\\error-context.md\n\n  1 failed\n    [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-requests.spec.ts:15:1 \u00e2\u20ac\u061b athlete submits reviewed terms and initial consent; associated coach reads real initial assessment \n",
+  "stderr": "(node:15432) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

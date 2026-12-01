@@ -67,7 +67,13 @@ def check_application(item):
 
 # Extend only with concrete approved owning-domain handlers as tickets ship.
 # A missing handler is BLOCKED, never simulated success.
-HANDLERS = {WorkKind.CHECK_CONSISTENCY: check_application}
+def expire_engagement(item):
+    from .services import materialize_expiration
+    return materialize_expiration(item.resource_id)
+
+
+HANDLERS = {WorkKind.CHECK_CONSISTENCY: check_application,
+    WorkKind.EXPIRE_ENGAGEMENT: expire_engagement}
 
 
 def process_due_work(worker, *, max_items=50):

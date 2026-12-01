@@ -6,6 +6,16 @@ from django.db import IntegrityError, transaction
 from django.utils import timezone
 
 
+def accept_with_invoice(request,now):
+    """SQL seam fixture: the accepted state and invoice are one transaction."""
+    from apps.engagements.models import Engagement
+    from apps.finance.models import Invoice
+    with transaction.atomic():
+        Engagement.objects.filter(pk=request.pk).update(state='ACCEPTED',accepted_at=now,
+            payment_due_at=now+timedelta(hours=48),version=1)
+        Invoice.objects.create(engagement=request,amount_irr=request.price_irr)
+
+
 @pytest.mark.django_db(transaction=True)
 def test_open_triple_and_snapshots_are_preserved_and_capacity_follows_states():
     from apps.accounts.services import create_public_account
@@ -30,8 +40,7 @@ def test_open_triple_and_snapshots_are_preserved_and_capacity_follows_states():
     with pytest.raises(IntegrityError), transaction.atomic():
         Engagement.objects.filter(pk=request.pk).update(price_irr=900000)
     accepted = timezone.now()
-    Engagement.objects.filter(pk=request.pk).update(state='ACCEPTED', accepted_at=accepted,
-        payment_due_at=accepted + timedelta(hours=48), version=1)
+    accept_with_invoice(request,accepted)
     offering.refresh_from_db()
     assert offering.occupied_count == 1
     with pytest.raises(IntegrityError), transaction.atomic():
@@ -89,8 +98,7 @@ def test_concurrent_cross_type_acceptance_occupies_only_one_last_slot():
                     cursor.execute('SELECT pg_advisory_xact_lock(21472,2)')
                     cursor.execute('SELECT clock_timestamp()')
                     now = cursor.fetchone()[0]
-                Engagement.objects.filter(pk=request.pk).update(state='ACCEPTED', accepted_at=now,
-                    payment_due_at=now+timedelta(hours=48), version=1)
+                accept_with_invoice(request,now)
             return True
         except IntegrityError:
             return False
@@ -171,8 +179,7 @@ def test_cancellation_cannot_invent_acceptance_or_activation_history():
         Engagement.objects.filter(pk=requests[0].pk).update(state='CANCELLED', closed_at=now,
             closure_reason='ATHLETE_WITHDRAWAL', version=1, accepted_at=now,
             payment_due_at=now+timedelta(hours=48), activated_at=now, ends_at=now+timedelta(days=30))
-    Engagement.objects.filter(pk=requests[0].pk).update(state='ACCEPTED', version=1,
-        accepted_at=now, payment_due_at=now+timedelta(hours=48))
+    accept_with_invoice(requests[0],now)
     with pytest.raises(IntegrityError), transaction.atomic():
         Engagement.objects.filter(pk=requests[0].pk).update(state='CANCELLED', version=2,
             closed_at=requests[0].requested_at, closure_reason='PARTY_CANCELLATION')
@@ -231,8 +238,7 @@ def test_concurrent_capacity_reduction_and_acceptance_cannot_oversubscribe():
                     cursor.execute('SELECT clock_timestamp()')
                     now = cursor.fetchone()[0]
                 if operation == 'accept':
-                    Engagement.objects.filter(pk=requests[0].pk).update(state='ACCEPTED', version=1,
-                        accepted_at=now, payment_due_at=now+timedelta(hours=48))
+                    accept_with_invoice(requests[0],now)
                 else:
                     CoachOffering.objects.filter(pk=offering.pk).update(capacity_limit=0)
             return True

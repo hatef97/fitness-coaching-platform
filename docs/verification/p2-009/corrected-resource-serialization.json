@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-01T16:08:58.203233+00:00",
+  "owned_frontend_initial_running": true,
+  "stopped_only_owned_stateless_frontend": true,
+  "restored_exit": 0,
+  "matched_dependency_hashes": [
+    "e040fad158e59d43f6d5b906707806384cad0950d4d34f1b5255f3b4c258fc4d",
+    "7c62a462319831770d7ff87853aa4e42171171da0ada77b136596cb2d12bf2b8"
+  ]
+}

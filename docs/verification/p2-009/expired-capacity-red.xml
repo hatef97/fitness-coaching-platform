@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="4.549" timestamp="2026-12-01T14:56:35.711580+00:00" hostname="127c5ff668fb"><testcase classname="apps.engagements.tests.test_responses" name="test_expired_reservation_does_not_block_capacity_reduction" time="3.724"><failure message="assert (1 == 0)">demo_operator = None, assessment_keys = None
+
+    @pytest.mark.django_db(transaction=True)
+    def test_expired_reservation_does_not_block_capacity_reduction(demo_operator,assessment_keys):
+        athlete,csrf,headers,coach,coach_headers,body=request_scenario()
+        submitted=athlete.post('/api/v1/athlete/engagements/',body,content_type='application/json',
+            HTTP_X_CSRFTOKEN=csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**headers).json()
+        coach_csrf=coach.get('/api/v1/auth/csrf/').json()['csrfToken']
+        assert coach.post(f'/api/v1/engagements/{submitted["id"]}/accept/',{'expected_revision':0},content_type='application/json',
+            HTTP_X_CSRFTOKEN=coach_csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**coach_headers).status_code==200
+        move_synthetic_deadline(submitted['id'],state='ACCEPTED')
+        capacity=coach.get('/api/v1/coach/capacity/',**coach_headers).json()
+&gt;       assert capacity['occupied']==0 and capacity['effective_available']==2
+E       assert (1 == 0)
+
+apps/engagements/tests/test_responses.py:185: AssertionError</failure></testcase></testsuite></testsuites>

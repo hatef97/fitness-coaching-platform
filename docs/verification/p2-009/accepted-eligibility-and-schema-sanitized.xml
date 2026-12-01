@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="26" time="17.906" timestamp="2026-12-01T16:09:43.388059+00:00" hostname="344270e56754"><testcase classname="apps.engagements.tests.test_responses" name="test_coach_acceptance_reserves_one_slot_and_freezes_one_invoice" time="3.529" /><testcase classname="apps.engagements.tests.test_responses" name="test_issued_invoice_cannot_be_repriced_or_deleted_through_sql" time="0.570" /><testcase classname="apps.engagements.tests.test_responses" name="test_unpaid_closure_revokes_initial_access_and_preserves_history[reject-REJECTED]" time="0.692" /><testcase classname="apps.engagements.tests.test_responses" name="test_unpaid_closure_revokes_initial_access_and_preserves_history[withdraw-CANCELLED]" time="0.654" /><testcase classname="apps.engagements.tests.test_responses" name="test_unpaid_closure_revokes_initial_access_and_preserves_history[cancel-CANCELLED]" time="0.735" /><testcase classname="apps.engagements.tests.test_responses" name="test_late_party_operation_materializes_expiry_despite_delayed_worker[REQUESTED-accept-RESPONSE_EXPIRED]" time="0.622" /><testcase classname="apps.engagements.tests.test_responses" name="test_late_party_operation_materializes_expiry_despite_delayed_worker[ACCEPTED-cancel-PAYMENT_EXPIRED]" time="0.630" /><testcase classname="apps.engagements.tests.test_responses" name="test_expiry_worker_releases_reserved_slot_once_and_keeps_frozen_invoice" time="0.646" /><testcase classname="apps.engagements.tests.test_responses" name="test_invoice_and_transition_capabilities_are_current_and_party_scoped" time="0.730" /><testcase classname="apps.engagements.tests.test_responses" name="test_accepted_contract_requires_atomic_matching_invoice" time="0.270" /><testcase classname="apps.engagements.tests.test_responses" name="test_expired_reservation_does_not_block_capacity_reduction" time="0.615" /><testcase classname="apps.engagements.tests.test_responses" name="test_acceptance_samples_time_after_gate_wait" time="1.637" /><testcase classname="apps.engagements.tests.test_responses" name="test_concurrent_api_acceptances_share_the_last_slot_across_service_types" time="1.121" /><testcase classname="apps.engagements.tests.test_responses" name="test_accepted_eligibility_loss_closes_without_erasing_invoice[ATHLETE_INACTIVE]" time="0.881"><failure message="django.db.utils.IntegrityError: Offering identity/counter cannot be assigned&#10;CONTEXT:  PL/pgSQL function fcp_offering_capacity_guard() line 11 at RAISE&#10;SQL statement &quot;UPDATE public.coaching_coachoffering SET occupied_count=occupied_count+delta WHERE id=NEW.offering_id&quot;&#10;PL/pgSQL function fcp_engagement_guard() line 73 at SQL statement&#10;SQL statement &quot;UPDATE public.engagements_engagement SET state=state_value,closure_reason=reason_value,closed_at=closed_value,&#10;[+4 more lines; full report in element text]">self = &lt;django.db.backends.utils.CursorWrapper object at 0x7fd63e3927b0&gt;
+sql = 'UPDATE "accounts_user" SET "is_active" = %s WHERE "accounts_user"."id" = %s'
+params = (False, UUID('2e01c7bb-d68e-4119-85ed-95eb52c733f1'))
+ignored_wrapper_args = (False, {'connection': &lt;DatabaseWrapper vendor='postgresql' alias='default'&gt;, 'cursor': &lt;django.db.backends.utils.CursorWrapper object at 0x7fd63e3927b0&gt;})
+
+    def _execute(self, sql, params, *ignored_wrapper_args):
+        # Raise a warning during app initialization (stored_app_configs is only
+        # ever set during testing).
+        if not apps.ready and not apps.stored_app_configs:
+            warnings.warn(self.APPS_NOT_READY_WARNING_MSG, category=RuntimeWarning)
+        self.db.validate_no_broken_transaction()
+        with self.db.wrap_database_errors:
+            if params is None:
+                # params default might be backend specific.
+                return self.cursor.execute(sql)
+            else:
+&gt;               return self.cursor.execute(sql, params)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:105: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;django.db.backends.postgresql.base.Cursor [closed] [IDLE] (host=postgres_test user=fcp_test_runner database=test_fcp_identity) at 0x7fd63e71a890&gt;
+query = 'UPDATE "accounts_user" SET "is_active" = %s WHERE "accounts_user"."id" = %s'
+params = (False, UUID('2e01c7bb-d68e-4119-85ed-95eb52c733f1')), prepare = None
+binary = None
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool | None = None,
+    ) -&gt; Self:
+        """
+        Execute a query or command to the database.
+        """
+        try:
+            with self._conn.lock:
+                self._conn.wait(
+                    self._execute_gen(query, params, prepare=prepare, binary=binary)
+                )
+        except e._NO_TRACEBACK as ex:
+&gt;           raise ex.with_traceback(None)
+E           psycopg.errors.CheckViolation: Offering identity/counter cannot be assigned
+E           CONTEXT:  PL/pgSQL function fcp_offering_capacity_guard() line 11 at RAISE
+E           SQL statement "UPDATE public.coaching_coachoffering SET occupied_count=occupied_count+delta WHERE id=NEW.offering_id"
+E           PL/pgSQL function fcp_engagement_guard() line 73 at SQL statement
+E           SQL statement "UPDATE public.engagements_engagement SET state=state_value,closure_reason=reason_value,closed_at=closed_value,
+E                       version=version+1 WHERE id=e.id"
+E           PL/pgSQL function fcp_close_unpaid_eligibility(uuid,text) line 29 at SQL statement
+E           SQL statement "SELECT public.fcp_close_unpaid_eligibility(target_user,cause)"
+E           PL/pgSQL function fcp_unpaid_eligibility_trigger() line 19 at PERFORM
+
+/opt/venv/lib/python3.14/site-packages/psycopg/cursor.py:117: CheckViolation
+
+The above exception was the direct cause of the following exception:
+
+loss = 'ATHLETE_INACTIVE', demo_operator = None, assessment_keys = None
+
+    @pytest.mark.django_db(transaction=True)
+    @pytest.mark.parametrize('loss',['ATHLETE_INACTIVE','COACH_INACTIVE','COACH_ELIGIBILITY_REVOKED','UNDERAGE_DISCOVERED'])
+    def test_accepted_eligibility_loss_closes_without_erasing_invoice(loss,demo_operator,assessment_keys):
+        from django.core.management import call_command
+        from apps.accounts.models import User
+        athlete,csrf,headers,coach,coach_headers,body=request_scenario()
+        submitted=athlete.post('/api/v1/athlete/engagements/',body,content_type='application/json',
+            HTTP_X_CSRFTOKEN=csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**headers).json()
+        coach_csrf=coach.get('/api/v1/auth/csrf/').json()['csrfToken']
+        accepted=coach.post(f'/api/v1/engagements/{submitted["id"]}/accept/',{'expected_revision':0},content_type='application/json',
+            HTTP_X_CSRFTOKEN=coach_csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**coach_headers).json()
+        if loss=='UNDERAGE_DISCOVERED':
+            body['initial_assessment']['age_years']=17
+            assert athlete.post('/api/v1/athlete/engagements/',body,content_type='application/json',
+                HTTP_X_CSRFTOKEN=csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**headers).status_code==403
+            assert athlete.get('/api/v1/me/',**headers).status_code==200
+        elif loss=='COACH_ELIGIBILITY_REVOKED':
+            user_id=coach.get('/api/v1/me/',**coach_headers).json()['id']
+            call_command('provision_phase2_demo_coach',user_id=user_id,operator_id='synthetic-operator',confirm_synthetic=True,revoke=True)
+        else:
+            client,actor_headers=(athlete,headers) if loss=='ATHLETE_INACTIVE' else (coach,coach_headers)
+            user_id=client.get('/api/v1/me/',**actor_headers).json()['id']
+&gt;           User.objects.filter(pk=user_id).update(is_active=False)
+
+apps/engagements/tests/test_responses.py:298: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.14/site-packages/django/db/models/query.py:1263: in update
+    rows = query.get_compiler(self.db).execute_sql(ROW_COUNT)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/sql/compiler.py:2060: in execute_sql
+    row_count = super().execute_sql(result_type)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/sql/compiler.py:1623: in execute_sql
+    cursor.execute(sql, params)
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:79: in execute
+    return self._execute_with_wrappers(
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:92: in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:100: in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/utils.py:91: in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:105: in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;django.db.backends.postgresql.base.Cursor [closed] [IDLE] (host=postgres_test user=fcp_test_runner database=test_fcp_identity) at 0x7fd63e71a890&gt;
+query = 'UPDATE "accounts_user" SET "is_active" = %s WHERE "accounts_user"."id" = %s'
+params = (False, UUID('2e01c7bb-d68e-4119-85ed-95eb52c733f1')), prepare = None
+binary = None
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool | None = None,
+    ) -&gt; Self:
+        """
+        Execute a query or command to the database.
+        """
+        try:
+            with self._conn.lock:
+                self._conn.wait(
+                    self._execute_gen(query, params, prepare=prepare, binary=binary)
+                )
+        except e._NO_TRACEBACK as ex:
+&gt;           raise ex.with_traceback(None)
+E           django.db.utils.IntegrityError: Offering identity/counter cannot be assigned
+E           CONTEXT:  PL/pgSQL function fcp_offering_capacity_guard() line 11 at RAISE
+E           SQL statement "UPDATE public.coaching_coachoffering SET occupied_count=occupied_count+delta WHERE id=NEW.offering_id"
+E           PL/pgSQL function fcp_engagement_guard() line 73 at SQL statement
+E           SQL statement "UPDATE public.engagements_engagement SET state=state_value,closure_reason=reason_value,closed_at=closed_value,
+E                       version=version+1 WHERE id=e.id"
+E           PL/pgSQL function fcp_close_unpaid_eligibility(uuid,text) line 29 at SQL statement
+E           SQL statement "SELECT public.fcp_close_unpaid_eligibility(target_user,cause)"
+E           PL/pgSQL function fcp_unpaid_eligibility_trigger() line 19 at PERFORM
+
+/opt/venv/lib/python3.14/site-packages/psycopg/cursor.py:117: IntegrityError</failure></testcase><testcase classname="apps.engagements.tests.test_responses" name="test_accepted_eligibility_loss_closes_without_erasing_invoice[COACH_INACTIVE]" time="1.025"><failure message="django.db.utils.IntegrityError: Offering identity/counter cannot be assigned&#10;CONTEXT:  PL/pgSQL function fcp_offering_capacity_guard() line 11 at RAISE&#10;SQL statement &quot;UPDATE public.coaching_coachoffering SET occupied_count=occupied_count+delta WHERE id=NEW.offering_id&quot;&#10;PL/pgSQL function fcp_engagement_guard() line 73 at SQL statement&#10;SQL statement &quot;UPDATE public.engagements_engagement SET state=state_value,closure_reason=reason_value,closed_at=closed_value,&#10;[+4 more lines; full report in element text]">self = &lt;django.db.backends.utils.CursorWrapper object at 0x7fd63e375190&gt;
+sql = 'UPDATE "accounts_user" SET "is_active" = %s WHERE "accounts_user"."id" = %s'
+params = (False, UUID('f40e8a4a-8257-4e3c-8924-b9bbd31c8e52'))
+ignored_wrapper_args = (False, {'connection': &lt;DatabaseWrapper vendor='postgresql' alias='default'&gt;, 'cursor': &lt;django.db.backends.utils.CursorWrapper object at 0x7fd63e375190&gt;})
+
+    def _execute(self, sql, params, *ignored_wrapper_args):
+        # Raise a warning during app initialization (stored_app_configs is only
+        # ever set during testing).
+        if not apps.ready and not apps.stored_app_configs:
+            warnings.warn(self.APPS_NOT_READY_WARNING_MSG, category=RuntimeWarning)
+        self.db.validate_no_broken_transaction()
+        with self.db.wrap_database_errors:
+            if params is None:
+                # params default might be backend specific.
+                return self.cursor.execute(sql)
+            else:
+&gt;               return self.cursor.execute(sql, params)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:105: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;django.db.backends.postgresql.base.Cursor [closed] [IDLE] (host=postgres_test user=fcp_test_runner database=test_fcp_identity) at 0x7fd63e718130&gt;
+query = 'UPDATE "accounts_user" SET "is_active" = %s WHERE "accounts_user"."id" = %s'
+params = (False, UUID('f40e8a4a-8257-4e3c-8924-b9bbd31c8e52')), prepare = None
+binary = None
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool | None = None,
+    ) -&gt; Self:
+        """
+        Execute a query or command to the database.
+        """
+        try:
+            with self._conn.lock:
+                self._conn.wait(
+                    self._execute_gen(query, params, prepare=prepare, binary=binary)
+                )
+        except e._NO_TRACEBACK as ex:
+&gt;           raise ex.with_traceback(None)
+E           psycopg.errors.CheckViolation: Offering identity/counter cannot be assigned
+E           CONTEXT:  PL/pgSQL function fcp_offering_capacity_guard() line 11 at RAISE
+E           SQL statement "UPDATE public.coaching_coachoffering SET occupied_count=occupied_count+delta WHERE id=NEW.offering_id"
+E           PL/pgSQL function fcp_engagement_guard() line 73 at SQL statement
+E           SQL statement "UPDATE public.engagements_engagement SET state=state_value,closure_reason=reason_value,closed_at=closed_value,
+E                       version=version+1 WHERE id=e.id"
+E           PL/pgSQL function fcp_close_unpaid_eligibility(uuid,text) line 29 at SQL statement
+E           SQL statement "SELECT public.fcp_close_unpaid_eligibility(target_user,cause)"
+E           PL/pgSQL function fcp_unpaid_eligibility_trigger() line 19 at PERFORM
+
+/opt/venv/lib/python3.14/site-packages/psycopg/cursor.py:117: CheckViolation
+
+The above exception was the direct cause of the following exception:
+
+loss = 'COACH_INACTIVE', demo_operator = None, assessment_keys = None
+
+    @pytest.mark.django_db(transaction=True)
+    @pytest.mark.parametrize('loss',['ATHLETE_INACTIVE','COACH_INACTIVE','COACH_ELIGIBILITY_REVOKED','UNDERAGE_DISCOVERED'])
+    def test_accepted_eligibility_loss_closes_without_erasing_invoice(loss,demo_operator,assessment_keys):
+        from django.core.management import call_command
+        from apps.accounts.models import User
+        athlete,csrf,headers,coach,coach_headers,body=request_scenario()
+        submitted=athlete.post('/api/v1/athlete/engagements/',body,content_type='application/json',
+            HTTP_X_CSRFTOKEN=csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**headers).json()
+        coach_csrf=coach.get('/api/v1/auth/csrf/').json()['csrfToken']
+        accepted=coach.post(f'/api/v1/engagements/{submitted["id"]}/accept/',{'expected_revision':0},content_type='application/json',
+            HTTP_X_CSRFTOKEN=coach_csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**coach_headers).json()
+        if loss=='UNDERAGE_DISCOVERED':
+            body['initial_assessment']['age_years']=17
+            assert athlete.post('/api/v1/athlete/engagements/',body,content_type='application/json',
+                HTTP_X_CSRFTOKEN=csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**headers).status_code==403
+            assert athlete.get('/api/v1/me/',**headers).status_code==200
+        elif loss=='COACH_ELIGIBILITY_REVOKED':
+            user_id=coach.get('/api/v1/me/',**coach_headers).json()['id']
+            call_command('provision_phase2_demo_coach',user_id=user_id,operator_id='synthetic-operator',confirm_synthetic=True,revoke=True)
+        else:
+            client,actor_headers=(athlete,headers) if loss=='ATHLETE_INACTIVE' else (coach,coach_headers)
+            user_id=client.get('/api/v1/me/',**actor_headers).json()['id']
+&gt;           User.objects.filter(pk=user_id).update(is_active=False)
+
+apps/engagements/tests/test_responses.py:298: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.14/site-packages/django/db/models/query.py:1263: in update
+    rows = query.get_compiler(self.db).execute_sql(ROW_COUNT)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/sql/compiler.py:2060: in execute_sql
+    row_count = super().execute_sql(result_type)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/sql/compiler.py:1623: in execute_sql
+    cursor.execute(sql, params)
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:79: in execute
+    return self._execute_with_wrappers(
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:92: in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:100: in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/utils.py:91: in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:105: in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;django.db.backends.postgresql.base.Cursor [closed] [IDLE] (host=postgres_test user=fcp_test_runner database=test_fcp_identity) at 0x7fd63e718130&gt;
+query = 'UPDATE "accounts_user" SET "is_active" = %s WHERE "accounts_user"."id" = %s'
+params = (False, UUID('f40e8a4a-8257-4e3c-8924-b9bbd31c8e52')), prepare = None
+binary = None
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool | None = None,
+    ) -&gt; Self:
+        """
+        Execute a query or command to the database.
+        """
+        try:
+            with self._conn.lock:
+                self._conn.wait(
+                    self._execute_gen(query, params, prepare=prepare, binary=binary)
+                )
+        except e._NO_TRACEBACK as ex:
+&gt;           raise ex.with_traceback(None)
+E           django.db.utils.IntegrityError: Offering identity/counter cannot be assigned
+E           CONTEXT:  PL/pgSQL function fcp_offering_capacity_guard() line 11 at RAISE
+E           SQL statement "UPDATE public.coaching_coachoffering SET occupied_count=occupied_count+delta WHERE id=NEW.offering_id"
+E           PL/pgSQL function fcp_engagement_guard() line 73 at SQL statement
+E           SQL statement "UPDATE public.engagements_engagement SET state=state_value,closure_reason=reason_value,closed_at=closed_value,
+E                       version=version+1 WHERE id=e.id"
+E           PL/pgSQL function fcp_close_unpaid_eligibility(uuid,text) line 29 at SQL statement
+E           SQL statement "SELECT public.fcp_close_unpaid_eligibility(target_user,cause)"
+E           PL/pgSQL function fcp_unpaid_eligibility_trigger() line 19 at PERFORM
+
+/opt/venv/lib/python3.14/site-packages/psycopg/cursor.py:117: IntegrityError</failure></testcase><testcase classname="apps.engagements.tests.test_responses" name="test_accepted_eligibility_loss_closes_without_erasing_invoice[COACH_ELIGIBILITY_REVOKED]" time="1.079"><failure message="django.core.management.base.CommandError: Coach eligibility operation denied or failed; no qualification claimed">loss = 'COACH_ELIGIBILITY_REVOKED', demo_operator = None, assessment_keys = None
+
+    @pytest.mark.django_db(transaction=True)
+    @pytest.mark.parametrize('loss',['ATHLETE_INACTIVE','COACH_INACTIVE','COACH_ELIGIBILITY_REVOKED','UNDERAGE_DISCOVERED'])
+    def test_accepted_eligibility_loss_closes_without_erasing_invoice(loss,demo_operator,assessment_keys):
+        from django.core.management import call_command
+        from apps.accounts.models import User
+        athlete,csrf,headers,coach,coach_headers,body=request_scenario()
+        submitted=athlete.post('/api/v1/athlete/engagements/',body,content_type='application/json',
+            HTTP_X_CSRFTOKEN=csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**headers).json()
+        coach_csrf=coach.get('/api/v1/auth/csrf/').json()['csrfToken']
+        accepted=coach.post(f'/api/v1/engagements/{submitted["id"]}/accept/',{'expected_revision':0},content_type='application/json',
+            HTTP_X_CSRFTOKEN=coach_csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**coach_headers).json()
+        if loss=='UNDERAGE_DISCOVERED':
+            body['initial_assessment']['age_years']=17
+            assert athlete.post('/api/v1/athlete/engagements/',body,content_type='application/json',
+                HTTP_X_CSRFTOKEN=csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**headers).status_code==403
+            assert athlete.get('/api/v1/me/',**headers).status_code==200
+        elif loss=='COACH_ELIGIBILITY_REVOKED':
+            user_id=coach.get('/api/v1/me/',**coach_headers).json()['id']
+&gt;           call_command('provision_phase2_demo_coach',user_id=user_id,operator_id='synthetic-operator',confirm_synthetic=True,revoke=True)
+
+apps/engagements/tests/test_responses.py:294: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.14/site-packages/django/core/management/__init__.py:194: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;apps.coaching.management.commands.provision_phase2_demo_coach.Command object at 0x7fd63e4d7950&gt;
+args = ()
+options = {'verbosity': 1, 'settings': None, 'pythonpath': None, 'traceback': False, ...}
+
+    def handle(self, *args, **options):
+        if (not options["confirm_synthetic"] or not settings.FCP_OPERATIONS_ENABLED or
+                os.environ.get("FCP_ENVIRONMENT") not in {"test", "demo"} or not settings.PHONE_DEMO.enabled):
+            raise CommandError("Controlled local synthetic operations context required")
+        try:
+            operator = authorize_operator(options["operator_id"], hidden_input("Operator authorization credential: "), "provision_demo_coach")
+            result = provision_demo_coach(user_id=UUID(str(options["user_id"])), operator=operator,
+                request_key=UUID(str(options["request_key"])) if options["request_key"] else uuid4(), revoke=options["revoke"])
+        except (OperatorDenied, DomainError, DatabaseError, ObjectDoesNotExist, ValueError):
+&gt;           raise CommandError("Coach eligibility operation denied or failed; no qualification claimed") from None
+E           django.core.management.base.CommandError: Coach eligibility operation denied or failed; no qualification claimed
+
+apps/coaching/management/commands/provision_phase2_demo_coach.py:34: CommandError</failure></testcase><testcase classname="apps.engagements.tests.test_responses" name="test_accepted_eligibility_loss_closes_without_erasing_invoice[UNDERAGE_DISCOVERED]" time="0.921"><failure message="assert 503 == 403&#10; +  where 503 = &lt;Response status_code=503, &quot;application/json&quot;&gt;.status_code&#10;[+4 more lines; full report in element text]">loss = 'UNDERAGE_DISCOVERED', demo_operator = None, assessment_keys = None
+
+    @pytest.mark.django_db(transaction=True)
+    @pytest.mark.parametrize('loss',['ATHLETE_INACTIVE','COACH_INACTIVE','COACH_ELIGIBILITY_REVOKED','UNDERAGE_DISCOVERED'])
+    def test_accepted_eligibility_loss_closes_without_erasing_invoice(loss,demo_operator,assessment_keys):
+        from django.core.management import call_command
+        from apps.accounts.models import User
+        athlete,csrf,headers,coach,coach_headers,body=request_scenario()
+        submitted=athlete.post('/api/v1/athlete/engagements/',body,content_type='application/json',
+            HTTP_X_CSRFTOKEN=csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**headers).json()
+        coach_csrf=coach.get('/api/v1/auth/csrf/').json()['csrfToken']
+        accepted=coach.post(f'/api/v1/engagements/{submitted["id"]}/accept/',{'expected_revision':0},content_type='application/json',
+            HTTP_X_CSRFTOKEN=coach_csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**coach_headers).json()
+        if loss=='UNDERAGE_DISCOVERED':
+            body['initial_assessment']['age_years']=17
+&gt;           assert athlete.post('/api/v1/athlete/engagements/',body,content_type='application/json',
+                HTTP_X_CSRFTOKEN=csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**headers).status_code==403
+E           assert 503 == 403
+E            +  where 503 = &lt;Response status_code=503, "application/json"&gt;.status_code
+E            +    where &lt;Response status_code=503, "application/json"&gt; = post('/api/v1/athlete/engagements/', {'package_id': '2c448286-b7c2-41f8-b742-910b278070c9', 'package_revision': 0, 'offering_revision': 2, 'initial_assessment': {'age_years': 17, 'height_cm': '175.5', 'weight_kg': '72', 'goal': 'Synthetic fitness goal', ...}, ...}, content_type='application/json', [REDACTED_TEST_CREDENTIAL], HTTP_IDEMPOTENCY_KEY='196c067e-280b-4d90-99ca-ed74e3a2ba8e', **{'HTTP_AUTHORIZATION': 'Bearer [REDACTED_TEST_CREDENTIAL]'})
+E            +      where post = &lt;django.test.client.Client object at 0x7fd63e432a30&gt;.post
+E            +      and   '196c067e-280b-4d90-99ca-ed74e3a2ba8e' = str(UUID('196c067e-280b-4d90-99ca-ed74e3a2ba8e'))
+E            +        where UUID('196c067e-280b-4d90-99ca-ed74e3a2ba8e') = uuid4()
+
+apps/engagements/tests/test_responses.py:289: AssertionError</failure></testcase><testcase classname="apps.engagements.tests.test_responses" name="test_exact_deadline_policy_expires_at_equality[-1-False-REQUESTED-response_due_at-RESPONSE_EXPIRED]" time="0.003" /><testcase classname="apps.engagements.tests.test_responses" name="test_exact_deadline_policy_expires_at_equality[-1-False-ACCEPTED-payment_due_at-PAYMENT_EXPIRED]" time="0.003" /><testcase classname="apps.engagements.tests.test_responses" name="test_exact_deadline_policy_expires_at_equality[0-True-REQUESTED-response_due_at-RESPONSE_EXPIRED]" time="0.003" /><testcase classname="apps.engagements.tests.test_responses" name="test_exact_deadline_policy_expires_at_equality[0-True-ACCEPTED-payment_due_at-PAYMENT_EXPIRED]" time="0.006" /><testcase classname="apps.engagements.tests.test_responses" name="test_exact_deadline_policy_expires_at_equality[1-True-REQUESTED-response_due_at-RESPONSE_EXPIRED]" time="0.003" /><testcase classname="apps.engagements.tests.test_responses" name="test_exact_deadline_policy_expires_at_equality[1-True-ACCEPTED-payment_due_at-PAYMENT_EXPIRED]" time="0.003" /><testcase classname="tests.test_public_contract" name="test_protected_public_api_returns_bearer_challenge_without_authorization" time="0.002" /><testcase classname="tests.test_public_contract" name="test_openapi_documents_actual_csrf_and_registration_request_contracts" time="0.098" /><testcase classname="tests.test_public_contract" name="test_malformed_json_does_not_disclose_parser_exception_details" time="0.156" /></testsuite></testsuites>

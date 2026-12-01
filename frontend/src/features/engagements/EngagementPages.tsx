@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { OwnAccount } from "../auth/publicSession";
 import { RequestFailure } from "../auth/otpRequests";
 import { AuthorizedWorkspace } from "../ui/AuthorizedWorkspace";
 import { formatToman } from "../coaching/money";
-import { EngagementDetail, EngagementSummary, Section, readAssessment, readEngagement, readEngagements, stateLabel } from "./api";
+import { EngagementDetail, EngagementSummary, Section, TransitionAction, TransitionBody, transitionEngagement, readAssessment, readEngagement, readEngagements, stateLabel } from "./api";
 import styles from "../coaching/coaching.module.css";
 
 type Role="ATHLETE"|"COACH";
@@ -53,18 +53,64 @@ function Detail({account,id}:{account:OwnAccount;id:string}) {
   const [error,setError]=useState("");
   const [assessmentError,setAssessmentError]=useState("");
   const [reload,setReload]=useState(0);
+  const [saving,setSaving]=useState(false);
+  const [reason,setReason]=useState("");
+  const [actionError,setActionError]=useState("");
+  const [saved,setSaved]=useState(false);
+  const [confirmCancel,setConfirmCancel]=useState(false);
+  const mounted=useRef(true);
+  const loadEpoch=useRef(0);
+  const loadStarted=useRef(0);
+  const retry=useRef<{action:TransitionAction;body:TransitionBody;key:string}|null>(null);
+  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;};},[]);
+
+  function refresh() {
+    loadEpoch.current+=1; // Fence pending private reads before React effect cleanup.
+    setValue(null);setSections([]);setConfirmCancel(false);setLoading(true);setReload(n=>n+1);
+  }
   useEffect(()=>{
-    let current=true;setLoading(true);setError("");setAssessmentError("");setSections([]);
+    const onFocus=()=>refresh();
+    const onPageShow=(event:PageTransitionEvent)=>{if(event.persisted)refresh();};
+    window.addEventListener("focus",onFocus);window.addEventListener("pageshow",onPageShow);
+    return()=>{window.removeEventListener("focus",onFocus);window.removeEventListener("pageshow",onPageShow);};
+  },[]);
+  useEffect(()=>{
+    let current=true;const epoch=++loadEpoch.current;loadStarted.current=performance.now();
+    const live=()=>current&&loadEpoch.current===epoch;
+    setLoading(true);setError("");setAssessmentError("");setSections([]);
     readEngagement(account.id,id).then(async detail=>{
-      if(!current)return;setValue(detail);
-      try{const assessment=await readAssessment(account.id,id);if(current)setSections(assessment.sections);}
-      catch(failure){if(current)setAssessmentError(failureText(failure));}
-    }).catch(failure=>{if(current){setValue(null);setError(failureText(failure));}})
-      .finally(()=>{if(current)setLoading(false);});
+      if(!live())return;setValue(detail);
+      try{const assessment=await readAssessment(account.id,id);if(live())setSections(assessment.sections);}
+      catch(failure){if(live())setAssessmentError(failureText(failure));}
+    }).catch(failure=>{if(live()){setValue(null);setError(failureText(failure));}})
+      .finally(()=>{if(live())setLoading(false);});
     return()=>{current=false;};
   },[account.id,id,reload]);
+  useEffect(()=>{
+    const cutoff=value?.effective_state==="REQUESTED"?value.response_due_at:
+      value?.effective_state==="ACCEPTED"?value.payment_due_at:null;
+    if(!cutoff||!value)return;
+    // Server-relative, conservative display timer. Backend guards remain authoritative.
+    const remaining=Date.parse(cutoff)-Date.parse(value.server_now)-(performance.now()-loadStarted.current);
+    const timer=window.setTimeout(()=>refresh(),Math.max(0,remaining));
+    return()=>window.clearTimeout(timer);
+  },[value]);
+
+  async function act(action:TransitionAction) {
+    if(!value||saving||loading)return;
+    const body:TransitionBody={expected_revision:value.revision};
+    if(action==="reject"||action==="cancel"){body.reason_code="USER_REASON";if(reason.trim())body.reason_text=reason.trim();}
+    const prior=retry.current;
+    const command=prior?.action===action&&JSON.stringify(prior.body)===JSON.stringify(body)?prior:{action,body,key:crypto.randomUUID()};
+    retry.current=command;setSaving(true);setActionError("");setSaved(false);
+    try {
+      await transitionEngagement(account.id,id,action,body,command.key);
+      if(mounted.current){retry.current=null;setReason("");setSaved(true);refresh();}
+    } catch(failure){if(mounted.current){setActionError(failureText(failure));refresh();}}
+    finally{if(mounted.current)setSaving(false);}
+  }
   if(loading)return <p role="status">در حال دریافت وضعیت همکاری…</p>;
-  if(!value)return <section className={styles.panel}><p role="alert" className={styles.error}>{error}</p><button onClick={()=>setReload(n=>n+1)}>دریافت دوبارهٔ وضعیت</button></section>;
+  if(!value)return <section className={styles.panel}><p role="alert" className={styles.error}>{error}</p><button onClick={refresh}>دریافت دوبارهٔ وضعیت</button></section>;
   const terms=value.commercial_terms;
   return <>
     <section className={styles.panel}><p>{stateLabel(value.effective_state)}</p><h2>{terms.title}</h2>
@@ -76,8 +122,33 @@ function Detail({account,id}:{account:OwnAccount;id:string}) {
       {value.ends_at&&<p>پایان دوره: <bdi>{date(value.ends_at)}</bdi></p>}
       {value.closed_at&&<p>زمان بسته‌شدن: <bdi>{date(value.closed_at)}</bdi></p>}
       <p>شرایط این همکاری هنگام ارسال ثبت شده است؛ ویرایش بعدی بسته آن را تغییر نمی‌دهد.</p>
-      <button onClick={()=>setReload(n=>n+1)}>به‌روزرسانی وضعیت</button>
+      <button disabled={saving} onClick={refresh}>به‌روزرسانی وضعیت</button>
+      {actionError&&<p role="alert" className={styles.error}>{actionError}</p>}
+      {saved&&<p role="status">وضعیت همکاری به‌روز شد.</p>}
+      {value.available_actions.length>0&&<fieldset disabled={saving} aria-busy={saving} className={styles.form}>
+        {value.available_actions.some(action=>action==="reject"||action==="cancel")&&<>
+          <label htmlFor="engagement-reason">دلیل لغو یا رد (اختیاری)</label>
+          <textarea id="engagement-reason" maxLength={2000} value={reason} onChange={event=>setReason(event.target.value)}/>
+          <p>این اقدام به درخواست خود شما ثبت می‌شود. در توضیح اختیاری، اطلاعات پزشکی ننویسید.</p>
+        </>}
+        {value.available_actions.includes("accept")&&<button onClick={()=>void act("accept")}>پذیرش درخواست</button>}
+        {value.available_actions.includes("reject")&&<button onClick={()=>void act("reject")}>رد درخواست</button>}
+        {value.available_actions.includes("withdraw")&&<button onClick={()=>void act("withdraw")}>انصراف از درخواست</button>}
+        {value.available_actions.includes("cancel")&&<>
+          {!confirmCancel?<button onClick={()=>setConfirmCancel(true)}>لغو همکاری</button>:<div role="group" aria-label="تأیید لغو">
+            <p>با لغو، همکاری بسته و دسترسی مربی به ارزیابی قطع می‌شود. صورتحساب در تاریخچه باقی می‌ماند.</p>
+            <button onClick={()=>void act("cancel")}>تأیید لغو همکاری</button>
+            <button onClick={()=>setConfirmCancel(false)}>بازگشت</button>
+          </div>}
+        </>}
+        {saving&&<p role="status">در حال ثبت درخواست…</p>}
+      </fieldset>}
     </section>
+    {value.financial&&<section className={styles.panel}><h2>صورتحساب همکاری</h2>
+      <p>مبلغ صورتحساب: {formatToman(value.commercial_terms.price_toman)} تومان</p>
+      {value.financial.payment_status==="UNPAID"&&<p>پرداختی تأیید نشده است.</p>}
+      <p>صورتحساب جزئی از تاریخچهٔ تجاری این همکاری است. پذیرش درخواست به‌معنای پرداخت یا شروع دوره نیست.</p>
+    </section>}
     <section className={styles.panel}><h2>ارزیابی اولیهٔ مجاز</h2>
       {assessmentError?<p role="alert" className={styles.error}>{assessmentError}</p>:sections.length===0?<p>ارزیابی قابل‌نمایشی در دسترس نیست.</p>:
         sections.map(section=><AssessmentSummary key={section.id} section={section}/>)}

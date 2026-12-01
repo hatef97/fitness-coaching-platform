@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="18" time="11.663" timestamp="2026-12-01T14:51:51.513271+00:00" hostname="31c55ec66b8c"><testcase classname="apps.engagements.tests.test_responses" name="test_coach_acceptance_reserves_one_slot_and_freezes_one_invoice" time="3.506" /><testcase classname="apps.engagements.tests.test_responses" name="test_issued_invoice_cannot_be_repriced_or_deleted_through_sql" time="0.584" /><testcase classname="apps.engagements.tests.test_responses" name="test_unpaid_closure_revokes_initial_access_and_preserves_history[reject-REJECTED]" time="0.665" /><testcase classname="apps.engagements.tests.test_responses" name="test_unpaid_closure_revokes_initial_access_and_preserves_history[withdraw-CANCELLED]" time="0.689" /><testcase classname="apps.engagements.tests.test_responses" name="test_unpaid_closure_revokes_initial_access_and_preserves_history[cancel-CANCELLED]" time="0.699" /><testcase classname="apps.engagements.tests.test_responses" name="test_late_party_operation_materializes_expiry_despite_delayed_worker[REQUESTED-accept-RESPONSE_EXPIRED]" time="0.563"><failure message="django.db.utils.OperationalError: cannot ALTER TABLE &quot;engagements_engagement&quot; because it has pending trigger events">self = &lt;django.db.backends.utils.CursorWrapper object at 0x7f45aaccff50&gt;
+sql = 'ALTER TABLE engagements_engagement ENABLE TRIGGER engagement_history_guard'
+params = None
+ignored_wrapper_args = (False, {'connection': &lt;DatabaseWrapper vendor='postgresql' alias='default'&gt;, 'cursor': &lt;django.db.backends.utils.CursorWrapper object at 0x7f45aaccff50&gt;})
+
+    def _execute(self, sql, params, *ignored_wrapper_args):
+        # Raise a warning during app initialization (stored_app_configs is only
+        # ever set during testing).
+        if not apps.ready and not apps.stored_app_configs:
+            warnings.warn(self.APPS_NOT_READY_WARNING_MSG, category=RuntimeWarning)
+        self.db.validate_no_broken_transaction()
+        with self.db.wrap_database_errors:
+            if params is None:
+                # params default might be backend specific.
+&gt;               return self.cursor.execute(sql)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;django.db.backends.postgresql.base.Cursor [closed] [IDLE] (host=postgres_test user=fcp_test_runner database=test_fcp_identity) at 0x7f45aaf2e7b0&gt;
+query = 'ALTER TABLE engagements_engagement ENABLE TRIGGER engagement_history_guard'
+params = None, prepare = None, binary = None
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool | None = None,
+    ) -&gt; Self:
+        """
+        Execute a query or command to the database.
+        """
+        try:
+            with self._conn.lock:
+                self._conn.wait(
+                    self._execute_gen(query, params, prepare=prepare, binary=binary)
+                )
+        except e._NO_TRACEBACK as ex:
+&gt;           raise ex.with_traceback(None)
+E           psycopg.errors.ObjectInUse: cannot ALTER TABLE "engagements_engagement" because it has pending trigger events
+
+/opt/venv/lib/python3.14/site-packages/psycopg/cursor.py:117: ObjectInUse
+
+The above exception was the direct cause of the following exception:
+
+state = 'REQUESTED', action = 'accept', terminal = 'RESPONSE_EXPIRED'
+demo_operator = None, assessment_keys = None
+
+    @pytest.mark.django_db(transaction=True)
+    @pytest.mark.parametrize('state,action,terminal',[('REQUESTED','accept','RESPONSE_EXPIRED'),
+        ('ACCEPTED','cancel','PAYMENT_EXPIRED')])
+    def test_late_party_operation_materializes_expiry_despite_delayed_worker(state,action,terminal,demo_operator,assessment_keys):
+        from apps.engagements.models import Engagement
+        athlete,csrf,headers,coach,coach_headers,body=request_scenario()
+        submitted=athlete.post('/api/v1/athlete/engagements/',body,content_type='application/json',
+            HTTP_X_CSRFTOKEN=csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**headers).json()
+        coach_csrf=coach.get('/api/v1/auth/csrf/').json()['csrfToken']
+        args=dict(content_type='application/json',HTTP_X_CSRFTOKEN=coach_csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**coach_headers)
+        if state=='ACCEPTED':assert coach.post(f'/api/v1/engagements/{submitted["id"]}/accept/',{'expected_revision':0},**args).status_code==200
+&gt;       due=move_synthetic_deadline(submitted['id'],state=state)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+apps/engagements/tests/test_responses.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+apps/engagements/tests/test_responses.py:85: in move_synthetic_deadline
+    cursor.execute('ALTER TABLE engagements_engagement ENABLE TRIGGER engagement_history_guard')
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:79: in execute
+    return self._execute_with_wrappers(
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:92: in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:100: in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/utils.py:91: in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:103: in _execute
+    return self.cursor.execute(sql)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;django.db.backends.postgresql.base.Cursor [closed] [IDLE] (host=postgres_test user=fcp_test_runner database=test_fcp_identity) at 0x7f45aaf2e7b0&gt;
+query = 'ALTER TABLE engagements_engagement ENABLE TRIGGER engagement_history_guard'
+params = None, prepare = None, binary = None
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool | None = None,
+    ) -&gt; Self:
+        """
+        Execute a query or command to the database.
+        """
+        try:
+            with self._conn.lock:
+                self._conn.wait(
+                    self._execute_gen(query, params, prepare=prepare, binary=binary)
+                )
+        except e._NO_TRACEBACK as ex:
+&gt;           raise ex.with_traceback(None)
+E           django.db.utils.OperationalError: cannot ALTER TABLE "engagements_engagement" because it has pending trigger events
+
+/opt/venv/lib/python3.14/site-packages/psycopg/cursor.py:117: OperationalError</failure></testcase><testcase classname="apps.engagements.tests.test_responses" name="test_late_party_operation_materializes_expiry_despite_delayed_worker[ACCEPTED-cancel-PAYMENT_EXPIRED]" time="0.665"><failure message="django.db.utils.OperationalError: cannot ALTER TABLE &quot;engagements_engagement&quot; because it has pending trigger events">self = &lt;django.db.backends.utils.CursorWrapper object at 0x7f45aaba6930&gt;
+sql = 'ALTER TABLE engagements_engagement ENABLE TRIGGER engagement_history_guard'
+params = None
+ignored_wrapper_args = (False, {'connection': &lt;DatabaseWrapper vendor='postgresql' alias='default'&gt;, 'cursor': &lt;django.db.backends.utils.CursorWrapper object at 0x7f45aaba6930&gt;})
+
+    def _execute(self, sql, params, *ignored_wrapper_args):
+        # Raise a warning during app initialization (stored_app_configs is only
+        # ever set during testing).
+        if not apps.ready and not apps.stored_app_configs:
+            warnings.warn(self.APPS_NOT_READY_WARNING_MSG, category=RuntimeWarning)
+        self.db.validate_no_broken_transaction()
+        with self.db.wrap_database_errors:
+            if params is None:
+                # params default might be backend specific.
+&gt;               return self.cursor.execute(sql)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;django.db.backends.postgresql.base.Cursor [closed] [IDLE] (host=postgres_test user=fcp_test_runner database=test_fcp_identity) at 0x7f45aacdc130&gt;
+query = 'ALTER TABLE engagements_engagement ENABLE TRIGGER engagement_history_guard'
+params = None, prepare = None, binary = None
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool | None = None,
+    ) -&gt; Self:
+        """
+        Execute a query or command to the database.
+        """
+        try:
+            with self._conn.lock:
+                self._conn.wait(
+                    self._execute_gen(query, params, prepare=prepare, binary=binary)
+                )
+        except e._NO_TRACEBACK as ex:
+&gt;           raise ex.with_traceback(None)
+E           psycopg.errors.ObjectInUse: cannot ALTER TABLE "engagements_engagement" because it has pending trigger events
+
+/opt/venv/lib/python3.14/site-packages/psycopg/cursor.py:117: ObjectInUse
+
+The above exception was the direct cause of the following exception:
+
+state = 'ACCEPTED', action = 'cancel', terminal = 'PAYMENT_EXPIRED'
+demo_operator = None, assessment_keys = None
+
+    @pytest.mark.django_db(transaction=True)
+    @pytest.mark.parametrize('state,action,terminal',[('REQUESTED','accept','RESPONSE_EXPIRED'),
+        ('ACCEPTED','cancel','PAYMENT_EXPIRED')])
+    def test_late_party_operation_materializes_expiry_despite_delayed_worker(state,action,terminal,demo_operator,assessment_keys):
+        from apps.engagements.models import Engagement
+        athlete,csrf,headers,coach,coach_headers,body=request_scenario()
+        submitted=athlete.post('/api/v1/athlete/engagements/',body,content_type='application/json',
+            HTTP_X_CSRFTOKEN=csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**headers).json()
+        coach_csrf=coach.get('/api/v1/auth/csrf/').json()['csrfToken']
+        args=dict(content_type='application/json',HTTP_X_CSRFTOKEN=coach_csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**coach_headers)
+        if state=='ACCEPTED':assert coach.post(f'/api/v1/engagements/{submitted["id"]}/accept/',{'expected_revision':0},**args).status_code==200
+&gt;       due=move_synthetic_deadline(submitted['id'],state=state)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+apps/engagements/tests/test_responses.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+apps/engagements/tests/test_responses.py:85: in move_synthetic_deadline
+    cursor.execute('ALTER TABLE engagements_engagement ENABLE TRIGGER engagement_history_guard')
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:79: in execute
+    return self._execute_with_wrappers(
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:92: in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:100: in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/utils.py:91: in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:103: in _execute
+    return self.cursor.execute(sql)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;django.db.backends.postgresql.base.Cursor [closed] [IDLE] (host=postgres_test user=fcp_test_runner database=test_fcp_identity) at 0x7f45aacdc130&gt;
+query = 'ALTER TABLE engagements_engagement ENABLE TRIGGER engagement_history_guard'
+params = None, prepare = None, binary = None
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool | None = None,
+    ) -&gt; Self:
+        """
+        Execute a query or command to the database.
+        """
+        try:
+            with self._conn.lock:
+                self._conn.wait(
+                    self._execute_gen(query, params, prepare=prepare, binary=binary)
+                )
+        except e._NO_TRACEBACK as ex:
+&gt;           raise ex.with_traceback(None)
+E           django.db.utils.OperationalError: cannot ALTER TABLE "engagements_engagement" because it has pending trigger events
+
+/opt/venv/lib/python3.14/site-packages/psycopg/cursor.py:117: OperationalError</failure></testcase><testcase classname="apps.engagements.tests.test_responses" name="test_expiry_worker_releases_reserved_slot_once_and_keeps_frozen_invoice" time="0.579"><failure message="django.db.utils.OperationalError: cannot ALTER TABLE &quot;engagements_engagement&quot; because it has pending trigger events">self = &lt;django.db.backends.utils.CursorWrapper object at 0x7f45aaccef30&gt;
+sql = 'ALTER TABLE engagements_engagement ENABLE TRIGGER engagement_history_guard'
+params = None
+ignored_wrapper_args = (False, {'connection': &lt;DatabaseWrapper vendor='postgresql' alias='default'&gt;, 'cursor': &lt;django.db.backends.utils.CursorWrapper object at 0x7f45aaccef30&gt;})
+
+    def _execute(self, sql, params, *ignored_wrapper_args):
+        # Raise a warning during app initialization (stored_app_configs is only
+        # ever set during testing).
+        if not apps.ready and not apps.stored_app_configs:
+            warnings.warn(self.APPS_NOT_READY_WARNING_MSG, category=RuntimeWarning)
+        self.db.validate_no_broken_transaction()
+        with self.db.wrap_database_errors:
+            if params is None:
+                # params default might be backend specific.
+&gt;               return self.cursor.execute(sql)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;django.db.backends.postgresql.base.Cursor [closed] [IDLE] (host=postgres_test user=fcp_test_runner database=test_fcp_identity) at 0x7f45ab971c50&gt;
+query = 'ALTER TABLE engagements_engagement ENABLE TRIGGER engagement_history_guard'
+params = None, prepare = None, binary = None
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool | None = None,
+    ) -&gt; Self:
+        """
+        Execute a query or command to the database.
+        """
+        try:
+            with self._conn.lock:
+                self._conn.wait(
+                    self._execute_gen(query, params, prepare=prepare, binary=binary)
+                )
+        except e._NO_TRACEBACK as ex:
+&gt;           raise ex.with_traceback(None)
+E           psycopg.errors.ObjectInUse: cannot ALTER TABLE "engagements_engagement" because it has pending trigger events
+
+/opt/venv/lib/python3.14/site-packages/psycopg/cursor.py:117: ObjectInUse
+
+The above exception was the direct cause of the following exception:
+
+demo_operator = None, assessment_keys = None
+
+    @pytest.mark.django_db(transaction=True)
+    def test_expiry_worker_releases_reserved_slot_once_and_keeps_frozen_invoice(demo_operator,assessment_keys):
+        from apps.engagements.work import singleton_worker,process_due_work
+        athlete,csrf,headers,coach,coach_headers,body=request_scenario()
+        submitted=athlete.post('/api/v1/athlete/engagements/',body,content_type='application/json',
+            HTTP_X_CSRFTOKEN=csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**headers).json()
+        coach_csrf=coach.get('/api/v1/auth/csrf/').json()['csrfToken']
+        accepted=coach.post(f'/api/v1/engagements/{submitted["id"]}/accept/',{'expected_revision':0},content_type='application/json',
+            HTTP_X_CSRFTOKEN=coach_csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**coach_headers).json()
+&gt;       move_synthetic_deadline(submitted['id'],state='ACCEPTED')
+
+apps/engagements/tests/test_responses.py:123: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+apps/engagements/tests/test_responses.py:85: in move_synthetic_deadline
+    cursor.execute('ALTER TABLE engagements_engagement ENABLE TRIGGER engagement_history_guard')
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:79: in execute
+    return self._execute_with_wrappers(
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:92: in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:100: in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/utils.py:91: in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+/opt/venv/lib/python3.14/site-packages/django/db/backends/utils.py:103: in _execute
+    return self.cursor.execute(sql)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;django.db.backends.postgresql.base.Cursor [closed] [IDLE] (host=postgres_test user=fcp_test_runner database=test_fcp_identity) at 0x7f45ab971c50&gt;
+query = 'ALTER TABLE engagements_engagement ENABLE TRIGGER engagement_history_guard'
+params = None, prepare = None, binary = None
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool | None = None,
+    ) -&gt; Self:
+        """
+        Execute a query or command to the database.
+        """
+        try:
+            with self._conn.lock:
+                self._conn.wait(
+                    self._execute_gen(query, params, prepare=prepare, binary=binary)
+                )
+        except e._NO_TRACEBACK as ex:
+&gt;           raise ex.with_traceback(None)
+E           django.db.utils.OperationalError: cannot ALTER TABLE "engagements_engagement" because it has pending trigger events
+
+/opt/venv/lib/python3.14/site-packages/psycopg/cursor.py:117: OperationalError</failure></testcase><testcase classname="apps.engagements.tests.test_responses" name="test_invoice_and_transition_capabilities_are_current_and_party_scoped" time="0.721" /><testcase classname="apps.engagements.tests.test_responses" name="test_accepted_contract_requires_atomic_matching_invoice" time="0.241" /><testcase classname="apps.engagements.tests.test_engagement_constraints" name="test_open_triple_and_snapshots_are_preserved_and_capacity_follows_states" time="0.211" /><testcase classname="apps.engagements.tests.test_engagement_constraints" name="test_concurrent_cross_type_acceptance_occupies_only_one_last_slot" time="0.225" /><testcase classname="apps.engagements.tests.test_engagement_constraints" name="test_unsafe_writer_rejected_without_waiting_for_gate_and_counter_cannot_be_assigned" time="0.212" /><testcase classname="apps.engagements.tests.test_engagement_constraints" name="test_package_edits_do_not_rewrite_existing_terms_and_restrictive_history_survives" time="0.203" /><testcase classname="apps.engagements.tests.test_engagement_constraints" name="test_initial_package_association_and_lifecycle_times_cannot_be_forged" time="0.198" /><testcase classname="apps.engagements.tests.test_engagement_constraints" name="test_cancellation_cannot_invent_acceptance_or_activation_history" time="0.196" /><testcase classname="apps.engagements.tests.test_engagement_constraints" name="test_concurrent_duplicate_requests_preserve_one_open_triple" time="0.219" /><testcase classname="apps.engagements.tests.test_engagement_constraints" name="test_concurrent_capacity_reduction_and_acceptance_cannot_oversubscribe" time="0.308" /></testsuite></testsuites>

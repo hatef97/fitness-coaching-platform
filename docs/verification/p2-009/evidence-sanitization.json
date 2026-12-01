@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-01T16:11:55.755158+00:00",
+  "reason": "Failed pytest long traceback included transient isolated-test JWT/CSRF repr. Preserve originals privately and publish explicitly sanitized derivatives; no runner outcomes changed. Tests do not establish acceptance.",
+  "files": [
+    {
+      "original_filename": "accepted-eligibility-and-schema.json",
+      "original_sha256": "47afdabb467c7f4552d346d410f6af7c9fe0c3fd4f4bfe1604b0042d16eff881",
+      "preserved_original": "ignored private evidence directory; not included in Git",
+      "sanitized_filename": "accepted-eligibility-and-schema-sanitized.json",
+      "sanitized_sha256": "c07442214fa6354425352a01183ec44f3effc07ff906e5e122649d3d01ec4a14"
+    },
+    {
+      "original_filename": "accepted-eligibility-and-schema.xml",
+      "original_sha256": "e4f4bcb38523bf7fea054fe006b8b7a336de05b32c3e16c5e9026275cd4def7a",
+      "preserved_original": "ignored private evidence directory; not included in Git",
+      "sanitized_filename": "accepted-eligibility-and-schema-sanitized.xml",
+      "sanitized_sha256": "e07d8e52638d5836419a4b074ded5f09a23a287b360a6bcce79326e83869fbc6"
+    }
+  ]
+}

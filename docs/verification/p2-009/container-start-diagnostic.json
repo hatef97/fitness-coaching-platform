@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-01T14:08:25.696945+00:00",
+  "records": [
+    {
+      "probe": "created-state",
+      "command": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{json .State}}",
+        "fcp-p1002-tests_test_runner_run_38f0cab9b6a8"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"Status\":\"created\",\"Running\":false,\"Paused\":false,\"Restarting\":false,\"OOMKilled\":false,\"Dead\":false,\"Pid\":0,\"ExitCode\":0,\"Error\":\"\",\"StartedAt\":\"0001-01-01T00:00:00Z\",\"FinishedAt\":\"0001-01-01T00:00:00Z\"}\n",
+      "stderr": ""
+    },
+    {
+      "probe": "minimal-direct-create",
+      "command": [
+        "docker",
+        "run",
+        "--name",
+        "fcp-p2-start-probe-a7390564",
+        "--network=none",
+        "--memory=128m",
+        "fcp-phase2-backend-test",
+        "python",
+        "-c",
+        "print(\"phase2-direct-start-complete\")"
+      ],
+      "status": "timeout15s",
+      "stdout": ""
+    },
+    {
+      "probe": "running-container-disk",
+      "command": [
+        "docker",
+        "exec",
+        "fcp-p2-test-backend_browser-1",
+        "df",
+        "-h",
+        "/tmp",
+        "/app"
+      ],
+      "status": "timeout15s",
+      "stdout": ""
+    }
+  ],
+  "changes": "Only uniquely named synthetic diagnostic container creation; no existing containers/volumes removed/restarted"
+}

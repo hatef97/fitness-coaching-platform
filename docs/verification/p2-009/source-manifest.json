@@ -1,0 +1,25 @@
+{
+  "recorded_at": "2026-12-01T16:19:22.031861+00:00",
+  "baseline": "50c4a0e5f4d6a4294b324b7f1d01ee161756545b",
+  "source": "reviewed P2-009 WIP, before milestone commit",
+  "files": {
+    "backend/apps/coaching/services.py": "c219d7878a9c6dac0725fa04fa3e1686291e0a398a3b32b98f5c9d205e52d19e",
+    "backend/apps/engagements/api.py": "c224205f22dcb07fcba5980a99710f9b18b3978fb487f637f5da9ac4dd4cb1be",
+    "backend/apps/engagements/services.py": "ba493e5d69f1aaa3ca864f50db2591b4f84cde6aa30321877256869efd755dc4",
+    "backend/apps/engagements/tests/test_engagement_constraints.py": "fb51a61ea36eb75164c4bf963ce25a1e443e4afb49da7e71b379fea2c9904850",
+    "backend/apps/engagements/work.py": "438de743edda4d8c3a057534689b02636faedd2422a7439944057f20f5cb819c",
+    "backend/config/urls.py": "e0ee476ed4a46b131ae57d13ba037f34199be857afbb1ee21af54bbaa09dd7a6",
+    "frontend/src/features/engagements/EngagementPages.tsx": "0924792059ed3a58104695ba1c07012257bb1cf153df356fc35cd1a2e685f65d",
+    "frontend/src/features/engagements/api.ts": "78209f20b4256aa75fabdde2bc2c485df7071ce175eafe1b06cdbe674ba10425",
+    "tests/e2e/phase2-requests.spec.ts": "89ca54fd15808734fef01ae13e079fdf84b6dcc74340e3024e143c6a1a8b72c4",
+    "backend/apps/coaching/migrations/0004_nested_eligibility_capacity_guard.py": "9a5f1ac3d1b41635733025f792187ed6dcbab50529ac96e6c8cf32296ce66878",
+    "backend/apps/engagements/tests/test_responses.py": "6287677302078d0653f4dd7137bde72b501067a59d6efe10220cf0199c965bbd",
+    "backend/apps/engagements/transitions.py": "a86838d3ab0cfd7a58039a10876b41b4b9017d55cc6c20108bafc628645c30a7",
+    "backend/apps/finance/migrations/0001_initial.py": "91b3eff93c0d1959fdcbd546c21f6b08a95a16aa0e2fa5ab3180e29794e76777",
+    "backend/apps/finance/migrations/0002_invoice_integrity.py": "8aecea1899155eb31383699379d35166073adbb69104da3c3b620b1ae33de51f",
+    "backend/apps/finance/migrations/0003_accepted_invoice_constraint.py": "2981c3ab6f681eafb8fd0be92a4b4be8dabff0655449ebf05730983e43db8392",
+    "backend/apps/finance/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/finance/models.py": "81b21ab45455445850cb6059d8b288bca86b83a2c98329023a00d8fcda6c96ae",
+    "backend/apps/finance/services.py": "a3c1dd16fcd3f8bdfb8e368da36548549592c7375e3639927dbd6c96a7ede348"
+  }
+}

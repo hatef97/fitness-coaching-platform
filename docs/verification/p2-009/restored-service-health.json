@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-01T16:19:46.601425+00:00",
+  "running": [
+    "fcp-p2-test-gateway_browser-1|Up About an hour",
+    "fcp-p2-test-backend_browser-1|Up 13 minutes (healthy)",
+    "fcp-p2-test-frontend_browser-1|Up 10 minutes",
+    "fcp-p2-test-redis_test-1|Up About an hour (healthy)",
+    "fcp-p2-test-postgres_test-1|Up About an hour (healthy)",
+    "fcp-p1002-tests-mailpit_test-1|Up 2 hours (healthy)",
+    "fcp-p1002-tests-redis_test-1|Up 2 hours (healthy)",
+    "fcp-p1002-tests-postgres_test-1|Up 2 hours (healthy)",
+    "job-board-website_db_1|Up 2 hours"
+  ],
+  "docker_ps_exit": 0,
+  "shared_origin_public_api_status": 200,
+  "note": "Only owned necessary test services manually started; unrelated workload not altered. No storage service started."
+}

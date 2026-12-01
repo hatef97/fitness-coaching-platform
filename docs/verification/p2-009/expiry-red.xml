@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="5.752" timestamp="2026-12-01T14:47:37.229960+00:00" hostname="c7d7456b6dd7"><testcase classname="apps.engagements.tests.test_responses" name="test_late_party_operation_materializes_expiry_despite_delayed_worker[REQUESTED-accept-RESPONSE_EXPIRED]" time="3.480"><failure message="AssertionError: assert ('REQUESTED' == 'RESPONSE_EXPIRED'&#10;  &#10;  - RESPONSE_EXPIRED&#10;  + REQUESTED)">state = 'REQUESTED', action = 'accept', terminal = 'RESPONSE_EXPIRED'
+demo_operator = None, assessment_keys = None
+
+    @pytest.mark.django_db(transaction=True)
+    @pytest.mark.parametrize('state,action,terminal',[('REQUESTED','accept','RESPONSE_EXPIRED'),
+        ('ACCEPTED','cancel','PAYMENT_EXPIRED')])
+    def test_late_party_operation_materializes_expiry_despite_delayed_worker(state,action,terminal,demo_operator,assessment_keys):
+        from apps.engagements.models import Engagement
+        athlete,csrf,headers,coach,coach_headers,body=request_scenario()
+        submitted=athlete.post('/api/v1/athlete/engagements/',body,content_type='application/json',
+            HTTP_X_CSRFTOKEN=csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**headers).json()
+        coach_csrf=coach.get('/api/v1/auth/csrf/').json()['csrfToken']
+        args=dict(content_type='application/json',HTTP_X_CSRFTOKEN=coach_csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**coach_headers)
+        if state=='ACCEPTED':assert coach.post(f'/api/v1/engagements/{submitted["id"]}/accept/',{'expected_revision':0},**args).status_code==200
+        due=move_synthetic_deadline(submitted['id'],state=state)
+        payload={'expected_revision':1 if state=='ACCEPTED' else 0}
+        if action=='cancel':payload['reason_code']='USER_REASON'
+        denied=coach.post(f'/api/v1/engagements/{submitted["id"]}/{action}/',payload,
+            **{**args,'HTTP_IDEMPOTENCY_KEY':str(uuid4())})
+        assert denied.status_code==409
+        stored=Engagement.objects.get(pk=submitted['id'])
+&gt;       assert stored.state==terminal and stored.closed_at==due
+E       AssertionError: assert ('REQUESTED' == 'RESPONSE_EXPIRED'
+E         
+E         - RESPONSE_EXPIRED
+E         + REQUESTED)
+
+apps/engagements/tests/test_responses.py:109: AssertionError</failure></testcase><testcase classname="apps.engagements.tests.test_responses" name="test_late_party_operation_materializes_expiry_despite_delayed_worker[ACCEPTED-cancel-PAYMENT_EXPIRED]" time="0.624"><failure message="AssertionError: assert ('ACCEPTED' == 'PAYMENT_EXPIRED'&#10;  &#10;  - PAYMENT_EXPIRED&#10;  + ACCEPTED)">state = 'ACCEPTED', action = 'cancel', terminal = 'PAYMENT_EXPIRED'
+demo_operator = None, assessment_keys = None
+
+    @pytest.mark.django_db(transaction=True)
+    @pytest.mark.parametrize('state,action,terminal',[('REQUESTED','accept','RESPONSE_EXPIRED'),
+        ('ACCEPTED','cancel','PAYMENT_EXPIRED')])
+    def test_late_party_operation_materializes_expiry_despite_delayed_worker(state,action,terminal,demo_operator,assessment_keys):
+        from apps.engagements.models import Engagement
+        athlete,csrf,headers,coach,coach_headers,body=request_scenario()
+        submitted=athlete.post('/api/v1/athlete/engagements/',body,content_type='application/json',
+            HTTP_X_CSRFTOKEN=csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**headers).json()
+        coach_csrf=coach.get('/api/v1/auth/csrf/').json()['csrfToken']
+        args=dict(content_type='application/json',HTTP_X_CSRFTOKEN=coach_csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**coach_headers)
+        if state=='ACCEPTED':assert coach.post(f'/api/v1/engagements/{submitted["id"]}/accept/',{'expected_revision':0},**args).status_code==200
+        due=move_synthetic_deadline(submitted['id'],state=state)
+        payload={'expected_revision':1 if state=='ACCEPTED' else 0}
+        if action=='cancel':payload['reason_code']='USER_REASON'
+        denied=coach.post(f'/api/v1/engagements/{submitted["id"]}/{action}/',payload,
+            **{**args,'HTTP_IDEMPOTENCY_KEY':str(uuid4())})
+        assert denied.status_code==409
+        stored=Engagement.objects.get(pk=submitted['id'])
+&gt;       assert stored.state==terminal and stored.closed_at==due
+E       AssertionError: assert ('ACCEPTED' == 'PAYMENT_EXPIRED'
+E         
+E         - PAYMENT_EXPIRED
+E         + ACCEPTED)
+
+apps/engagements/tests/test_responses.py:109: AssertionError</failure></testcase><testcase classname="apps.engagements.tests.test_responses" name="test_expiry_worker_releases_reserved_slot_once_and_keeps_frozen_invoice" time="0.786"><failure message="assert 1 == 0">demo_operator = None, assessment_keys = None
+
+    @pytest.mark.django_db(transaction=True)
+    def test_expiry_worker_releases_reserved_slot_once_and_keeps_frozen_invoice(demo_operator,assessment_keys):
+        from apps.engagements.work import singleton_worker,process_due_work
+        athlete,csrf,headers,coach,coach_headers,body=request_scenario()
+        submitted=athlete.post('/api/v1/athlete/engagements/',body,content_type='application/json',
+            HTTP_X_CSRFTOKEN=csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**headers).json()
+        coach_csrf=coach.get('/api/v1/auth/csrf/').json()['csrfToken']
+        accepted=coach.post(f'/api/v1/engagements/{submitted["id"]}/accept/',{'expected_revision':0},content_type='application/json',
+            HTTP_X_CSRFTOKEN=coach_csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**coach_headers).json()
+        move_synthetic_deadline(submitted['id'],state='ACCEPTED')
+        with singleton_worker() as worker:
+            assert process_due_work(worker,max_items=1)==1
+            assert process_due_work(worker,max_items=1)==0
+        result=athlete.get(f'/api/v1/engagements/{submitted["id"]}/',**headers).json()
+        assert result['effective_state']=='PAYMENT_EXPIRED'
+        assert result['financial']['invoice_id']==accepted['financial']['invoice_id']
+&gt;       assert coach.get('/api/v1/coach/capacity/',**coach_headers).json()['occupied']==0
+E       assert 1 == 0
+
+apps/engagements/tests/test_responses.py:130: AssertionError</failure></testcase></testsuite></testsuites>

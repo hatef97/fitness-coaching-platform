@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-01T14:12:15.725693+00:00",
+  "records": [
+    {
+      "public_api_status": 200
+    },
+    {
+      "container": "fcp-p1002-tests_test_runner_run_38f0cab9b6a8",
+      "status": "created",
+      "pid": 0,
+      "command": [
+        "python",
+        "-c",
+        "print(\"phase2-cli-probe-complete\")"
+      ],
+      "cleanup_scope": "owned abandoned test/probe container only; no volumes removed"
+    },
+    {
+      "container": "fcp-p1002-tests_test_runner_run_ea009f3d25b0",
+      "status": "created",
+      "pid": 0,
+      "command": [
+        "pytest",
+        "apps/engagements/tests/test_responses.py::test_unpaid_closure_revokes_initial_access_and_preserves_history",
+        "-q",
+        "-o",
+        "cache_dir=/tmp/pytest-cache"
+      ],
+      "cleanup_scope": "owned abandoned test/probe container only; no volumes removed"
+    },
+    {
+      "container": "fcp-p1002-tests_test_runner_run_46f2f7f5e69d",
+      "status": "created",
+      "pid": 0,
+      "command": [
+        "pytest",
+        "apps/engagements/tests/test_responses.py",
+        "-q",
+        "-o",
+        "cache_dir=/tmp/pytest-cache"
+      ],
+      "cleanup_scope": "owned abandoned test/probe container only; no volumes removed"
+    },
+    {
+      "container": "fcp-p2-start-probe-a7390564",
+      "status": "created",
+      "pid": 0,
+      "command": [
+        "python",
+        "-c",
+        "print(\"phase2-direct-start-complete\")"
+      ],
+      "cleanup_scope": "owned abandoned test/probe container only; no volumes removed"
+    },
+    {
+      "cleanup_exit_code": 0,
+      "stdout": "fcp-p1002-tests_test_runner_run_38f0cab9b6a8\nfcp-p1002-tests_test_runner_run_ea009f3d25b0\nfcp-p1002-tests_test_runner_run_46f2f7f5e69d\nfcp-p2-start-probe-a7390564\n",
+      "stderr": ""
+    }
+  ]
+}

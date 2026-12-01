@@ -28,7 +28,7 @@ test("athlete submits reviewed terms and initial consent; associated coach reads
   await page.getByLabel("تجهیزات در دسترس", { exact: true }).fill("زیرانداز مصنوعی");
   await page.getByLabel("شنبه", { exact: true }).check();
   await page.getByLabel("با اشتراک همین ارزیابی اولیه با مربی مشخص‌شده موافقم", { exact: true }).check();
-  const folder=resolve("../docs/verification/p2-008/screenshots",`run-${Date.now()}-${randomUUID()}`);
+  const folder=resolve("../docs/verification/p2-009/screenshots",`run-${Date.now()}-${randomUUID()}`);
   mkdirSync(folder,{recursive:true});
   await page.screenshot({path:resolve(folder,"real-initial-consent-mobile.png"),fullPage:true});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
@@ -60,7 +60,54 @@ test("athlete submits reviewed terms and initial consent; associated coach reads
     await expect(coach.getByText("هدف مصنوعی برای آزمون دانشگاهی",{exact:true})).toBeVisible();
     await expect(coach.getByText("اطلاعات حساس اختیاری فقط پس از فعال‌شدن همکاری و رضایت جداگانه در دسترس قرار می‌گیرد.",{exact:true})).toBeVisible();
     await coach.screenshot({path:resolve(folder,"real-coach-initial-review.png"),fullPage:true});
-  } finally { await coachContext.close(); }
+    const acceptanceKeys:string[]=[];
+    await coach.route(`**/api/v1/engagements/${id}/accept/`,route=>{
+      acceptanceKeys.push(route.request().headers()["idempotency-key"]??"");
+      return acceptanceKeys.length===1?route.abort("connectionfailed"):route.continue();
+    });
+    await coach.getByRole("button",{name:"پذیرش درخواست",exact:true}).click();
+    await expect(coach.getByRole("alert")).toBeVisible();
+    await coach.getByRole("button",{name:"پذیرش درخواست",exact:true}).click();
+    await expect(coach.getByText("پذیرفته‌شده؛ در انتظار پرداخت",{exact:true})).toBeVisible();
+    await expect(coach.getByText("مبلغ صورتحساب: ۱۰۰٬۰۰۰ تومان",{exact:true})).toBeVisible();
+    expect(acceptanceKeys).toHaveLength(2);
+    expect(acceptanceKeys[0]).toBeTruthy();
+    expect(acceptanceKeys[0]).toBe(acceptanceKeys[1]);
+    await expect(coach.getByRole("button",{name:"پرداخت",exact:true})).toHaveCount(0);
+    await coach.screenshot({path:resolve(folder,"real-coach-accepted-invoice.png"),fullPage:true});
+    await page.reload();
+    await expect(page.getByText("پذیرفته‌شده؛ در انتظار پرداخت",{exact:true})).toBeVisible();
+    let releaseOldRead:()=>void=()=>{};
+    let authorizedReadCaptured:()=>void=()=>{};
+    let oldReadDelivered:()=>void=()=>{};
+    const hold=new Promise<void>(resolve=>{releaseOldRead=resolve;});
+    const captured=new Promise<void>(resolve=>{authorizedReadCaptured=resolve;});
+    const delivered=new Promise<void>(resolve=>{oldReadDelivered=resolve;});
+    let assessmentReads=0;
+    await coach.route(`**/api/v1/engagements/${id}/assessment/`,async route=>{
+      if(assessmentReads++>0)return route.continue();
+      const response=await route.fetch(); // Real authorized response; delay transport only.
+      expect(response.status()).toBe(200);
+      authorizedReadCaptured();await hold;
+      await route.fulfill({response});oldReadDelivered();
+    });
+    await coach.getByRole("button",{name:"به‌روزرسانی وضعیت",exact:true}).click();
+    await captured;
+    await page.getByLabel("دلیل لغو یا رد (اختیاری)",{exact:true}).fill("لغو مصنوعی برای آزمون دانشگاهی");
+    await page.getByRole("button",{name:"لغو همکاری",exact:true}).click();
+    await expect(page.getByText("با لغو، همکاری بسته و دسترسی مربی به ارزیابی قطع می‌شود. صورتحساب در تاریخچه باقی می‌ماند.",{exact:true})).toBeVisible();
+    await expect(page.getByText("پذیرفته‌شده؛ در انتظار پرداخت",{exact:true})).toBeVisible();
+    await page.getByRole("button",{name:"تأیید لغو همکاری",exact:true}).click();
+    await expect(page.getByText("همکاری لغو شده",{exact:true})).toBeVisible();
+    await expect(page.getByText("مبلغ صورتحساب: ۱۰۰٬۰۰۰ تومان",{exact:true})).toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+    await page.screenshot({path:resolve(folder,"real-athlete-unpaid-cancellation.png"),fullPage:true});
+    await coach.evaluate(()=>window.dispatchEvent(new Event("focus")));
+    await expect(coach.getByText("هدف مصنوعی برای آزمون دانشگاهی",{exact:true})).toHaveCount(0);
+    await expect(coach.getByText("دسترسی اشتراک ارزیابی پایان یافته است.",{exact:true})).toBeVisible();
+    releaseOldRead();await delivered;
+    await expect(coach.getByText("هدف مصنوعی برای آزمون دانشگاهی",{exact:true})).toHaveCount(0);
+  } finally { await coachContext.close().catch(()=>{}); }
 });
 
 test("nutrition requests use their own schema and remain independent of training",async({page,context})=>{
@@ -82,4 +129,6 @@ test("nutrition requests use their own schema and remain independent of training
   await expect(page.getByText("در انتظار پاسخ مربی",{exact:true})).toBeVisible();
   await expect(page.getByText("۲۰۰٬۰۰۰ تومان",{exact:true})).toBeVisible();
   await expect(page.getByText("کم‌تحرک",{exact:true})).toBeVisible();
+  await page.getByRole("button",{name:"انصراف از درخواست",exact:true}).click();
+  await expect(page.getByText("همکاری لغو شده",{exact:true})).toBeVisible();
 });

@@ -1,0 +1,19 @@
+{
+  "recorded_at": "2026-12-01T16:15:21.752059+00:00",
+  "xml": "s02-backend-regressions.xml",
+  "sha256": "c7945b62470b3ba5a7c553702ea6fb6d1938594e760ff6523b20a286748a0cf2",
+  "suites": [
+    {
+      "name": "pytest",
+      "tests": "703",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "256.263",
+      "timestamp": "2026-12-01T15:06:08.069087+00:00"
+    }
+  ],
+  "cli_exit": "unknown after240s wrapper timeout; container completed and removed",
+  "source_scope": "P2-009 before optional helper extraction and later nested eligibility guard correction; affected current-source verification is separately linked. Not a final-source comprehensive acceptance pass.",
+  "counts": "703 tests,0failures,0errors,0skips; do not add overlapping runs"
+}

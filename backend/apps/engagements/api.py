@@ -1,7 +1,7 @@
 from django.db import DatabaseError
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_protect
-from drf_spectacular.utils import extend_schema
+from drf_spectacular.utils import extend_schema, extend_schema_view
 from rest_framework import serializers
 from rest_framework.parsers import JSONParser
 from rest_framework.response import Response
@@ -15,6 +15,7 @@ from apps.public_auth.serializers import StrictSerializer, ErrorSerializer
 from shared.api import error_body
 from .commands import CommandError
 from .services import require_athlete, associated_engagements, own_engagement, engagement_projection, submit_request, filter_effective_state
+from .transitions import accept_request, close_by_party
 
 
 class InitialConsentSerializer(StrictSerializer):
@@ -63,13 +64,35 @@ class EngagementSummarySerializer(serializers.Serializer):
     server_now=serializers.DateTimeField()
 
 
+class FinancialSummarySerializer(serializers.Serializer):
+    invoice_id=serializers.UUIDField()
+    invoice_amount_irr=serializers.CharField()
+    currency=serializers.ChoiceField(choices=['IRR'])
+    payment_status=serializers.ChoiceField(choices=['UNPAID','PENDING_VERIFICATION','CONFIRMED','FAILED'])
+    held_irr=serializers.CharField()
+    refund_due_irr=serializers.CharField()
+    refunded_irr=serializers.CharField()
+    refund_status=serializers.ChoiceField(choices=['NONE','PENDING','CONFIRMED'])
+    confirmed_charge_count=serializers.IntegerField()
+    server_now=serializers.DateTimeField()
+
+
+class InvoiceSerializer(serializers.Serializer):
+    id=serializers.UUIDField()
+    engagement_id=serializers.UUIDField()
+    amount_irr=serializers.CharField()
+    amount_toman=serializers.CharField()
+    currency=serializers.ChoiceField(choices=['IRR'])
+    financial=FinancialSummarySerializer()
+
+
 class EngagementDetailSerializer(EngagementSummarySerializer):
     revision=serializers.IntegerField()
     accepted_at=serializers.DateTimeField(allow_null=True)
     activated_at=serializers.DateTimeField(allow_null=True)
     closed_at=serializers.DateTimeField(allow_null=True)
     available_actions=serializers.ListField(child=serializers.CharField())
-    financial=serializers.JSONField(allow_null=True)
+    financial=FinancialSummarySerializer(allow_null=True)
     commercial_terms=CommercialTermsSerializer()
 
 
@@ -165,3 +188,62 @@ class AssessmentView(EngagementAPIView):
     @extend_schema(responses={200:AssessmentViewSerializer,401:ErrorSerializer,403:ErrorSerializer,404:ErrorSerializer,410:ErrorSerializer})
     def get(self,request,engagement_id):
         return Response(read_assessment(user=request.user,session_id=request.auth.pk,engagement_id=engagement_id))
+
+
+class TransitionSerializer(StrictSerializer):
+    expected_revision=WholeNumberField(min_value=0)
+
+
+@method_decorator(csrf_protect,name='dispatch')
+class AcceptEngagementView(EngagementAPIView):
+    @extend_schema(request=TransitionSerializer,responses={200:EngagementDetailSerializer,400:ErrorSerializer,
+        401:ErrorSerializer,403:ErrorSerializer,404:ErrorSerializer,409:ErrorSerializer},parameters=MUTATION_HEADERS)
+    def post(self,request,engagement_id):
+        serializer=TransitionSerializer(data=request.data);serializer.is_valid(raise_exception=True)
+        key,_=mutation_headers(request)
+        return Response(accept_request(user=request.user,session_id=request.auth.pk,request_key=key,
+            engagement_id=engagement_id,expected_revision=serializer.validated_data['expected_revision']))
+
+
+class ReasonedTransitionSerializer(TransitionSerializer):
+    reason_code=serializers.ChoiceField(choices=['USER_REASON'])
+    reason_text=serializers.CharField(max_length=2000,required=False,allow_blank=True)
+
+
+@method_decorator(csrf_protect,name='dispatch')
+class CloseEngagementView(EngagementAPIView):
+    action=None
+
+    @extend_schema(request=ReasonedTransitionSerializer,responses={200:EngagementDetailSerializer,
+        400:ErrorSerializer,401:ErrorSerializer,403:ErrorSerializer,404:ErrorSerializer,409:ErrorSerializer},
+        parameters=MUTATION_HEADERS)
+    def post(self,request,engagement_id):
+        serializer_class=TransitionSerializer if self.action=='withdraw' else ReasonedTransitionSerializer
+        serializer=serializer_class(data=request.data);serializer.is_valid(raise_exception=True)
+        key,_=mutation_headers(request)
+        return Response(close_by_party(user=request.user,session_id=request.auth.pk,request_key=key,
+            engagement_id=engagement_id,action=self.action,**serializer.validated_data))
+
+
+@extend_schema_view(post=extend_schema(request=TransitionSerializer))
+class WithdrawEngagementView(CloseEngagementView):
+    action='withdraw'
+
+
+class EngagementFinancialView(EngagementAPIView):
+    @extend_schema(responses={200:FinancialSummarySerializer(allow_null=True),401:ErrorSerializer,404:ErrorSerializer})
+    def get(self,request,engagement_id):
+        from apps.finance.services import financial_summary
+        engagement=own_engagement(request.user,engagement_id)
+        return Response(financial_summary(engagement))
+
+
+class EngagementInvoiceView(EngagementAPIView):
+    @extend_schema(responses={200:InvoiceSerializer,401:ErrorSerializer,404:ErrorSerializer})
+    def get(self,request,engagement_id):
+        from apps.finance.models import Invoice
+        from apps.finance.services import invoice_projection
+        engagement=own_engagement(request.user,engagement_id)
+        invoice=Invoice.objects.filter(engagement=engagement).first()
+        if invoice is None:raise CommandError('NOT_FOUND',404)
+        return Response(invoice_projection(invoice))

@@ -190,11 +190,15 @@ def save_package(*, user, session_id, request_key, changes, package_id=None, exp
 
 def capacity_projection(user):
     from apps.engagements.commands import database_now
+    from apps.engagements.models import Engagement
+    from django.db.models import Q
     offering = owned_offering(user)
+    now=database_now()
     limit = offering.capacity_limit if offering else 0
-    occupied = offering.occupied_count if offering else 0
+    occupied = Engagement.objects.filter(offering=offering).filter(
+        Q(state='ACCEPTED',payment_due_at__gt=now)|Q(state='ACTIVE',ends_at__gt=now)).count() if offering else 0
     return {"limit": limit, "occupied": occupied, "effective_available": limit - occupied,
-        "revision": offering.revision if offering else 0, "server_now": database_now()}
+        "revision": offering.revision if offering else 0, "server_now": now}
 
 
 def update_capacity(*, user, session_id, request_key, expected_revision, limit):
@@ -211,6 +215,8 @@ def update_capacity(*, user, session_id, request_key, expected_revision, limit):
         offering, _ = CoachOffering.objects.select_for_update().get_or_create(coach_profile=context.actor.coach_profile)
         if offering.revision != expected_revision:
             raise CommandError("STALE_REVISION")
+        from apps.engagements.services import expire_offering_unpaid
+        expire_offering_unpaid(offering)
         if limit < offering.occupied_count:
             raise CommandError("CAPACITY_BELOW_OCCUPANCY")
         old_limit = offering.capacity_limit
