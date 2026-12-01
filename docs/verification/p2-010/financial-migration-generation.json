@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-01T16:34:23.025937+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "-v",
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\\apps\\finance\\migrations:/app/apps/finance/migrations:rw",
+    "test_runner",
+    "python",
+    "manage.py",
+    "makemigrations",
+    "finance",
+    "--settings=config.settings.test_database",
+    "--noinput"
+  ],
+  "exit_code": 0,
+  "stdout": "Migrations for 'finance':\n  apps/finance/migrations/0006_paymentattempt_providerevent_ledgerposting_and_more.py\n    + Create model PaymentAttempt\n    + Create model ProviderEvent\n    + Create model LedgerPosting\n    + Add field primary_charge_event to invoice\n    + Create index attempt_pending_check_idx on field(s) status, next_check_at, id of model paymentattempt\n    + Create index attempt_invoice_history_idx on field(s) invoice, created_at, id of model paymentattempt\n    + Create constraint attempt_invoice_request_unique on model paymentattempt\n    + Create constraint attempt_one_unresolved_invoice on model paymentattempt\n    + Create constraint attempt_status_valid on model paymentattempt\n    + Create index event_invoice_observed_idx on field(s) invoice, observed_at, id of model providerevent\n    + Create index event_charge_kind_idx on field(s) charge_event, event_kind of model providerevent\n    + Create constraint event_positive_irr_amount on model providerevent\n    + Create constraint event_disposition_valid on model providerevent\n    + Create constraint event_kind_origin_valid on model providerevent\n    + Create constraint event_one_refund_per_charge on model providerevent\n    + Create index ledger_invoice_history_idx on field(s) invoice, occurred_at, id of model ledgerposting\n    + Create index ledger_charge_kind_idx on field(s) source_charge_event, kind of model ledgerposting\n    + Create constraint ledger_positive_amount on model ledgerposting\n    + Create constraint ledger_allowed_transfer on model ledgerposting\n    + Create constraint ledger_one_capture_per_charge on model ledgerposting\n    + Create constraint ledger_one_move_per_charge on model ledgerposting\n",
+  "stderr": ""
+}

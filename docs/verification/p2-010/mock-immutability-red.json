@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-01T16:27:46.920883+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests/test_mock_adapter.py",
+    "-k",
+    "terminal_mock",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/mock-immutability-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "FFFF                                                                     [100%]\n=================================== FAILURES ===================================\n_______ test_terminal_mock_facts_cannot_be_rewritten_or_deleted[amount] ________\napps/finance/tests/test_mock_adapter.py:77: in test_terminal_mock_facts_cannot_be_rewritten_or_deleted\n    with pytest.raises(IntegrityError),transaction.atomic():\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   Failed: DID NOT RAISE IntegrityError\n_______ test_terminal_mock_facts_cannot_be_rewritten_or_deleted[invoice] _______\napps/finance/tests/test_mock_adapter.py:77: in test_terminal_mock_facts_cannot_be_rewritten_or_deleted\n    with pytest.raises(IntegrityError),transaction.atomic():\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   Failed: DID NOT RAISE IntegrityError\n_______ test_terminal_mock_facts_cannot_be_rewritten_or_deleted[status] ________\napps/finance/tests/test_mock_adapter.py:77: in test_terminal_mock_facts_cannot_be_rewritten_or_deleted\n    with pytest.raises(IntegrityError),transaction.atomic():\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   Failed: DID NOT RAISE IntegrityError\n_______ test_terminal_mock_facts_cannot_be_rewritten_or_deleted[delete] ________\napps/finance/tests/test_mock_adapter.py:77: in test_terminal_mock_facts_cannot_be_rewritten_or_deleted\n    with pytest.raises(IntegrityError),transaction.atomic():\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   Failed: DID NOT RAISE IntegrityError\n=========================== short test summary info ============================\nFAILED apps/finance/tests/test_mock_adapter.py::test_terminal_mock_facts_cannot_be_rewritten_or_deleted[amount]\nFAILED apps/finance/tests/test_mock_adapter.py::test_terminal_mock_facts_cannot_be_rewritten_or_deleted[invoice]\nFAILED apps/finance/tests/test_mock_adapter.py::test_terminal_mock_facts_cannot_be_rewritten_or_deleted[status]\nFAILED apps/finance/tests/test_mock_adapter.py::test_terminal_mock_facts_cannot_be_rewritten_or_deleted[delete]\n4 failed, 7 deselected in 2.56s\n",
+  "stderr": ""
+}

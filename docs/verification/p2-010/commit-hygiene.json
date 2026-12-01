@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-01",
+  "check": "staged whitespace",
+  "exit_code": 2,
+  "output": "docs/verification/p2-010/pending-summary-priority-red.xml:4: trailing whitespace.\n+E     \n",
+  "disposition": "Only raw failed-test JUnit assertion whitespace retained byte-for-byte; no source whitespace findings. No claim of clean whole-evidence whitespace check.",
+  "staged_files": 92,
+  "excluded_preserved_files": [
+    "infra/compose.silo-evaluation.yaml",
+    "scripts/verify-silo-evaluation.py"
+  ],
+  "phase1_artifacts_changed": false
+}

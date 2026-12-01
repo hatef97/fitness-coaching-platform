@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-01T16:30:53.376220+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests/test_mock_adapter.py",
+    "-k",
+    "pending_mock_refund",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/mock-pending-refund-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_pending_mock_refund_does_not_claim_completion_before_provider_confirmation _\napps/finance/tests/test_mock_adapter.py:88: in test_pending_mock_refund_does_not_claim_completion_before_provider_confirmation\n    refund=start_refund(merchant_request_key='refund:'+str(uuid4()),charge_transaction_id=charge.transaction_id,\nE   TypeError: start_refund() got an unexpected keyword argument 'scenario'\n=========================== short test summary info ============================\nFAILED apps/finance/tests/test_mock_adapter.py::test_pending_mock_refund_does_not_claim_completion_before_provider_confirmation\n1 failed, 11 deselected in 2.04s\n",
+  "stderr": ""
+}

@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-01T16:49:04.358660+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests/test_charge_ledger.py",
+    "-k",
+    "cannot_activate",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/unfunded-activation-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n________ test_engagement_cannot_activate_without_its_verified_full_hold ________\napps/finance/tests/test_charge_ledger.py:140: in test_engagement_cannot_activate_without_its_verified_full_hold\n    with pytest.raises(IntegrityError),transaction.atomic():\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   Failed: DID NOT RAISE IntegrityError\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering ee70b5a0-f849-4900-9e45-998d5565e14f; eligibility updated, credentials remain unverified.\n=========================== short test summary info ============================\nFAILED apps/finance/tests/test_charge_ledger.py::test_engagement_cannot_activate_without_its_verified_full_hold\n1 failed, 8 deselected in 3.81s\n",
+  "stderr": ""
+}

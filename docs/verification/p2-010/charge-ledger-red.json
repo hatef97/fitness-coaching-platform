@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-01T16:33:26.241122+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests/test_charge_ledger.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/charge-ledger-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n__ test_confirmed_charge_posts_one_balanced_hold_and_replay_has_no_new_money ___\napps/finance/tests/test_charge_ledger.py:25: in test_confirmed_charge_posts_one_balanced_hold_and_replay_has_no_new_money\n    from apps.finance.models import PaymentAttempt\nE   ImportError: cannot import name 'PaymentAttempt' from 'apps.finance.models' (/app/apps/finance/models.py)\n=========================== short test summary info ============================\nFAILED apps/finance/tests/test_charge_ledger.py::test_confirmed_charge_posts_one_balanced_hold_and_replay_has_no_new_money\n1 failed in 2.31s\n",
+  "stderr": ""
+}

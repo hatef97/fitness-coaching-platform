@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="2.079" timestamp="2026-12-01T16:22:25.076089+00:00" hostname="44b6ab5cdb0e"><testcase classname="apps.finance.tests.test_mock_adapter" name="test_confirmed_mock_charge_is_idempotent_and_survives_business_rollback" time="1.864"><failure message="ModuleNotFoundError: No module named 'apps.finance.mock_gateway'">apps/finance/tests/test_mock_adapter.py:9: in test_confirmed_mock_charge_is_idempotent_and_survives_business_rollback
+    from apps.finance.mock_gateway import start_charge, get_charge
+E   ModuleNotFoundError: No module named 'apps.finance.mock_gateway'</failure></testcase></testsuite></testsuites>

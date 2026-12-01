@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="4" time="2.566" timestamp="2026-12-01T16:27:43.933152+00:00" hostname="62f8d9e23128"><testcase classname="apps.finance.tests.test_mock_adapter" name="test_terminal_mock_facts_cannot_be_rewritten_or_deleted[amount]" time="1.781"><failure message="Failed: DID NOT RAISE IntegrityError">apps/finance/tests/test_mock_adapter.py:77: in test_terminal_mock_facts_cannot_be_rewritten_or_deleted
+    with pytest.raises(IntegrityError),transaction.atomic():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE IntegrityError</failure></testcase><testcase classname="apps.finance.tests.test_mock_adapter" name="test_terminal_mock_facts_cannot_be_rewritten_or_deleted[invoice]" time="0.172"><failure message="Failed: DID NOT RAISE IntegrityError">apps/finance/tests/test_mock_adapter.py:77: in test_terminal_mock_facts_cannot_be_rewritten_or_deleted
+    with pytest.raises(IntegrityError),transaction.atomic():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE IntegrityError</failure></testcase><testcase classname="apps.finance.tests.test_mock_adapter" name="test_terminal_mock_facts_cannot_be_rewritten_or_deleted[status]" time="0.175"><failure message="Failed: DID NOT RAISE IntegrityError">apps/finance/tests/test_mock_adapter.py:77: in test_terminal_mock_facts_cannot_be_rewritten_or_deleted
+    with pytest.raises(IntegrityError),transaction.atomic():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE IntegrityError</failure></testcase><testcase classname="apps.finance.tests.test_mock_adapter" name="test_terminal_mock_facts_cannot_be_rewritten_or_deleted[delete]" time="0.240"><failure message="Failed: DID NOT RAISE IntegrityError">apps/finance/tests/test_mock_adapter.py:77: in test_terminal_mock_facts_cannot_be_rewritten_or_deleted
+    with pytest.raises(IntegrityError),transaction.atomic():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE IntegrityError</failure></testcase></testsuite></testsuites>

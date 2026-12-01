@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-01T16:28:28.720115+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests/test_mock_adapter.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/mock-immutability-green.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "...........                                                              [100%]\n11 passed in 3.81s\n",
+  "stderr": ""
+}

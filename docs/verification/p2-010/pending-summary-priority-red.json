@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-01T17:29:03.436789+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests/test_charge_ledger.py",
+    "-k",
+    "not_hidden",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/pending-summary-priority-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n__ test_unresolved_attempt_is_not_hidden_by_historical_confirmed_extra_money ___\napps/finance/tests/test_charge_ledger.py:297: in test_unresolved_attempt_is_not_hidden_by_historical_confirmed_extra_money\n    assert balance['payment_status']=='PENDING_VERIFICATION'\nE   AssertionError: assert 'CONFIRMED' == 'PENDING_VERIFICATION'\nE     \nE     - PENDING_VERIFICATION\nE     + CONFIRMED\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 1c56acc0-529d-4e1f-a697-23a8ab6ce0c0; eligibility updated, credentials remain unverified.\n=========================== short test summary info ============================\nFAILED apps/finance/tests/test_charge_ledger.py::test_unresolved_attempt_is_not_hidden_by_historical_confirmed_extra_money\n1 failed, 19 deselected in 4.00s\n",
+  "stderr": ""
+}

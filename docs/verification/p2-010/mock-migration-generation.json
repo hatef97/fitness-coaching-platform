@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-01T16:23:34.240261+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "-v",
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\\apps\\finance\\migrations:/app/apps/finance/migrations:rw",
+    "test_runner",
+    "python",
+    "manage.py",
+    "makemigrations",
+    "finance",
+    "--settings=config.settings.test_database",
+    "--noinput"
+  ],
+  "exit_code": 0,
+  "stdout": "Migrations for 'finance':\n  apps/finance/migrations/0004_mocktransaction.py\n    + Create model MockTransaction\n",
+  "stderr": ""
+}

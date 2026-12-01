@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="6" time="2.889" timestamp="2026-12-01T16:25:14.968243+00:00" hostname="55057588284f"><testcase classname="apps.finance.tests.test_mock_adapter" name="test_confirmed_mock_charge_is_idempotent_and_survives_business_rollback" time="1.774" /><testcase classname="apps.finance.tests.test_mock_adapter" name="test_mock_non_success_scenarios_never_claim_confirmed_payment[FAILURE-FAILED]" time="0.174"><failure message="apps.finance.mock_gateway.MockGatewayError: MOCK_SCENARIO_UNAVAILABLE">apps/finance/tests/test_mock_adapter.py:27: in test_mock_non_success_scenarios_never_claim_confirmed_payment
+    outcome=start_charge(merchant_request_key='charge:'+str(uuid4()),invoice_reference=uuid4(),
+apps/finance/mock_gateway.py:53: in start_charge
+    if scenario!='SUCCESS':raise MockGatewayError('MOCK_SCENARIO_UNAVAILABLE')
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   apps.finance.mock_gateway.MockGatewayError: MOCK_SCENARIO_UNAVAILABLE</failure></testcase><testcase classname="apps.finance.tests.test_mock_adapter" name="test_mock_non_success_scenarios_never_claim_confirmed_payment[CANCEL-CANCELLED]" time="0.169"><failure message="apps.finance.mock_gateway.MockGatewayError: MOCK_SCENARIO_UNAVAILABLE">apps/finance/tests/test_mock_adapter.py:27: in test_mock_non_success_scenarios_never_claim_confirmed_payment
+    outcome=start_charge(merchant_request_key='charge:'+str(uuid4()),invoice_reference=uuid4(),
+apps/finance/mock_gateway.py:53: in start_charge
+    if scenario!='SUCCESS':raise MockGatewayError('MOCK_SCENARIO_UNAVAILABLE')
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   apps.finance.mock_gateway.MockGatewayError: MOCK_SCENARIO_UNAVAILABLE</failure></testcase><testcase classname="apps.finance.tests.test_mock_adapter" name="test_mock_non_success_scenarios_never_claim_confirmed_payment[PENDING-PENDING]" time="0.168"><failure message="apps.finance.mock_gateway.MockGatewayError: MOCK_SCENARIO_UNAVAILABLE">apps/finance/tests/test_mock_adapter.py:27: in test_mock_non_success_scenarios_never_claim_confirmed_payment
+    outcome=start_charge(merchant_request_key='charge:'+str(uuid4()),invoice_reference=uuid4(),
+apps/finance/mock_gateway.py:53: in start_charge
+    if scenario!='SUCCESS':raise MockGatewayError('MOCK_SCENARIO_UNAVAILABLE')
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   apps.finance.mock_gateway.MockGatewayError: MOCK_SCENARIO_UNAVAILABLE</failure></testcase><testcase classname="apps.finance.tests.test_mock_adapter" name="test_pending_mock_resolution_is_observed_from_provider_state" time="0.164"><failure message="TypeError: start_charge() got an unexpected keyword argument 'pending_seconds'">apps/finance/tests/test_mock_adapter.py:35: in test_pending_mock_resolution_is_observed_from_provider_state
+    pending=start_charge(merchant_request_key='charge:'+str(uuid4()),invoice_reference=uuid4(),
+E   TypeError: start_charge() got an unexpected keyword argument 'pending_seconds'</failure></testcase><testcase classname="apps.finance.tests.test_mock_adapter" name="test_mock_replay_cannot_rebind_amount_invoice_or_scenario" time="0.235"><failure message="AssertionError: Regex pattern did not match.&#10;  Expected regex: 'MOCK_IDEMPOTENCY_CONFLICT'&#10;  Actual message: 'MOCK_SCENARIO_UNAVAILABLE'">apps/finance/tests/test_mock_adapter.py:49: in test_mock_replay_cannot_rebind_amount_invoice_or_scenario
+    with pytest.raises(MockGatewayError,match='MOCK_IDEMPOTENCY_CONFLICT'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'MOCK_IDEMPOTENCY_CONFLICT'
+E     Actual message: 'MOCK_SCENARIO_UNAVAILABLE'</failure></testcase></testsuite></testsuites>

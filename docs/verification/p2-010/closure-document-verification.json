@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-01",
+  "xml_count": 26,
+  "xml_valid": true,
+  "browser_passed": 10,
+  "credential_pattern_findings": [],
+  "source_files_hashed": 18,
+  "all_final_acceptance_sets": "unverified"
+}

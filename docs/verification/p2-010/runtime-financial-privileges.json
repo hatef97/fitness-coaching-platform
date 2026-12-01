@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-01T16:59:13.706168+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phase2-test/compose.env",
+    "-f",
+    "infra/compose.phase2-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "-v",
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend:/app:ro",
+    "migration_rehearsal",
+    "python",
+    "/probe/verify-phase2-finance.py"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"all_fixture_rows_rolled_back\": true, \"deferred_constraints_checked\": true, \"marked_target\": \"fcp_phase2_test\", \"narrow_posting_actual_success\": true, \"orm_updates_denied\": 2, \"runtime_role\": \"fcp_app\", \"scope\": \"Runtime financial SQL/ORM permissions; not public payment or operational backup acceptance\", \"sql_mutations_denied\": 7}\n",
+  "stderr": "time=\"2026-12-01T20:29:09+03:30\" level=warning msg=\"Found orphan containers ([fcp-p2-test-gateway_browser-1 fcp-p2-test-backend_browser-1 fcp-p2-test-frontend_browser-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"\n"
+}

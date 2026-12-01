@@ -46,17 +46,19 @@ def test_open_triple_and_snapshots_are_preserved_and_capacity_follows_states():
     with pytest.raises(IntegrityError), transaction.atomic():
         CoachOffering.objects.filter(pk=offering.pk).update(capacity_limit=0)
     activated = timezone.now()
-    # SQL state/counter seam only; public confirmed-payment activation ships in P2-013.
-    Engagement.objects.filter(pk=request.pk).update(state='ACTIVE', activated_at=activated,
-        ends_at=activated+timedelta(days=30), version=2)
+    # P2-010 now requires an actual verified full hold, even at the SQL seam.
+    # Positive funded activation/counter coverage is in finance and P2-013.
+    with pytest.raises(IntegrityError), transaction.atomic():
+        Engagement.objects.filter(pk=request.pk).update(state='ACTIVE', activated_at=activated,
+            ends_at=activated+timedelta(days=30), version=2)
     offering.refresh_from_db()
     assert offering.occupied_count == 1
     Engagement.objects.filter(pk=request.pk).update(state='CANCELLED', closed_at=timezone.now(),
-        closure_reason='PARTY_CANCELLATION', version=3)
+        closure_reason='PARTY_CANCELLATION', version=2)
     offering.refresh_from_db()
     assert offering.occupied_count == 0
     with pytest.raises(IntegrityError), transaction.atomic():
-        Engagement.objects.filter(pk=request.pk).update(state='REQUESTED', closed_at=None, closure_reason='', version=4)
+        Engagement.objects.filter(pk=request.pk).update(state='REQUESTED', closed_at=None, closure_reason='', version=3)
     renewed = Engagement.objects.create(**values)
     assert renewed.pk != request.pk
 

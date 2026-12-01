@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="4.007" timestamp="2026-12-01T17:28:58.922476+00:00" hostname="4031f291193a"><testcase classname="apps.finance.tests.test_charge_ledger" name="test_unresolved_attempt_is_not_hidden_by_historical_confirmed_extra_money" time="3.555"><failure message="AssertionError: assert 'CONFIRMED' == 'PENDING_VERIFICATION'&#10;  &#10;  - PENDING_VERIFICATION&#10;  + CONFIRMED">apps/finance/tests/test_charge_ledger.py:297: in test_unresolved_attempt_is_not_hidden_by_historical_confirmed_extra_money
+    assert balance['payment_status']=='PENDING_VERIFICATION'
+E   AssertionError: assert 'CONFIRMED' == 'PENDING_VERIFICATION'
+E     
+E     - PENDING_VERIFICATION
+E     + CONFIRMED</failure></testcase></testsuite></testsuites>

@@ -5,8 +5,8 @@
 **ID:** P2-010
 **Publication:** owner-approved breakdown, published locally2026-11-26.
 **Execution authorization:** Owner final approval2026-11-26: CP2-01 v0.2.1 including C01-C07 and both C07 corrections is APPROVED. Consolidated implementation authorization RESUMED for eligible independent tickets. Storage qualification/adoption remains separately blocked; do not resume specialized SILO investigation. Stop at P2-026 or when no eligible independent work remains. Final release/tag/merge/push/deployment require separate authority.
-**Implementation evidence:** None; implementation not started.
-**Verification evidence:** Not executed; no acceptance set passed.
+**Implementation evidence:** Reviewed financial foundation complete; [actual implementation and dependent integration](../../../docs/verification/p2-010/README.md). No public checkout/activation.
+**Verification evidence:** [Executed evidence](../../../docs/verification/p2-010/README.md):744 pre-review backend passes;169 affected passes after small corrections;10 current-source browser passes;30-table populated/no-op/8-table forward preservation; actual fcp_app SQL/ORM denials and narrow posting success. Independent Standards+Spec review and Low correction complete; all98 final ACs remain unverified.
 
 **CP2-01 v0.2 contract:** approved in principle with owner conditions; synchronized for final review, not implementation. [Exact conditions](../../../docs/specifications/phase-2-amendment-01-academic-simplification.md), [ADR0009](../../../docs/adr/0009-cp2-01-academic-operational-boundaries.md). Every new file request reauthorizes; already-authorized response may finish. Restore application+ALL-Mock checkpoint together, discard later synthetic activity; CURRENT privacy manifest must have verified integrity/environment/checkpoint and established current deletion/consent-revocation state, otherwise private access stays disabled.30day retention/7day expiry remain.
 
@@ -43,7 +43,7 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 **Priority:** high
 **Vertical slice:** S03
 **Execution classification:** autonomous technical prerequisite after authorization
-**Implementation status:** not-started
+**Implementation status:** complete
 **Dependency eligibility:** Actual predecessor outcomes remain required under resumed implementation authority. Storage-dependent work additionally requires separate storage qualification/adoption; triage is not proof of prerequisite completion.
 
 **Scope and integration:** Implement the actual Mock adapter, durable attempts/observations, immutable balanced postings and financial constraints. Mock uses application DB authority with a separately committed short operation where required, not a dedicated provider role/secret/service. Move the former P2-002 ledger/SQL/conservation proof here, alongside real financial models.
@@ -56,14 +56,14 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 
 **Acceptance criteria:**
 
-- [ ] Backend verifies identity/invoice/amount/IRR/authoritative status; browser or Admin assertions cannot grant success. Confirmed events and balanced ledger conserve money.
-- [ ] Actual runtime SQL/ORM/Admin UPDATE/DELETE/TRUNCATE of immutable ledger/events is denied, duplicate events/keys produce no additional money, and wrong associations/amounts cannot activate.
-- [ ] All Mock state participates in matched application DB backup/restore; no post-checkpoint-event preservation or production financial disaster recovery is claimed.
-- [ ] Applicable preserved role/ownership/state/consent/CSRF/deadline checks, actual targeted verification, independent review/corrections, incremental documentation and durable status evidence satisfy the common completion contract. No final multi-ticket AC is marked passed prematurely.
+- [x] Backend verifies identity/invoice/amount/IRR/authoritative status; browser or Admin assertions cannot grant success. Confirmed events and balanced ledger conserve money.
+- [x] Actual runtime SQL/ORM/Admin UPDATE/DELETE/TRUNCATE of immutable ledger/events is denied, duplicate events/keys produce no additional money, and wrong associations/amounts cannot activate.
+- [x] All Mock state participates in matched application DB backup/restore; no post-checkpoint-event preservation or production financial disaster recovery is claimed.
+- [x] Applicable preserved role/ownership/state/consent/CSRF/deadline checks, actual targeted verification, independent review/corrections, incremental documentation and durable status evidence satisfy the common completion contract. No final multi-ticket AC is marked passed prematurely.
 
 **Verification:** Targeted tests at the actual changed application seam; ordinary role/ownership/IDOR/CSRF and relevant financial/concurrency/error/retry checks. Real isolated PG/Redis and separately qualified storage where required; new-request file access and operator-controlled matched-checkpoint/current-manifest restore cases as applicable. No vulnerability reproduction/exploit generation or specialized third-party research. Cumulative formal verification remains P2-023, with026/028 human gates.
 
-**Completion evidence:** actual implemented behavior; executed applicable tests and outcomes; independent review and corrected findings/affected reruns; incremental documentation; updated durable progress/next frontier. None exists yet. P2-026 additionally needs actual owner artifact judgment; P2-028 additionally needs separate covering Git authority and real object/checkpoint verification. No other routine ticket needs inter-ticket owner approval.
+**Completion evidence:** [Reviewed closure](../../../docs/verification/p2-010/README.md#reviewed-closure-and-dependent-integration) supplies implementation/tests/schema/runtime privileges/review/corrections. Same-database backup participation is not operational restore acceptance;021/022 retain that responsibility. Next011; no final AC passed.
 
 ## Comments
 
@@ -72,3 +72,5 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 - 2026-11-26 CP2-01 v0.2: updated documentation under owner conditional in-principle approval. Final review and implementation resumption pending; no execution/acceptance/completion claimed. Unchanged ticket ID, filename, direct predecessors and execution classification; storage qualification approval is an additional explicit external condition within P2-004, not a new ticket or a completed human gate.
 
 - 2026-11-26 final CP2-01 approval/resumption: C01-C07 and both C07 corrections approved; eligible implementation resumed. Existing historical comments remain scoped to their date/state. Storage qualification/adoption and mandatory026/028 gates remain separate.
+
+- 2026-12-01: P2-010 completed after real financial/runtime proof, cumulative/affected regressions, independent review and10 shared-origin browser passes. No public activation, storage adoption or final acceptance claimed.

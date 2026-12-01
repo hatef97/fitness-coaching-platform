@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-01T16:26:26.708657+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests/test_mock_adapter.py",
+    "-k",
+    "refund",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/mock-refund-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n___________ test_mock_refund_returns_the_full_confirmed_charge_once ____________\napps/finance/tests/test_mock_adapter.py:56: in test_mock_refund_returns_the_full_confirmed_charge_once\n    from apps.finance.mock_gateway import start_charge,start_refund,get_refund\nE   ImportError: cannot import name 'start_refund' from 'apps.finance.mock_gateway' (/app/apps/finance/mock_gateway.py)\n=========================== short test summary info ============================\nFAILED apps/finance/tests/test_mock_adapter.py::test_mock_refund_returns_the_full_confirmed_charge_once\n1 failed, 6 deselected in 2.13s\n",
+  "stderr": ""
+}

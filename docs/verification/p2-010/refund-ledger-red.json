@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-01T16:46:50.775143+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests/test_charge_ledger.py",
+    "-k",
+    "actual_full_refund",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/refund-ledger-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n____ test_only_actual_full_refund_confirmation_moves_due_money_to_returned _____\napps/finance/tests/test_charge_ledger.py:110: in test_only_actual_full_refund_confirmation_moves_due_money_to_returned\n    from apps.finance.services import reconcile_mock_charge,reconcile_mock_refund,post_transfer,financial_summary\nE   ImportError: cannot import name 'reconcile_mock_refund' from 'apps.finance.services' (/app/apps/finance/services.py)\n=========================== short test summary info ============================\nFAILED apps/finance/tests/test_charge_ledger.py::test_only_actual_full_refund_confirmation_moves_due_money_to_returned\n1 failed, 7 deselected in 2.82s\n",
+  "stderr": ""
+}

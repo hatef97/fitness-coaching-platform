@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-01T17:18:15.544646+00:00",
+  "cause": "Status writes repeated CR before LF; repair mutable Markdown without rewriting commits or original evidence. No product rules, IDs, dependencies or historical Phase1 artifacts changed.",
+  "files": [
+    {
+      "file": ".scratch/phase-2/README.md",
+      "before_sha256": "3f08655140e67d37fcc30a7c5952e2072eeb0175844487d7c9f9e8eac7301061",
+      "after_sha256": "dcd0883dc792145aa9aaadf7312681ae97da0d4e56972dc8131e874414f1735a",
+      "change": "CR repetition normalized only"
+    },
+    {
+      "file": ".scratch/phase-2/issues/P2-009-coach-response-invoice-and-exact-expiry.md",
+      "before_sha256": "f40157c79001d762fbf55f6c4179df151bdc148d4785f2cc230397b491982f62",
+      "after_sha256": "9b0dfd09c421a62d5dc1e82084cdcea49ef03f5d0b8428ac8561a6581c673efb",
+      "change": "CR repetition normalized only"
+    },
+    {
+      "file": "docs/api/phase-2-delivered-contract.md",
+      "before_sha256": "450b22914f2365c21a497c692607f264e680c315f61e5526f379516d01b8ddc3",
+      "after_sha256": "57b9dfe631307fd29da5a6690ea8ed19bd9061268a6c4cb2ee5e9d8ed86f0190",
+      "change": "CR repetition normalized only"
+    },
+    {
+      "file": "docs/architecture/phase-2-delivered-increment.md",
+      "before_sha256": "b83c78c5577c6e0ce513e7d834292e9cd7bc55c3303cb069bab08974fac90c86",
+      "after_sha256": "315e1f662cb04cf13d862b16ddef51fa289a0bc5383d8218887c97ce5f0e1855",
+      "change": "CR repetition normalized only"
+    },
+    {
+      "file": ".scratch/phase-2/issues/P2-010-authoritative-mock-receipts-and-immutable-ledger.md",
+      "before_sha256": "335f1ce09f2fbe215ff416a01ff5a3d03aff4cc0e66a407d93e273a018b51d2d",
+      "after_sha256": "33e508666dee119aeed461d1ab739d5018c427505ceb5e3500f44432953fb668",
+      "change": "Restore normal paragraph layout; retain latest implementation/verification fields"
+    },
+    {
+      "file": "docs/implementation/phase-2-progress.md",
+      "before_sha256": "63d0d3653d2817fe30abb95da327de293656e60cb794bbbcf6e1b8fa4a6fa1e1",
+      "after_sha256": "9a99cf1fa58d0893da4cad31665eacb1762f65c4f179a3b80b793445c600f34c",
+      "change": "Restore normal paragraph layout; consolidate superseded partial notes into one current checkpoint linked to durable evidence"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-01T17:25:32.318253+00:00",
+  "stopped_only_owned_stateless_frontend": true,
+  "initial_running": true,
+  "restore_exit": 0,
+  "reason": "Serialize full backend verification on2GiB VM; preserve existing data services/unrelated workloads"
+}

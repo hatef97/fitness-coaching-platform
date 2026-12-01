@@ -45,8 +45,29 @@ def main():
     from apps.admin_security.models import AdminTOTPDevice, RecoveryCode, EnrollmentGrant
     from django.contrib.sessions.models import Session
     from cryptography.fernet import Fernet
-    call_command("migrate", interactive=False, verbosity=1)
     User = get_user_model()
+    models = (User, AthleteProfile, CoachProfile, PublicSession, AdminTOTPDevice, RecoveryCode, EnrollmentGrant, Session)
+    # Compare existing columns/rows BEFORE the first forward migration too.
+    # New additive columns are allowed; no old value may silently change.
+    # These transient row values are never printed or written into evidence.
+    from psycopg import sql
+    existing_tables=set(connection.introspection.table_names())
+    forward_before={}
+    for model in models:
+        table=model._meta.db_table
+        if table not in existing_tables:continue
+        with connection.cursor() as cursor:
+            columns=[item.name for item in connection.introspection.get_table_description(cursor,table)]
+            query=sql.SQL('SELECT {} FROM {} ORDER BY {}').format(
+                sql.SQL(',').join(map(sql.Identifier,columns)),sql.Identifier(table),sql.Identifier(model._meta.pk.column))
+            cursor.execute(query)
+            forward_before[table]=(query,cursor.fetchall())
+    call_command("migrate", interactive=False, verbosity=1)
+    for table,(query,previous) in forward_before.items():
+        with connection.cursor() as cursor:
+            cursor.execute(query)
+            if cursor.fetchall()!=previous:
+                raise RuntimeError('Forward migration changed an existing identity/security row')
     user, created = User.objects.get_or_create(
         email="phase2-rehearsal@example.test",
         defaults={"account_category": "ATHLETE", "email_verified_at": timezone.now(), "password": "!synthetic-unusable", "display_name": "Synthetic Rehearsal"},
@@ -75,7 +96,6 @@ def main():
         "expires_at": timezone.now() + timedelta(days=1)})
     Session.objects.get_or_create(session_key="synthetic-migration-rehearsal", defaults={
         "session_data": "non-identifying-synthetic-session", "expire_date": timezone.now() + timedelta(days=1)})
-    models = (User, AthleteProfile, CoachProfile, PublicSession, AdminTOTPDevice, RecoveryCode, EnrollmentGrant, Session)
     def snapshot():
         return {model._meta.label: list(model.objects.order_by("pk").values()) for model in models}
     before = snapshot()
@@ -120,6 +140,8 @@ def main():
             else:
                 raise RuntimeError('Runtime counter assignment was unexpectedly permitted')
     return {"fresh_or_repeated_rehearsal": True, "synthetic_fixture_created": created,
+        "forward_existing_tables_checked": len(forward_before),
+        "forward_existing_rows_preserved": True if forward_before else None,
         "populated_identity_sessions_profiles_mfa_preserved": True, "private_fixture_preserved": True,
         "physical_table_count": len(tables), "migration_noop": True,
         "runtime_counter_restricted": runtime_counter_restricted,

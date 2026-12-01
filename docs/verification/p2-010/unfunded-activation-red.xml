@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="3.818" timestamp="2026-12-01T16:49:00.019287+00:00" hostname="e569be8f2953"><testcase classname="apps.finance.tests.test_charge_ledger" name="test_engagement_cannot_activate_without_its_verified_full_hold" time="3.399"><failure message="Failed: DID NOT RAISE IntegrityError">apps/finance/tests/test_charge_ledger.py:140: in test_engagement_cannot_activate_without_its_verified_full_hold
+    with pytest.raises(IntegrityError),transaction.atomic():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE IntegrityError</failure></testcase></testsuite></testsuites>

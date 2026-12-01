@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-01",
+  "source_baseline": "320054ee5fdcac0bbd509e54c0a7ac5f7d775e09",
+  "files": [
+    {
+      "path": "backend/apps/finance/apps.py",
+      "sha256": "a500043546cee5d90f3888dd3ee9405ca05d94c19e6df8518bce5147fd6df119"
+    },
+    {
+      "path": "backend/apps/finance/mock_gateway.py",
+      "sha256": "13f357dec77e40eb75fb39152e44fb63faf23f9cb2b8755a6c9291463eb5b2f4"
+    },
+    {
+      "path": "backend/apps/finance/models.py",
+      "sha256": "0149f3fb1508aec58582491932170ff31b34b6ba2b7d5b9fcd1b9788d70a112b"
+    },
+    {
+      "path": "backend/apps/finance/services.py",
+      "sha256": "e839fe371a4e705a124da3e5fb14461df44b6d1fd9da113337aaf5c38eda5ca4"
+    },
+    {
+      "path": "backend/apps/finance/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/apps/finance/migrations/0001_initial.py",
+      "sha256": "91b3eff93c0d1959fdcbd546c21f6b08a95a16aa0e2fa5ab3180e29794e76777"
+    },
+    {
+      "path": "backend/apps/finance/migrations/0002_invoice_integrity.py",
+      "sha256": "8aecea1899155eb31383699379d35166073adbb69104da3c3b620b1ae33de51f"
+    },
+    {
+      "path": "backend/apps/finance/migrations/0003_accepted_invoice_constraint.py",
+      "sha256": "2981c3ab6f681eafb8fd0be92a4b4be8dabff0655449ebf05730983e43db8392"
+    },
+    {
+      "path": "backend/apps/finance/migrations/0004_mocktransaction.py",
+      "sha256": "6b2a3662be67f122744850fbbb4f29a61a3f9a723512e1e0f0a45937166b0de9"
+    },
+    {
+      "path": "backend/apps/finance/migrations/0005_mock_fact_integrity.py",
+      "sha256": "12865ac88c087492bc491f4bd2df39d36766dfb980698ec38b758ed4f75a3722"
+    },
+    {
+      "path": "backend/apps/finance/migrations/0006_paymentattempt_providerevent_ledgerposting_and_more.py",
+      "sha256": "3cd6baf3c2a9b1f6e17283be0696804faf11d1bbdae672bbe16afd317eadc0fd"
+    },
+    {
+      "path": "backend/apps/finance/migrations/0007_verified_financial_integrity.py",
+      "sha256": "327a24976a392ebf7f36ac6ffe5ced608a12da2192248c3046c68af9a3386e00"
+    },
+    {
+      "path": "backend/apps/finance/migrations/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/apps/finance/tests/test_charge_ledger.py",
+      "sha256": "546e2e885f0d52f74a45ea2d4754c35ed26f255ef6254cfd682de99ce25c92f9"
+    },
+    {
+      "path": "backend/apps/finance/tests/test_mock_adapter.py",
+      "sha256": "166dafcde4c69853da78cbabd73a29daba64d96624ac370113fe5e6fe868f606"
+    },
+    {
+      "path": "scripts/verify-phase2-finance.py",
+      "sha256": "c8cdd388ae32562bcba96354cf272703b84f0c4f9f7e2303a7670e81e0deb283"
+    },
+    {
+      "path": "scripts/verify-phase2-migrations.py",
+      "sha256": "8796b10c41e7d58cf36795dad754e56384334d740074768367665a56b3f9bf4f"
+    },
+    {
+      "path": "backend/apps/engagements/tests/test_engagement_constraints.py",
+      "sha256": "9f295eddb4485e688f7821befdcea2334a9fc4ae1bfca767ace1f4cd41692d66"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-01T17:10:39.921769+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests/test_mock_adapter.py",
+    "-k",
+    "lost_initialization",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/merchant-key-recovery-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "FF                                                                       [100%]\n=================================== FAILURES ===================================\n__ test_lost_initialization_response_can_be_recovered_by_merchant_key[charge] __\napps/finance/tests/test_mock_adapter.py:125: in test_lost_initialization_response_can_be_recovered_by_merchant_key\n    recovered=get_charge(merchant_request_key=key)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: get_charge() got an unexpected keyword argument 'merchant_request_key'\n__ test_lost_initialization_response_can_be_recovered_by_merchant_key[refund] __\napps/finance/tests/test_mock_adapter.py:129: in test_lost_initialization_response_can_be_recovered_by_merchant_key\n    recovered=get_refund(merchant_request_key=key)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: get_refund() got an unexpected keyword argument 'merchant_request_key'\n=========================== short test summary info ============================\nFAILED apps/finance/tests/test_mock_adapter.py::test_lost_initialization_response_can_be_recovered_by_merchant_key[charge]\nFAILED apps/finance/tests/test_mock_adapter.py::test_lost_initialization_response_can_be_recovered_by_merchant_key[refund]\n2 failed, 14 deselected in 2.77s\n",
+  "stderr": ""
+}

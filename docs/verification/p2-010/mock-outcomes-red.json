@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-01T16:25:18.316445+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests/test_mock_adapter.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/mock-outcomes-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": ".FFFFF                                                                   [100%]\n=================================== FAILURES ===================================\n_ test_mock_non_success_scenarios_never_claim_confirmed_payment[FAILURE-FAILED] _\napps/finance/tests/test_mock_adapter.py:27: in test_mock_non_success_scenarios_never_claim_confirmed_payment\n    outcome=start_charge(merchant_request_key='charge:'+str(uuid4()),invoice_reference=uuid4(),\napps/finance/mock_gateway.py:53: in start_charge\n    if scenario!='SUCCESS':raise MockGatewayError('MOCK_SCENARIO_UNAVAILABLE')\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   apps.finance.mock_gateway.MockGatewayError: MOCK_SCENARIO_UNAVAILABLE\n_ test_mock_non_success_scenarios_never_claim_confirmed_payment[CANCEL-CANCELLED] _\napps/finance/tests/test_mock_adapter.py:27: in test_mock_non_success_scenarios_never_claim_confirmed_payment\n    outcome=start_charge(merchant_request_key='charge:'+str(uuid4()),invoice_reference=uuid4(),\napps/finance/mock_gateway.py:53: in start_charge\n    if scenario!='SUCCESS':raise MockGatewayError('MOCK_SCENARIO_UNAVAILABLE')\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   apps.finance.mock_gateway.MockGatewayError: MOCK_SCENARIO_UNAVAILABLE\n_ test_mock_non_success_scenarios_never_claim_confirmed_payment[PENDING-PENDING] _\napps/finance/tests/test_mock_adapter.py:27: in test_mock_non_success_scenarios_never_claim_confirmed_payment\n    outcome=start_charge(merchant_request_key='charge:'+str(uuid4()),invoice_reference=uuid4(),\napps/finance/mock_gateway.py:53: in start_charge\n    if scenario!='SUCCESS':raise MockGatewayError('MOCK_SCENARIO_UNAVAILABLE')\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   apps.finance.mock_gateway.MockGatewayError: MOCK_SCENARIO_UNAVAILABLE\n_________ test_pending_mock_resolution_is_observed_from_provider_state _________\napps/finance/tests/test_mock_adapter.py:35: in test_pending_mock_resolution_is_observed_from_provider_state\n    pending=start_charge(merchant_request_key='charge:'+str(uuid4()),invoice_reference=uuid4(),\nE   TypeError: start_charge() got an unexpected keyword argument 'pending_seconds'\n__________ test_mock_replay_cannot_rebind_amount_invoice_or_scenario ___________\napps/finance/tests/test_mock_adapter.py:49: in test_mock_replay_cannot_rebind_amount_invoice_or_scenario\n    with pytest.raises(MockGatewayError,match='MOCK_IDEMPOTENCY_CONFLICT'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError: Regex pattern did not match.\nE     Expected regex: 'MOCK_IDEMPOTENCY_CONFLICT'\nE     Actual message: 'MOCK_SCENARIO_UNAVAILABLE'\n=========================== short test summary info ============================\nFAILED apps/finance/tests/test_mock_adapter.py::test_mock_non_success_scenarios_never_claim_confirmed_payment[FAILURE-FAILED]\nFAILED apps/finance/tests/test_mock_adapter.py::test_mock_non_success_scenarios_never_claim_confirmed_payment[CANCEL-CANCELLED]\nFAILED apps/finance/tests/test_mock_adapter.py::test_mock_non_success_scenarios_never_claim_confirmed_payment[PENDING-PENDING]\nFAILED apps/finance/tests/test_mock_adapter.py::test_pending_mock_resolution_is_observed_from_provider_state\nFAILED apps/finance/tests/test_mock_adapter.py::test_mock_replay_cannot_rebind_amount_invoice_or_scenario\n5 failed, 1 passed in 2.88s\n",
+  "stderr": ""
+}

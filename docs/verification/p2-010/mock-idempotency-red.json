@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-01T16:22:27.583650+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests/test_mock_adapter.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/mock-idempotency-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n___ test_confirmed_mock_charge_is_idempotent_and_survives_business_rollback ____\napps/finance/tests/test_mock_adapter.py:9: in test_confirmed_mock_charge_is_idempotent_and_survives_business_rollback\n    from apps.finance.mock_gateway import start_charge, get_charge\nE   ModuleNotFoundError: No module named 'apps.finance.mock_gateway'\n=========================== short test summary info ============================\nFAILED apps/finance/tests/test_mock_adapter.py::test_confirmed_mock_charge_is_idempotent_and_survives_business_rollback\n1 failed in 2.07s\n",
+  "stderr": ""
+}
