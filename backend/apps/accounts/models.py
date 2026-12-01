@@ -132,7 +132,14 @@ class User(AbstractBaseUser, PermissionsMixin):
 class AthleteProfile(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="athlete_profile")
+    participation_status = models.CharField(max_length=20, choices=[('UNKNOWN', 'UNKNOWN'),
+        ('ADULT_DECLARED', 'ADULT_DECLARED'), ('UNDERAGE_DECLARED', 'UNDERAGE_DECLARED')], default='UNKNOWN', db_default='UNKNOWN')
+    participation_epoch = models.PositiveBigIntegerField(default=0, db_default=0)
+    participation_updated_at = models.DateTimeField(null=True)
     created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.CheckConstraint(condition=models.Q(participation_status__in=['UNKNOWN', 'ADULT_DECLARED', 'UNDERAGE_DECLARED']), name='athlete_participation_valid')]
 
 
 class CoachProfile(models.Model):

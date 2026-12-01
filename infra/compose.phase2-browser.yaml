@@ -20,7 +20,10 @@ services:
       DJANGO_CSRF_TRUSTED_ORIGINS: http://localhost:8089,http://127.0.0.1:8089
       FCP_TRUSTED_PROXY_IPS: 172.29.196.2
       FCP_PHONE_DEMO_ENABLED: "0"
-    secrets: [database_password, django_secret, browser_jwt_key, browser_limiter_pepper]
+      FCP_DATA_ENVIRONMENT_ID: fcp-p2-test
+      FCP_ASSESSMENT_KEY_FILE: /run/secrets/assessment_key
+      FCP_BACKUP_KEY_FILE: /run/secrets/backup_key
+    secrets: [database_password, django_secret, browser_jwt_key, browser_limiter_pepper, assessment_key, backup_key]
     volumes:
       - ../backend:/app:ro
     networks: [phase2_private, phase2_browser_edge]

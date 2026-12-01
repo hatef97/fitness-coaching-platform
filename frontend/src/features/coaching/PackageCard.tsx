@@ -1,6 +1,7 @@
 import { ServicePackage, specialtyLabel } from "./api";
 import { formatToman } from "./money";
 import styles from "./coaching.module.css";
+import Link from "next/link";
 
 export function PackageCard({ item, onEdit, disabled = false }: { item: ServicePackage; onEdit?: () => void; disabled?: boolean }) {
   return <article className={styles.card} aria-labelledby={`package-heading-${item.id}`}>
@@ -11,5 +12,6 @@ export function PackageCard({ item, onEdit, disabled = false }: { item: ServiceP
     <p>تعداد اصلاح وعده‌داده‌شده: {item.revision_count.toLocaleString("fa-IR")}</p>
     {onEdit && <><p>{item.is_available ? "در دسترس برای درخواست‌های جدید" : "غیرفعال برای درخواست‌های جدید"}</p>
       <button type="button" onClick={onEdit} disabled={disabled}>ویرایش بستهٔ {item.title}</button></>}
+    {!onEdit && item.is_available && <Link className={styles.link} href={`/athlete/engagements/new?coach_id=${encodeURIComponent(item.coach_id)}&package_id=${encodeURIComponent(item.id)}`}>درخواست این خدمت</Link>}
   </article>;
 }

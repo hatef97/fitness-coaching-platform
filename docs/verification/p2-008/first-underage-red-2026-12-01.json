@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-01T11:10:02.695664+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/engagements/tests/test_requests.py::test_first_integral_float_underage_declaration_cannot_publish_initial_assessment",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_first_integral_float_underage_declaration_cannot_publish_initial_assessment _\n\ndemo_operator = None, assessment_keys = None\n\n    @pytest.mark.django_db(transaction=True)\n    def test_first_integral_float_underage_declaration_cannot_publish_initial_assessment(demo_operator,assessment_keys):\n        from apps.engagements.models import Engagement\n        from apps.assessments.models import ConsentGrant\n        athlete,csrf,headers,_,_,body=request_scenario()\n        body['initial_assessment']['age_years']=17.0\n        response=athlete.post('/api/v1/athlete/engagements/',body,content_type='application/json',\n            HTTP_X_CSRFTOKEN=csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**headers)\n>       assert response.status_code==403 and response.json()['code']=='UNDERAGE_PARTICIPATION'\nE       assert (201 == 403)\nE        +  where 201 = <Response status_code=201, \"application/json\">.status_code\n\napps/engagements/tests/test_requests.py:191: AssertionError\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering c038128e-5fdf-49e0-b7f9-bdaadf82a1f8; eligibility updated, credentials remain unverified.\n=========================== short test summary info ============================\nFAILED apps/engagements/tests/test_requests.py::test_first_integral_float_underage_declaration_cannot_publish_initial_assessment\n1 failed in 4.10s\n",
+  "stderr": "time=\"2026-12-01T14:39:52+03:30\" level=warning msg=\"Found orphan containers ([fcp-p1002-tests-mailpit_test-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"\n"
+}

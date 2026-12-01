@@ -36,9 +36,11 @@ export function AuthFrame({ children, mode }: { children: ReactNode; mode: "regi
   </main>;
 }
 
+export type AccountView = "complete" | "profile" | "athlete" | "coach" | "professional" | "packages" | "capacity" | "engagements" | "request";
+
 export function AccountShell({ children, title, role, name, complete, view, actions }: {
   children: ReactNode; title: string; role?: "ATHLETE" | "COACH"; name?: string; complete?: boolean;
-  view: "complete" | "profile" | "athlete" | "coach" | "professional" | "packages" | "capacity"; actions: ReactNode;
+  view: AccountView; actions: ReactNode;
 }) {
   const dashboard = role && complete ? accountHome({ role, profile_complete: complete }) : "/complete-profile";
   return <div className={styles.workspace}>
@@ -49,6 +51,7 @@ export function AccountShell({ children, title, role, name, complete, view, acti
         <nav aria-label="بخش‌های حساب">{role && complete && <Link href={dashboard} aria-current={view === "athlete" || view === "coach" ? "page" : undefined}><span aria-hidden="true">◈</span> داشبورد من</Link>}
           <Link href={complete ? "/account/profile" : "/complete-profile"} aria-current={view === "profile" || view === "complete" ? "page" : undefined}><span aria-hidden="true">◎</span> {complete ? "پروفایل من" : "تکمیل حساب"}</Link>
           <Link href="/coaches">مربیان هم‌قدم</Link>
+          {role && complete && <Link href={role === "COACH" ? "/coach/engagements" : "/athlete/engagements"} aria-current={view === "engagements" ? "page" : undefined}>همکاری‌های من</Link>}
           {role === "COACH" && complete && <><Link href="/coach/professional-profile" aria-current={view === "professional" ? "page" : undefined}>معرفی حرفه‌ای من</Link>
             <Link href="/coach/packages" aria-current={view === "packages" ? "page" : undefined}>بسته‌های خدمت من</Link>
             <Link href="/coach/capacity" aria-current={view === "capacity" ? "page" : undefined}>ظرفیت همکاری</Link></>}</nav>

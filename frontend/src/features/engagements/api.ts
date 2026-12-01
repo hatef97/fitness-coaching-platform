@@ -1,0 +1,32 @@
+import { requestAccountResource } from "../auth/publicSession";
+
+export type InitialAssessment = { age_years: number; height_cm: string; weight_kg: string; goal: string;
+  training_level: "BEGINNER" | "INTERMEDIATE" | "ADVANCED"; experience_text: string;
+  training_location?: string; equipment?: string; available_days?: number[];
+  activity_level?: "SEDENTARY" | "LIGHT" | "MODERATE" | "HIGH";
+  gender?: string; dietary_preferences?: string; food_budget_toman?: number };
+export type RequestSubmission = { package_id: string; package_revision: number; offering_revision: number;
+  initial_assessment: InitialAssessment; consent: { confirmed: boolean; notice_version: number; scope: "INITIAL" } };
+export type EngagementSummary = { id: string; other_party: { id: string; display_name: string };
+  service_type: "TRAINING" | "NUTRITION"; package_title: string; effective_state: string; closure_reason: string | null;
+  requested_at: string; response_due_at: string; payment_due_at: string | null; ends_at: string | null; server_now: string };
+export type EngagementDetail = EngagementSummary & { revision: number; accepted_at: string | null; activated_at: string | null;
+  closed_at: string | null; available_actions: string[]; financial: unknown | null;
+  commercial_terms: { package_id: string; package_revision: number; title: string; description: string;
+    collaboration_conditions: string; duration_days: number; price_irr: string; price_toman: string; currency: "IRR"; revision_count: number } };
+export type Section = { id: string; kind: "INITIAL" | "SENSITIVE"; schema_version: number; shared_revision: number;
+  payload: Record<string, unknown>; consent: { id: string; purpose: string; recipient_display_name: string;
+    notice_version: number; granted_at: string; access_until: string | null; revoked_at: string | null } | null };
+export const submitRequest = (accountId: string, body: RequestSubmission, requestKey: string) =>
+  requestAccountResource<EngagementDetail>("/api/v1/athlete/engagements/", accountId, { body, requestKey, method: "POST" });
+export const readEngagement = (accountId: string, id: string) =>
+  requestAccountResource<EngagementDetail>(`/api/v1/engagements/${encodeURIComponent(id)}/`, accountId);
+export const readEngagements = (accountId: string, role: "ATHLETE" | "COACH", cursor?: string) =>
+  requestAccountResource<{ items: EngagementSummary[]; next_cursor: string | null }>(
+    `/api/v1/${role === "ATHLETE" ? "athlete" : "coach"}/engagements/${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ""}`, accountId);
+export const readAssessment = (accountId: string, id: string) =>
+  requestAccountResource<{ sections: Section[]; retention_due_at: string | null }>(
+    `/api/v1/engagements/${encodeURIComponent(id)}/assessment/`, accountId);
+export const stateLabel = (state: string) => ({ REQUESTED: "در انتظار پاسخ مربی", ACCEPTED: "پذیرفته‌شده؛ در انتظار پرداخت",
+  ACTIVE: "همکاری فعال", REJECTED: "درخواست رد شده", RESPONSE_EXPIRED: "مهلت پاسخ پایان یافته", PAYMENT_EXPIRED: "مهلت پرداخت پایان یافته",
+  CANCELLED: "همکاری لغو شده", UNFULFILLED: "پایان دوره بدون انجام تعهد" }[state] ?? "وضعیت نامشخص؛ دوباره دریافت کنید");

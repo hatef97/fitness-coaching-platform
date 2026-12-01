@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-01T11:30:24.032181+00:00",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "phase2-coaches.spec.ts",
+    "phase2-packages.spec.ts",
+    "phase2-capacity.spec.ts",
+    "phase2-requests.spec.ts",
+    "--workers=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test phase2-coaches.spec.ts phase2-packages.spec.ts phase2-capacity.spec.ts phase2-requests.spec.ts --workers=1\n\n\nRunning 10 tests using 1 worker\n\n  ok  1 [chromium] \u203a ..\\tests\\e2e\\phase2-capacity.spec.ts:20:1 \u203a coach edits shared capacity using real backend and current revision (4.5s)\n  ok  2 [chromium] \u203a ..\\tests\\e2e\\phase2-coaches.spec.ts:32:1 \u203a guest sees real eligible coach, honest provenance and responsive Persian profile (1.3s)\n  ok  3 [chromium] \u203a ..\\tests\\e2e\\phase2-coaches.spec.ts:46:1 \u203a coach edits owned profile through real session restoration and persisted backend (1.7s)\n  ok  4 [chromium] \u203a ..\\tests\\e2e\\phase2-coaches.spec.ts:65:1 \u203a athlete receives no coach editing controls (640ms)\n  ok  5 [chromium] \u203a ..\\tests\\e2e\\phase2-coaches.spec.ts:76:1 \u203a a retired StrictMode profile load cannot overwrite current unsaved input (694ms)\n  ok  6 [chromium] \u203a ..\\tests\\e2e\\phase2-coaches.spec.ts:100:1 \u203a catalog network failure has Persian feedback and retry returns real backend data (694ms)\n  ok  7 [chromium] \u203a ..\\tests\\e2e\\phase2-packages.spec.ts:31:1 \u203a coach creates and edits exact-price package and public profile uses persisted terms (1.7s)\n  ok  8 [chromium] \u203a ..\\tests\\e2e\\phase2-packages.spec.ts:59:1 \u203a a failed package list is unavailable rather than empty and retry preserves the draft (754ms)\n  ok  9 [chromium] \u203a ..\\tests\\e2e\\phase2-requests.spec.ts:15:1 \u203a athlete submits reviewed terms and initial consent; associated coach reads real initial assessment (3.3s)\n  ok 10 [chromium] \u203a ..\\tests\\e2e\\phase2-requests.spec.ts:66:1 \u203a nutrition requests use their own schema and remain independent of training (1.2s)\n\n  10 passed (18.6s)\n",
+  "stderr": "(node:1240) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "source": "current P2-008 corrected backend; readonly mounted frontend; new guarded synthetic fixture"
+}

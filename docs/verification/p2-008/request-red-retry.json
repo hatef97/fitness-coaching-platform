@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-26T16:31:05.980017+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/engagements/tests/test_requests.py",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_request_snapshots_terms_and_only_associated_coach_reads_consented_initial _\n\ndemo_operator = None, assessment_keys = None\n\n    @pytest.mark.django_db(transaction=True)\n    def test_request_snapshots_terms_and_only_associated_coach_reads_consented_initial(demo_operator, assessment_keys):\n        athlete, csrf, headers, coach, coach_headers, payload = request_scenario()\n        args = dict(content_type='application/json', HTTP_X_CSRFTOKEN=csrf, HTTP_IDEMPOTENCY_KEY=str(uuid4()), **headers)\n        submitted = athlete.post('/api/v1/athlete/engagements/', payload, **args)\n>       assert submitted.status_code == 201\nE       assert 404 == 201\nE        +  where 404 = <HttpResponseNotFound status_code=404, \"text/html; charset=utf-8\">.status_code\n\napps/engagements/tests/test_requests.py:49: AssertionError\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering c2498c32-ec54-4062-af7c-de1914728c1b; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Not Found: /api/v1/athlete/engagements/\n=========================== short test summary info ============================\nFAILED apps/engagements/tests/test_requests.py::test_request_snapshots_terms_and_only_associated_coach_reads_consented_initial\n1 failed in 3.37s\n",
+  "stderr": "time=\"2026-11-26T20:00:57+03:30\" level=warning msg=\"Found orphan containers ([fcp-p1002-tests-mailpit_test-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"\n"
+}

@@ -31,14 +31,15 @@ def main():
     from django.db import transaction
     from apps.accounts.services import create_public_account
     from apps.public_auth.sessions import create_session
-    from apps.coaching.models import CoachOffering
+    from apps.coaching.models import CoachOffering, ServicePackage
     from apps.coaching.services import provision_demo_coach
     from apps.admin_security.operators import VerifiedOperator
     records = {}
     # These are legacy test identities, created only in the named fixture DB.
     # No real email verification or phone ownership claim is made by the fixture.
     with transaction.atomic():
-        for key, role in (("coach", "COACH"), ("athlete", "ATHLETE"), ("package_coach", "COACH")):
+        for key, role in (("coach", "COACH"), ("athlete", "ATHLETE"), ("package_coach", "COACH"),
+                ("request_coach", "COACH"), ("request_athlete", "ATHLETE")):
             user = create_public_account(f"phase2-browser-{uuid4().hex}@example.test", role)
             user.display_name = "مربی نمایشی هم‌قدم" if role == "COACH" else "ورزشکار نمایشی هم‌قدم"
             user.save(update_fields=["display_name"])
@@ -47,10 +48,22 @@ def main():
             if role == "COACH":
                 CoachOffering.objects.create(coach_profile=user.coach_profile, introduction="معرفی مصنوعی برای نمایش دانشگاهی",
                     collaboration_conditions="شرایط همکاری نمایشی", specialties=["TRAINING", "NUTRITION"])
-    for key in ("coach", "package_coach"):
+    for key in ("coach", "package_coach", "request_coach"):
         result = provision_demo_coach(user_id=records[key]["user_id"],
             operator=VerifiedOperator("controlled-browser-fixture", "provision_demo_coach"), request_key=uuid4())
         records[key]["offering_id"] = str(result.resource_id)
+    with transaction.atomic():
+        offering=CoachOffering.objects.get(pk=records['request_coach']['offering_id'])
+        offering.capacity_limit=2
+        offering.save(update_fields=['capacity_limit'])
+        package=ServicePackage.objects.create(offering=offering,title='بستهٔ تمرینی مصنوعی برای آزمون درخواست',
+            description='شرایط مصنوعی برای آزمون یکپارچهٔ دانشگاهی',service_type='TRAINING',
+            duration_days=30,price_irr=1000000,revision_count=2,is_available=True)
+        records['request_coach']['package_id']=str(package.pk)
+        nutrition=ServicePackage.objects.create(offering=offering,title='بستهٔ تغذیهٔ مصنوعی برای آزمون درخواست',
+            description='شرایط مصنوعی تغذیه برای نمایش دانشگاهی',service_type='NUTRITION',
+            duration_days=14,price_irr=2000000,revision_count=1,is_available=True)
+        records['request_coach']['nutrition_package_id']=str(nutrition.pk)
     destination = Path("/private") / ("fixture-" + uuid4().hex + ".json")
     with destination.open("x", encoding="utf-8") as output:
         os.chmod(destination, 0o600)

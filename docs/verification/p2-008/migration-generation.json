@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-26T16:32:10.083063+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "-v",
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\\apps\\accounts\\migrations:/app/apps/accounts/migrations:rw",
+    "-v",
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\\apps\\assessments\\migrations:/app/apps/assessments/migrations:rw",
+    "test_runner",
+    "python",
+    "manage.py",
+    "makemigrations",
+    "accounts",
+    "assessments",
+    "--settings=config.settings.test_database",
+    "--noinput"
+  ],
+  "exit_code": 0,
+  "stdout": "Migrations for 'accounts':\n  apps/accounts/migrations/0006_athleteprofile_participation_epoch_and_more.py\n    + Add field participation_epoch to athleteprofile\n    + Add field participation_status to athleteprofile\n    + Add field participation_updated_at to athleteprofile\n    + Create constraint athlete_participation_valid on model athleteprofile\nMigrations for 'assessments':\n  apps/assessments/migrations/0001_initial.py\n    + Create model AssessmentSection\n    + Create model ConsentGrant\n    + Create index assessment_purge_due_idx on field(s) purge_due_at of model assessmentsection\n    + Create constraint assessment_one_section_kind on model assessmentsection\n    + Create constraint assessment_kind_valid on model assessmentsection\n    + Create constraint assessment_schema_v1 on model assessmentsection\n    + Create constraint assessment_deleted_payload_absent on model assessmentsection\n    + Create index consent_section_revision_idx on field(s) section, shared_revision of model consentgrant\n    + Create index consent_recipient_idx on field(s) recipient_offering, granted_at, id of model consentgrant\n    + Create constraint consent_one_current_grant on model consentgrant\n    + Create constraint consent_version_scope_valid on model consentgrant\n    + Create constraint consent_revocation_consistent on model consentgrant\n",
+  "stderr": "time=\"2026-11-26T20:02:03+03:30\" level=warning msg=\"Found orphan containers ([fcp-p1002-tests-mailpit_test-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"\n"
+}

@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-26T16:44:57.994977+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phase2-test/compose.env",
+    "-f",
+    "infra/compose.phase2-test.yaml",
+    "-f",
+    "infra/compose.phase2-browser.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "browser_fixture"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"fixture_file\": \"fixture-52880a902f5342598a523d2c860ecfce.json\", \"credentials\": \"written only to private ignored file\"}\n",
+  "stderr": ""
+}

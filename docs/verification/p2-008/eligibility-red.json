@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-26T16:38:03.987977+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/engagements/tests/test_requests.py::test_deactivation_then_reactivation_does_not_restore_prior_private_access",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n__ test_deactivation_then_reactivation_does_not_restore_prior_private_access ___\n\ndemo_operator = None, assessment_keys = None\n\n    @pytest.mark.django_db(transaction=True)\n    def test_deactivation_then_reactivation_does_not_restore_prior_private_access(demo_operator, assessment_keys):\n        from apps.accounts.models import User\n        athlete, csrf, headers, coach, coach_headers, payload = request_scenario()\n        submitted=athlete.post('/api/v1/athlete/engagements/',payload,content_type='application/json',\n            HTTP_X_CSRFTOKEN=csrf,HTTP_IDEMPOTENCY_KEY=str(uuid4()),**headers).json()\n        owner=athlete.get('/api/v1/me/',**headers).json()['id']\n        User.objects.filter(pk=owner).update(is_active=False)\n        assert coach.get(f'/api/v1/engagements/{submitted[\"id\"]}/assessment/',**coach_headers).status_code == 403\n        User.objects.filter(pk=owner).update(is_active=True)\n        result=athlete.get(f'/api/v1/engagements/{submitted[\"id\"]}/',**headers).json()\n>       assert result['effective_state']=='CANCELLED'\nE       AssertionError: assert 'REQUESTED' == 'CANCELLED'\nE         \nE         - CANCELLED\nE         + REQUESTED\n\napps/engagements/tests/test_requests.py:72: AssertionError\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 34e6a472-a483-45e2-8129-f3b94ef396f9; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Forbidden: /api/v1/engagements/9519ff9f-0dfe-42f5-887f-6fcf2ff45434/assessment/\n=========================== short test summary info ============================\nFAILED apps/engagements/tests/test_requests.py::test_deactivation_then_reactivation_does_not_restore_prior_private_access\n1 failed in 3.64s\n",
+  "stderr": "time=\"2026-11-26T20:07:55+03:30\" level=warning msg=\"Found orphan containers ([fcp-p1002-tests-mailpit_test-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"\n"
+}

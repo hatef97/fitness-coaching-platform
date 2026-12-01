@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-01T11:18:59.842483+00:00",
+  "source_baseline": "9fb0b73b1e66dbed944cc47018df0bc311c85ded",
+  "execution": "Compose client wrapper timed out after240seconds; no final JUnit was produced. Partial console progress reached94percent with visible failure markers, but final counts/findings are unavailable and not claimed.",
+  "events": [
+    {
+      "action": "die",
+      "time": 1796123882,
+      "exitCode": "1",
+      "signal": null
+    }
+  ],
+  "status": "incomplete/unverified; rerun required with adequate runner limits and durable output"
+}

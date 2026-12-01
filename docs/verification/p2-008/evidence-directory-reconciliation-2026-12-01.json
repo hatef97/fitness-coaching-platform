@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-01T11:34:42.184262+00:00",
+  "finding": "Compose2.7 run --volume did not replace the inherited /evidence mount; actual JUnits were written under p2-002. Original bytes preserved; copies establish the previously linked per-ticket paths. Future commands set FCP_PHASE2_EVIDENCE_DIR explicitly.",
+  "copies": [
+    {
+      "original": "docs/verification/p2-002/backend-regressions-corrected.xml",
+      "ticket_copy": "docs/verification/p2-003/backend-regressions-corrected.xml",
+      "sha256": "7ce4ae0ef522e4d12b91eac890299665b4f75b5d22934f1ce172961f106c9628",
+      "unchanged_original": true
+    },
+    {
+      "original": "docs/verification/p2-002/backend-regressions.xml",
+      "ticket_copy": "docs/verification/p2-003/backend-regressions.xml",
+      "sha256": "2941a2b2a04dc9c07b08224775ff71f889f29883a12332c5006ddffea52ffa9b",
+      "unchanged_original": true
+    },
+    {
+      "original": "docs/verification/p2-002/backend-final-01.xml",
+      "ticket_copy": "docs/verification/p2-005/backend-final-01.xml",
+      "sha256": "880e03ea8d1e8ba55580283777894456251fd79d02cdf99c8f07cbc758303fe6",
+      "unchanged_original": true
+    },
+    {
+      "original": "docs/verification/p2-002/backend-final-02.xml",
+      "ticket_copy": "docs/verification/p2-005/backend-final-02.xml",
+      "sha256": "cd99a54d545d93c539426bdb812df56a4a45c4015a579423dbd8ddff9f38f961",
+      "unchanged_original": true
+    },
+    {
+      "original": "docs/verification/p2-002/coaching-and-foundation-02.xml",
+      "ticket_copy": "docs/verification/p2-005/coaching-and-foundation-02.xml",
+      "sha256": "5fdb60cfe2743df9f578b999f499a5fad5d37ac6d5286e78439d0cd0a9a60b63",
+      "unchanged_original": true
+    },
+    {
+      "original": "docs/verification/p2-002/migration-compatibility-02.xml",
+      "ticket_copy": "docs/verification/p2-005/migration-compatibility-02.xml",
+      "sha256": "b93ce68ad3b232fbc8982873044359fc048c778b8661118e2c749fd98a79cb83",
+      "unchanged_original": true
+    },
+    {
+      "original": "docs/verification/p2-002/backend-integrated-02.xml",
+      "ticket_copy": "docs/verification/p2-006/backend-integrated-02.xml",
+      "sha256": "2c4444b7d06f0e4b38612829c861304750fdb09cc00d2f9fdb854092045eb324",
+      "unchanged_original": true
+    },
+    {
+      "original": "docs/verification/p2-002/coaching-01.xml",
+      "ticket_copy": "docs/verification/p2-006/coaching-01.xml",
+      "sha256": "a8b671d26f4b93847068422315b9d869769df45e03385ae62c0e28ae2dcad84c",
+      "unchanged_original": true
+    },
+    {
+      "original": "docs/verification/p2-002/backend-corrected.xml",
+      "ticket_copy": "docs/verification/p2-007/backend-corrected.xml",
+      "sha256": "9080ce1a96ab0945e1bb40f017f9ca9d9b742340f0e3330ae46f8ed5dddcb4f2",
+      "unchanged_original": true
+    },
+    {
+      "original": "docs/verification/p2-002/backend-integrated.xml",
+      "ticket_copy": "docs/verification/p2-007/backend-integrated.xml",
+      "sha256": "4a34645198cb9c19d867e45d1d5fea36037c2d61347f6986aef2c5a8091c9224",
+      "unchanged_original": true
+    },
+    {
+      "original": "docs/verification/p2-002/backend-first-failure.xml",
+      "ticket_copy": "docs/verification/p2-008/backend-first-failure.xml",
+      "sha256": "7b21958aee3d0de164abc5559be5d84822400381efb779eade0dbe88b3888c24",
+      "unchanged_original": true
+    },
+    {
+      "original": "docs/verification/p2-002/resumed-backend-with-mail.xml",
+      "ticket_copy": "docs/verification/p2-008/resumed-backend-with-mail.xml",
+      "sha256": "efe1d220206cbb89eb9df59432b25d4548fd4180b1397e472f641da3409f1698",
+      "unchanged_original": true
+    }
+  ],
+  "correction": "The earlier p2-008 incomplete-wrapper record inferred no final JUnit from its missing expected path. The actual first-run report was subsequently recovered:687 tests,5failures,0errors. Parent wrapper timed out, but daemon exit1 and the recovered XML establish actual completion with failures, not a pass."
+}

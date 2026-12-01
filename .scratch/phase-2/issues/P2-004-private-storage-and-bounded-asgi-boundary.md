@@ -43,7 +43,7 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 **Priority:** high
 **Vertical slice:** S00
 **Execution classification:** autonomous technical prerequisite after authorization
-**Implementation status:** not-started
+**Implementation status:** blocked
 **Dependency eligibility:** Actual predecessor outcomes remain required under resumed implementation authority. Storage-dependent work additionally requires separate storage qualification/adoption; triage is not proof of prerequisite completion.
 
 **Scope and integration:** Own the ordinary object-storage evaluation moved from P2-001, plus the private SDK adapter, single-request upload boundary and signed application gateway seam. MinIO remains explicitly named in the academic contract. Evaluate SILO only; do not install/adopt/replace the final dependency before demonstrated compatibility, licensing, provenance, storage behavior and academic suitability AND separate owner substitution approval. No vulnerability reproduction, exploit generation, penetration testing or specialized third-party research.
@@ -73,3 +73,5 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 - 2026-11-26 CP2-01 v0.2: updated documentation under owner conditional in-principle approval. Final review and implementation resumption pending; no execution/acceptance/completion claimed. Unchanged ticket ID, filename, direct predecessors and execution classification; storage qualification approval is an additional explicit external condition within P2-004, not a new ticket or a completed human gate.
 
 - 2026-11-26 final CP2-01 approval/resumption: C01-C07 and both C07 corrections approved; eligible implementation resumed. Existing historical comments remain scoped to their date/state. Storage qualification/adoption and mandatory026/028 gates remain separate.
+
+- 2026-11-26 recovery: external storage qualification/adoption unresolved; implementation blocked. Do not resume suspended specialized investigation. Genuinely independent P2-008 onward remain eligible under their actual predecessors.

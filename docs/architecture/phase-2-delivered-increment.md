@@ -82,3 +82,17 @@ The owned capacity API/UI, real race checks and populated upgrade are recorded i
 ## Local encryption helper: P2-003
 
 The small `assessments.encryption` module validates logical JSON before/after AES-256-GCM encryption and binds environment/engagement/section/kind/revision/purpose (plus file identity) into AAD. It reads separate existing local data/backup keys, with fail-closed errors and no generation/rotation/journal infrastructure. No schema/table or public medical endpoint is added. Real mounted-key/transient JSONB and affected Administrator security regressions are recorded in [P2-003 evidence](../verification/p2-003/README.md); [local key setup](../implementation/phase-2-local-keys.md) states actual configuration and future recovery limits. Actual physical count remains23.
+
+## Reviewed initial cooperation: P2-008
+
+Actual schema now has25 tables: add `assessments_assessmentsection` and `assessments_consentgrant`; add nullable/defaulted participation metadata to the existing AthleteProfile without changing accounts/authentication. Section encrypted-envelope/fixed-initial/version/deletion guards and deferred recipient/revision association checks enforce private sharing. Unpaid eligibility closure handles initial accessible states and prevents revival after reactivation; the paid/refund-aware extension is explicitly P2-012 before ACTIVE is publicly reachable in P2-013.
+
+```mermaid
+erDiagram
+  engagements_engagement ||--|{ assessments_assessmentsection : scoped_sections
+  assessments_assessmentsection ||--o{ assessments_consentgrant : explicit_version
+  coaching_coachoffering ||--o{ assessments_consentgrant : named_recipient
+  accounts_athleteprofile ||--o{ engagements_engagement : declared_participation
+```
+
+Atomic request creation snapshots commercial terms and consent, stores encrypted initial data, queues expiry and exposes role/association-scoped commercial/status/initial-review APIs and actual Persian RTL pages. A valid below18 declaration is normalized consistently before eligibility changes. Receipt replay precedes creation-specific checks; no repeated effect or automatic reactivation occurs. Current private reads validate current account/session/state/consent under the gate, then decrypt the authorized envelope outside it. Authorization audit does not claim delivery completion. [P2-008 evidence](../verification/p2-008/README.md) records all actual results, source reviews/corrections, retained failures and the evidence-directory correction. No finance table, file storage, program delivery or academic release is claimed.

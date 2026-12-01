@@ -8,10 +8,15 @@ from apps.public_auth.api import RegistrationVerifyView, LoginVerifyView, Refres
 from apps.accounts.api import OwnProfileView
 from apps.coaching.api import (CoachListView, CoachDetailView, OwnProfessionalProfileView,
     PublicPackageListView, OwnedPackageListView, OwnedPackageDetailView, OwnCapacityView)
+from apps.engagements.api import AthleteEngagementListView, CoachEngagementListView, EngagementDetailView, AssessmentView
 from django.conf import settings
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
 urlpatterns = [
+    path('api/v1/athlete/engagements/',AthleteEngagementListView.as_view(),name='athlete-engagements'),
+    path('api/v1/coach/engagements/',CoachEngagementListView.as_view(),name='coach-engagements'),
+    path('api/v1/engagements/<uuid:engagement_id>/',EngagementDetailView.as_view(),name='engagement-detail'),
+    path('api/v1/engagements/<uuid:engagement_id>/assessment/',AssessmentView.as_view(),name='engagement-assessment'),
     path("api/v1/coaches/", CoachListView.as_view(), name="coach-list"),
     path("api/v1/coaches/<uuid:coach_id>/", CoachDetailView.as_view(), name="coach-detail"),
     path("api/v1/coach/professional-profile/", OwnProfessionalProfileView.as_view(), name="own-professional-profile"),

@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-01T11:08:43.880172+00:00",
+  "command": [
+    "docker",
+    "start",
+    "fcp-p1002-tests-postgres_test-1",
+    "fcp-p1002-tests-redis_test-1"
+  ],
+  "exit_code": 0,
+  "stdout": "fcp-p1002-tests-postgres_test-1\nfcp-p1002-tests-redis_test-1\n",
+  "stderr": "",
+  "scope": "existing isolated test PostgreSQL/Redis containers only; volumes preserved"
+}

@@ -1,12 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { useAuthentication } from "../auth/AuthProvider";
 import { OwnAccount } from "../auth/publicSession";
 import { RequestFailure } from "../auth/otpRequests";
-import { LogoutControl } from "../auth/LogoutControl";
-import { AccountShell } from "../ui/PlatformShell";
+import { AuthorizedWorkspace } from "../ui/AuthorizedWorkspace";
 import { CoachOwned, ProfileChanges, readOwnProfessionalProfile, saveOwnProfessionalProfile, specialtyLabel, Specialty } from "./api";
 import styles from "./coaching.module.css";
 import authStyles from "../auth/auth.module.css";
@@ -19,26 +16,7 @@ export function CoachProfessionalProfile() {
 
 export function CoachWorkspace({ title, view, children }: { title: string; view: "professional" | "packages" | "capacity";
   children: (account: OwnAccount) => React.ReactNode }) {
-  const { account, phase, restore } = useAuthentication();
-  const [error, setError] = useState("");
-  const [ready, setReady] = useState(false);
-  const [attempt, setAttempt] = useState(0);
-  useEffect(() => {
-    let active = true;
-    setReady(false); setError("");
-    restore().then(() => { if (active) setReady(true); })
-      .catch(failure => { if (active) setError(failure instanceof RequestFailure && failure.status === 401
-        ? "برای مدیریت این بخش، با حساب مربی وارد شوید." : "سرویس موقتاً در دسترس نیست. دوباره تلاش کنید."); });
-    return () => { active = false; };
-  }, [restore, attempt]);
-  return <AccountShell title={title} role={account?.role} name={account?.profile.display_name}
-    complete={account?.profile_complete} view={view} actions={<LogoutControl className={authStyles.quietButton} />}>
-    {ready && phase === "authenticated_complete" && account?.role === "COACH" ? children(account) :
-      <section className={styles.panel}><p role={error || (ready && account?.role !== "COACH") ? "alert" : "status"}>
-        {error || (ready && account?.role !== "COACH" ? "این بخش برای حساب مربی است." : ready && !account?.profile_complete ? "ابتدا نام نمایشی حساب را تکمیل کنید." : "در حال بررسی نشست…")}</p>
-        {(error || ready) && <Link href={!account || account.profile_complete ? "/sign-in" : "/complete-profile"}>ورود یا تکمیل حساب</Link>}
-        {error && <button onClick={() => setAttempt(value => value + 1)}>تلاش دوباره</button>}</section>}
-  </AccountShell>;
+  return <AuthorizedWorkspace title={title} view={view} role="COACH">{children}</AuthorizedWorkspace>;
 }
 
 function ProfileEditor({ account }: { account: OwnAccount }) {

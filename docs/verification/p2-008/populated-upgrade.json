@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-26T16:44:53.456081+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phase2-test/compose.env",
+    "-f",
+    "infra/compose.phase2-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "-v",
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend:/app:ro",
+    "migration_rehearsal"
+  ],
+  "exit_code": 0,
+  "stdout": "Operations to perform:\n  Apply all migrations: accounts, admin, admin_security, assessments, auth, coaching, contenttypes, engagements, public_auth, security_audit, sessions\nRunning migrations:\n  Applying accounts.0006_athleteprofile_participation_epoch_and_more... OK\n  Applying assessments.0001_initial... OK\n  Applying assessments.0002_content_and_consent_guards... OK\n  Applying assessments.0003_unpaid_eligibility_closure... OK\nOperations to perform:\n  Apply all migrations: accounts, admin, admin_security, assessments, auth, coaching, contenttypes, engagements, public_auth, security_audit, sessions\nRunning migrations:\n  No migrations to apply.\n{\"fresh_or_repeated_rehearsal\": true, \"limitation\": \"Delivered Phase1 baseline only; each future Phase2 migration requires populated upgrade verification\", \"migration_noop\": true, \"physical_table_count\": 25, \"populated_identity_sessions_profiles_mfa_preserved\": true, \"private_fixture_preserved\": true, \"runtime_counter_restricted\": true, \"synthetic_fixture_created\": false}\n",
+  "stderr": "time=\"2026-11-26T20:14:48+03:30\" level=warning msg=\"Found orphan containers ([fcp-p2-test-backend_browser-1 fcp-p2-test-frontend_browser-1 fcp-p2-test-gateway_browser-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"\n"
+}
