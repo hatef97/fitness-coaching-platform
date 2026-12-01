@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="6" time="7.195" timestamp="2026-12-01T17:45:14.816162+00:00" hostname="c2f85ffda965"><testcase classname="apps.finance.tests.test_refunds" name="test_refundable_capture_creates_one_full_durable_obligation_and_work" time="3.416" /><testcase classname="apps.finance.tests.test_refunds" name="test_worker_returns_actual_full_refund_and_duplicate_execution_has_no_effect" time="0.701" /><testcase classname="apps.finance.tests.test_refunds" name="test_refund_debt_identity_and_confirmation_cannot_be_forged[amount]" time="0.643"><failure message="Failed: DID NOT RAISE IntegrityError">apps/finance/tests/test_refunds.py:64: in test_refund_debt_identity_and_confirmation_cannot_be_forged
+    with pytest.raises(IntegrityError),transaction.atomic():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE IntegrityError</failure></testcase><testcase classname="apps.finance.tests.test_refunds" name="test_refund_debt_identity_and_confirmation_cannot_be_forged[key]" time="0.628"><failure message="Failed: DID NOT RAISE IntegrityError">apps/finance/tests/test_refunds.py:64: in test_refund_debt_identity_and_confirmation_cannot_be_forged
+    with pytest.raises(IntegrityError),transaction.atomic():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE IntegrityError</failure></testcase><testcase classname="apps.finance.tests.test_refunds" name="test_refund_debt_identity_and_confirmation_cannot_be_forged[confirmation]" time="0.621"><failure message="Failed: DID NOT RAISE IntegrityError">apps/finance/tests/test_refunds.py:64: in test_refund_debt_identity_and_confirmation_cannot_be_forged
+    with pytest.raises(IntegrityError),transaction.atomic():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE IntegrityError</failure></testcase><testcase classname="apps.finance.tests.test_refunds" name="test_refund_debt_identity_and_confirmation_cannot_be_forged[delete]" time="0.696"><failure message="Failed: DID NOT RAISE IntegrityError">apps/finance/tests/test_refunds.py:64: in test_refund_debt_identity_and_confirmation_cannot_be_forged
+    with pytest.raises(IntegrityError),transaction.atomic():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE IntegrityError</failure></testcase></testsuite></testsuites>

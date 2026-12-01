@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-01T17:45:22.538712+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests/test_refunds.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/refund-identity-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "..FFFF                                                                   [100%]\n=================================== FAILURES ===================================\n_____ test_refund_debt_identity_and_confirmation_cannot_be_forged[amount] ______\napps/finance/tests/test_refunds.py:64: in test_refund_debt_identity_and_confirmation_cannot_be_forged\n    with pytest.raises(IntegrityError),transaction.atomic():\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   Failed: DID NOT RAISE IntegrityError\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering a30fc066-7bd6-4d7a-b9bc-d5d519708a3e; eligibility updated, credentials remain unverified.\n_______ test_refund_debt_identity_and_confirmation_cannot_be_forged[key] _______\napps/finance/tests/test_refunds.py:64: in test_refund_debt_identity_and_confirmation_cannot_be_forged\n    with pytest.raises(IntegrityError),transaction.atomic():\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   Failed: DID NOT RAISE IntegrityError\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 1a01e1a5-bcb4-433b-9cdb-c105e610cd55; eligibility updated, credentials remain unverified.\n__ test_refund_debt_identity_and_confirmation_cannot_be_forged[confirmation] ___\napps/finance/tests/test_refunds.py:64: in test_refund_debt_identity_and_confirmation_cannot_be_forged\n    with pytest.raises(IntegrityError),transaction.atomic():\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   Failed: DID NOT RAISE IntegrityError\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering a93a81bf-0e49-4750-b21d-d482c5ddba52; eligibility updated, credentials remain unverified.\n_____ test_refund_debt_identity_and_confirmation_cannot_be_forged[delete] ______\napps/finance/tests/test_refunds.py:64: in test_refund_debt_identity_and_confirmation_cannot_be_forged\n    with pytest.raises(IntegrityError),transaction.atomic():\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   Failed: DID NOT RAISE IntegrityError\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 5f639182-d5f0-4421-b56e-efba164a58e2; eligibility updated, credentials remain unverified.\n=========================== short test summary info ============================\nFAILED apps/finance/tests/test_refunds.py::test_refund_debt_identity_and_confirmation_cannot_be_forged[amount]\nFAILED apps/finance/tests/test_refunds.py::test_refund_debt_identity_and_confirmation_cannot_be_forged[key]\nFAILED apps/finance/tests/test_refunds.py::test_refund_debt_identity_and_confirmation_cannot_be_forged[confirmation]\nFAILED apps/finance/tests/test_refunds.py::test_refund_debt_identity_and_confirmation_cannot_be_forged[delete]\n4 failed, 2 passed in 7.19s\n",
+  "stderr": ""
+}

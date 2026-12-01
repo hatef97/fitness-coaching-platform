@@ -5,8 +5,8 @@
 **ID:** P2-011
 **Publication:** owner-approved breakdown, published locally2026-11-26.
 **Execution authorization:** Owner final approval2026-11-26: CP2-01 v0.2.1 including C01-C07 and both C07 corrections is APPROVED. Consolidated implementation authorization RESUMED for eligible independent tickets. Storage qualification/adoption remains separately blocked; do not resume specialized SILO investigation. Stop at P2-026 or when no eligible independent work remains. Final release/tag/merge/push/deployment require separate authority.
-**Implementation evidence:** None; implementation not started.
-**Verification evidence:** Not executed; no acceptance set passed.
+**Implementation evidence:** [Reviewed durable refunds](../../../docs/verification/p2-011/README.md): actual full per-charge obligations, same-transaction debt/work, singleton retry and narrow existing-debt maintenance. No public funded closure/activation.
+**Verification evidence:** [Executed verification](../../../docs/verification/p2-011/README.md):759 full backend passes;19 targeted refund/worker passes;31-table populated/no-op preservation; actual fcp_app9SQL/2ORM denials and full refund proof. Fresh independent Standards+Spec reviews completed2026-12-02; no final AC passed.
 
 **CP2-01 v0.2 contract:** approved in principle with owner conditions; synchronized for final review, not implementation. [Exact conditions](../../../docs/specifications/phase-2-amendment-01-academic-simplification.md), [ADR0009](../../../docs/adr/0009-cp2-01-academic-operational-boundaries.md). Every new file request reauthorizes; already-authorized response may finish. Restore application+ALL-Mock checkpoint together, discard later synthetic activity; CURRENT privacy manifest must have verified integrity/environment/checkpoint and established current deletion/consent-revocation state, otherwise private access stays disabled.30day retention/7day expiry remain.
 
@@ -43,8 +43,8 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 **Priority:** high
 **Vertical slice:** S03
 **Execution classification:** autonomous technical prerequisite after authorization
-**Implementation status:** not-started
-**Dependency eligibility:** Actual predecessor outcomes remain required under resumed implementation authority. Storage-dependent work additionally requires separate storage qualification/adoption; triage is not proof of prerequisite completion.
+**Implementation status:** complete
+**Dependency eligibility:** P2-010 verified complete; eligible under resumed consolidated authority. Storage-dependent work additionally requires separate storage qualification/adoption; triage is not proof of prerequisite completion.
 
 **Scope and integration:** Implement durable full-refund obligations, truthful pending status and idempotent provider confirmation/reconciliation using the single lightweight worker. Closure/revocation/capacity release do not await refund IO.
 
@@ -56,13 +56,13 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 
 **Acceptance criteria:**
 
-- [ ] Actual confirmed refund alone marks refunded; outage/unknown result keeps full durable obligation and pending feedback after restart.
-- [ ] Same-key retry has one effect; independent extra confirmed payments remain accurately refunded. No separate provider infrastructure or worker leases/fencing.
-- [ ] Applicable preserved role/ownership/state/consent/CSRF/deadline checks, actual targeted verification, independent review/corrections, incremental documentation and durable status evidence satisfy the common completion contract. No final multi-ticket AC is marked passed prematurely.
+- [x] Actual confirmed refund alone marks refunded; outage/unknown result keeps full durable obligation and pending feedback after restart.
+- [x] Same-key retry has one effect; independent extra confirmed payments remain accurately refunded. No separate provider infrastructure or worker leases/fencing.
+- [x] Applicable preserved role/ownership/state/consent/CSRF/deadline checks, actual targeted verification, independent review/corrections, incremental documentation and durable status evidence satisfy the common completion contract. No final multi-ticket AC is marked passed prematurely.
 
 **Verification:** Targeted tests at the actual changed application seam; ordinary role/ownership/IDOR/CSRF and relevant financial/concurrency/error/retry checks. Real isolated PG/Redis and separately qualified storage where required; new-request file access and operator-controlled matched-checkpoint/current-manifest restore cases as applicable. No vulnerability reproduction/exploit generation or specialized third-party research. Cumulative formal verification remains P2-023, with026/028 human gates.
 
-**Completion evidence:** actual implemented behavior; executed applicable tests and outcomes; independent review and corrected findings/affected reruns; incremental documentation; updated durable progress/next frontier. None exists yet. P2-026 additionally needs actual owner artifact judgment; P2-028 additionally needs separate covering Git authority and real object/checkpoint verification. No other routine ticket needs inter-ticket owner approval.
+**Completion evidence:** [Actual implementation, tests, independent review and handoff](../../../docs/verification/p2-011/README.md) satisfy this technical prerequisite. Funded product closure012, payment013 and final cumulative AC verification remain separate. Next012; no final acceptance claimed.
 
 ## Comments
 
@@ -71,3 +71,5 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 - 2026-11-26 CP2-01 v0.2: updated documentation under owner conditional in-principle approval. Final review and implementation resumption pending; no execution/acceptance/completion claimed. Unchanged ticket ID, filename, direct predecessors and execution classification; storage qualification approval is an additional explicit external condition within P2-004, not a new ticket or a completed human gate.
 
 - 2026-11-26 final CP2-01 approval/resumption: C01-C07 and both C07 corrections approved; eligible implementation resumed. Existing historical comments remain scoped to their date/state. Storage qualification/adoption and mandatory026/028 gates remain separate.
+
+- 2026-12-02: Reviewed complete after759backend passes, actual31-table/runtime-role proof and fresh independent reviews; previous provider-limited review attempts are not counted. Next012;004 remains separately storage-blocked.

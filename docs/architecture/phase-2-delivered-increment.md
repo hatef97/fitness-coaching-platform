@@ -139,3 +139,21 @@ All tables share application DB authority. The Mock adapter owns short committed
 Domain reconciliation observes provider facts before the gate, then locks sorted Users, Offering, Engagement, Invoice and Attempt to append verified events and conserved postings. One primary binding is eligible before the payment deadline; wrong-amount, additional and late actual charges are fully classified as refundable money. The narrow SECURITY DEFINER posting function derives amount/direction/identity from verified causes; runtime cannot INSERT ledger rows directly or UPDATE/DELETE/TRUNCATE immutable events/postings. Deferred checks require each verified event's matching posting, a verified full hold for ACTIVE, and zero held money on terminal closure. Infrastructure/table owners remain trusted, not technically incapable of changing the schema.
 
 Financial summaries use one statement snapshot; unresolved attempts take precedence over historical confirmed charges without hiding amounts/history. Public checkout/activation013, refund obligations/worker011, funded user closure012 and Administrator projections015 remain subsequent integrated work. No successful program-delivery or Coach-release capability exists. [Actual verification/review](../verification/p2-010/README.md) distinguishes SQL fixtures, runtime-role checks and pending formal acceptance. The role probe rolls back every synthetic fixture; the forward rehearsal now compares existing values before first migration as well as repeated migration.
+
+## P2-011 durable full refunds (reviewed completed increment)
+
+The marked populated synthetic target has31 observed tables:13 business-domain,9 security/operational-support,9 framework. Add `finance_refundobligation` (UUID PK; PROTECT one-to-one charge event; PROTECT invoice; exact positive bigint amount; unique stable provider key; PENDING/RUNNING/CONFIRMED; nullable unique PROTECT actual refund event; bounded safe error code; DB timestamps; state/updated/id index). Attachment017 remains the remaining proposed table. This is actual observed inventory, not an academic table target.
+
+```mermaid
+erDiagram
+  finance_invoice ||--o{ finance_refundobligation : exact_full_debts
+  finance_providerevent ||--o| finance_refundobligation : confirmed_charge_origin
+  finance_providerevent |o--o| finance_refundobligation : verified_refund_confirmation
+  finance_refundobligation ||--o| engagements_workitem : finite_refund_work
+```
+
+The WorkItem relation is an opaque resource UUID plus unique dedupe key, not a physical FK. Finance0008 creates the model;0009 preserves pre-existing refundable history, enforces immutable amount/invoice/charge/key and verified actual confirmation, and defers mandatory debt/return consistency to commit. Runtime DELETE/TRUNCATE is denied. A refundable transfer and its full debt/work commit together; no pending provider response marks returned money. There is no medical payload or discretionary Admin refund API in these records.
+
+The existing singleton worker scans a bounded set of debts missing work, then invokes the finance owner operation. It commits RUNNING before provider IO, queries the stable refund merchant identity before initialization, and reconciles actual provider confirmation under the ordered domain gate. Interrupted RUNNING work resumes at singleton startup. Unknown/outage retains full debt and RETRY work; after10 failed attempts the work is truthfully BLOCKED while debt remains owed. Existing BLOCKED work is not silently rearmed by scans. The maintenance command below can requeue it after diagnosis without changing amounts, grants or provider facts. The current full Mock refund identity is one per charge; a terminal failed provider refund remains pending/blocked for diagnosis, never replaced with invented success.
+
+Actual31-table forward/no-op rehearsal preserves8existing identity/security tables. Runtime fcp_app verification rejects9 SQL mutations/2 ORM ledger updates and refund amount mutation, executes a full held-to-due-to-confirmed-return path, checks deferred constraints and rolls back all synthetic fixtures. [Evidence](../verification/p2-011/README.md) records source identity, applicable tests and review state. Public funded closure012 and checkout013 remain the following integrated capabilities; no operational backup/restore acceptance is implied.

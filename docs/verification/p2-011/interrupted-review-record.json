@@ -1,0 +1,10 @@
+{
+  "observed": "2026-12-02",
+  "prior_attempts": [
+    "p2_011_spec",
+    "p2_011_standards"
+  ],
+  "outcome": "Both provider usage-limit errors; neither completed review. Preliminary Spec message reported pinned hashes checked, but is not a final review.",
+  "resumption": "Fresh read-only Standards+Spec native reviews requested; completion not yet claimed.",
+  "earlier_full_regression": "pre-review-backend-regressions.json records exit0/759passed; interrupted session handle no longer exists; preserved actual evidence is authoritative."
+}

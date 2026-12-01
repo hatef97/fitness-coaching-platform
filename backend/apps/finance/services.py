@@ -56,7 +56,17 @@ def post_transfer(*,kind,charge_event_id,provider_event_id=None,closure_referenc
     with connection.cursor() as cursor:
         cursor.execute('SELECT public.fcp_post_transfer(%s,%s,%s,%s)',
             [kind,charge_event_id,provider_event_id,closure_reference])
-        return cursor.fetchone()[0]
+        posting_id=cursor.fetchone()[0]
+    if kind in ('CAPTURE_REFUND_DUE','HOLD_TO_REFUND_DUE'):
+        from .refunds import ensure_refund_obligation
+        ensure_refund_obligation(charge_event_id)
+    elif kind=='REFUND_CONFIRMED':
+        from .models import RefundObligation
+        debt=RefundObligation.objects.select_for_update().get(charge_event_id=charge_event_id)
+        debt.state='CONFIRMED';debt.confirmed_event_id=provider_event_id
+        debt.last_error_code='';debt.updated_at=database_now()
+        debt.save(update_fields=['state','confirmed_event','last_error_code','updated_at'])
+    return posting_id
 
 
 def reconcile_mock_charge(*,invoice_id,provider_transaction_id,attempt_id=None):

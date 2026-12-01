@@ -72,13 +72,24 @@ def expire_engagement(item):
     return materialize_expiration(item.resource_id)
 
 
+def refund_charge(item):
+    from apps.finance.refunds import process_refund
+    return process_refund(item.resource_id)
+
+
 HANDLERS = {WorkKind.CHECK_CONSISTENCY: check_application,
-    WorkKind.EXPIRE_ENGAGEMENT: expire_engagement}
+    WorkKind.EXPIRE_ENGAGEMENT: expire_engagement,WorkKind.REFUND:refund_charge}
 
 
 def process_due_work(worker, *, max_items=50):
     if type(max_items) is not int or not 1 <= max_items <= 500:
         raise ValueError("max_items must be between 1 and 500")
+    if worker.connection is None or worker.connection.closed:
+        raise WorkerBusy("Worker singleton connection lost")
+    with worker.cursor() as cursor:
+        cursor.execute("SELECT 1")
+    from apps.finance.refunds import scan_refund_work
+    scan_refund_work(limit=max_items)
     processed = 0
     for _ in range(max_items):
         # A lost lock connection aborts; never silently reconnect and proceed

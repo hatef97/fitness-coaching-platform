@@ -42,6 +42,8 @@ def main():
             'DELETE FROM finance_ledgerposting WHERE false',
             'TRUNCATE ONLY finance_ledgerposting',
             'INSERT INTO finance_ledgerposting DEFAULT VALUES',
+            'DELETE FROM finance_refundobligation WHERE false',
+            'TRUNCATE ONLY finance_refundobligation',
         ]
         for statement in statements:
             try:
@@ -59,18 +61,18 @@ def main():
     sys.path.insert(0,'/app')
     import django
     django.setup()
-    from django.db import connection,transaction,ProgrammingError
+    from django.db import connection,transaction,ProgrammingError,IntegrityError
     from apps.accounts.models import User
     from apps.accounts.services import create_public_account
     from apps.coaching.models import CoachOffering,ServicePackage
-    from apps.engagements.models import Engagement
+    from apps.engagements.models import Engagement,WorkItem
     from apps.engagements.commands import domain_transaction,database_now
-    from apps.finance.models import Invoice,MockTransaction,PaymentAttempt,ProviderEvent,LedgerPosting
+    from apps.finance.models import Invoice,MockTransaction,PaymentAttempt,ProviderEvent,LedgerPosting,RefundObligation
     from apps.finance.services import post_transfer,financial_summary
     with connection.cursor() as cursor:
         cursor.execute('SELECT current_database(),current_user')
         if cursor.fetchone()!=(EXPECTED['database'],'fcp_app'):raise RuntimeError('ORM runtime authority mismatch')
-    fixture_models=(User,CoachOffering,ServicePackage,Engagement,Invoice,MockTransaction,PaymentAttempt,ProviderEvent,LedgerPosting)
+    fixture_models=(User,CoachOffering,ServicePackage,Engagement,Invoice,MockTransaction,PaymentAttempt,ProviderEvent,LedgerPosting,RefundObligation,WorkItem)
     before={model._meta.label:model.objects.count() for model in fixture_models}
     orm_denied=0
     marker=uuid4().hex
@@ -111,12 +113,33 @@ def main():
                 if getattr(error.__cause__,'sqlstate',None)!='42501':raise RuntimeError('Unexpected ORM denial') from None
                 orm_denied+=1
             else:raise RuntimeError('Immutable finance ORM update was permitted')
+        engagement.state='CANCELLED';engagement.closure_reason='PARTY_CANCELLATION'
+        engagement.closed_at=database_now();engagement.version=2
+        engagement.save(update_fields=['state','closure_reason','closed_at','version'])
+        post_transfer(kind='HOLD_TO_REFUND_DUE',charge_event_id=event.pk,closure_reference=engagement.pk)
+        debt=RefundObligation.objects.get(charge_event=event)
+        if debt.state!='PENDING' or debt.amount_irr!=1000000:
+            raise RuntimeError('Runtime closure did not preserve full durable debt')
+        try:
+            with transaction.atomic():RefundObligation.objects.filter(pk=debt.pk).update(amount_irr=500000)
+        except IntegrityError as error:
+            if getattr(error.__cause__,'sqlstate',None)!='23514':raise RuntimeError('Unexpected obligation denial') from None
+        else:raise RuntimeError('Refund amount mutation was permitted')
+        refund_fact=MockTransaction.objects.create(kind='REFUND',merchant_request_key=debt.provider_request_key,
+            parent_charge=fact,invoice_reference=invoice.pk,amount_irr=1000000,status='SUCCESS',scenario='SUCCESS',confirmed_at=database_now())
+        refund_event=ProviderEvent.objects.create(provider_transaction_id=refund_fact.pk,event_kind='REFUND_CONFIRMED',
+            invoice=invoice,charge_event=event,amount_irr=1000000,provider_confirmed_at=refund_fact.confirmed_at)
+        post_transfer(kind='REFUND_CONFIRMED',charge_event_id=event.pk,provider_event_id=refund_event.pk)
+        debt.refresh_from_db()
+        if debt.state!='CONFIRMED' or debt.confirmed_event_id!=refund_event.pk or financial_summary(engagement)['refunded_irr']!='1000000':
+            raise RuntimeError('Runtime actual return did not confirm full obligation')
         with connection.cursor() as cursor:cursor.execute('SET CONSTRAINTS ALL IMMEDIATE')
         transaction.set_rollback(True)
     if before!={model._meta.label:model.objects.count() for model in fixture_models}:
         raise RuntimeError('Rolled-back SQL fixtures changed persisted row counts')
     return {'runtime_role':'fcp_app','marked_target':EXPECTED['database'],'sql_mutations_denied':denied,
         'orm_updates_denied':orm_denied,'narrow_posting_actual_success':True,'deferred_constraints_checked':True,
+        'refund_obligation_identity_denied':True,'refund_obligation_actual_full_return':True,
         'all_fixture_rows_rolled_back':True,'scope':'Runtime financial SQL/ORM permissions; not public payment or operational backup acceptance'}
 
 

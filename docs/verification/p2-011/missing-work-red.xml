@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="4.038" timestamp="2026-12-01T17:47:07.859130+00:00" hostname="fa402cc6a21c"><testcase classname="apps.finance.tests.test_refunds" name="test_worker_recovers_missing_refund_work_from_the_durable_debt" time="3.556"><failure message="AssertionError: assert 0 == 1&#10; +  where 0 = &lt;function process_due_work at 0x7ff86f0137f0&gt;(&lt;DatabaseWrapper vendor='postgresql' alias='phase2-worker-lock'&gt;, max_items=10)">apps/finance/tests/test_refunds.py:84: in test_worker_recovers_missing_refund_work_from_the_durable_debt
+    assert process_due_work(worker,max_items=10)==1
+E   AssertionError: assert 0 == 1
+E    +  where 0 = &lt;function process_due_work at 0x7ff86f0137f0&gt;(&lt;DatabaseWrapper vendor='postgresql' alias='phase2-worker-lock'&gt;, max_items=10)</failure></testcase></testsuite></testsuites>

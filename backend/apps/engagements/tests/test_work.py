@@ -23,8 +23,8 @@ def test_worker_rejects_a_second_process_and_recovers_interrupted_work():
 
 @pytest.mark.django_db(transaction=True)
 def test_unimplemented_domain_work_is_truthfully_blocked_without_claiming_success():
-    item = enqueue_work(kind=WorkKind.REFUND, dedupe_key="refund:unimplemented",
-        resource_type="refund", resource_id=uuid4())
+    item = enqueue_work(kind=WorkKind.DELETE_SCOPE, dedupe_key="deletion:unimplemented",
+        resource_type="deletion_scope", resource_id=uuid4())
     with singleton_worker() as worker:
         assert process_due_work(worker, max_items=1) == 1
     item.refresh_from_db()

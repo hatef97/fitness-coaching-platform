@@ -1,0 +1,105 @@
+{
+  "baseline": "34cb4f34b0402a9be3ad0becef429d52d7960cc0",
+  "files": [
+    {
+      "path": "backend/apps/engagements/tests/test_work.py",
+      "sha256": "e87f5434de315f3ad0d3c996670f80c662b34e69749228afd7b55b4677ca1397"
+    },
+    {
+      "path": "backend/apps/engagements/work.py",
+      "sha256": "3c3bf4975464dd4e561b7024f803559d92db26f52896c891decf5295bc60301b"
+    },
+    {
+      "path": "backend/apps/finance/models.py",
+      "sha256": "81653b342d7102253f97535d4aa78ae9816fb78f7a5d7209454edf3f9d090861"
+    },
+    {
+      "path": "backend/apps/finance/services.py",
+      "sha256": "3d9890d666c3b7dbf3d43ac96eac3b50e9c162bfcc145cedc8cb22524f906786"
+    },
+    {
+      "path": "scripts/verify-phase2-finance.py",
+      "sha256": "67b0ecf03dfef225245427c53ad13a02f3e8041c9bb92bd008737396c59bf7d8"
+    },
+    {
+      "path": "backend/apps/finance/apps.py",
+      "sha256": "a500043546cee5d90f3888dd3ee9405ca05d94c19e6df8518bce5147fd6df119"
+    },
+    {
+      "path": "backend/apps/finance/mock_gateway.py",
+      "sha256": "13f357dec77e40eb75fb39152e44fb63faf23f9cb2b8755a6c9291463eb5b2f4"
+    },
+    {
+      "path": "backend/apps/finance/refunds.py",
+      "sha256": "1f506c0b23b0013ed91631f91064ff05aad653f39942af9393e481520a02ca93"
+    },
+    {
+      "path": "backend/apps/finance/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/apps/finance/management/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/apps/finance/migrations/0001_initial.py",
+      "sha256": "91b3eff93c0d1959fdcbd546c21f6b08a95a16aa0e2fa5ab3180e29794e76777"
+    },
+    {
+      "path": "backend/apps/finance/migrations/0002_invoice_integrity.py",
+      "sha256": "8aecea1899155eb31383699379d35166073adbb69104da3c3b620b1ae33de51f"
+    },
+    {
+      "path": "backend/apps/finance/migrations/0003_accepted_invoice_constraint.py",
+      "sha256": "2981c3ab6f681eafb8fd0be92a4b4be8dabff0655449ebf05730983e43db8392"
+    },
+    {
+      "path": "backend/apps/finance/migrations/0004_mocktransaction.py",
+      "sha256": "6b2a3662be67f122744850fbbb4f29a61a3f9a723512e1e0f0a45937166b0de9"
+    },
+    {
+      "path": "backend/apps/finance/migrations/0005_mock_fact_integrity.py",
+      "sha256": "12865ac88c087492bc491f4bd2df39d36766dfb980698ec38b758ed4f75a3722"
+    },
+    {
+      "path": "backend/apps/finance/migrations/0006_paymentattempt_providerevent_ledgerposting_and_more.py",
+      "sha256": "3cd6baf3c2a9b1f6e17283be0696804faf11d1bbdae672bbe16afd317eadc0fd"
+    },
+    {
+      "path": "backend/apps/finance/migrations/0007_verified_financial_integrity.py",
+      "sha256": "327a24976a392ebf7f36ac6ffe5ced608a12da2192248c3046c68af9a3386e00"
+    },
+    {
+      "path": "backend/apps/finance/migrations/0008_refundobligation.py",
+      "sha256": "22a128fd9c88ecba7f1e0a11ad6de93673246c7f7eeaac3dc0356ac3a8325950"
+    },
+    {
+      "path": "backend/apps/finance/migrations/0009_refund_obligation_integrity.py",
+      "sha256": "b1ecaae5f836d05df87b9e989f6dec3bf92e813eeabc1fc47291a1e7b63d8060"
+    },
+    {
+      "path": "backend/apps/finance/migrations/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/apps/finance/tests/test_charge_ledger.py",
+      "sha256": "546e2e885f0d52f74a45ea2d4754c35ed26f255ef6254cfd682de99ce25c92f9"
+    },
+    {
+      "path": "backend/apps/finance/tests/test_mock_adapter.py",
+      "sha256": "166dafcde4c69853da78cbabd73a29daba64d96624ac370113fe5e6fe868f606"
+    },
+    {
+      "path": "backend/apps/finance/tests/test_refunds.py",
+      "sha256": "009dddc8f406af9cfa646d9f2fec66e2694b213c3fed722ce8a527a6770b6d8a"
+    },
+    {
+      "path": "backend/apps/finance/management/commands/retry_phase2_refund.py",
+      "sha256": "c165b95647274bed6d8456c7f587a23fbea4d070b660d9370d2451eb23f9b279"
+    },
+    {
+      "path": "backend/apps/finance/management/commands/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

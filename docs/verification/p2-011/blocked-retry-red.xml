@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="4.126" timestamp="2026-12-01T17:51:15.222938+00:00" hostname="c5b69bf73128"><testcase classname="apps.finance.tests.test_refunds" name="test_operator_can_retry_existing_blocked_debt_without_discretionary_refund" time="3.603"><failure message="django.core.management.base.CommandError: Unknown command: 'retry_phase2_refund'">/opt/venv/lib/python3.14/site-packages/django/core/management/__init__.py:110: in call_command
+    app_name = get_commands()[command_name]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'retry_phase2_refund'
+
+During handling of the above exception, another exception occurred:
+apps/finance/tests/test_refunds.py:242: in test_operator_can_retry_existing_blocked_debt_without_discretionary_refund
+    call_command('retry_phase2_refund',obligation_id=str(debt.pk))
+/opt/venv/lib/python3.14/site-packages/django/core/management/__init__.py:112: in call_command
+    raise CommandError("Unknown command: %r" % command_name)
+E   django.core.management.base.CommandError: Unknown command: 'retry_phase2_refund'</failure></testcase></testsuite></testsuites>

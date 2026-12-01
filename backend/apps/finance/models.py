@@ -126,3 +126,23 @@ class LedgerPosting(models.Model):
             models.UniqueConstraint(fields=['source_charge_event'],condition=models.Q(kind='HOLD_TO_REFUND_DUE'),name='ledger_one_move_per_charge')]
         indexes=[models.Index(fields=['invoice','occurred_at','id'],name='ledger_invoice_history_idx'),
             models.Index(fields=['source_charge_event','kind'],name='ledger_charge_kind_idx')]
+
+
+class RefundObligation(models.Model):
+    id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
+    charge_event=models.OneToOneField(ProviderEvent,on_delete=models.PROTECT,related_name='refund_obligation')
+    invoice=models.ForeignKey(Invoice,on_delete=models.PROTECT,related_name='refund_obligations')
+    amount_irr=models.BigIntegerField()
+    provider_request_key=models.CharField(max_length=100,unique=True)
+    state=models.CharField(max_length=16,default='PENDING',choices=[(s,s) for s in ['PENDING','RUNNING','CONFIRMED']])
+    confirmed_event=models.OneToOneField(ProviderEvent,null=True,on_delete=models.PROTECT,related_name='confirmed_obligation')
+    last_error_code=models.CharField(max_length=40,blank=True,default='')
+    created_at=models.DateTimeField(default=Now,db_default=Now())
+    updated_at=models.DateTimeField(default=Now,db_default=Now())
+
+    class Meta:
+        constraints=[models.CheckConstraint(condition=models.Q(amount_irr__gt=0),name='refund_positive_amount'),
+            models.CheckConstraint(condition=models.Q(state__in=['PENDING','RUNNING','CONFIRMED']),name='refund_state_valid'),
+            models.CheckConstraint(condition=models.Q(state='CONFIRMED',confirmed_event__isnull=False)|
+                models.Q(state__in=['PENDING','RUNNING'],confirmed_event__isnull=True),name='refund_confirmation_coherent')]
+        indexes=[models.Index(fields=['state','updated_at','id'],name='refund_pending_updated_idx')]

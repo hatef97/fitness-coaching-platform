@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="4.641" timestamp="2026-12-01T17:44:08.541888+00:00" hostname="d09fc3d09057"><testcase classname="apps.finance.tests.test_refunds" name="test_refundable_capture_creates_one_full_durable_obligation_and_work" time="3.448" /><testcase classname="apps.finance.tests.test_refunds" name="test_worker_returns_actual_full_refund_and_duplicate_execution_has_no_effect" time="0.715"><failure message="AssertionError: assert ('PENDING' == 'CONFIRMED'&#10;  &#10;  - CONFIRMED&#10;  + PENDING)">apps/finance/tests/test_refunds.py:42: in test_worker_returns_actual_full_refund_and_duplicate_execution_has_no_effect
+    assert debt.state=='CONFIRMED' and debt.confirmed_event.amount_irr==900000
+E   AssertionError: assert ('PENDING' == 'CONFIRMED'
+E     
+E     - CONFIRMED
+E     + PENDING)</failure></testcase></testsuite></testsuites>
