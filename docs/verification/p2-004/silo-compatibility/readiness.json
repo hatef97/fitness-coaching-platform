@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-02T16:13:13.770127+00:00",
+  "checks": [
+    {
+      "elapsed_attempt": 0,
+      "status": [
+        "starting",
+        "starting"
+      ],
+      "exit_code": 0
+    },
+    {
+      "elapsed_attempt": 1,
+      "status": [
+        "starting",
+        "starting"
+      ],
+      "exit_code": 0
+    },
+    {
+      "elapsed_attempt": 2,
+      "status": [
+        "healthy",
+        "healthy"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

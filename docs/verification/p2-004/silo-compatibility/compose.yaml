@@ -1,0 +1,78 @@
+# Evaluation only. Not the application's approved dependency configuration.
+services:
+  initialize:
+    profiles: [setup]
+    image: fcp-phase2-backend-test
+    user: "0:0"
+    command:
+      - python
+      - -c
+      - |
+        import os,pathlib
+        for value in ['/candidate','/recovery']:
+            path=pathlib.Path(value)
+            if list(path.iterdir()):raise RuntimeError('Fresh evaluation volumes required')
+        for value in ['/candidate','/recovery']:
+            os.chown(value,10001,10001)
+            os.chmod(value,0o700)
+        print('Two fresh evaluation volumes initialized; no existing data targeted')
+    volumes: [candidate_data:/candidate, recovery_data:/recovery]
+    network_mode: none
+    mem_limit: 96m
+  storage: &storage
+    image: docker.io/pgsty/silo@sha256:a72e17773bdeb151999f9bf9d3bd842fb03850a577b730ab8c63343bb1f468fd
+    user: "10001:10001"
+    command: ["--config-dir", "/tmp/.silo", "server", "/data", "--address", ":9000", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER_FILE: /run/secrets/root_user
+      MINIO_ROOT_PASSWORD_FILE: /run/secrets/root_password
+      MINIO_BROWSER: "off"
+      GOMAXPROCS: "2"
+      GOMEMLIMIT: 192MiB
+    secrets: [root_user, root_password]
+    volumes: [candidate_data:/data]
+    networks: [private]
+    mem_limit: 384m
+    read_only: true
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    healthcheck:
+      test: ["CMD", "/usr/bin/silo", "healthcheck"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    security_opt: ["no-new-privileges:true"]
+  recovery:
+    <<: *storage
+    volumes: [recovery_data:/data]
+  check:
+    profiles: [check]
+    image: fcp-phase2-backend-test
+    command: ["python", "/proof/check.py"]
+    environment:
+      FCP_COMPAT_PROJECT: ${COMPOSE_PROJECT_NAME:?}
+      FCP_DATA_ENVIRONMENT_ID: ${COMPOSE_PROJECT_NAME:?}
+      PYTHONPATH: /app
+      PYTHONDONTWRITEBYTECODE: "1"
+    secrets: [root_user, root_password, app_user, app_password, assessment_key, backup_key]
+    volumes:
+      - ./check.py:/proof/check.py:ro
+      - ./large-object.py:/proof/large-object.py:ro
+      - ${FCP_REPOSITORY_ROOT:?}/backend:/app:ro
+      - ${FCP_STATE_DIR:?}/target.json:/proof/target.json:ro
+    networks: [private]
+    mem_limit: 192m
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    security_opt: ["no-new-privileges:true"]
+networks:
+  private: {internal: true}
+volumes:
+  candidate_data: {}
+  recovery_data: {}
+secrets:
+  root_user: {file: "${FCP_STATE_DIR:?}/secrets/root_user"}
+  root_password: {file: "${FCP_STATE_DIR:?}/secrets/root_password"}
+  app_user: {file: "${FCP_STATE_DIR:?}/secrets/app_user"}
+  app_password: {file: "${FCP_STATE_DIR:?}/secrets/app_password"}
+  assessment_key: {file: "${FCP_STATE_DIR:?}/secrets/assessment_key"}
+  backup_key: {file: "${FCP_STATE_DIR:?}/secrets/backup_key"}

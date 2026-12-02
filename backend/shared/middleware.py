@@ -5,6 +5,7 @@ from django.http import JsonResponse
 from django.core.exceptions import RequestDataTooBig
 from shared.api import error_body
 from shared.network import canonical_ip
+from apps.assessments.upload_boundary import assessment_upload
 
 
 class ApiRequestMiddleware:
@@ -13,7 +14,8 @@ class ApiRequestMiddleware:
 
     def __call__(self, request):
         request.request_id = str(uuid.uuid4())
-        if request.path.startswith("/api/") and request.method not in {"GET", "HEAD", "OPTIONS"}:
+        if (request.path.startswith("/api/") and request.method not in {"GET", "HEAD", "OPTIONS"}
+                and not assessment_upload(request.method,request.path,request.META.get('CONTENT_TYPE',''))):
             try:
                 if len(request.body) > 16384:
                     raise RequestDataTooBig

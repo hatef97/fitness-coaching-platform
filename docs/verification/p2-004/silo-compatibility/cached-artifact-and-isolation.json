@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-02T16:21:22.033106+00:00",
+  "reference": "docker.io/pgsty/silo@sha256:a72e17773bdeb151999f9bf9d3bd842fb03850a577b730ab8c63343bb1f468fd",
+  "image_id": "sha256:b66fc699ae680f7fe8a0b5ec374a16fedfc9141da92d07ca845f0e0a8827c09a",
+  "repo_digests": [
+    "pgsty/silo@sha256:a72e17773bdeb151999f9bf9d3bd842fb03850a577b730ab8c63343bb1f468fd"
+  ],
+  "platform": "linux/amd64",
+  "created": "2026-11-12T05:38:26.686249235Z",
+  "labels": {
+    "maintainer": "PGSTY <https://silo.pgsty.com>",
+    "org.opencontainers.image.created": "2026-11-12T05:17:26Z",
+    "org.opencontainers.image.description": "S3-Interface Libre Object Storage (distroless)",
+    "org.opencontainers.image.licenses": "AGPL-3.0-or-later",
+    "org.opencontainers.image.revision": "44e848fedf8cec3d8c0da4b1aa8422390a2b7a8b",
+    "org.opencontainers.image.source": "https://github.com/pgsty/silo",
+    "org.opencontainers.image.title": "Silo",
+    "org.opencontainers.image.url": "https://silo.pgsty.com",
+    "org.opencontainers.image.version": "RELEASE.2026-11-12T00-00-00Z"
+  },
+  "binary_version": {
+    "command": [
+      "docker",
+      "exec",
+      "fcp-silo-compat-850394ed9b86-storage-1",
+      "/usr/bin/silo",
+      "--version"
+    ],
+    "exit_code": 0,
+    "stdout": "silo version RELEASE.2026-11-12T00-00-00Z (commit-id=44e848fedf8cec3d8c0da4b1aa8422390a2b7a8b)\nRuntime: go1.27.4 linux/amd64\nLicense: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html\nCopyright: 2015-2025 MinIO, Inc.\nModifications: Copyright 2025-2026 PGSTY\nSource compatibility: based on MinIO technology\n",
+    "stderr": ""
+  },
+  "evaluation_containers": [
+    {
+      "name": "/fcp-silo-compat-850394ed9b86-storage-1",
+      "image_id": "sha256:b66fc699ae680f7fe8a0b5ec374a16fedfc9141da92d07ca845f0e0a8827c09a",
+      "user": "10001:10001",
+      "health": "healthy",
+      "read_only_rootfs": true,
+      "port_bindings": {},
+      "networks": [
+        "fcp-silo-compat-850394ed9b86_private"
+      ],
+      "volumes": [
+        {
+          "name": "fcp-silo-compat-850394ed9b86_candidate_data",
+          "destination": "/data"
+        }
+      ]
+    },
+    {
+      "name": "/fcp-silo-compat-850394ed9b86-recovery-1",
+      "image_id": "sha256:b66fc699ae680f7fe8a0b5ec374a16fedfc9141da92d07ca845f0e0a8827c09a",
+      "user": "10001:10001",
+      "health": "healthy",
+      "read_only_rootfs": true,
+      "port_bindings": {},
+      "networks": [
+        "fcp-silo-compat-850394ed9b86_private"
+      ],
+      "volumes": [
+        {
+          "name": "fcp-silo-compat-850394ed9b86_recovery_data",
+          "destination": "/data"
+        }
+      ]
+    }
+  ],
+  "evaluation_source_sha256": {
+    "compose.yaml": "affa7d4ce17682387c2673c244255ed5b70aa1ac06bf9e779ad4da9f66037a34",
+    "check.py": "3f82ebbccacdb642a1ab57d96cf601ab46424df6605dbd966d609bb1f5ae0eec",
+    "large-object.py": "ad8c751ffee4dae513212a4633db7bfc900be5ae04916be0f3e2edb8d17668bf"
+  },
+  "claim_limit": "Cached image metadata/binary identity matched official publication; not independent reproducible build or publisher signature verification"
+}

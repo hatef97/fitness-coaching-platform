@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-02T16:08:22.300767+00:00",
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network=none",
+    "--memory=128m",
+    "fcp-phase2-backend-test",
+    "python",
+    "-c",
+    "import inspect,json;from importlib.metadata import version;from minio import MinioAdmin;print(json.dumps({'minio':version('minio'),'cryptography':version('cryptography'),'python':__import__('sys').version,'admin_signature':str(inspect.signature(MinioAdmin))}))"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"minio\": \"7.2.20\", \"cryptography\": \"50.0.2\", \"python\": \"3.14.10 (main, Nov  5 2026, 07:59:38) [GCC 12.2.0]\", \"admin_signature\": \"(*, endpoint: 'str', credentials: 'Provider', region: 'str' = '', secure: 'bool' = True, cert_check: 'bool' = True, http_client: 'Optional[PoolManager]' = None)\"}\n",
+  "stderr": ""
+}

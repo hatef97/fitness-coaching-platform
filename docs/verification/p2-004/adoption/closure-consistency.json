@@ -1,0 +1,24 @@
+{
+  "ticket_count": 28,
+  "statuses": {
+    "complete": 16,
+    "not-started": 12
+  },
+  "p004": "complete",
+  "next": "P2-017",
+  "references": {
+    "docs/specifications/phase-2-specification.md": {
+      "unique_current": 98,
+      "unchanged_identifiers": true
+    },
+    "docs/specifications/phase-2-acceptance-checklist.md": {
+      "unique_current": 98,
+      "unchanged_identifiers": true
+    },
+    ".scratch/phase-2/coverage.md": {
+      "unique_current": 98,
+      "unchanged_identifiers": true
+    }
+  },
+  "historical_phase1_diff": []
+}

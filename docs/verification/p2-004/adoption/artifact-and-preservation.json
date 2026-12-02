@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-02T17:11:38.026262+00:00",
+  "observations": [
+    {
+      "command": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{.Image}} {{.State.Health.Status}} {{json .HostConfig.PortBindings}}",
+        "fcp-p2-test-silo-1"
+      ],
+      "exit_code": 0,
+      "stdout": "sha256:b66fc699ae680f7fe8a0b5ec374a16fedfc9141da92d07ca845f0e0a8827c09a healthy {}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "exec",
+        "fcp-p2-test-silo-1",
+        "/usr/bin/silo",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "silo version RELEASE.2026-11-12T00-00-00Z (commit-id=44e848fedf8cec3d8c0da4b1aa8422390a2b7a8b)\nRuntime: go1.27.4 linux/amd64\nLicense: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html\nCopyright: 2015-2025 MinIO, Inc.\nModifications: Copyright 2025-2026 PGSTY\nSource compatibility: based on MinIO technology\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--name-only",
+        "HEAD",
+        "--",
+        ".scratch/phase-1",
+        "docs/releases",
+        "docs/verification/p1-019",
+        ".scratch/phase-2/issues/P2-015-secured-read-only-commercial-financial-and-audit-admin.md"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "fresh_registry_pull_verified": false,
+  "signature_verified": false,
+  "attestation_verified": false,
+  "specialized_security_testing": false,
+  "license_source_raw_download": "Windows curl35 TLS revocation-server unavailable; no license file fabricated; tagged LICENSE viewed through official web source; actual offline source/license packaging still P2-024"
+}

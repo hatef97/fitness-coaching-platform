@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-02T17:19:10.390297+00:00",
+  "base": "91d8fb873350f9b9b3be4c5a85a8a28e54399f73",
+  "files": {
+    "backend/apps/assessments/file_grants.py": "13a050f843a88aa581c8b24e71590ca74dfa5e0de28d4b8fa833feba5b88a459",
+    "backend/apps/assessments/object_store.py": "5947cc940de37ff281b20bff80e920a736a96efa7574c4cc1e8140489259eb6d",
+    "backend/apps/assessments/tests/file_gateway_fixture.py": "abbc7f42c11a831b4d616c94ae04ee9282fbaf1d2430404aee2e6111fa814da4",
+    "backend/apps/assessments/tests/test_file_grants.py": "90769381a0f564a1c33cdaef79d7ee0acce8ca3a6dc2f8e9ee6829c42b8b689d",
+    "backend/apps/assessments/tests/test_object_store.py": "450da9ba02182756d80f53e6f6f2238a84df6c4fbabf6cb6e2c3b3912ac1ade4",
+    "backend/apps/assessments/tests/test_upload_boundary.py": "4c8346d3863776c777d194ee346954daa89fd65bde36c8edf9d663ea5dd9a1fa",
+    "backend/apps/assessments/upload_boundary.py": "7f3b224385bd2e574e4f769258eb01f7937ccb042092e396ed28f758c1157900",
+    "backend/config/asgi.py": "08b1f898b0f07f1b5ea56a22030957e253394eb77297003b55838d5910856d67",
+    "backend/config/settings/base.py": "7a949bc88878d4e55cbc7dc41753169b3a60ab6f40cc89b7eba7dfac8aad707d",
+    "backend/shared/middleware.py": "7896fa5cc7b615931e06ab70adcaca7c31a1ee5a9bb2e32ca54b7508873abb59",
+    "infra/compose.phase2-browser.yaml": "339b1da86878d1eda264fc84497072c1e59928bd95d43f4c5a7ec73f3dcc0057",
+    "infra/compose.phase2-storage-tests.yaml": "a655eb8918bdc2571da2cf27f7f2cf33d39cdf2622aab73a53ed86afef1a0710",
+    "infra/compose.phase2-storage.yaml": "b8b8b420d78eaa85f59d1c64a2772c75969d42602cbc27f7c64cb4e0020b3a9b",
+    "scripts/prepare-phase2-storage.py": "d5216d673473e922643fd161d1f480c2fb655121a3dca82e96e99125b8f4c642"
+  },
+  "implementation_files_changed_since_independent_review": [
+    "backend/apps/assessments/tests/test_object_store.py"
+  ],
+  "change_explanation": "Only test_object_store.py gains a repeat-deletion assertion; final45-case real-service regression covers it. Current status/evidence/notices are subsequent documentation edits."
+}

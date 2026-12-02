@@ -1,0 +1,16 @@
+{
+  "started": "2026-12-02T16:13:17.453468+00:00",
+  "finished": "2026-12-02T16:13:21.106107+00:00",
+  "command": [
+    "docker",
+    "stats",
+    "--no-stream",
+    "--format",
+    "{{.Name}} {{.MemUsage}} {{.CPUPerc}}",
+    "fcp-silo-compat-850394ed9b86-storage-1",
+    "fcp-silo-compat-850394ed9b86-recovery-1"
+  ],
+  "exit_code": 0,
+  "stdout": "fcp-silo-compat-850394ed9b86-storage-1 166.6MiB / 384MiB 0.14%\nfcp-silo-compat-850394ed9b86-recovery-1 165.1MiB / 384MiB 0.11%\n",
+  "stderr": ""
+}

@@ -1,5 +1,7 @@
 # Signed application grants in front of private MinIO
 
+**Current storage authority: owner approved2026-12-02:** [ADR0010](0010-proposed-silo-academic-storage.md) selects PGSTY SILO RELEASE.2026-11-12T00-00-00Z-distroless at the exact published multi-platform manifest digest sha256:a72e17773bdeb151999f9bf9d3bd842fb03850a577b730ab8c63343bb1f468fd. SILO is a MinIO-derived S3-compatible fork, NOT official MinIO. Academic qualification EXT-03 requires professor confirmation, not yet obtained. Keep minio==7.2.20, CP2-01v0.2.1/current authorization/encryption/30-day retention/effective-deletion-derived7-day expiry and all acceptance IDs/outcomes. Earlier evaluation-only/adoption-pending statements retain their historical scope and no longer block implementation. P2-024 must prove clean pinned installation or verified license-compliant offline installation before final delivery; no fresh pull/signature/attestation verification is inferred.
+
 **CP2-01 v0.2 revision:** approved in principle with owner conditions; final contract review pending; not implemented. Signed application gateway and all current authorization checks remain for EVERY NEW request, including old links, retries and range requests. An already-authorized in-flight response may complete after revocation. Per-chunk checks/journal barriers are superseded; no direct public/object-store URL is introduced. See [ADR0009](0009-cp2-01-academic-operational-boundaries.md) and [amendment](../specifications/phase-2-amendment-01-academic-simplification.md).
 
 ## Historical approved decision before CP2-01

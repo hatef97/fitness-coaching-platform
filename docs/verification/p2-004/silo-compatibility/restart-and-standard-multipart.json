@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-02T16:17:56.268054+00:00",
+  "operations": [
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\.local\\fcp-silo-compat-850394ed9b86\\compose.env",
+        "-f",
+        "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\docs\\verification\\p2-004\\silo-compatibility\\compose.yaml",
+        "restart",
+        "storage",
+        "recovery"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Container fcp-silo-compat-850394ed9b86-recovery-1  Restarting\nContainer fcp-silo-compat-850394ed9b86-storage-1  Restarting\nContainer fcp-silo-compat-850394ed9b86-recovery-1  Started\nContainer fcp-silo-compat-850394ed9b86-storage-1  Started\n"
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\.local\\fcp-silo-compat-850394ed9b86\\compose.env",
+        "-f",
+        "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\docs\\verification\\p2-004\\silo-compatibility\\compose.yaml",
+        "run",
+        "--rm",
+        "--no-deps",
+        "check",
+        "python",
+        "/proof/large-object.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"bucket_and_scoped_identity_survive_restart\": true, \"deleted_object_absent\": true, \"limitation\": \"Synthetic opaque size proof; not validation of a 10MiB JPEG/PNG/PDF or Django upload quota acceptance\", \"normal_sdk_multipart_roundtrip\": true, \"plaintext_bytes\": 10485760, \"stored_envelope_bytes\": 13981139}\n",
+      "stderr": ""
+    }
+  ],
+  "boundary": "Only fresh isolated evaluation services restarted; original services/volumes untouched"
+}

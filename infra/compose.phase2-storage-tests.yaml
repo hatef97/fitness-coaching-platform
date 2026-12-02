@@ -1,0 +1,20 @@
+services:
+  test_runner:
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    environment:
+      FCP_STORAGE_TEST: "1"
+      FCP_STORAGE_ENDPOINT: silo:9000
+      FCP_STORAGE_BUCKET: fcp-phase2-private
+      FCP_STORAGE_TLS: "0"
+      FCP_DATA_ENVIRONMENT_ID: fcp-p2-test
+      FCP_STORAGE_ACCESS_KEY_FILE: /run/secrets/storage_access
+      FCP_STORAGE_SECRET_KEY_FILE: /run/secrets/storage_secret
+    secrets: [storage_access, storage_secret]
+    networks: [default, storage_test]
+networks:
+  storage_test:
+    external: true
+    name: fcp-p2-test_phase2_private
+secrets:
+  storage_access: {file: "${FCP_STORAGE_STATE_DIR:?}/secrets/minio_app_access"}
+  storage_secret: {file: "${FCP_STORAGE_STATE_DIR:?}/secrets/minio_app_secret"}

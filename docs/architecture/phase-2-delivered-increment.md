@@ -2,6 +2,12 @@
 
 2026-11-26. This document distinguishes actual increments from the [approved proposed design](../specifications/phase-2-technical-plan.md). [README](../../README.md) remains the sole current-status entry point. No Phase2 academic release is complete.
 
+## P2-004 approved private storage foundation
+
+Owner-approved SILO uses the exact multi-platform manifest in [ADR0010](../adr/0010-proposed-silo-academic-storage.md), a new separate volume and internal-only Docker service; it is a MinIO-derived S3-compatible fork, not official MinIO. SDK7.2.20 remains locked. A narrow `assessments.object_store` isolates bounded ciphertext IO from the short PostgreSQL gate and current domain authorization. Guarded provisioning rejects unexpected bucket policy/versioning and scopes runtime credentials to the owned environment namespace. Existing MinIO data/services remain preserved; no fresh registry/signature/attestation proof is inferred. EXT-03 professor confirmation and P2-024 clean-install/offline proof remain outstanding.
+
+`config.asgi` wraps Django with an exact-route multipart body/admission/time guard; other API routes retain16KiB limits. Upload opt-in requires actual64MiB-or-smaller tmpfs, two admitted requests, one Uvicorn worker/16connection admission and bounded temporary copying. Interrupted body reads close the real Django spool before cancellation propagates. Authentication/CSRF/ownership still precede protected media processing/storage. Signed application grants bind current actor/session/file/epoch/revision; a real current-consent/SILO gateway fixture verifies the foundation without exposing product file routes.017/018 still own full upload/attachment access and019-022 durable cleanup/backup/restoration. No table/migration/new dependency is introduced. [Actual evidence, independent axes and limitations](../verification/p2-004/README.md).
+
 ## P2-016 active private assessment increment
 
 `assessments.active` owns bounded active draft/share/sensitive-withdraw commands through the existing engagements command boundary. It follows current PublicSession→global PG gate→sorted Users→Offering→Engagement→sections/current grants; receipts keep only opaque resource/HMAC references. Existing INITIAL withdrawal/eligibility loss/financial closure remain canonical owning-domain operations. A retained underage draft is revalidated at share-time; its rejected share rolls back, then canonical eligibility loss commits separately. No sensitive value is copied into financial/audit records.

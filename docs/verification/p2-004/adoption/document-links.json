@@ -1,0 +1,9 @@
+{
+  "files_checked": 32,
+  "missing": [
+    {
+      "file": "docs/verification/p2-004/adoption/adr0010-owner-reviewed-proposal.md",
+      "reference": "../verification/p2-004/silo-compatibility/README.md"
+    }
+  ]
+}

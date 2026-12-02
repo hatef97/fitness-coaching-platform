@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-02T17:01:59.469179+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_file_grants.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/signed-grant-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n___ test_grant_requires_the_same_current_actor_session_attachment_and_epoch ____\napps/assessments/tests/test_file_grants.py:9: in test_grant_requires_the_same_current_actor_session_attachment_and_epoch\n    from apps.assessments.file_grants import FileGrantContext,issue_file_grant,verify_file_grant\nE   ModuleNotFoundError: No module named 'apps.assessments.file_grants'\n=========================== short test summary info ============================\nFAILED apps/assessments/tests/test_file_grants.py::test_grant_requires_the_same_current_actor_session_attachment_and_epoch\n1 failed in 0.18s\n",
+  "stderr": ""
+}

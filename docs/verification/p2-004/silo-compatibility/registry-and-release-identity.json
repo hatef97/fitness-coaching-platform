@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-02T16:19:28.254295+00:00",
+  "prior_python_metadata_request": "Cancelled after excessive network wait; no result claimed; no Docker service affected",
+  "scope": "Public registry metadata, bounded curl requests only",
+  "registry": {
+    "available": false,
+    "error_type": "RuntimeError",
+    "limitation": "Official published digest plus local cached metadata remain available; anonymous registry roundtrip not verified"
+  }
+}

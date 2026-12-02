@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-02T17:06:21.112055+00:00",
+  "operations": [
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        ".local/phase2-test/compose.env",
+        "-f",
+        "infra/compose.phase2-test.yaml",
+        "-f",
+        "infra/compose.phase2-storage.yaml",
+        "-f",
+        "infra/compose.phase2-browser.yaml",
+        "config",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        ".local/phase2-test/compose.env",
+        "-f",
+        "infra/compose.phase2-test.yaml",
+        "-f",
+        "infra/compose.phase2-storage.yaml",
+        "-f",
+        "infra/compose.phase2-browser.yaml",
+        "run",
+        "--rm",
+        "--no-deps",
+        "silo_bootstrap"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"private_bucket\": true, \"runtime_identity\": \"only fcp-p2-test namespace; no bucket administration\", \"versioning\": \"disabled\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        ".local/phase2-test/compose.env",
+        "-f",
+        "infra/compose.phase2-test.yaml",
+        "-f",
+        "infra/compose.phase2-storage.yaml",
+        "-f",
+        "infra/compose.phase2-browser.yaml",
+        "up",
+        "-d",
+        "--no-deps",
+        "backend_browser"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Container fcp-p2-test-backend_browser-1  Recreate\nContainer fcp-p2-test-backend_browser-1  Recreated\nContainer fcp-p2-test-backend_browser-1  Starting\nContainer fcp-p2-test-backend_browser-1  Started\n"
+    }
+  ]
+}

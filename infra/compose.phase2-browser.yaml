@@ -2,7 +2,7 @@ services:
   backend_browser:
     profiles: [browser]
     image: fcp-phase2-backend-test
-    command: ["uvicorn", "config.asgi:application", "--host", "0.0.0.0", "--port", "8000", "--no-proxy-headers"]
+    command: ["uvicorn", "config.asgi:application", "--host", "0.0.0.0", "--port", "8000", "--no-proxy-headers", "--workers", "1", "--limit-concurrency", "16"]
     environment:
       DJANGO_SETTINGS_MODULE: config.settings.phase2_browser
       FCP_ENVIRONMENT: test
@@ -23,8 +23,15 @@ services:
       FCP_DATA_ENVIRONMENT_ID: fcp-p2-test
       FCP_ASSESSMENT_KEY_FILE: /run/secrets/assessment_key
       FCP_BACKUP_KEY_FILE: /run/secrets/backup_key
+      TMPDIR: /tmp
+      FCP_PRIVATE_UPLOADS_ENABLED: "1"
+      FCP_STORAGE_ENDPOINT: silo:9000
+      FCP_STORAGE_BUCKET: fcp-phase2-private
+      FCP_STORAGE_TLS: "0"
+      FCP_STORAGE_ACCESS_KEY_FILE: /run/secrets/minio_app_access
+      FCP_STORAGE_SECRET_KEY_FILE: /run/secrets/minio_app_secret
       ADMIN_MFA_KEY_FILE: /run/secrets/browser_admin_mfa_key
-    secrets: [database_password, django_secret, browser_jwt_key, browser_limiter_pepper, assessment_key, backup_key, browser_admin_mfa_key]
+    secrets: [database_password, django_secret, browser_jwt_key, browser_limiter_pepper, assessment_key, backup_key, browser_admin_mfa_key, minio_app_access, minio_app_secret]
     volumes:
       - ../backend:/app:ro
     networks: [phase2_private, phase2_browser_edge]
@@ -33,8 +40,8 @@ services:
       interval: 3s
       timeout: 3s
       retries: 20
-    mem_limit: 192m
-    tmpfs: ["/tmp:size=24m,mode=1777"]
+    mem_limit: 384m
+    tmpfs: ["/tmp:size=64m,mode=1777"]
     security_opt: ["no-new-privileges:true"]
   frontend_browser:
     profiles: [browser]

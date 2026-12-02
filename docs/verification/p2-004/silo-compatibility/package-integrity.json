@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-02T16:25:40.757793+00:00",
+  "branch": "phase-2",
+  "head": "91d8fb873350f9b9b3be4c5a85a8a28e54399f73",
+  "sha256": {
+    "docs/adr/0010-proposed-silo-academic-storage.md": "6467341969a41d043e536049da50b77010d27f961ba99626dbed410143373ba2",
+    "docs/verification/p2-004/silo-compatibility/cached-artifact-and-isolation.json": "28da676e7c8770f855043caf480d13f79a7ead8681edda0c59a54d29cc50eaa8",
+    "docs/verification/p2-004/silo-compatibility/cached-client-environment.json": "fdeeb222e5c0e519c35b6b8b4a7b72b7fe4e9899fb036c22efb3f6950c240816",
+    "docs/verification/p2-004/silo-compatibility/check.py": "3f82ebbccacdb642a1ab57d96cf601ab46424df6605dbd966d609bb1f5ae0eec",
+    "docs/verification/p2-004/silo-compatibility/compose-validation.json": "a163384391bf0a3426f4f179ef480baf5947890e003be7d26cd8a4c5ce691bce",
+    "docs/verification/p2-004/silo-compatibility/compose.yaml": "affa7d4ce17682387c2673c244255ed5b70aa1ac06bf9e779ad4da9f66037a34",
+    "docs/verification/p2-004/silo-compatibility/evaluation-services-stopped.json": "4e0f4a4a1f3214da8093605ef42f323d52189cead046fe72ae183d9ae4328ba4",
+    "docs/verification/p2-004/silo-compatibility/fresh-preparation-helper.json": "d9fcffa6d25f28318c464b827239ec5e8db3b3d175eca0d724463cce68bd560d",
+    "docs/verification/p2-004/silo-compatibility/fresh-volume-initialization.json": "a88aa3a95e9e94870407b6aa6e364b75fc1105160e8059ecd2c06ec015973afa",
+    "docs/verification/p2-004/silo-compatibility/large-object.py": "ad8c751ffee4dae513212a4633db7bfc900be5ae04916be0f3e2edb8d17668bf",
+    "docs/verification/p2-004/silo-compatibility/prepare-evaluation.py": "3c0605f9c5e454ff8ffde8c5b3ce1738762a4e806c84ac8b73089279cef95d1c",
+    "docs/verification/p2-004/silo-compatibility/preservation-baseline.json": "4bc3e720f97acfcca5e1c94258207146bc5ae03e611f56f8f60dc23af3173918",
+    "docs/verification/p2-004/silo-compatibility/preservation-verification.json": "6795ece1409eebe81d524e4d84e12c6d06efa787d2be9da48928f9c3e6307812",
+    "docs/verification/p2-004/silo-compatibility/primary-source-notes.md": "6d6fc3c4e7e404b72d7eb572bebe9fa6de36cb73f11f4e029091038127817050",
+    "docs/verification/p2-004/silo-compatibility/readiness.json": "01b058484e116602eb17aa87c23e4a14c8fa885349ef7cb8ce418f2a1b3b0b3f",
+    "docs/verification/p2-004/silo-compatibility/README.md": "fbe2acdfe1021b5a4396ad696512ac8dab0702890f65f2137021ac7c88c20da2",
+    "docs/verification/p2-004/silo-compatibility/registry-and-release-identity.json": "782e24dfbfa88ba1d46ae31a32f79d4914be9ce9652e9f0a2fd770e8ae3be279",
+    "docs/verification/p2-004/silo-compatibility/resource-snapshot.json": "2e415ba438699c05331c26d444003bf9d5a359014bb752183a525ea84bd9cd69",
+    "docs/verification/p2-004/silo-compatibility/restart-and-standard-multipart.json": "d0f777ed01b579e55ddcde64b2aa4c8ca028d70002ec553e1802b4a54b20c611",
+    "docs/verification/p2-004/silo-compatibility/single-node-startup.json": "fa6f62b0a6d0804dc260945e809a5a2cde31c5868794045d436f90751378f0dc",
+    "docs/verification/p2-004/silo-compatibility/standard-functional-compatibility.json": "479a575d3952eb3b3eac284ebc3aad9236986639a9d25b77428ebefcfb5d6c21"
+  },
+  "known_evaluation_credential_value_hits": [],
+  "missing_document_links": [],
+  "scope": "New evaluation/proposal documents only; manifest excludes itself; no full security audit or adoption claimed"
+}

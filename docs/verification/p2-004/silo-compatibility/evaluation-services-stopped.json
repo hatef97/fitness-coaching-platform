@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-02T16:24:32.451697+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\.local\\fcp-silo-compat-850394ed9b86\\compose.env",
+    "-f",
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\docs\\verification\\p2-004\\silo-compatibility\\compose.yaml",
+    "stop",
+    "storage",
+    "recovery"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "Container fcp-silo-compat-850394ed9b86-recovery-1  Stopping\nContainer fcp-silo-compat-850394ed9b86-storage-1  Stopping\nContainer fcp-silo-compat-850394ed9b86-recovery-1  Stopped\nContainer fcp-silo-compat-850394ed9b86-storage-1  Stopped\n",
+  "volumes_deleted": false,
+  "original_services_stopped": false
+}

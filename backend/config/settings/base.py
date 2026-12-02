@@ -66,6 +66,9 @@ SPECTACULAR_SETTINGS = {
     "REDOC_DIST": "SIDECAR", "COMPONENT_SPLIT_REQUEST": True,
 }
 DATA_UPLOAD_MAX_MEMORY_SIZE = 16384
+# ASGI/body and parsed-file spools are bounded by upload_boundary and reside in
+# the Phase2 backend's tmpfs. Ordinary API bodies retain their 16KiB limit.
+FILE_UPLOAD_MAX_MEMORY_SIZE = 64*1024
 try:
     OTP_CHALLENGE_RETENTION_SECONDS = int(os.environ.get("OTP_CHALLENGE_RETENTION_SECONDS", "86400"))
 except ValueError:

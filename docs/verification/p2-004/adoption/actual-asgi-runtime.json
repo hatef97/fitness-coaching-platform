@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-02T17:08:58.828534+00:00",
+  "observations": [
+    {
+      "command": [
+        "docker",
+        "exec",
+        "fcp-p2-test-backend_browser-1",
+        "python",
+        "-c",
+        "import json,os;from apps.assessments.upload_boundary import configured_uploads_enabled;print(json.dumps({'uploads_enabled':configured_uploads_enabled(),'tmpfs_bytes':os.statvfs('/tmp').f_blocks*os.statvfs('/tmp').f_frsize}))"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"uploads_enabled\": true, \"tmpfs_bytes\": 67108864}\n",
+      "stderr": ""
+    },
+    {
+      "shared_origin_path": "/api/v1/engagements/00000000-0000-0000-0000-000000000001/assessment-files/",
+      "body_size": 20000,
+      "status": 404,
+      "note": "No product upload route exists yet;404 is expected for bounded fixture-shaped upload"
+    },
+    {
+      "shared_origin_path": "/api/v1/auth/session/login/verify/",
+      "body_size": 20000,
+      "status": 413,
+      "note": "No product upload route exists yet;404 is expected for bounded fixture-shaped upload"
+    },
+    {
+      "shared_origin_path": "/api/v1/engagements/00000000-0000-0000-0000-000000000001/assessment-files/",
+      "body_size": 11534336,
+      "status": 413,
+      "note": "No product upload route exists yet;404 is expected for bounded fixture-shaped upload"
+    }
+  ]
+}

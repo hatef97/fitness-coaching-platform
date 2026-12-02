@@ -1,0 +1,53 @@
+# Owner-approved SILO fork. Separate volume; rejected MinIO data stays untouched.
+services:
+  silo_init:
+    profiles: [storage-setup]
+    image: fcp-phase2-backend-test
+    user: "0:0"
+    command: ["python", "/probe/prepare-phase2-storage.py", "--volume"]
+    environment: {FCP_PHASE2_PROFILE: phase2-test, PYTHONDONTWRITEBYTECODE: "1"}
+    volumes:
+      - phase2_silo_data:/data
+      - ../scripts:/probe:ro
+      - ${FCP_STATE_DIR:?}/target.json:/run/phase2-target.json:ro
+    network_mode: none
+    mem_limit: 96m
+  silo:
+    profiles: [storage]
+    image: docker.io/pgsty/silo@sha256:a72e17773bdeb151999f9bf9d3bd842fb03850a577b730ab8c63343bb1f468fd
+    user: "10001:10001"
+    command: ["--config-dir", "/tmp/.silo", "server", "/data", "--address", ":9000", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER_FILE: /run/secrets/minio_root_user
+      MINIO_ROOT_PASSWORD_FILE: /run/secrets/minio_root_password
+      MINIO_BROWSER: "off"
+      GOMAXPROCS: "2"
+      GOMEMLIMIT: 192MiB
+    secrets: [minio_root_user, minio_root_password]
+    volumes: [phase2_silo_data:/data]
+    networks: [phase2_private]
+    mem_limit: 384m
+    read_only: true
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "/usr/bin/silo", "healthcheck"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  silo_bootstrap:
+    profiles: [storage-setup]
+    image: fcp-phase2-backend-test
+    command: ["python", "/probe/prepare-phase2-storage.py", "--bucket"]
+    environment: {FCP_PHASE2_PROFILE: phase2-test, PYTHONDONTWRITEBYTECODE: "1"}
+    secrets: [minio_root_user, minio_root_password, minio_app_access, minio_app_secret]
+    volumes:
+      - ../scripts:/probe:ro
+      - ${FCP_STATE_DIR:?}/target.json:/run/phase2-target.json:ro
+    networks: [phase2_private]
+    mem_limit: 128m
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  phase2_silo_data:
+    labels: {io.hamghadam.purpose: approved-silo-phase2-private}

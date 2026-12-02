@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-02T16:24:32.657283+00:00",
+  "branch": "phase-2",
+  "head": "91d8fb873350f9b9b3be4c5a85a8a28e54399f73",
+  "tracked_changes": [],
+  "staged_changes": [],
+  "checkpoint_completed_ticket_and_lock_hashes_checked": 21,
+  "changed_important_hashes": [],
+  "historical_evaluation_files_changed": [],
+  "original_running_containers_no_longer_running": [],
+  "evaluation_services_still_running": [],
+  "existing_data_or_volumes_removed": false,
+  "approval_boundary": "Proposed only; all15completed tickets/checkpoint preserved; P2-004/adoption not completed"
+}

@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-02T16:24:32.009241+00:00",
+  "command": [
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\\.venv\\Scripts\\python.exe",
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\docs\\verification\\p2-004\\silo-compatibility\\prepare-evaluation.py"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"project\": \"fcp-silo-compat-37a1d6ca9a22\", \"env_file\": \"C:\\\\Users\\\\Asus\\\\Desktop\\\\my projects\\\\fitness-coaching-platform\\\\.local\\\\fcp-silo-compat-37a1d6ca9a22\\\\compose.env\", \"credentials\": \"New ignored files only; values not printed\"}\n",
+  "stderr": "",
+  "scope": "New ignored unused credential directory only; no second Docker environment started"
+}

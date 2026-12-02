@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-02T17:01:07.519720+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_upload_boundary.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/real-spool-cleanup-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "..F                                                                      [100%]\n=================================== FAILURES ===================================\n_ test_real_django_body_spool_closes_on_oversize_timeout_disconnect_and_cancellation _\napps/assessments/tests/test_upload_boundary.py:88: in test_real_django_body_spool_closes_on_oversize_timeout_disconnect_and_cancellation\n    for mode in ('oversize','timeout','disconnect','cancel'):asyncio.run(exercise(mode))\n                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.14/asyncio/runners.py:205: in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.14/asyncio/runners.py:128: in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.14/asyncio/base_events.py:720: in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\napps/assessments/tests/test_upload_boundary.py:86: in exercise\n    assert all(file.closed for file in files)\nE   assert False\nE    +  where False = all(<generator object test_real_django_body_spool_closes_on_oversize_timeout_disconnect_and_cancellation.<locals>.exercise.<locals>.<genexpr> at 0x7fb8247abd30>)\n=========================== short test summary info ============================\nFAILED apps/assessments/tests/test_upload_boundary.py::test_real_django_body_spool_closes_on_oversize_timeout_disconnect_and_cancellation\n1 failed, 2 passed in 1.03s\n",
+  "stderr": ""
+}

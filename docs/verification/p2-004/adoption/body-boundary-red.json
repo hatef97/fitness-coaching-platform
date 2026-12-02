@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-02T16:50:30.143465+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_upload_boundary.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/body-boundary-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n________ test_upload_body_can_exceed_json_limit_but_other_routes_cannot ________\napps/assessments/tests/test_upload_boundary.py:7: in test_upload_body_can_exceed_json_limit_but_other_routes_cannot\n    from apps.assessments.upload_boundary import BoundedRequestBody\nE   ModuleNotFoundError: No module named 'apps.assessments.upload_boundary'\n=========================== short test summary info ============================\nFAILED apps/assessments/tests/test_upload_boundary.py::test_upload_body_can_exceed_json_limit_but_other_routes_cannot\n1 failed in 0.30s\n",
+  "stderr": ""
+}

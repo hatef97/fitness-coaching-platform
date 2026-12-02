@@ -1,0 +1,19 @@
+{
+  "started": "2026-12-02T16:13:13.770611+00:00",
+  "finished": "2026-12-02T16:13:17.452692+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\.local\\fcp-silo-compat-850394ed9b86\\compose.env",
+    "-f",
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\docs\\verification\\p2-004\\silo-compatibility\\compose.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "check"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"all_explicit_versions_and_markers_removed\": true, \"authenticated_put_get_list_delete\": true, \"date\": \"2026-12-02T16:13:17.186184+00:00\", \"default_versioning_disabled\": true, \"deleted_objects_absent_via_get_and_all_version_listing\": true, \"encrypted_logical_backup_to_separate_instance\": true, \"existing_application_cipher_roundtrip\": true, \"limits\": [\"Not a vulnerability test\", \"Not completed Django gateway/adapter integration\", \"Not full PostgreSQL/Mock/current-manifest restore or seven-day expiry acceptance\", \"API-visible absence is not forensic disk erasure\"], \"minio_sdk\": \"7.2.20\", \"private_bucket_and_bucket_scoped_credentials\": true, \"project\": \"fcp-silo-compat-850394ed9b86\", \"separate_enabled_version_probe_delete_markers\": 1, \"separate_enabled_version_probe_versions\": 2, \"synthetic_formats\": [\"JPEG\", \"PNG\", \"PDF\"], \"unauthenticated_read_status\": 403}\n",
+  "stderr": ""
+}

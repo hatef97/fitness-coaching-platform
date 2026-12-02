@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-02T16:55:13.009859+00:00",
+  "operations": [
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        ".local/phase2-test/compose.env",
+        "-f",
+        "infra/compose.phase2-test.yaml",
+        "-f",
+        "infra/compose.phase2-storage.yaml",
+        "config",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        ".local/phase2-test/compose.env",
+        "-f",
+        "infra/compose.phase2-test.yaml",
+        "-f",
+        "infra/compose.phase2-storage.yaml",
+        "run",
+        "--rm",
+        "--no-deps",
+        "silo_init"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"volume\": \"fresh approved SILO volume initialized or preserved\", \"existing_contents_removed\": false}\n",
+      "stderr": "Volume \"fcp-p2-test_phase2_silo_data\"  Creating\nVolume \"fcp-p2-test_phase2_silo_data\"  Created\ntime=\"2026-12-02T20:25:04+03:30\" level=warning msg=\"Found orphan containers ([fcp-p2-test-gateway_browser-1 fcp-p2-test-backend_browser-1 fcp-p2-test-frontend_browser-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"\n"
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        ".local/phase2-test/compose.env",
+        "-f",
+        "infra/compose.phase2-test.yaml",
+        "-f",
+        "infra/compose.phase2-storage.yaml",
+        "up",
+        "-d",
+        "--no-deps",
+        "silo"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "time=\"2026-12-02T20:25:06+03:30\" level=warning msg=\"Found orphan containers ([fcp-p2-test-gateway_browser-1 fcp-p2-test-backend_browser-1 fcp-p2-test-frontend_browser-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"\nContainer fcp-p2-test-silo-1  Creating\nContainer fcp-p2-test-silo-1  Created\nContainer fcp-p2-test-silo-1  Starting\nContainer fcp-p2-test-silo-1  Started\n"
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        ".local/phase2-test/compose.env",
+        "-f",
+        "infra/compose.phase2-test.yaml",
+        "-f",
+        "infra/compose.phase2-storage.yaml",
+        "run",
+        "--rm",
+        "--no-deps",
+        "silo_bootstrap"
+      ],
+      "exit_code": 1,
+      "stdout": "{\"setup\": \"failed\", \"error_type\": \"MinioAdminException\"}\n",
+      "stderr": "time=\"2026-12-02T20:25:11+03:30\" level=warning msg=\"Found orphan containers ([fcp-p2-test-gateway_browser-1 fcp-p2-test-backend_browser-1 fcp-p2-test-frontend_browser-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"\n"
+    }
+  ],
+  "boundary": "New approved SILO volume; rejected MinIO volume/container preserved"
+}

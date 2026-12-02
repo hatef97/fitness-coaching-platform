@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.181" timestamp="2026-12-02T16:58:55.043081+00:00" hostname="40b0ebe8148f"><testcase classname="apps.assessments.tests.test_object_store" name="test_real_private_store_roundtrip_and_observed_all_version_absence" time="0.009"><failure message="ModuleNotFoundError: No module named 'apps.assessments.object_store'">apps/assessments/tests/test_object_store.py:11: in test_real_private_store_roundtrip_and_observed_all_version_absence
+    from apps.assessments.object_store import configured_object_store
+E   ModuleNotFoundError: No module named 'apps.assessments.object_store'</failure></testcase></testsuite></testsuites>

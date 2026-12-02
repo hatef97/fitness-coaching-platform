@@ -1,0 +1,9 @@
+{
+  "active_document_missing_references": [],
+  "relocated_archival_original": {
+    "file": "adoption/adr0010-owner-reviewed-proposal.md",
+    "origin": "docs/adr/0010-proposed-silo-academic-storage.md",
+    "original_target_exists": true,
+    "note": "Byte-exact archive; relative origin explained in evidence index, not silently rewritten"
+  }
+}
