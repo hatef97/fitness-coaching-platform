@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-02T02:33:46.461167+00:00",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "phase2-payments.spec.ts",
+    "--workers=1"
+  ],
+  "cwd": "frontend",
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test phase2-payments.spec.ts --workers=1\n\n\nRunning 2 tests using 1 worker\n\n  x  1 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-payments.spec.ts:40:1 \u00e2\u20ac\u061b real Mock failure retry and pending reload lead to activation, then truthful full-refund cancellation (27.4s)\n  ok 2 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-payments.spec.ts:114:1 \u00e2\u20ac\u061b delayed genuine activation response cannot restore state after concurrent coach cancellation (4.1s)\n\n\n  1) [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-payments.spec.ts:40:1 \u00e2\u20ac\u061b real Mock failure retry and pending reload lead to activation, then truthful full-refund cancellation \n\n    Error: expect(received).toBeGreaterThan(expected)\n\n    Expected: > 0\n    Received:   0\n\n    Call Log:\n    - Timeout 12000ms exceeded while waiting on the predicate\n\n      108 |     let refundReads=0;\n      109 |     await page.route(\"**/api/v1/engagements/*/refunds/\",route=>{refundReads+=1;return route.continue();});\n    > 110 |     await expect.poll(()=>refundReads,{timeout:12_000}).toBeGreaterThan(0);\n          |                                                         ^\n      111 |   }finally{await coachContext.close();}\n      112 | });\n      113 |\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-payments.spec.ts:110:57\n\n    Error Context: test-results\\phase2-payments-real-Mock--ddfe5-ul-full-refund-cancellation-chromium\\error-context.md\n\n  1 failed\n    [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-payments.spec.ts:40:1 \u00e2\u20ac\u061b real Mock failure retry and pending reload lead to activation, then truthful full-refund cancellation \n  1 passed (33.2s)\n",
+  "stderr": "(node:16136) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:15468) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "synthetic_fixture": "fixture-e65989c1fc374cc18747d147c812bd80.json"
+}

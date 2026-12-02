@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="4.170" timestamp="2026-12-02T02:33:03.138279+00:00" hostname="79eb9bdb232d"><testcase classname="apps.finance.tests.test_financial_history" name="test_operator_can_resume_same_blocked_independent_charge_after_provider_recovers" time="3.553"><failure message="django.core.management.base.CommandError: Error: the following arguments are required: --attempt-id">/usr/local/lib/python3.14/argparse.py:2047: in _parse_known_args2
+    namespace, args = self._parse_known_args(args, namespace, intermixed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/argparse.py:2344: in _parse_known_args
+    raise ArgumentError(None, _('the following arguments are required: %s') %
+E   argparse.ArgumentError: the following arguments are required: --attempt-id
+
+During handling of the above exception, another exception occurred:
+apps/finance/tests/test_financial_history.py:179: in test_operator_can_resume_same_blocked_independent_charge_after_provider_recovers
+    output=StringIO();call_command('retry_phase2_payment',provider_charge_id=str(fact.transaction_id),stdout=output)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/management/__init__.py:172: in call_command
+    defaults = parser.parse_args(args=parse_args)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/management/base.py:72: in parse_args
+    return super().parse_args(args, namespace)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/argparse.py:2008: in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/argparse.py:2018: in parse_known_args
+    return self._parse_known_args2(args, namespace, intermixed=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/argparse.py:2049: in _parse_known_args2
+    self.error(str(err))
+/opt/venv/lib/python3.14/site-packages/django/core/management/base.py:78: in error
+    raise CommandError("Error: %s" % message)
+E   django.core.management.base.CommandError: Error: the following arguments are required: --attempt-id</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="4.964" timestamp="2026-12-02T02:26:25.403664+00:00" hostname="d22db93ee990"><testcase classname="apps.finance.tests.test_financial_history" name="test_operator_can_retry_existing_blocked_payment_after_diagnosis_without_overriding_financial_truth" time="4.038"><failure message="django.core.management.base.CommandError: Unknown command: 'retry_phase2_payment'">/opt/venv/lib/python3.14/site-packages/django/core/management/__init__.py:110: in call_command
+    app_name = get_commands()[command_name]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'retry_phase2_payment'
+
+During handling of the above exception, another exception occurred:
+apps/finance/tests/test_financial_history.py:136: in test_operator_can_retry_existing_blocked_payment_after_diagnosis_without_overriding_financial_truth
+    output=StringIO();call_command('retry_phase2_payment',attempt_id=attempt['id'],stdout=output)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/management/__init__.py:112: in call_command
+    raise CommandError("Unknown command: %r" % command_name)
+E   django.core.management.base.CommandError: Unknown command: 'retry_phase2_payment'</failure></testcase></testsuite></testsuites>

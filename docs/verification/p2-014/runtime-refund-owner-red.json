@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-02T02:37:57.772942+00:00",
+  "command": [
+    "docker",
+    "exec",
+    "fcp-p2-test-backend_browser-1",
+    "python",
+    "-c",
+    "import django,json;django.setup()\nfrom django.db import connection\nwith connection.cursor() as c:\n c.execute(\"SELECT current_database(),current_user,shobj_description(oid,'pg_database') FROM pg_database WHERE datname=current_database()\")\n assert c.fetchone()==('fcp_phase2_test','fcp_app','fcp-phase2-isolated-v1')\nfrom apps.finance.models import RefundObligation\nfrom apps.finance.refunds import process_refund\nselected=RefundObligation.objects.filter(state='PENDING').order_by('-created_at').first()\ntry:\n assert process_refund(selected.pk) is True\n print(json.dumps({'actual_refund':'CONFIRMED'}))\nexcept Exception as error:\n cause=error.__cause__ or error\n print(json.dumps({'actual_refund':'FAILED','error_class':type(error).__name__,'sqlstate':getattr(cause,'sqlstate',None),'safe_error':str(cause) if getattr(cause,'sqlstate',None)=='42501' else 'details omitted'}))\n raise SystemExit(1)\n"
+  ],
+  "exit_code": 1,
+  "stdout": "{\"actual_refund\": \"FAILED\", \"error_class\": \"ProgrammingError\", \"sqlstate\": \"42501\", \"safe_error\": \"permission denied for table finance_providerevent\"}\n",
+  "stderr": ""
+}

@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-02T02:23:16.610847+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests/test_financial_history.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/late-slot-and-history-authorization.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "..F..                                                                    [100%]\n=================================== FAILURES ===================================\n_ test_late_payment_after_slot_reassignment_cannot_reopen_old_or_reclaim_new_capacity _\napps/finance/tests/test_financial_history.py:91: in test_late_payment_after_slot_reassignment_cannot_reopen_old_or_reclaim_new_capacity\n    assert coach.get(f'/api/v1/engagements/{old}/assessment/',**coach_headers).json()['sections']==[]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   KeyError: 'sections'\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering df529c79-fccb-493a-a0de-2d5d09831613; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Forbidden: /api/v1/engagements/b5fa6c29-5dbe-4fd5-85fc-ae2017284dc8/assessment/\n=========================== short test summary info ============================\nFAILED apps/finance/tests/test_financial_history.py::test_late_payment_after_slot_reassignment_cannot_reopen_old_or_reclaim_new_capacity\n1 failed, 4 passed in 13.43s\n",
+  "stderr": ""
+}

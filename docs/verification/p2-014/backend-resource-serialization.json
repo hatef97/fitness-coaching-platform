@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-02T02:29:25.193311+00:00",
+  "scope": "Only owned stateless frontend; no data/unrelated-service changes",
+  "prior_owned_frontend_running": true,
+  "restore_exit": 0
+}

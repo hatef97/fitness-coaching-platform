@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-02T02:21:35.014244+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests/test_financial_history.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/extra-charge-discovery-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": ".F                                                                       [100%]\n=================================== FAILURES ===================================\n_ test_worker_discovers_independent_extra_provider_money_and_returns_only_extra_charge _\napps/finance/tests/test_financial_history.py:55: in test_worker_discovers_independent_extra_provider_money_and_returns_only_extra_charge\n    assert result['financial']['confirmed_charge_count']==2\nE   assert 1 == 2\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 374d7ff4-bd97-423d-afbd-c3c1c05c51ac; eligibility updated, credentials remain unverified.\n=========================== short test summary info ============================\nFAILED apps/finance/tests/test_financial_history.py::test_worker_discovers_independent_extra_provider_money_and_returns_only_extra_charge\n1 failed, 1 passed in 5.18s\n",
+  "stderr": ""
+}

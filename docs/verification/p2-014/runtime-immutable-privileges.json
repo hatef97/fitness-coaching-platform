@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-02T02:53:01.795383+00:00",
+  "command": [
+    "docker",
+    "exec",
+    "fcp-p2-test-backend_browser-1",
+    "python",
+    "-c",
+    "import django,json;django.setup()\nfrom django.db import connection\nwith connection.cursor() as c:\n c.execute(\"SELECT current_database(),current_user,shobj_description(oid,'pg_database') FROM pg_database WHERE datname=current_database()\")\n assert c.fetchone()==('fcp_phase2_test','fcp_app','fcp-phase2-isolated-v1')\n c.execute(\"SELECT has_table_privilege(current_user,'finance_providerevent','UPDATE'),has_table_privilege(current_user,'finance_providerevent','DELETE'),has_table_privilege(current_user,'finance_ledgerposting','INSERT'),has_table_privilege(current_user,'finance_ledgerposting','UPDATE'),has_table_privilege(current_user,'finance_ledgerposting','DELETE')\")\n assert c.fetchone()==(False,False,False,False,False)\nprint(json.dumps({'runtime_role':'fcp_app','marked_target':'fcp_phase2_test','immutable_event_update_delete_revoked':True,'ledger_direct_insert_update_delete_revoked':True,'scope':'Read-only current ACL check; actual mutation denials remain P2-013 evidence with unchanged schema/guards'}))\n"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"runtime_role\": \"fcp_app\", \"marked_target\": \"fcp_phase2_test\", \"immutable_event_update_delete_revoked\": true, \"ledger_direct_insert_update_delete_revoked\": true, \"scope\": \"Read-only current ACL check; actual mutation denials remain P2-013 evidence with unchanged schema/guards\"}\n",
+  "stderr": ""
+}

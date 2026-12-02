@@ -1,0 +1,24 @@
+{
+  "baseline": "451bd5cf385e888784be90d1e2b47a84b2c9de13",
+  "head": "451bd5cf385e888784be90d1e2b47a84b2c9de13",
+  "files": {
+    "backend/apps/engagements/work.py": "4511f7d8fe51b3a1b7fed63cde72a50d6457cd5335684c8706e05dc280f38a5d",
+    "backend/apps/finance/api.py": "d97581586827d53a0eb4ff447ce9af53a5476da32a5ed95cc4cdeaec9351363a",
+    "backend/config/urls.py": "f94108390467bc36d89433c3a39e8bd581dedc53b74dba7716e5bc6e07f7ad33",
+    "frontend/src/features/engagements/EngagementPages.tsx": "0852d4e3afbf046cbf76555e43278f71069158bc1e91019f4c55f9b24f362be0",
+    "frontend/src/features/engagements/api.ts": "ef414068f3d9e7411e407278802d54f3fdbd5ef7e931a37904ab1f1edaa7d644",
+    "tests/e2e/phase2-payments.spec.ts": "c777482e65ea0f1e00b3eb344a9750a22ef9de6c3cb91e7e483261f5109e5f93",
+    "backend/apps/finance/management/commands/retry_phase2_payment.py": "e6eded75be8d2e13850c8048e13d5713801ce1c06b97ba743eb02fc91b162f2a",
+    "backend/apps/finance/reconciliation.py": "d240501a1e8c445e42ad0532f1f36f66bdc92b540fd1bceb1f7f2e82d98bb7ec",
+    "backend/apps/finance/tests/test_financial_history.py": "43cd136de736b0ef2b0abfc4ccdfc55d9b28dc43e5510164f14b9dc84821c942",
+    "frontend/src/features/engagements/FinancialHistory.tsx": "dd1b9ef6411dc7767d5a4d447285ef1d4486f40602650b69cc67fdfa4ca68bb2"
+  },
+  "changes_since_review": [
+    "frontend/src/features/engagements/EngagementPages.tsx",
+    "tests/e2e/phase2-payments.spec.ts",
+    "backend/apps/finance/management/commands/retry_phase2_payment.py",
+    "backend/apps/finance/reconciliation.py",
+    "backend/apps/finance/tests/test_financial_history.py",
+    "frontend/src/features/engagements/FinancialHistory.tsx"
+  ]
+}

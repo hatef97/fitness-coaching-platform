@@ -10,6 +10,7 @@ import { EngagementDetail, EngagementSummary, Section, TransitionAction, Transit
 import styles from "../coaching/coaching.module.css";
 import authStyles from "../auth/auth.module.css";
 import { PaymentPanel, PaymentRetry } from "./PaymentPanel";
+import { FinancialHistory } from "./FinancialHistory";
 
 type Role="ATHLETE"|"COACH";
 const home=(role:Role)=>role==="ATHLETE"?"/athlete/engagements":"/coach/engagements";
@@ -175,6 +176,7 @@ function Detail({account,id}:{account:OwnAccount;id:string}) {
       <p>صورتحساب جزئی از تاریخچهٔ تجاری این همکاری است. پذیرش درخواست به‌معنای پرداخت یا شروع دوره نیست.</p>
       {account.role==="ATHLETE"&&<PaymentPanel accountId={account.id} engagement={value} retry={paymentRetry}
         onSettled={message=>{setActionError(message??"");setSaved(!message);refresh();}}/>}
+      <FinancialHistory accountId={account.id} engagementId={value.id} financial={value.financial} onChanged={refresh}/>
     </section>}
     <section className={styles.panel}><h2>ارزیابی اولیهٔ مجاز</h2>
       {assessmentError?<p role="alert" className={styles.error}>{assessmentError}</p>:sections.length===0?<p>ارزیابی قابل‌نمایشی در دسترس نیست.</p>:

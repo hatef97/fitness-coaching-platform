@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-02T02:33:07.821942+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests/test_financial_history.py::test_operator_can_resume_same_blocked_independent_charge_after_provider_recovers",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/review-independent-retry-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_operator_can_resume_same_blocked_independent_charge_after_provider_recovers _\n/usr/local/lib/python3.14/argparse.py:2047: in _parse_known_args2\n    namespace, args = self._parse_known_args(args, namespace, intermixed)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.14/argparse.py:2344: in _parse_known_args\n    raise ArgumentError(None, _('the following arguments are required: %s') %\nE   argparse.ArgumentError: the following arguments are required: --attempt-id\n\nDuring handling of the above exception, another exception occurred:\napps/finance/tests/test_financial_history.py:179: in test_operator_can_resume_same_blocked_independent_charge_after_provider_recovers\n    output=StringIO();call_command('retry_phase2_payment',provider_charge_id=str(fact.transaction_id),stdout=output)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/venv/lib/python3.14/site-packages/django/core/management/__init__.py:172: in call_command\n    defaults = parser.parse_args(args=parse_args)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/venv/lib/python3.14/site-packages/django/core/management/base.py:72: in parse_args\n    return super().parse_args(args, namespace)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.14/argparse.py:2008: in parse_args\n    args, argv = self.parse_known_args(args, namespace)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.14/argparse.py:2018: in parse_known_args\n    return self._parse_known_args2(args, namespace, intermixed=False)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.14/argparse.py:2049: in _parse_known_args2\n    self.error(str(err))\n/opt/venv/lib/python3.14/site-packages/django/core/management/base.py:78: in error\n    raise CommandError(\"Error: %s\" % message)\nE   django.core.management.base.CommandError: Error: the following arguments are required: --attempt-id\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 51f59db7-a222-471e-a903-bfc85a9b8b6f; eligibility updated, credentials remain unverified.\n=========================== short test summary info ============================\nFAILED apps/finance/tests/test_financial_history.py::test_operator_can_resume_same_blocked_independent_charge_after_provider_recovers\n1 failed in 4.16s\n",
+  "stderr": ""
+}

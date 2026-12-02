@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-02T02:20:18.847314+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests/test_financial_history.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/actual-financial-history-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_parties_see_actual_refund_debt_then_confirmed_return_and_immutable_money_history _\napps/finance/tests/test_financial_history.py:23: in test_parties_see_actual_refund_debt_then_confirmed_return_and_immutable_money_history\n    assert pending.status_code==200\nE   assert 404 == 200\nE    +  where 404 = <HttpResponseNotFound status_code=404, \"text/html; charset=utf-8\">.status_code\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 60b83d73-a0ba-48e3-95f5-b5c072f346f3; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Not Found: /api/v1/engagements/5ba852c9-1fcb-4ee8-915d-12f80fc0e27b/refunds/\n=========================== short test summary info ============================\nFAILED apps/finance/tests/test_financial_history.py::test_parties_see_actual_refund_debt_then_confirmed_return_and_immutable_money_history\n1 failed in 5.06s\n",
+  "stderr": ""
+}

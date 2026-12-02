@@ -17,7 +17,7 @@ class WorkerBusy(Exception):
 def enqueue_work(*, kind, dedupe_key, resource_type, resource_id, scope=None, due_at=None):
     if kind not in WorkKind.values or not 1 <= len(dedupe_key) <= 160:
         raise ValueError("Invalid work identity")
-    if resource_type not in {"environment", "engagement", "payment_attempt", "refund",
+    if resource_type not in {"environment", "engagement", "payment_attempt", "provider_charge", "refund",
             "assessment_section", "attachment", "deletion_scope"}:
         raise ValueError("Invalid work resource")
     scope = {} if scope is None else dict(scope)
@@ -78,6 +78,9 @@ def refund_charge(item):
 
 
 def verify_payment(item):
+    if item.resource_type=='provider_charge':
+        from apps.finance.reconciliation import reconcile_independent_charge
+        return reconcile_independent_charge(item.resource_id)
     from apps.finance.checkout import process_payment_attempt
     return process_payment_attempt(item.resource_id)
 
@@ -98,6 +101,8 @@ def process_due_work(worker, *, max_items=50):
     from apps.finance.checkout import scan_payment_work
     scan_refund_work(limit=max_items)
     scan_payment_work(limit=max_items)
+    from apps.finance.reconciliation import scan_independent_charge_work
+    scan_independent_charge_work(limit=max_items)
     processed = 0
     for _ in range(max_items):
         # A lost lock connection aborts; never silently reconnect and proceed

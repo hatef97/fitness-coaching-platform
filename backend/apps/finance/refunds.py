@@ -42,7 +42,9 @@ def _locked_debt(debt_id):
         CoachOffering.objects.select_for_update().get(pk=engagement.offering_id)
         Engagement.objects.select_for_update().get(pk=engagement.pk)
         Invoice.objects.select_for_update().get(pk=selected.invoice_id)
-        yield RefundObligation.objects.select_for_update().select_related('charge_event').get(pk=debt_id)
+        # The verified event is immutable and needs no row lock. Locking every
+        # joined table would require forbidden UPDATE rights on ProviderEvent.
+        yield RefundObligation.objects.select_for_update(of=('self',)).select_related('charge_event').get(pk=debt_id)
 
 
 def _pending(debt_id,code):

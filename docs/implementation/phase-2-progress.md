@@ -4,15 +4,15 @@ Updated2026-12-02. [README](../../README.md#current-project-status) is the sole 
 
 | Field | Observed state |
 | --- | --- |
-| Branch/source | phase-2. Approved initial base319f718de53822ef48b11b6d94992b13d92e08b3; latest reviewed committed milestone9861aff68955ce414305061db7a522cabc1b10b4; P2-013 is complete; its reviewed milestone commit is pending. Inspect actual Git on resume. |
+| Branch/source | phase-2. Approved initial base319f718de53822ef48b11b6d94992b13d92e08b3; latest reviewed committed milestone451bd5cf385e888784be90d1e2b47a84b2c9de13; P2-014 complete; its coherent local milestone commit is pending. Inspect actual Git on resume. |
 | Stable release | v0.1.3 at ae1e38f4ba46230f8f7dccc39582d675681db106, all Phase1 release artifacts/tags preserved. Intendedv0.2.0 is not released. |
 | Authority | Q01-Q17/specification/acceptance/technical plan/tickets approved; CP2-01v0.2.1 C01-C07 and both C07 corrections finally approved; consolidated independent implementation resumed. Ordinary reviewed local milestone commits authorized. No tag/merge/push/deploy. |
-| Completed | 001,002,003,005,006,007,008,009,010,011,012,013:12complete;1blocked004;0in-progress;15not-started. All98final acceptance sets remain unverified. |
-| Next frontier | Lowest eligible014 full financial history/reconciliation/race proof;015read-only Admin and016active assessments also eligible. No routine inter-ticket approval. |
+| Completed | 001,002,003,005,006,007,008,009,010,011,012,013,014:13complete;1blocked004;0in-progress;14not-started. All98final acceptance sets remain unverified. |
+| Next frontier | Lowest eligible015read-only secured Administrator visibility;016active assessments also eligible. No routine inter-ticket approval. |
 | Storage | 004 external qualification/adoption blocked. SILO is an unadopted candidate; specialized investigation suspended. Do not start MinIO/SILO or infer substitution approval. Preserve untracked historical infra/compose.silo-evaluation.yaml and scripts/verify-silo-evaluation.py, outside commits. |
 | Human gates | STOP026 for owner review of exact academic HTML/PDF artifacts;027onlyafterapproval;028separate final Git release authorization. EXT01/02owner-controlled academic qualifications, not technical blockers. |
 
-## Latest reviewed increment: P2-012
+## Earlier reviewed increment: P2-012
 
 [Evidence index](../verification/p2-012/README.md), [independent review](../verification/p2-012/independent-review.md), [actual architecture/schema](../architecture/phase-2-delivered-increment.md), [actual API](../api/phase-2-delivered-contract.md).
 
@@ -21,7 +21,7 @@ Updated2026-12-02. [README](../../README.md#current-project-status) is the sole 
 -778pre-review backend passes/12existing JUnit warnings;202affected passes after correction;11corrected shared-origin browser passes incl delayed authorized-response fencing;89frontend/typecheck/Linux production build. Suites overlap; do not sum. Source/hash/evidence applicability is explicit in the evidence index. Full final release verification remains023.
 - Independent Spec0findings; Standards1Low TP5 assessment-before-finance lock-order breach corrected, including expiry/reconciliation/batch/SQL eligibility. Forward0005 preserves executed0004. Optional small UI mutation duplication retained with rationale. No additional independent recheck is claimed for this routine correction.
 
-## Latest completed increment: P2-013
+## Earlier reviewed increment: P2-013
 
 [Actual evidence](../verification/p2-013/README.md#reviewed-ticket-closure), [independent review](../verification/p2-013/independent-review.md). Owned Mock create/outcome/readonly status/verify, one-time durable choice, full primary hold and lifecycle-owned atomic activation/duration, unknown/late/extra recovery and real Persian RTL payment controls. Finance0011-0013 add one field/guards/closure work without a table;31observed tables/8existing security-table preservation/no-op. Actual fcp_app ledger/one-time-choice probe passed with fixtures rolled back.
 
@@ -48,3 +48,13 @@ Thirty-day assessment retention remains. Recoverable backup expiry is earliest c
 ## Earlier reviewed milestones
 
 [001 foundation](../verification/p2-001/cp2-resumption/README.md), [002 gate/worker](../verification/p2-002/README.md), [003 encryption](../verification/p2-003/README.md), [005 discovery](../verification/p2-005/README.md), [006 packages](../verification/p2-006/README.md), [007 capacity/state](../verification/p2-007/README.md), [008 request/consent](../verification/p2-008/README.md), [009 responses/invoice](../verification/p2-009/README.md), [010 immutable finance](../verification/p2-010/README.md), [011 durable refunds](../verification/p2-011/README.md). Local milestones9fb0b73,50c4a0e,320054e,34cb4f3,40c5e43 preserve reviewed work; no history rewrite. Each prior record is scoped to its original source/results. Resume from actual eligible frontier, not historical pending notes.
+
+## Latest reviewed increment: P2-014
+
+[Actual evidence](../verification/p2-014/README.md#reviewed-ticket-closure), [independent reviews/corrections](../verification/p2-014/independent-review.md). Completed at the approved ticket seam; all98final ACs remain unverified. Actual party-scoped ledger/refund history API+RTL, independent actual-charge discovery/full return, known/independent BLOCKED verification retry, bounded visible aggregate polling (incl off-page and first-read races). No schema/dependency change; current31tables retained. Actual fcp_app refund worker now locks only mutable obligation, preserving immutable-event UPDATE denial; no weakened grants.
+
+236current backend passes cover finance/engagement/assessment and existing security/public contract.14current real shared-origin browser passes include actual runtime full refund,20confirmed+21stpending off-page case, initial fresh-read header correction, stale response and prior catalog/request/consent journeys.89current frontend units/typecheck/Linux production build passed. Counts overlap; all failed/partial runs remain explicit. Backend unchanged after236run; final UI source differs from last independent11file snapshot only by the two small presentation-comparison files and its real browser regression; exact hashes in final-source-manifest. Current runtime ACL read confirms immutability privileges unchanged.
+
+Independent Standards0; initial Spec2P2 corrected, focused paginationP2 corrected, final focused first-readP2 corrected with actual red/green. No extra independent recheck is claimed for the last routine small parent snapshot comparison. Parent-executed runtime bug diagnosis/correction is distinguished from reviewer findings. Source/evidence hygiene and reviewed local commit remain to be finalized, then continue015without routine approval.
+
+Next015: read COMPLETE ticket and existing securedAdmin/password+TOTP/permission/read-only projection. Preserve site gate/accounts.view_user, expose only explicitly permitted commercial/financial/non-sensitive metadata, no assessment/private-reason/link/credential model or superuser bypass, no arbitrary state/refund/ledger writes.016is also independent;017+stillneedblocked004storage. Stop at actual026humanartifact gate or no eligible independentwork. No specialized storage evaluation/adoption, release/tag/merge/push/deploy. Preserve historical SILO files outside commits and owned/unrelated Docker data/services.

@@ -5,8 +5,8 @@
 **ID:** P2-014
 **Publication:** owner-approved breakdown, published locally2026-11-26.
 **Execution authorization:** Owner final approval2026-11-26: CP2-01 v0.2.1 including C01-C07 and both C07 corrections is APPROVED. Consolidated implementation authorization RESUMED for eligible independent tickets. Storage qualification/adoption remains separately blocked; do not resume specialized SILO investigation. Stop at P2-026 or when no eligible independent work remains. Final release/tag/merge/push/deployment require separate authority.
-**Implementation evidence:** None; implementation not started.
-**Verification evidence:** Not executed; no acceptance set passed.
+**Implementation evidence:** [Reviewed P2-014 increment](../../../docs/verification/p2-014/README.md#reviewed-ticket-closure): real party ledger/refund history API+RTL, independent actual-charge discovery/full return, known/independent BLOCKED verification recovery, current bounded aggregate polling and runtime refund-owner row-lock correction. No schema/dependency/storage adoption.
+**Verification evidence:** [Actual evidence](../../../docs/verification/p2-014/README.md):236current affected backend passes;14current real shared-origin browser passes incl fcp_appworker/full return/off-page21stdebt/first-read races;89frontend/typecheck/Linux build; current immutable ACL check. Independent Standards/Spec reviews and confirmed corrections completed; failed runs preserved. Counts overlap; all98final ACs remain unverified.
 
 **CP2-01 v0.2 contract:** approved in principle with owner conditions; synchronized for final review, not implementation. [Exact conditions](../../../docs/specifications/phase-2-amendment-01-academic-simplification.md), [ADR0009](../../../docs/adr/0009-cp2-01-academic-operational-boundaries.md). Every new file request reauthorizes; already-authorized response may finish. Restore application+ALL-Mock checkpoint together, discard later synthetic activity; CURRENT privacy manifest must have verified integrity/environment/checkpoint and established current deletion/consent-revocation state, otherwise private access stays disabled.30day retention/7day expiry remain.
 
@@ -43,8 +43,8 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 **Priority:** high
 **Vertical slice:** S03
 **Execution classification:** autonomous integrated capability/delivery after authorization
-**Implementation status:** not-started
-**Dependency eligibility:** Actual predecessor outcomes remain required under resumed implementation authority. Storage-dependent work additionally requires separate storage qualification/adoption; triage is not proof of prerequisite completion.
+**Implementation status:** complete
+**Dependency eligibility:** P2-013 verified complete; eligible under resumed consolidated authority. Storage-dependent work additionally requires separate storage qualification/adoption; triage is not proof of prerequisite completion.
 
 **Scope and integration:** Complete late/extra/uncertain payment, financial history and race verification with real PG and the local Mock adapter. Preserve live immutable financial truth; restoration is a matched local synthetic checkpoint, not an independent-current-provider recovery system.
 
@@ -56,13 +56,13 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 
 **Acceptance criteria:**
 
-- [ ] Verify both cancellation/payment orderings, exact deadlines, duplicate callbacks, independently confirmed extra/late charges, no reclaimed slot or reactivation, and full pending/confirmed refunds.
-- [ ] Authenticated frontend financial history uses real backend outcomes. Restore-specific tests belong to P2-022 and explicitly discard post-checkpoint synthetic activity.
-- [ ] Applicable preserved role/ownership/state/consent/CSRF/deadline checks, actual targeted verification, independent review/corrections, incremental documentation and durable status evidence satisfy the common completion contract. No final multi-ticket AC is marked passed prematurely.
+- [x] Verify both cancellation/payment orderings, exact deadlines, duplicate callbacks, independently confirmed extra/late charges, no reclaimed slot or reactivation, and full pending/confirmed refunds.
+- [x] Authenticated frontend financial history uses real backend outcomes. Restore-specific tests belong to P2-022 and explicitly discard post-checkpoint synthetic activity.
+- [x] Applicable preserved role/ownership/state/consent/CSRF/deadline checks, actual targeted verification, independent review/corrections, incremental documentation and durable status evidence satisfy the common completion contract. No final multi-ticket AC is marked passed prematurely.
 
 **Verification:** Targeted tests at the actual changed application seam; ordinary role/ownership/IDOR/CSRF and relevant financial/concurrency/error/retry checks. Real isolated PG/Redis and separately qualified storage where required; new-request file access and operator-controlled matched-checkpoint/current-manifest restore cases as applicable. No vulnerability reproduction/exploit generation or specialized third-party research. Cumulative formal verification remains P2-023, with026/028 human gates.
 
-**Completion evidence:** actual implemented behavior; executed applicable tests and outcomes; independent review and corrected findings/affected reruns; incremental documentation; updated durable progress/next frontier. None exists yet. P2-026 additionally needs actual owner artifact judgment; P2-028 additionally needs separate covering Git authority and real object/checkpoint verification. No other routine ticket needs inter-ticket owner approval.
+**Completion evidence:** [Actual source/evidence/review closure](../../../docs/verification/p2-014/README.md#reviewed-ticket-closure), current targeted regressions, incremental API/architecture/schema notes and durable progress satisfy this ticket scope. Final cross-ticket acceptance remains P2-023 and restore verification P2-022. P2-026 additionally needs actual owner artifact judgment; P2-028 additionally needs separate covering Git authority and real object/checkpoint verification. No other routine ticket needs inter-ticket owner approval.
 
 ## Comments
 
@@ -71,3 +71,5 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 - 2026-11-26 CP2-01 v0.2: updated documentation under owner conditional in-principle approval. Final review and implementation resumption pending; no execution/acceptance/completion claimed. Unchanged ticket ID, filename, direct predecessors and execution classification; storage qualification approval is an additional explicit external condition within P2-004, not a new ticket or a completed human gate.
 
 - 2026-11-26 final CP2-01 approval/resumption: C01-C07 and both C07 corrections approved; eligible implementation resumed. Existing historical comments remain scoped to their date/state. Storage qualification/adoption and mandatory026/028 gates remain separate.
+
+- 2026-12-02: P2-014 completed with236current backend/14current browser/89frontend/type/build evidence, actual restricted runtime financial recovery and independent reviews/corrections. Initial2SpecP2 plus pagination/first-read findings corrected; runtime SELECTFORUPDATE fixed without granting immutable-event writes. Current31table schema unchanged; no final AC passed. Next015under existing authority; storage004still separately blocked.

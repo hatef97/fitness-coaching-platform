@@ -2,6 +2,7 @@ import { test, expect, type Page, type BrowserContext, type Browser } from "@pla
 import { readFileSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { randomUUID } from "node:crypto";
+import { execFileSync } from "node:child_process";
 
 type Fixture={purpose:string;environment:string;base_url:string;request_athlete:{refresh:string};
   request_coach:{refresh:string;offering_id:string;package_id:string}};
@@ -11,6 +12,23 @@ if(fixture&&(fixture.purpose!=="phase2-isolated-browser-synthetic"||fixture.envi
   throw new Error("Isolated synthetic payment fixture required");
 test.use({baseURL:"http://localhost:8089",trace:"off",screenshot:"off"});
 test.skip(!fixture,"No isolated fixture; no acceptance inferred from skip");
+
+function runMarkedFinancialOperation(engagementId:string,mode:"worker"|"off-page") {
+  try{
+    execFileSync("docker",["exec","fcp-p2-test-backend_browser-1","python","-c",[
+      "import os,sys,django; django.setup()",
+      "assert os.environ.get('FCP_ENVIRONMENT')=='test' and os.environ.get('FCP_PHASE2_PROFILE')=='phase2-test'",
+      "from django.db import connection",
+      "with connection.cursor() as c:\n c.execute(\"SELECT current_database(),current_user,shobj_description(oid,'pg_database') FROM pg_database WHERE datname=current_database()\"); assert c.fetchone()==('fcp_phase2_test','fcp_app','fcp-phase2-isolated-v1')",
+      "from uuid import UUID,uuid4",
+      "from apps.finance.models import Invoice,RefundObligation",
+      "invoice=Invoice.objects.get(engagement_id=UUID(sys.argv[1])); assert invoice.engagement.state=='CANCELLED'",
+      "if sys.argv[2]=='worker':\n from django.core.management import call_command\n call_command('run_phase2_work',once=True,max_items=100)",
+      "elif sys.argv[2]=='off-page':\n from apps.finance.mock_gateway import start_charge\n from apps.finance.services import reconcile_mock_charge\n from apps.finance.refunds import process_refund\n assert RefundObligation.objects.filter(invoice=invoice,state='CONFIRMED').count()==1\n for index in range(20):\n  fact=start_charge(merchant_request_key='off-page:'+uuid4().hex,invoice_reference=invoice.pk,amount_irr=1000000)\n  event=reconcile_mock_charge(invoice_id=invoice.pk,provider_transaction_id=fact.transaction_id)\n  if index<19: assert process_refund(RefundObligation.objects.get(charge_event=event).pk) is True\n assert RefundObligation.objects.filter(invoice=invoice,state='CONFIRMED').count()==20\n assert RefundObligation.objects.filter(invoice=invoice,state='PENDING').count()==1",
+      "else: raise RuntimeError('Invalid synthetic operation')",
+    ].join("\n"),engagementId,mode],{encoding:"utf8",timeout:20_000,stdio:"pipe"});
+  }catch{throw new Error("Marked isolated financial operation failed; private output omitted");}
+}
 
 async function acceptedCheckout(page:Page,context:BrowserContext,browser:Browser) {
   try{await context.addCookies([{name:"fcp_refresh",value:fixture!.request_athlete.refresh,domain:"localhost",
@@ -38,8 +56,8 @@ async function acceptedCheckout(page:Page,context:BrowserContext,browser:Browser
 }
 
 test("real Mock failure retry and pending reload lead to activation, then truthful full-refund cancellation",async({page,context,browser})=>{
-  test.setTimeout(60_000);
-  const {coachContext,coach}=await acceptedCheckout(page,context,browser);
+  test.setTimeout(90_000);
+  const {coachContext,coach,id}=await acceptedCheckout(page,context,browser);
   try{
     await page.getByRole("button",{name:"به‌روزرسانی وضعیت",exact:true}).click();
     await expect(page.getByRole("button",{name:"شروع پرداخت نمایشی",exact:true})).toBeVisible();
@@ -87,6 +105,41 @@ test("real Mock failure retry and pending reload lead to activation, then truthf
     await expect(page.getByText("بازپرداخت تأییدشده در تاریخچه ثبت شده است.",{exact:true})).toHaveCount(0);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
     await page.screenshot({path:resolve(folder,"closed-with-actual-refund-pending.png"),fullPage:true});
+    await expect(page.getByRole("button",{name:"نمایش تاریخچهٔ مالی",exact:true})).toBeVisible();
+    let allowHistory=false;
+    await page.route("**/api/v1/engagements/*/financial-history/",route=>{
+      return allowHistory?route.continue():route.abort("connectionfailed");
+    });
+    await page.getByRole("button",{name:"نمایش تاریخچهٔ مالی",exact:true}).click();
+    await expect(page.getByRole("button",{name:"دریافت دوبارهٔ تاریخچه",exact:true})).toBeVisible();
+    allowHistory=true;
+    await page.getByRole("button",{name:"دریافت دوبارهٔ تاریخچه",exact:true}).click();
+    await expect(page.getByText("نگهداری وجه امانی",{exact:true})).toBeVisible();
+    await expect(page.getByText("ثبت تعهد بازپرداخت کامل",{exact:true})).toBeVisible();
+    await expect(page.getByText("وضعیت بازپرداخت: در انتظار تأیید",{exact:true})).toBeVisible();
+    const historyFolder=resolve("../docs/verification/p2-014/screenshots",`run-${Date.now()}-${randomUUID()}`);mkdirSync(historyFolder,{recursive:true});
+    await page.screenshot({path:resolve(historyFolder,"real-athlete-financial-history.png"),fullPage:true});
+    await coach.reload();
+    await coach.getByRole("button",{name:"نمایش تاریخچهٔ مالی",exact:true}).click();
+    await expect(coach.getByText("ثبت تعهد بازپرداخت کامل",{exact:true})).toBeVisible();
+    await expect(coach.getByRole("button",{name:"شروع پرداخت نمایشی",exact:true})).toHaveCount(0);
+    let refundReads=0;
+    await page.route("**/api/v1/engagements/*/refunds/",route=>{refundReads+=1;return route.continue();});
+    await expect.poll(()=>refundReads,{timeout:12_000}).toBeGreaterThan(0);
+    runMarkedFinancialOperation(id,"worker");
+    await expect(page.getByText("بازپرداخت تأییدشده در تاریخچه ثبت شده است.",{exact:true})).toBeVisible({timeout:20_000});
+    await page.getByRole("button",{name:"نمایش تاریخچهٔ مالی",exact:true}).click();
+    await expect(page.getByText("بازگشت تأییدشدهٔ وجه",{exact:true})).toBeVisible();
+    await expect(page.getByText("وضعیت بازپرداخت: تأیید شده",{exact:true})).toBeVisible();
+    await page.screenshot({path:resolve(historyFolder,"actual-worker-confirmed-refund-history.png"),fullPage:true});
+    runMarkedFinancialOperation(id,"off-page");
+    await page.getByRole("button",{name:"به‌روزرسانی وضعیت",exact:true}).click();
+    await expect(page.getByText("بازپرداخت وجه در انتظار تأیید درگاه نمایشی است. ثبت تعهد به‌معنای برگشت تأییدشدهٔ وجه نیست.",{exact:true})).toBeVisible();
+    await page.getByRole("button",{name:"نمایش تاریخچهٔ مالی",exact:true}).click();
+    await expect(page.getByText("وضعیت بازپرداخت: تأیید شده",{exact:true})).toHaveCount(20);
+    await expect(page.getByText("وضعیت بازپرداخت: در انتظار تأیید",{exact:true})).toHaveCount(0);
+    runMarkedFinancialOperation(id,"worker");
+    await expect(page.getByText("بازپرداخت تأییدشده در تاریخچه ثبت شده است.",{exact:true})).toBeVisible({timeout:15_000});
   }finally{await coachContext.close();}
 });
 
@@ -119,4 +172,21 @@ test("delayed genuine activation response cannot restore state after concurrent 
     await expect(page.getByText("همکاری لغو شده",{exact:true})).toBeVisible();
     await expect(page.getByRole("button",{name:"شروع پرداخت نمایشی",exact:true})).toHaveCount(0);
   }finally{release();await coachContext.close();}
+});
+
+test("first history read refreshes a pending header after actual refund while history was closed",async({page,context,browser})=>{
+  test.setTimeout(60_000);
+  const {coachContext,id}=await acceptedCheckout(page,context,browser);
+  try{
+    await page.getByRole("button",{name:"به‌روزرسانی وضعیت",exact:true}).click();
+    await page.getByRole("button",{name:"شروع پرداخت نمایشی",exact:true}).click();
+    await page.getByRole("button",{name:"اجرای سناریوی پرداخت نمایشی",exact:true}).click();
+    await expect(page.getByText("همکاری فعال",{exact:true})).toBeVisible();
+    await page.getByRole("button",{name:"لغو همکاری",exact:true}).click();
+    await page.getByRole("button",{name:"تأیید لغو همکاری",exact:true}).click();
+    await expect(page.getByText("بازپرداخت وجه در انتظار تأیید درگاه نمایشی است. ثبت تعهد به‌معنای برگشت تأییدشدهٔ وجه نیست.",{exact:true})).toBeVisible();
+    runMarkedFinancialOperation(id,"worker");
+    await page.getByRole("button",{name:"نمایش تاریخچهٔ مالی",exact:true}).click();
+    await expect(page.getByText("بازپرداخت تأییدشده در تاریخچه ثبت شده است.",{exact:true})).toBeVisible({timeout:15_000});
+  }finally{await coachContext.close();}
 });

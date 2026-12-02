@@ -12,10 +12,13 @@ from apps.engagements.api import (AthleteEngagementListView, CoachEngagementList
     AssessmentView, AcceptEngagementView, CloseEngagementView, WithdrawEngagementView, EngagementFinancialView, EngagementInvoiceView,
     InitialConsentWithdrawalView)
 from django.conf import settings
-from apps.finance.api import PaymentAttemptCreateView,MockOutcomeView,PaymentAttemptDetailView,PaymentAttemptVerifyView
+from apps.finance.api import (PaymentAttemptCreateView,MockOutcomeView,PaymentAttemptDetailView,PaymentAttemptVerifyView,
+    EngagementFinancialHistoryView,EngagementRefundHistoryView)
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
 urlpatterns = [
+    path('api/v1/engagements/<uuid:engagement_id>/financial-history/',EngagementFinancialHistoryView.as_view(),name='engagement-financial-history'),
+    path('api/v1/engagements/<uuid:engagement_id>/refunds/',EngagementRefundHistoryView.as_view(),name='engagement-refund-history'),
     path('api/v1/engagements/<uuid:engagement_id>/payment-attempts/',PaymentAttemptCreateView.as_view(),name='payment-attempt-create'),
     path('api/v1/payment-attempts/<uuid:attempt_id>/mock-outcome/',MockOutcomeView.as_view(),name='payment-mock-outcome'),
     path('api/v1/payment-attempts/<uuid:attempt_id>/',PaymentAttemptDetailView.as_view(),name='payment-attempt-detail'),

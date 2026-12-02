@@ -21,6 +21,16 @@ export type PaymentAttemptReference={id:string;state:"PENDING_VERIFICATION"|"FAI
 export type PaymentAttempt=PaymentAttemptReference&{invoice_id:string;mock_action_url:string;status_url:string;
   next_check_at:string|null;engagement:EngagementDetail;financial:FinancialSummary};
 export type MockScenario="SUCCESS"|"FAILURE"|"CANCEL"|"PENDING";
+export type FinancialEntry={id:string;charge_reference:string;kind:"CAPTURE_HOLD"|"CAPTURE_REFUND_DUE"|"HOLD_TO_REFUND_DUE"|"REFUND_CONFIRMED";
+  amount_irr:string;currency:"IRR";occurred_at:string};
+export type RefundEntry={charge_reference:string;amount_irr:string;currency:"IRR";status:"PENDING"|"CONFIRMED";confirmed_at:string|null};
+export type FinancialPage<T>={items:T[];next_cursor:string|null;server_now:string};
+export const readFinancialHistory=(accountId:string,id:string,cursor?:string)=>
+  requestAccountResource<FinancialPage<FinancialEntry>>(`/api/v1/engagements/${encodeURIComponent(id)}/financial-history/${cursor?`?cursor=${encodeURIComponent(cursor)}`:""}`,accountId);
+export const readRefundHistory=(accountId:string,id:string,cursor?:string)=>
+  requestAccountResource<FinancialPage<RefundEntry>>(`/api/v1/engagements/${encodeURIComponent(id)}/refunds/${cursor?`?cursor=${encodeURIComponent(cursor)}`:""}`,accountId);
+export const readFinancialSummary=(accountId:string,id:string)=>
+  requestAccountResource<FinancialSummary|null>(`/api/v1/engagements/${encodeURIComponent(id)}/financial-summary/`,accountId);
 export const createPaymentAttempt=(accountId:string,id:string,requestKey:string)=>
   requestAccountResource<PaymentAttempt>(`/api/v1/engagements/${encodeURIComponent(id)}/payment-attempts/`,accountId,{body:{},requestKey,method:"POST"});
 export const readPaymentAttempt=(accountId:string,id:string)=>
