@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-01T22:38:04.004412+00:00",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "phase2-payments.spec.ts",
+    "--workers=1"
+  ],
+  "cwd": "frontend",
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test phase2-payments.spec.ts --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-payments.spec.ts:15:1 \u00e2\u20ac\u061b real Mock failure retry and pending reload lead to activation, then truthful full-refund cancellation (2.8s)\n\n\n  1) [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-payments.spec.ts:15:1 \u00e2\u20ac\u061b real Mock failure retry and pending reload lead to activation, then truthful full-refund cancellation \n\n    Error: expect(received).toHaveLength(expected)\n\n    Expected length: 2\n    Received length: 1\n    Received array:  [\"e4ec53b0-2bca-4d58-85bc-f88d098c740a\"]\n\n      46 |     await expect(page.getByRole(\"alert\")).toBeVisible();\n      47 |     await page.getByRole(\"button\",{name:\"\u0637\u00b4\u0637\u00b1\u0638\u02c6\u0637\u00b9 \u0638\u00be\u0637\u00b1\u0637\u00af\u0637\u00a7\u0637\u00ae\u0637\u06be \u0638\u2020\u0638\u2026\u0637\u00a7\u063a\u0152\u0637\u00b4\u063a\u0152\",exact:true}).click();\n    > 48 |     expect(creationKeys).toHaveLength(2);expect(creationKeys[0]).toBeTruthy();expect(creationKeys[1]).toBe(creationKeys[0]);\n         |                          ^\n      49 |     await page.getByLabel(\"\u0638\u2020\u0637\u06be\u063a\u0152\u0637\u00ac\u0638\u2021\u0638\u201d \u0637\u00af\u0637\u00b1\u0639\u00af\u0637\u00a7\u0638\u2021 \u0638\u2020\u0638\u2026\u0637\u00a7\u063a\u0152\u0637\u00b4\u063a\u0152\",{exact:true}).selectOption(\"FAILURE\");\n      50 |     const outcomeKeys:string[]=[];\n      51 |     await page.route(\"**/api/v1/payment-attempts/*/mock-outcome/\",route=>{\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-payments.spec.ts:48:26\n\n    Error Context: test-results\\phase2-payments-real-Mock--ddfe5-ul-full-refund-cancellation-chromium\\error-context.md\n\n  1 failed\n    [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-payments.spec.ts:15:1 \u00e2\u20ac\u061b real Mock failure retry and pending reload lead to activation, then truthful full-refund cancellation \n",
+  "stderr": "(node:4256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "synthetic_fixture": "fixture-408de7891ca349e19543fdf40030e18e.json"
+}

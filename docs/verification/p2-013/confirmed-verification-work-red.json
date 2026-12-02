@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-01T22:40:27.710472+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests/test_checkout.py::test_owner_mock_checkout_verifies_actual_money_and_activates_without_sensitive_data",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/confirmed-verification-work-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_owner_mock_checkout_verifies_actual_money_and_activates_without_sensitive_data _\napps/finance/tests/test_checkout.py:41: in test_owner_mock_checkout_verifies_actual_money_and_activates_without_sensitive_data\n    assert work.state=='DONE' and work.completed_at is not None\nE   AssertionError: assert ('PENDING' == 'DONE'\nE     \nE     - DONE\nE     + PENDING)\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering b7a96a69-ca74-40ca-8c09-5396e5244274; eligibility updated, credentials remain unverified.\n=========================== short test summary info ============================\nFAILED apps/finance/tests/test_checkout.py::test_owner_mock_checkout_verifies_actual_money_and_activates_without_sensitive_data\n1 failed in 5.60s\n",
+  "stderr": ""
+}

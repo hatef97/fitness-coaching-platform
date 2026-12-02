@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-01T22:09:37.611981+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests/test_checkout.py::test_committed_mock_choice_cannot_be_rebound_through_sql",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/mock-choice-sql-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n___________ test_committed_mock_choice_cannot_be_rebound_through_sql ___________\napps/finance/tests/test_checkout.py:99: in test_committed_mock_choice_cannot_be_rebound_through_sql\n    with pytest.raises(IntegrityError),transaction.atomic():\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   Failed: DID NOT RAISE IntegrityError\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 0225a85c-ef9a-488d-96dd-ac97775bb910; eligibility updated, credentials remain unverified.\n=========================== short test summary info ============================\nFAILED apps/finance/tests/test_checkout.py::test_committed_mock_choice_cannot_be_rebound_through_sql\n1 failed in 3.87s\n",
+  "stderr": ""
+}

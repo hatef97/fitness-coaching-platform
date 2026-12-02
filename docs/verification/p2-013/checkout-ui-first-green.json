@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-01T22:36:31.718510+00:00",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "phase2-payments.spec.ts",
+    "--workers=1"
+  ],
+  "cwd": "frontend",
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test phase2-payments.spec.ts --workers=1\n\n\nRunning 1 test using 1 worker\n\n  ok 1 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-payments.spec.ts:15:1 \u00e2\u20ac\u061b real Mock failure retry and pending reload lead to activation, then truthful full-refund cancellation (11.5s)\n\n  1 passed (12.5s)\n",
+  "stderr": "(node:6008) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "synthetic_fixture": "fixture-d2cd71bbdaa54e0cb047f0faa7990327.json"
+}

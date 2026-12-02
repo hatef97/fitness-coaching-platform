@@ -5,8 +5,8 @@
 **ID:** P2-013
 **Publication:** owner-approved breakdown, published locally2026-11-26.
 **Execution authorization:** Owner final approval2026-11-26: CP2-01 v0.2.1 including C01-C07 and both C07 corrections is APPROVED. Consolidated implementation authorization RESUMED for eligible independent tickets. Storage qualification/adoption remains separately blocked; do not resume specialized SILO investigation. Stop at P2-026 or when no eligible independent work remains. Final release/tag/merge/push/deployment require separate authority.
-**Implementation evidence:** None; implementation not started.
-**Verification evidence:** Not executed; no acceptance set passed.
+**Implementation evidence:** [Reviewed real checkout](../../../docs/verification/p2-013/README.md): owner-only attempt/outcome/status/verify, current backend-authoritative Mock verification, atomic full hold/lifecycle-owned activation/duration, pending recovery and real Persian RTL payment controls. Baseline9861aff; no storage or program-delivery adoption.
+**Verification evidence:** [Actual evidence](../../../docs/verification/p2-013/README.md):35checkout cases,228current affected backend passes,13current shared-origin browser passes,89frontend units/typecheck/Linux build,31-table populated upgrade and restricted runtime proof. Broad903pass/10host-boundary failures retained; correct host rerun13passes. [Independent review](../../../docs/verification/p2-013/independent-review.md): Spec0; Standards1Medium ownership correction verified. Suites overlap; all98final ACs remain unverified.
 
 **CP2-01 v0.2 contract:** approved in principle with owner conditions; synchronized for final review, not implementation. [Exact conditions](../../../docs/specifications/phase-2-amendment-01-academic-simplification.md), [ADR0009](../../../docs/adr/0009-cp2-01-academic-operational-boundaries.md). Every new file request reauthorizes; already-authorized response may finish. Restore application+ALL-Mock checkpoint together, discard later synthetic activity; CURRENT privacy manifest must have verified integrity/environment/checkpoint and established current deletion/consent-revocation state, otherwise private access stays disabled.30day retention/7day expiry remain.
 
@@ -43,8 +43,8 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 **Priority:** high
 **Vertical slice:** S03
 **Execution classification:** autonomous integrated capability/delivery after authorization
-**Implementation status:** not-started
-**Dependency eligibility:** Actual predecessor outcomes remain required under resumed implementation authority. Storage-dependent work additionally requires separate storage qualification/adoption; triage is not proof of prerequisite completion.
+**Implementation status:** complete
+**Dependency eligibility:** P2-012 verified complete; eligible under resumed consolidated authorization. Storage-dependent work additionally requires separate storage qualification/adoption; triage is not proof of prerequisite completion.
 
 **Scope and integration:** Implement attempt/outcome/verify/status API+UI through existing auth; backend queries independent provider, validates exact binding and activates only accepted eligible primary before48h. Core unknown/late/extra/refund safeguards are mandatory here; P2-014 expands verification/history, not delayed correctness.
 
@@ -56,15 +56,15 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 
 **Acceptance criteria:**
 
-- [ ] Optional sensitive data never blocks checkout; valid confirmation holds exact money and starts full duration.
-- [ ] Forged identity/invoice/amount/currency/status, wrong account/role/session or CSRF cannot pay/activate.
-- [ ] Unknown blocks another attempt across reload; definitive failure retry requires current eligibility/deadline.
-- [ ] Before/exact/after48h and both cancel/pay orders preserve terminal permanence, full refund and capacity; no stale cross-tab/identity response restores old state.
-- [ ] Applicable current-actor/ownership/state/consent/deadline negatives, truthful failure/retry and shared completion/documentation contract above are satisfied with actual evidence.
+- [x] Optional sensitive data never blocks checkout; valid confirmation holds exact money and starts full duration.
+- [x] Forged identity/invoice/amount/currency/status, wrong account/role/session or CSRF cannot pay/activate.
+- [x] Unknown blocks another attempt across reload; definitive failure retry requires current eligibility/deadline.
+- [x] Before/exact/after48h and both cancel/pay orders preserve terminal permanence, full refund and capacity; no stale cross-tab/identity response restores old state.
+- [x] Applicable current-actor/ownership/state/consent/deadline negatives, truthful failure/retry and shared completion/documentation contract above are satisfied with actual evidence.
 
 **Verification:** U/A/P/B/O real shared-origin checkout/pending/failure, authoritative negatives, clock/order and existing memory-only session/navigation regression. Categories and original observable cases remain in the acceptance contract. Targeted during development; full cumulative verification is P2-023.
 
-**Completion evidence:** actual implemented behavior; executed applicable tests and outcomes; independent review and corrected findings/affected reruns; incremental documentation; updated durable progress/next frontier. None exists yet. P2-026 additionally needs actual owner artifact judgment; P2-028 additionally needs separate covering Git authority and real object/checkpoint verification. No other routine ticket needs inter-ticket owner approval.
+**Completion evidence:** [P2-013 actual evidence and source identity](../../../docs/verification/p2-013/README.md), independent review/correction, current affected verification, actual API/schema/architecture updates and durable progress satisfy this ticket scope. Final cumulative acceptance remains P2-023; no complete multi-ticket AC is inferred. P2-026 additionally needs actual owner artifact judgment; P2-028 additionally needs separate covering Git authority and real object/checkpoint verification. No other routine ticket needs inter-ticket owner approval.
 
 ## Comments
 
@@ -73,3 +73,5 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 - 2026-11-26 CP2-01 v0.2: updated documentation under owner conditional in-principle approval. Final review and implementation resumption pending; no execution/acceptance/completion claimed. Unchanged ticket ID, filename, direct predecessors and execution classification; storage qualification approval is an additional explicit external condition within P2-004, not a new ticket or a completed human gate.
 
 - 2026-11-26 final CP2-01 approval/resumption: C01-C07 and both C07 corrections approved; eligible implementation resumed. Existing historical comments remain scoped to their date/state. Storage qualification/adoption and mandatory026/028 gates remain separate.
+
+- 2026-12-02: P2-013 completed after actual targeted/current integration checks and independent review. Medium TP2 lifecycle ownership finding corrected without changing transaction/state behavior;228affected regressions and13real browser journeys passed. Exact failed broad host-boundary run preserved and corrected host13pass evidence linked. Next lowest eligibleP2-014; storage004still separately blocked.

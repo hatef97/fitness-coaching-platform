@@ -94,6 +94,13 @@ def main():
         invoice=Invoice.objects.create(engagement=engagement,amount_irr=1000000)
         attempt_id=uuid4()
         attempt=PaymentAttempt.objects.create(id=attempt_id,invoice=invoice,request_key=uuid4(),provider_request_key='charge:'+str(attempt_id))
+        attempt.mock_scenario='SUCCESS'
+        attempt.save(update_fields=['mock_scenario'])
+        try:
+            with transaction.atomic():PaymentAttempt.objects.filter(pk=attempt.pk).update(mock_scenario='FAILURE')
+        except IntegrityError as error:
+            if getattr(error.__cause__,'sqlstate',None)!='23514':raise RuntimeError('Unexpected Mock choice denial') from None
+        else:raise RuntimeError('One-time Mock scenario could be rebound by runtime role')
         # Direct fixture creation intentionally does not invoke the adapter
         # inside this transaction. Its independent commit seam is tested separately.
         fact=MockTransaction.objects.create(kind='CHARGE',merchant_request_key=attempt.provider_request_key,
@@ -148,6 +155,7 @@ def main():
         'orm_updates_denied':orm_denied,'narrow_posting_actual_success':True,'deferred_constraints_checked':True,
         'refund_obligation_identity_denied':True,'refund_obligation_actual_full_return':True,
         'closure_helper_open_guard_denied':True,'closure_helper_runtime_success':True,
+        'runtime_mock_scenario_rebinding_denied':True,
         'all_fixture_rows_rolled_back':True,'scope':'Runtime financial SQL/ORM permissions; not public payment or operational backup acceptance'}
 
 

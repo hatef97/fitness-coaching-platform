@@ -66,6 +66,7 @@ class PaymentAttempt(models.Model):
     provider_request_key=models.CharField(max_length=100,unique=True)
     status=models.CharField(max_length=24,default='CREATED',choices=[(s,s) for s in ['CREATED','PENDING','FAILED','CANCELLED','CONFIRMED']])
     provider_charge_id=models.UUIDField(null=True)
+    mock_scenario=models.CharField(max_length=16,null=True,choices=[(s,s) for s in ['SUCCESS','FAILURE','CANCEL','PENDING']])
     last_checked_at=models.DateTimeField(null=True)
     next_check_at=models.DateTimeField(null=True)
     created_at=models.DateTimeField(default=Now,db_default=Now())

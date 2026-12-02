@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-01T22:45:51.399301+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests/test_checkout.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/actual-inflight-and-ineligible-recovery.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "...................................                                      [100%]\n35 passed in 46.85s\n",
+  "stderr": ""
+}

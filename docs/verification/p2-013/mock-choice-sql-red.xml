@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="3.874" timestamp="2026-12-01T22:09:33.224330+00:00" hostname="328f0500302f"><testcase classname="apps.finance.tests.test_checkout" name="test_committed_mock_choice_cannot_be_rebound_through_sql" time="3.478"><failure message="Failed: DID NOT RAISE IntegrityError">apps/finance/tests/test_checkout.py:99: in test_committed_mock_choice_cannot_be_rebound_through_sql
+    with pytest.raises(IntegrityError),transaction.atomic():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE IntegrityError</failure></testcase></testsuite></testsuites>

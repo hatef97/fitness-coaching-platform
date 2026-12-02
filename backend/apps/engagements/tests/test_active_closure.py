@@ -7,8 +7,8 @@ from .test_requests import request_scenario,assessment_keys,demo_operator,privat
 
 
 def active_scenario():
-    """Verified real Mock/financial fixture; public checkout is P2-013."""
-    from apps.engagements.commands import domain_transaction,database_now
+    """Verified real Mock/reconciliation activation; checkout UI tested separately."""
+    from apps.engagements.commands import domain_transaction
     from apps.engagements.models import Engagement
     from apps.finance.models import Invoice,PaymentAttempt
     from apps.finance.mock_gateway import start_charge
@@ -25,11 +25,7 @@ def active_scenario():
         attempt=PaymentAttempt.objects.create(id=attempt_id,invoice=invoice,request_key=uuid4(),provider_request_key='charge:'+str(attempt_id))
     charge=start_charge(merchant_request_key=attempt.provider_request_key,invoice_reference=invoice.pk,amount_irr=invoice.amount_irr)
     reconcile_mock_charge(invoice_id=invoice.pk,provider_transaction_id=charge.transaction_id,attempt_id=attempt.pk)
-    with domain_transaction():
-        engagement=Engagement.objects.select_for_update().get(pk=submitted['id']);now=database_now()
-        engagement.state='ACTIVE';engagement.activated_at=now;engagement.ends_at=now+timedelta(days=engagement.duration_days)
-        engagement.version+=1
-        engagement.save(update_fields=['state','activated_at','ends_at','version'])
+    assert Engagement.objects.get(pk=submitted['id']).state=='ACTIVE'
     return athlete,csrf,headers,coach,coach_headers,submitted['id']
 
 

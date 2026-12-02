@@ -38,15 +38,7 @@ def test_confirmed_charge_posts_one_balanced_hold_and_replay_has_no_new_money(de
     assert balance['confirmed_charge_count']==1
     assert reconcile_mock_charge(invoice_id=invoice.pk,provider_transaction_id=charged.transaction_id,attempt_id=attempt.pk).pk==event.pk
     assert financial_summary(invoice.engagement)['held_irr']=='1000000'
-    # Positive SQL financial guard/counter seam; the public activation flow is P2-013.
-    from datetime import timedelta
-    from django.db.models import F
-    from apps.engagements.commands import database_now
-    from apps.engagements.models import Engagement
-    with domain_transaction():
-        now=database_now()
-        Engagement.objects.filter(pk=invoice.engagement_id).update(state='ACTIVE',activated_at=now,
-            ends_at=now+timedelta(days=30),version=F('version')+1)
+    # P2-013 now activates atomically with that verified primary/full hold.
     invoice.engagement.refresh_from_db()
     invoice.engagement.offering.refresh_from_db()
     assert invoice.engagement.state=='ACTIVE' and invoice.engagement.offering.occupied_count==1

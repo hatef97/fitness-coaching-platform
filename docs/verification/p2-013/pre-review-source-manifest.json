@@ -1,0 +1,25 @@
+{
+  "baseline": "9861aff68955ce414305061db7a522cabc1b10b4",
+  "head": "9861aff68955ce414305061db7a522cabc1b10b4",
+  "files": {
+    "backend/apps/engagements/api.py": "9457dce1963abb0ebefd0185fe5595e064bbbb6127b7d3d46a3dfec3fc7fadf5",
+    "backend/apps/engagements/services.py": "5cfd06a5e0457d0b4d95686c35b3b90b19060bddd0d2abfc4192fcdf8102d8ae",
+    "backend/apps/engagements/tests/test_active_closure.py": "b4ac0836d56957fd5e87221d183c075ab1f42ecb382509781210bec18236efef",
+    "backend/apps/engagements/work.py": "ecaaa840df2cf20cc459c1f7f9fb00f437dbc8518f3e49d34733cd34ccd213b7",
+    "backend/apps/finance/models.py": "8b37b14a062f22dd79c8880016129b0836e281ce89b5605301af563952486b09",
+    "backend/apps/finance/services.py": "1e5faab2e80a9e0cc8fc7fbc783a6e2a3cb568a0c6fe8b719f6723b8af668e73",
+    "backend/apps/finance/tests/test_charge_ledger.py": "7a427e14143fd2ed1d43877e050dd9e40fb475c94227bb47d98fd56ad8812452",
+    "backend/config/urls.py": "b2c1f7a1d29558cd34827a87efdfaa87244062fb9b6c12738f3bb6f486ee6299",
+    "frontend/src/features/engagements/EngagementPages.tsx": "19d8b53b330e9258f4e6641180c2ecdda9b170f189cf3e12e8bc9984302e943b",
+    "frontend/src/features/engagements/api.ts": "e7cba321903a6f538955976eebedbc020eb19831091da21d946fcb60179c49e2",
+    "scripts/verify-phase2-finance.py": "92f46d702a753053d0388b981bc401af5a617fdc237975527768e71b9054c4ef",
+    "backend/apps/finance/api.py": "5e738ff5585b506194c6f60a2660f818d5fd7587b346f5d49932e72e9d7c6fc3",
+    "backend/apps/finance/checkout.py": "4820ed89a97a2054af81c52cc8d09d3e5b66207f61422de560c2def57e5750f1",
+    "backend/apps/finance/migrations/0011_paymentattempt_mock_scenario.py": "092bfa66b8627ca381879167cb54fc174bf05b7b22b6e94967182d068ad6f6d8",
+    "backend/apps/finance/migrations/0012_mock_choice_integrity.py": "e37902b6237ed1a1c59bb32a3884381be864fc15ce9d93a44750835488668bb7",
+    "backend/apps/finance/migrations/0013_close_pending_payment_work.py": "6e945593ca964e664dbfa7fbe4ba51f22be9370cb7fde5c6d1725a2928518915",
+    "backend/apps/finance/tests/test_checkout.py": "082dc5b303e89585fbb6fa352243c58f0a62d21ebe8866a72d33174959bb86b3",
+    "frontend/src/features/engagements/PaymentPanel.tsx": "6b1a0f12a2771a96ebc8ec074936b65a2dec58876836ff4e02fbd54bcdc8cdf9",
+    "tests/e2e/phase2-payments.spec.ts": "ff6918cc62b0caba3a77d8ed77ae3e95f846d2479e9211b3e74c081b67c67a7e"
+  }
+}

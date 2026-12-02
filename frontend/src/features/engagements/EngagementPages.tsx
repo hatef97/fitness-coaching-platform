@@ -9,6 +9,7 @@ import { formatToman } from "../coaching/money";
 import { EngagementDetail, EngagementSummary, Section, TransitionAction, TransitionBody, InitialConsentWithdrawal, transitionEngagement, withdrawInitialConsent, readAssessment, readEngagement, readEngagements, stateLabel } from "./api";
 import styles from "../coaching/coaching.module.css";
 import authStyles from "../auth/auth.module.css";
+import { PaymentPanel, PaymentRetry } from "./PaymentPanel";
 
 type Role="ATHLETE"|"COACH";
 const home=(role:Role)=>role==="ATHLETE"?"/athlete/engagements":"/coach/engagements";
@@ -66,6 +67,7 @@ function Detail({account,id}:{account:OwnAccount;id:string}) {
   const loadStarted=useRef(0);
   const retry=useRef<{action:TransitionAction;body:TransitionBody;key:string}|null>(null);
   const withdrawalRetry=useRef<{body:InitialConsentWithdrawal;key:string}|null>(null);
+  const paymentRetry=useRef<PaymentRetry|null>(null);
   useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;};},[]);
 
   function refresh() {
@@ -171,6 +173,8 @@ function Detail({account,id}:{account:OwnAccount;id:string}) {
       {value.financial.refund_status==="PENDING"&&<p role="status">بازپرداخت وجه در انتظار تأیید درگاه نمایشی است. ثبت تعهد به‌معنای برگشت تأییدشدهٔ وجه نیست.</p>}
       {value.financial.refund_status==="CONFIRMED"&&<p role="status">بازپرداخت تأییدشده در تاریخچه ثبت شده است.</p>}
       <p>صورتحساب جزئی از تاریخچهٔ تجاری این همکاری است. پذیرش درخواست به‌معنای پرداخت یا شروع دوره نیست.</p>
+      {account.role==="ATHLETE"&&<PaymentPanel accountId={account.id} engagement={value} retry={paymentRetry}
+        onSettled={message=>{setActionError(message??"");setSaved(!message);refresh();}}/>}
     </section>}
     <section className={styles.panel}><h2>ارزیابی اولیهٔ مجاز</h2>
       {assessmentError?<p role="alert" className={styles.error}>{assessmentError}</p>:sections.length===0?<p>ارزیابی قابل‌نمایشی در دسترس نیست.</p>:

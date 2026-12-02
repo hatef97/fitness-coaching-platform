@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-01T22:26:26.444486+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests/test_checkout.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/payment-authorization-and-attempt-concurrency.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "..............F.............F                                            [100%]\n=================================== FAILURES ===================================\n____ test_payment_operations_enforce_actor_ownership_and_csrf[create-GUEST] ____\napps/finance/tests/test_checkout.py:190: in test_payment_operations_enforce_actor_ownership_and_csrf\n    token=client.get('/api/v1/auth/csrf/').json()['csrfToken']\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   KeyError: 'csrfToken'\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 7acb47b3-a5b3-4c3d-9824-faa1bbd0902a; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Bad Request: /api/v1/auth/csrf/\n_______ test_concurrent_attempt_creation_returns_one_unresolved_identity _______\napps/finance/tests/test_checkout.py:231: in test_concurrent_attempt_creation_returns_one_unresolved_identity\n    with ThreadPoolExecutor(max_workers=2) as pool:results=list(pool.map(create,clients))\n                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.14/concurrent/futures/_base.py:645: in result_iterator\n    yield _result_or_cancel(fs.pop())\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.14/concurrent/futures/_base.py:312: in _result_or_cancel\n    return fut.result(timeout)\n           ^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.14/concurrent/futures/_base.py:454: in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.14/concurrent/futures/_base.py:396: in __get_result\n    raise self._exception\n/usr/local/lib/python3.14/concurrent/futures/thread.py:86: in run\n    result = ctx.run(self.task)\n             ^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.14/concurrent/futures/thread.py:73: in run\n    return fn(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^\napps/finance/tests/test_checkout.py:229: in create\n    return result.status_code,result.json()['id']\n                              ^^^^^^^^^^^^^^^^^^^\nE   KeyError: 'id'\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 3e6f5ceb-5944-431b-a535-6719211671d3; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Bad Request: /api/v1/engagements/88eaff1f-729a-48cb-9e70-9a47439f6d99/payment-attempts/\nWARNING  django.request:log.py:293 Bad Request: /api/v1/engagements/88eaff1f-729a-48cb-9e70-9a47439f6d99/payment-attempts/\n=========================== short test summary info ============================\nFAILED apps/finance/tests/test_checkout.py::test_payment_operations_enforce_actor_ownership_and_csrf[create-GUEST]\nFAILED apps/finance/tests/test_checkout.py::test_concurrent_attempt_creation_returns_one_unresolved_identity\n2 failed, 27 passed in 31.63s\n",
+  "stderr": ""
+}

@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-02T02:18:33.035219+00:00",
+  "source_hashes_verified": 19,
+  "included_project_files": 130,
+  "bytes": 4015548,
+  "missing_document_links": [],
+  "high_risk_pattern_hits": [],
+  "ticket_count": 28,
+  "complete_tickets": 12,
+  "final_acceptance_sets_passed": 0,
+  "source_whitespace_exit": 0,
+  "preserved_excluded_files": [
+    "infra/compose.silo-evaluation.yaml",
+    "scripts/verify-silo-evaluation.py"
+  ],
+  "scope": "Documentation/source/evidence hygiene; does not certify exhaustive secret scanning or final phase acceptance"
+}

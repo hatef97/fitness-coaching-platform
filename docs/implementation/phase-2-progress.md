@@ -4,11 +4,11 @@ Updated2026-12-02. [README](../../README.md#current-project-status) is the sole 
 
 | Field | Observed state |
 | --- | --- |
-| Branch/source | phase-2. Approved initial base319f718de53822ef48b11b6d94992b13d92e08b3; latest verified committed milestone40c5e43cf6c8492f625abdb4e98e0de4db4ac576 plus reviewed P2-012 work awaiting its coherent local commit. Inspect actual Git on resume. |
+| Branch/source | phase-2. Approved initial base319f718de53822ef48b11b6d94992b13d92e08b3; latest reviewed committed milestone9861aff68955ce414305061db7a522cabc1b10b4; P2-013 is complete; its reviewed milestone commit is pending. Inspect actual Git on resume. |
 | Stable release | v0.1.3 at ae1e38f4ba46230f8f7dccc39582d675681db106, all Phase1 release artifacts/tags preserved. Intendedv0.2.0 is not released. |
 | Authority | Q01-Q17/specification/acceptance/technical plan/tickets approved; CP2-01v0.2.1 C01-C07 and both C07 corrections finally approved; consolidated independent implementation resumed. Ordinary reviewed local milestone commits authorized. No tag/merge/push/deploy. |
-| Completed | 001,002,003,005,006,007,008,009,010,011,012:11complete;1blocked004;16not-started. All98final acceptance sets remain unverified. |
-| Next frontier | Lowest eligible013 real Mock checkout/atomic activation;015read-only Admin also eligible. No routine inter-ticket approval. |
+| Completed | 001,002,003,005,006,007,008,009,010,011,012,013:12complete;1blocked004;0in-progress;15not-started. All98final acceptance sets remain unverified. |
+| Next frontier | Lowest eligible014 full financial history/reconciliation/race proof;015read-only Admin and016active assessments also eligible. No routine inter-ticket approval. |
 | Storage | 004 external qualification/adoption blocked. SILO is an unadopted candidate; specialized investigation suspended. Do not start MinIO/SILO or infer substitution approval. Preserve untracked historical infra/compose.silo-evaluation.yaml and scripts/verify-silo-evaluation.py, outside commits. |
 | Human gates | STOP026 for owner review of exact academic HTML/PDF artifacts;027onlyafterapproval;028separate final Git release authorization. EXT01/02owner-controlled academic qualifications, not technical blockers. |
 
@@ -21,11 +21,15 @@ Updated2026-12-02. [README](../../README.md#current-project-status) is the sole 
 -778pre-review backend passes/12existing JUnit warnings;202affected passes after correction;11corrected shared-origin browser passes incl delayed authorized-response fencing;89frontend/typecheck/Linux production build. Suites overlap; do not sum. Source/hash/evidence applicability is explicit in the evidence index. Full final release verification remains023.
 - Independent Spec0findings; Standards1Low TP5 assessment-before-finance lock-order breach corrected, including expiry/reconciliation/batch/SQL eligibility. Forward0005 preserves executed0004. Optional small UI mutation duplication retained with rationale. No additional independent recheck is claimed for this routine correction.
 
-## Critical P2-013 integration instructions
+## Latest completed increment: P2-013
 
-Read its COMPLETE ticket and approved TP6/API/schema before editing. Add activation INSIDE existing verified charge reconciliation, after one-time primary binding/full hold, not a second transaction. Deliberately handle existing-event replay; no terminal reactivation or capacity reclamation. Provider facts are queried/committed outside domain transactions; PostgreSQL deadlines/committed order remain authoritative. Refund debt/worker011 and funded closure012 are available before exposing checkout.
+[Actual evidence](../verification/p2-013/README.md#reviewed-ticket-closure), [independent review](../verification/p2-013/independent-review.md). Owned Mock create/outcome/readonly status/verify, one-time durable choice, full primary hold and lifecycle-owned atomic activation/duration, unknown/late/extra recovery and real Persian RTL payment controls. Finance0011-0013 add one field/guards/closure work without a table;31observed tables/8existing security-table preservation/no-op. Actual fcp_app ledger/one-time-choice probe passed with fixtures rolled back.
 
-P2-012 active_scenario test fixture temporarily uses verified actual Mock plus controlled SQL activation; when013 activates during reconciliation, reuse that real activation rather than attempting another ACTIVE transition. INITIAL withdrawal expected_revision means section.shared_revision, not Engagement.version. File access/storage018, active assessment editing016 and matched backup/restore021/022 remain later capabilities; do not claim their ACs passed.
+35checkout cases and228current affected backend passes;13current real shared-origin browser passes incl pending reload/retry-key preservation and delayed genuine ACTIVE response after Coach cancellation;89frontend units/typecheck/Linux production build. Suites overlap. Broad `apps tests` attempt903passed/10environment failures from wrongly including host-only tests in the Node/repository-incomplete backend image; correct Windows rerun13passed. Raw failure retained, no full-pass claim; comprehensive partitioned release gate remains023.
+
+Fresh independent Standards/Spec contexts each verified19pinned full source hashes after initial provider-quota failure. Spec0confirmed; Standards1Medium TP2 ownership breach corrected by extracting the identical activation block into engagements.services.activate_verified_engagement inside the same verified-hold transaction. Optional small predicate repetition retained across distinct provider boundaries. Current affected228pass/13browser verify the correction; no extra independent recheck claimed. Initial fixture SQL activation now reuses actual reconciliation activation.
+
+Next numerical eligible014, then015/016 under existing authority, no routine approval. Storage004still external-blocked/unadopted; no specialized evaluation. Final98ACs remain unverified.017+ file and019-022operational acceptance are not inferred from payment/assessment tests.
 
 ## Environment and verification recovery
 

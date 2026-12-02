@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="4.747" timestamp="2026-12-01T22:01:30.620753+00:00" hostname="6a5516de0c6b"><testcase classname="apps.finance.tests.test_checkout" name="test_owner_mock_checkout_verifies_actual_money_and_activates_without_sensitive_data" time="3.436" /><testcase classname="apps.finance.tests.test_checkout" name="test_uncertain_initialization_preserves_selected_scenario_and_blocks_reselection" time="0.753"><failure message="TimeoutError: synthetic provider initialization unavailable">apps/finance/tests/test_checkout.py:49: in test_uncertain_initialization_preserves_selected_scenario_and_blocks_reselection
+    uncertain=athlete.post(f'/api/v1/payment-attempts/{attempt["id"]}/mock-outcome/',{'scenario':'SUCCESS'},
+/opt/venv/lib/python3.14/site-packages/django/test/client.py:1156: in post
+    response = super().post(
+/opt/venv/lib/python3.14/site-packages/django/test/client.py:499: in post
+    return self.generic(
+/opt/venv/lib/python3.14/site-packages/django/test/client.py:671: in generic
+    return self.request(**r)
+           ^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/test/client.py:1090: in request
+    self.check_exception(response)
+/opt/venv/lib/python3.14/site-packages/django/test/client.py:805: in check_exception
+    raise exc_value
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/handlers/base.py:197: in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/views/decorators/csrf.py:65: in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/views/generic/base.py:105: in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/decorators.py:48: in _wrapper
+    return bound_method(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/decorators.py:192: in _view_wrapper
+    result = _process_exception(request, e)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/utils/decorators.py:190: in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/rest_framework/views.py:526: in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/finance/api.py:38: in handle_exception
+    return super().handle_exception(exc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/engagements/api.py:148: in handle_exception
+    return super().handle_exception(exc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/rest_framework/views.py:474: in handle_exception
+    self.raise_uncaught_exception(exc)
+/opt/venv/lib/python3.14/site-packages/rest_framework/views.py:485: in raise_uncaught_exception
+    raise exc
+/opt/venv/lib/python3.14/site-packages/rest_framework/views.py:523: in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/finance/api.py:59: in post
+    result,status=select_mock_outcome(user=request.user,session_id=request.auth.pk,request_key=key,
+apps/finance/checkout.py:86: in select_mock_outcome
+    fact=start_charge(merchant_request_key=attempt.provider_request_key,invoice_reference=attempt.invoice_id,
+/usr/local/lib/python3.14/unittest/mock.py:1176: in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/unittest/mock.py:1180: in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/unittest/mock.py:1241: in _execute_mock_call
+    raise effect
+E   TimeoutError: synthetic provider initialization unavailable</failure></testcase></testsuite></testsuites>

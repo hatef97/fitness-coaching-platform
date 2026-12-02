@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="4.916" timestamp="2026-12-01T21:57:43.375317+00:00" hostname="5e5dc73c33c6"><testcase classname="apps.finance.tests.test_checkout" name="test_owner_mock_checkout_verifies_actual_money_and_activates_without_sensitive_data" time="4.153"><failure message="assert 404 == 201&#10; +  where 404 = &lt;HttpResponseNotFound status_code=404, &quot;text/html; charset=utf-8&quot;&gt;.status_code">apps/finance/tests/test_checkout.py:28: in test_owner_mock_checkout_verifies_actual_money_and_activates_without_sensitive_data
+    assert created.status_code==201
+E   assert 404 == 201
+E    +  where 404 = &lt;HttpResponseNotFound status_code=404, "text/html; charset=utf-8"&gt;.status_code</failure></testcase></testsuite></testsuites>

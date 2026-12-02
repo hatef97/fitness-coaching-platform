@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-01T22:07:05.323736+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests/test_checkout.py::test_cancelled_initialization_retry_does_not_create_a_new_successful_charge",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/cancelled-initialization-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_cancelled_initialization_retry_does_not_create_a_new_successful_charge __\napps/finance/tests/test_checkout.py:81: in test_cancelled_initialization_retry_does_not_create_a_new_successful_charge\n    assert process_due_work(worker,max_items=10)==1\nE   AssertionError: assert 2 == 1\nE    +  where 2 = <function process_due_work at 0x7f8f514dd850>(<DatabaseWrapper vendor='postgresql' alias='phase2-worker-lock'>, max_items=10)\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 5d8f2a49-a760-4cae-8bd2-b446713e4fec; eligibility updated, credentials remain unverified.\n=========================== short test summary info ============================\nFAILED apps/finance/tests/test_checkout.py::test_cancelled_initialization_retry_does_not_create_a_new_successful_charge\n1 failed in 4.09s\n",
+  "stderr": ""
+}

@@ -12,10 +12,23 @@ export type EngagementSummary = { id: string; other_party: { id: string; display
   requested_at: string; response_due_at: string; payment_due_at: string | null; ends_at: string | null; server_now: string };
 export type EngagementDetail = EngagementSummary & { revision: number; accepted_at: string | null; activated_at: string | null;
   closed_at: string | null; available_actions: string[]; financial: FinancialSummary | null;
+  payment_attempt:PaymentAttemptReference|null;
   commercial_terms: { package_id: string; package_revision: number; title: string; description: string;
     collaboration_conditions: string; duration_days: number; price_irr: string; price_toman: string; currency: "IRR"; revision_count: number } };
 export type FinancialSummary={invoice_id:string;invoice_amount_irr:string;currency:"IRR";payment_status:string;
   held_irr:string;refund_due_irr:string;refunded_irr:string;refund_status:string;confirmed_charge_count:number;server_now:string};
+export type PaymentAttemptReference={id:string;state:"PENDING_VERIFICATION"|"FAILED"|"CANCELLED"|"CONFIRMED";awaiting_mock_action:boolean};
+export type PaymentAttempt=PaymentAttemptReference&{invoice_id:string;mock_action_url:string;status_url:string;
+  next_check_at:string|null;engagement:EngagementDetail;financial:FinancialSummary};
+export type MockScenario="SUCCESS"|"FAILURE"|"CANCEL"|"PENDING";
+export const createPaymentAttempt=(accountId:string,id:string,requestKey:string)=>
+  requestAccountResource<PaymentAttempt>(`/api/v1/engagements/${encodeURIComponent(id)}/payment-attempts/`,accountId,{body:{},requestKey,method:"POST"});
+export const readPaymentAttempt=(accountId:string,id:string)=>
+  requestAccountResource<PaymentAttempt>(`/api/v1/payment-attempts/${encodeURIComponent(id)}/`,accountId);
+export const chooseMockOutcome=(accountId:string,id:string,scenario:MockScenario,requestKey:string)=>
+  requestAccountResource<PaymentAttempt>(`/api/v1/payment-attempts/${encodeURIComponent(id)}/mock-outcome/`,accountId,{body:{scenario},requestKey,method:"POST"});
+export const verifyPaymentAttempt=(accountId:string,id:string,requestKey:string)=>
+  requestAccountResource<PaymentAttempt>(`/api/v1/payment-attempts/${encodeURIComponent(id)}/verify/`,accountId,{body:{},requestKey,method:"POST"});
 export type TransitionAction="accept"|"reject"|"withdraw"|"cancel";
 export type TransitionBody={expected_revision:number;reason_code?:"USER_REASON";reason_text?:string};
 export const transitionEngagement=(accountId:string,id:string,action:TransitionAction,body:TransitionBody,requestKey:string)=>

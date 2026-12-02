@@ -73,17 +73,37 @@ def engagement_projection(engagement, user, *, summary=False):
         'response_due_at':engagement.response_due_at,'payment_due_at':engagement.payment_due_at,
         'ends_at':engagement.ends_at,'server_now':now}
     if not summary:
-        from apps.finance.services import financial_summary
+        from apps.finance.models import PaymentAttempt
+        from apps.finance.services import financial_summary,payment_attempt_reference
+        latest=PaymentAttempt.objects.filter(invoice__engagement=engagement).order_by('-created_at','-id').first() if user.account_category=='ATHLETE' else None
         actions=[]
         if state=='REQUESTED':
             actions=['withdraw'] if user.account_category=='ATHLETE' else ['accept','reject']
         elif state in ('ACCEPTED','ACTIVE'):actions=['cancel']
         result.update(revision=engagement.version, accepted_at=engagement.accepted_at, activated_at=engagement.activated_at,
             closed_at=closed_at,available_actions=actions,financial=financial_summary(engagement),
+            payment_attempt=payment_attempt_reference(latest,engagement_state=state) if latest else None,
             commercial_terms={**engagement.commercial_snapshot,'package_id':str(engagement.package_id),
                 'duration_days':engagement.duration_days,'price_irr':str(engagement.price_irr),
                 'price_toman':str(engagement.price_irr//10),'currency':'IRR','revision_count':engagement.revision_count})
     return result
+
+
+def activate_verified_engagement(engagement, now):
+    """Lifecycle-owned activation inside the caller's verified hold transaction.
+
+    Finance has already locked this aggregate and its assessment/Invoice/Attempt,
+    checked current eligibility and posted its primary hold. No new transaction,
+    provider IO or second capacity reservation is introduced here.
+    """
+    from .work import enqueue_work
+    engagement.state='ACTIVE';engagement.activated_at=now
+    engagement.ends_at=now+timedelta(days=engagement.duration_days);engagement.version+=1
+    engagement.save(update_fields=['state','activated_at','ends_at','version','updated_at'])
+    enqueue_work(kind='EXPIRE_ENGAGEMENT',dedupe_key='term:'+str(engagement.pk),
+        resource_type='engagement',resource_id=engagement.pk,due_at=engagement.ends_at)
+    record_business_event('ENGAGEMENT_ACTIVATED',resource_kind='engagement',resource_id=engagement.pk,
+        metadata={'state':'ACTIVE','revision':engagement.version})
 
 
 def close_engagement(engagement, *, state, reason, closed_at, actor=None):

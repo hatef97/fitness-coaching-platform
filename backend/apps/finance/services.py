@@ -10,7 +10,7 @@ from apps.coaching.models import CoachOffering
 from apps.coaching.services import public_offerings
 from apps.engagements.commands import database_now,domain_transaction
 from apps.engagements.models import Engagement
-from apps.engagements.services import expire_engagement_due
+from apps.engagements.services import expire_engagement_due,activate_verified_engagement
 from apps.security_audit.services import record_business_event
 from .models import Invoice,PaymentAttempt,ProviderEvent
 from .mock_gateway import get_charge,get_refund
@@ -20,6 +20,12 @@ class FinancialError(Exception):
     def __init__(self,code):
         self.code=code
         super().__init__(code)
+
+
+def payment_attempt_reference(attempt,*,engagement_state):
+    state='PENDING_VERIFICATION' if attempt.status in ('CREATED','PENDING') else attempt.status
+    return {'id':str(attempt.pk),'state':state,'awaiting_mock_action':
+        attempt.status=='CREATED' and attempt.mock_scenario is None and engagement_state=='ACCEPTED'}
 
 
 def financial_summary(engagement):
@@ -72,8 +78,8 @@ def post_transfer(*,kind,charge_event_id,provider_event_id=None,closure_referenc
 def reconcile_mock_charge(*,invoice_id,provider_transaction_id,attempt_id=None):
     """System reconciliation; public callers must authenticate/authorize before it.
 
-    Provider IO completes before the domain gate. Public activation is added by
-    P2-013; this foundation records verified facts/escrow only, never delivery.
+    Provider IO completes before the domain gate. Eligible activation commits
+    with the verified primary/hold; no program delivery is implied.
     """
     fact=get_charge(provider_transaction_id)
     selected=Invoice.objects.select_related('engagement__athlete_profile','engagement__offering__coach_profile').get(pk=invoice_id)
@@ -91,11 +97,12 @@ def reconcile_mock_charge(*,invoice_id,provider_transaction_id,attempt_id=None):
         if ((attempt_id and attempt is None) or (attempt and (attempt.invoice_id!=invoice.pk or
                 attempt.provider_request_key!=fact.merchant_request_key or attempt.provider_charge_id not in (None,fact.transaction_id)))):
             raise FinancialError('PROVIDER_IDENTITY_MISMATCH')
+        now=database_now()
+        expire_engagement_due(engagement,now)
         existing=ProviderEvent.objects.filter(provider_transaction_id=fact.transaction_id).first()
         if existing is not None:
             if existing.invoice_id!=invoice.pk:raise FinancialError('PROVIDER_IDENTITY_MISMATCH')
             return existing
-        now=database_now()
         previous_status=attempt.status if attempt else None
         if fact.status!='SUCCESS':
             if attempt and previous_status in ('CREATED','PENDING'):
@@ -105,7 +112,6 @@ def reconcile_mock_charge(*,invoice_id,provider_transaction_id,attempt_id=None):
                 attempt.updated_at=now
                 attempt.save(update_fields=['status','provider_charge_id','last_checked_at','next_check_at','updated_at'])
             return None
-        expire_engagement_due(engagement,now)
         event=ProviderEvent.objects.create(provider_transaction_id=fact.transaction_id,event_kind='CHARGE_CONFIRMED',
             disposition='NORMAL' if fact.amount_irr==invoice.amount_irr else 'REFUND_ONLY',invoice=invoice,attempt=attempt,
             amount_irr=fact.amount_irr,currency=fact.currency,provider_confirmed_at=fact.confirmed_at)
@@ -126,6 +132,8 @@ def reconcile_mock_charge(*,invoice_id,provider_transaction_id,attempt_id=None):
         if eligible:
             invoice.primary_charge_event=event;invoice.save(update_fields=['primary_charge_event'])
         post_transfer(kind='CAPTURE_HOLD' if eligible else 'CAPTURE_REFUND_DUE',charge_event_id=event.pk,provider_event_id=event.pk)
+        if eligible:
+            activate_verified_engagement(engagement,database_now())
         record_business_event('PAYMENT_OBSERVED',resource_kind='invoice',resource_id=invoice.pk)
         return event
 

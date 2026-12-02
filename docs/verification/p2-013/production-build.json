@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-02T02:15:33.495267+00:00",
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network=none",
+    "--memory=1024m",
+    "--cpuset-cpus=0,1",
+    "-e",
+    "NODE_OPTIONS=--max-old-space-size=768",
+    "-e",
+    "NEXT_TELEMETRY_DISABLED=1",
+    "-v",
+    "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/frontend/src:/app/src:ro",
+    "-v",
+    "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/frontend/public:/app/public:ro",
+    "fcp-p1001-development_frontend",
+    "npm",
+    "run",
+    "build"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 build\n> next build\n\n\u00e2\u2013\u00b2 Next.js 16.4.6 (Turbopack)\n\u00e2\u0153\u201c Running next.config.ts took 57ms\n\n  Creating an optimized production build ...\n\u00e2\u0153\u201c Compiled successfully in 5.9s\n  Running TypeScript ...\n  Finished TypeScript in 3.0s ...\n  Collecting page data using 3 workers ...\n  Generating static pages using 3 workers (0/16) ...\n  Generating static pages using 3 workers (4/16) \n  Generating static pages using 3 workers (8/16) \n  Generating static pages using 3 workers (12/16) \n\u00e2\u0153\u201c Generating static pages using 3 workers (16/16) in 431ms\n  Finalizing page optimization ...\n\nRoute (app)\n\u00e2\u201d\u0152 \u00e2\u2014\u2039 /\n\u00e2\u201d\u0153 \u00e2\u2014\u2039 /_not-found\n\u00e2\u201d\u0153 \u00e2\u2014\u2039 /account/profile\n\u00e2\u201d\u0153 \u00e2\u2014\u2039 /athlete/dashboard\n\u00e2\u201d\u0153 \u00e2\u2014\u2039 /athlete/engagements\n\u00e2\u201d\u0153 \u0626\u2019 /athlete/engagements/[id]\n\u00e2\u201d\u0153 \u0626\u2019 /athlete/engagements/new\n\u00e2\u201d\u0153 \u00e2\u2014\u2039 /coach/capacity\n\u00e2\u201d\u0153 \u00e2\u2014\u2039 /coach/dashboard\n\u00e2\u201d\u0153 \u00e2\u2014\u2039 /coach/engagements\n\u00e2\u201d\u0153 \u0626\u2019 /coach/engagements/[id]\n\u00e2\u201d\u0153 \u00e2\u2014\u2039 /coach/packages\n\u00e2\u201d\u0153 \u00e2\u2014\u2039 /coach/professional-profile\n\u00e2\u201d\u0153 \u00e2\u2014\u2039 /coaches\n\u00e2\u201d\u0153 \u0626\u2019 /coaches/[coachId]\n\u00e2\u201d\u0153 \u00e2\u2014\u2039 /complete-profile\n\u00e2\u201d\u0153 \u00e2\u2014\u2039 /register\n\u00e2\u201d\u201d \u00e2\u2014\u2039 /sign-in\n\n\n\u00e2\u2014\u2039  (Static)   prerendered as static content\n\u0626\u2019  (Dynamic)  server-rendered on demand\n\n",
+  "stderr": ""
+}

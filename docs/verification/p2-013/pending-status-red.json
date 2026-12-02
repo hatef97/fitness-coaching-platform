@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-01T22:11:24.560337+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests/test_checkout.py::test_pending_checkout_is_durable_get_is_readonly_and_verify_confirms_actual_result",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/pending-status-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_pending_checkout_is_durable_get_is_readonly_and_verify_confirms_actual_result _\napps/finance/tests/test_checkout.py:113: in test_pending_checkout_is_durable_get_is_readonly_and_verify_confirms_actual_result\n    assert athlete.get(attempt['status_url'],**headers).json()['state']=='PENDING_VERIFICATION'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/venv/lib/python3.14/site-packages/django/test/client.py:951: in _parse_json\n    raise ValueError(\nE   ValueError: Content-Type header is \"text/html; charset=utf-8\", not \"application/json\"\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering c75817c1-f7f1-43c6-8222-0ead7c897c14; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Not Found: /api/v1/payment-attempts/c1937ce1-c042-4793-a0fa-e32e0e33eb96/\n=========================== short test summary info ============================\nFAILED apps/finance/tests/test_checkout.py::test_pending_checkout_is_durable_get_is_readonly_and_verify_confirms_actual_result\n1 failed in 4.17s\n",
+  "stderr": ""
+}

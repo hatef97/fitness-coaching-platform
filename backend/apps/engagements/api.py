@@ -86,6 +86,12 @@ class InvoiceSerializer(serializers.Serializer):
     financial=FinancialSummarySerializer()
 
 
+class PaymentAttemptReferenceSerializer(serializers.Serializer):
+    id=serializers.UUIDField()
+    state=serializers.ChoiceField(choices=['PENDING_VERIFICATION','FAILED','CANCELLED','CONFIRMED'])
+    awaiting_mock_action=serializers.BooleanField()
+
+
 class EngagementDetailSerializer(EngagementSummarySerializer):
     revision=serializers.IntegerField()
     accepted_at=serializers.DateTimeField(allow_null=True)
@@ -93,6 +99,7 @@ class EngagementDetailSerializer(EngagementSummarySerializer):
     closed_at=serializers.DateTimeField(allow_null=True)
     available_actions=serializers.ListField(child=serializers.CharField())
     financial=FinancialSummarySerializer(allow_null=True)
+    payment_attempt=PaymentAttemptReferenceSerializer(allow_null=True)
     commercial_terms=CommercialTermsSerializer()
 
 

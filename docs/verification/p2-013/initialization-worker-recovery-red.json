@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-01T22:04:47.435638+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests/test_checkout.py::test_uncertain_initialization_preserves_selected_scenario_and_blocks_reselection",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/initialization-worker-recovery-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_uncertain_initialization_preserves_selected_scenario_and_blocks_reselection _\napps/finance/tests/test_checkout.py:60: in test_uncertain_initialization_preserves_selected_scenario_and_blocks_reselection\n    assert process_due_work(worker,max_items=10)==1\nE   AssertionError: assert 0 == 1\nE    +  where 0 = <function process_due_work at 0x7ffb6029aae0>(<DatabaseWrapper vendor='postgresql' alias='phase2-worker-lock'>, max_items=10)\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 9412c89b-2b0a-4f12-9a2a-7305e54f0559; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Conflict: /api/v1/payment-attempts/609a4828-9b60-4657-8257-fb008e671b2c/mock-outcome/\n=========================== short test summary info ============================\nFAILED apps/finance/tests/test_checkout.py::test_uncertain_initialization_preserves_selected_scenario_and_blocks_reselection\n1 failed in 3.98s\n",
+  "stderr": ""
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="3.937" timestamp="2026-12-01T22:15:00.769529+00:00" hostname="280e580aabee"><testcase classname="apps.finance.tests.test_checkout" name="test_abandoned_unselected_attempt_is_resolved_without_charge_when_service_closes" time="3.508"><failure message="AssertionError: assert ('PENDING_VERIFICATION' == 'CANCELLED'&#10;  &#10;  - CANCELLED&#10;  + PENDING_VERIFICATION)">apps/finance/tests/test_checkout.py:133: in test_abandoned_unselected_attempt_is_resolved_without_charge_when_service_closes
+    assert result['state']=='CANCELLED' and result['engagement']['effective_state']=='CANCELLED'
+E   AssertionError: assert ('PENDING_VERIFICATION' == 'CANCELLED'
+E     
+E     - CANCELLED
+E     + PENDING_VERIFICATION)</failure></testcase></testsuite></testsuites>

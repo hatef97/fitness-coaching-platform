@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="5.612" timestamp="2026-12-01T22:40:21.546216+00:00" hostname="052977c197f2"><testcase classname="apps.finance.tests.test_checkout" name="test_owner_mock_checkout_verifies_actual_money_and_activates_without_sensitive_data" time="4.386"><failure message="AssertionError: assert ('PENDING' == 'DONE'&#10;  &#10;  - DONE&#10;  + PENDING)">apps/finance/tests/test_checkout.py:41: in test_owner_mock_checkout_verifies_actual_money_and_activates_without_sensitive_data
+    assert work.state=='DONE' and work.completed_at is not None
+E   AssertionError: assert ('PENDING' == 'DONE'
+E     
+E     - DONE
+E     + PENDING)</failure></testcase></testsuite></testsuites>

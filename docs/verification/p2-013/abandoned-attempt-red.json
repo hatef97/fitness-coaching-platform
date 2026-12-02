@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-01T22:15:05.203866+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests/test_checkout.py::test_abandoned_unselected_attempt_is_resolved_without_charge_when_service_closes",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/abandoned-attempt-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_abandoned_unselected_attempt_is_resolved_without_charge_when_service_closes _\napps/finance/tests/test_checkout.py:133: in test_abandoned_unselected_attempt_is_resolved_without_charge_when_service_closes\n    assert result['state']=='CANCELLED' and result['engagement']['effective_state']=='CANCELLED'\nE   AssertionError: assert ('PENDING_VERIFICATION' == 'CANCELLED'\nE     \nE     - CANCELLED\nE     + PENDING_VERIFICATION)\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering c4991de7-ee19-406f-b9ee-72d4bff0bc14; eligibility updated, credentials remain unverified.\n=========================== short test summary info ============================\nFAILED apps/finance/tests/test_checkout.py::test_abandoned_unselected_attempt_is_resolved_without_charge_when_service_closes\n1 failed in 3.93s\n",
+  "stderr": ""
+}

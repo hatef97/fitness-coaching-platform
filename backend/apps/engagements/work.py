@@ -77,8 +77,14 @@ def refund_charge(item):
     return process_refund(item.resource_id)
 
 
+def verify_payment(item):
+    from apps.finance.checkout import process_payment_attempt
+    return process_payment_attempt(item.resource_id)
+
+
 HANDLERS = {WorkKind.CHECK_CONSISTENCY: check_application,
-    WorkKind.EXPIRE_ENGAGEMENT: expire_engagement,WorkKind.REFUND:refund_charge}
+    WorkKind.EXPIRE_ENGAGEMENT: expire_engagement,WorkKind.REFUND:refund_charge,
+    WorkKind.VERIFY_PAYMENT:verify_payment}
 
 
 def process_due_work(worker, *, max_items=50):
@@ -89,7 +95,9 @@ def process_due_work(worker, *, max_items=50):
     with worker.cursor() as cursor:
         cursor.execute("SELECT 1")
     from apps.finance.refunds import scan_refund_work
+    from apps.finance.checkout import scan_payment_work
     scan_refund_work(limit=max_items)
+    scan_payment_work(limit=max_items)
     processed = 0
     for _ in range(max_items):
         # A lost lock connection aborts; never silently reconnect and proceed

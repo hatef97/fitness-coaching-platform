@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-01T22:28:05.525487+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests/test_checkout.py::test_worker_repairs_missing_verification_work_without_changing_payment_identity",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/missing-verification-work-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_worker_repairs_missing_verification_work_without_changing_payment_identity _\napps/finance/tests/test_checkout.py:250: in test_worker_repairs_missing_verification_work_without_changing_payment_identity\n    assert result['state']=='CONFIRMED' and result['id']==attempt['id']\nE   AssertionError: assert ('PENDING_VERIFICATION' == 'CONFIRMED'\nE     \nE     - CONFIRMED\nE     + PENDING_VERIFICATION)\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 3925a29d-0a78-4808-a69e-67899182cc88; eligibility updated, credentials remain unverified.\n=========================== short test summary info ============================\nFAILED apps/finance/tests/test_checkout.py::test_worker_repairs_missing_verification_work_without_changing_payment_identity\n1 failed in 4.16s\n",
+  "stderr": ""
+}

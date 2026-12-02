@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-01T21:57:48.779017+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests/test_checkout.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/checkout-tracer-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_owner_mock_checkout_verifies_actual_money_and_activates_without_sensitive_data _\napps/finance/tests/test_checkout.py:28: in test_owner_mock_checkout_verifies_actual_money_and_activates_without_sensitive_data\n    assert created.status_code==201\nE   assert 404 == 201\nE    +  where 404 = <HttpResponseNotFound status_code=404, \"text/html; charset=utf-8\">.status_code\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 0dbc20dd-eb8a-4be2-9a57-b315e4da623b; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Not Found: /api/v1/engagements/7aaf67b4-b697-49eb-9092-3326e1d7956a/payment-attempts/\n=========================== short test summary info ============================\nFAILED apps/finance/tests/test_checkout.py::test_owner_mock_checkout_verifies_actual_money_and_activates_without_sensitive_data\n1 failed in 4.91s\n",
+  "stderr": ""
+}

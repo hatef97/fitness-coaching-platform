@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-01T22:07:36.910360+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests/test_checkout.py::test_cancelled_initialization_retry_does_not_create_a_new_successful_charge",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/cancelled-initialization-observable-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_cancelled_initialization_retry_does_not_create_a_new_successful_charge __\napps/finance/tests/test_checkout.py:83: in test_cancelled_initialization_retry_does_not_create_a_new_successful_charge\n    assert current['effective_state']=='CANCELLED' and current['financial']['confirmed_charge_count']==0\nE   AssertionError: assert ('CANCELLED' == 'CANCELLED'\nE     \nE       CANCELLED and 1 == 0)\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering e8317d9e-bc19-4d4d-ab87-e595a8719d7e; eligibility updated, credentials remain unverified.\n=========================== short test summary info ============================\nFAILED apps/finance/tests/test_checkout.py::test_cancelled_initialization_retry_does_not_create_a_new_successful_charge\n1 failed in 4.08s\n",
+  "stderr": ""
+}

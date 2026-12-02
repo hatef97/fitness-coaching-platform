@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-02T02:12:52.738431+00:00",
+  "command": [
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "backend/tests/test_browser_privacy_reporter.py",
+    "backend/tests/test_infrastructure.py",
+    "backend/tests/test_phone_admin_fixture.py",
+    "backend/tests/test_phone_demo_profile.py",
+    "backend/tests/test_professor_demo.py",
+    "backend/tests/test_verification_record.py",
+    "--tb=short",
+    "-q",
+    "--junitxml=docs/verification/p2-013/correct-host-boundary.xml"
+  ],
+  "exit_code": 0,
+  "stdout": ".............                                                            [100%]\n13 passed in 16.82s\n",
+  "stderr": ""
+}

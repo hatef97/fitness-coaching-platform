@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-01T22:04:37.788452+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests",
+    "apps/engagements/tests/test_active_closure.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/activation-affected-regressions.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "........................................................................ [100%]\n72 passed in 52.83s\n",
+  "stderr": ""
+}
