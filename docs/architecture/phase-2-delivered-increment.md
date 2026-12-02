@@ -2,6 +2,14 @@
 
 2026-11-26. This document distinguishes actual increments from the [approved proposed design](../specifications/phase-2-technical-plan.md). [README](../../README.md) remains the sole current-status entry point. No Phase2 academic release is complete.
 
+## P2-015 read-only administration increment
+
+Existing `admin_security` owns eight explicit read-only ModelAdmin projections and the unchanged password/TOTP/session/site boundary. New custom view permissions independently scope commercial, financial and operational/business-audit visibility. No medical model, private-reason field, credential model, mutable financial CRUD or superuser medical bypass is introduced. A `BusinessAuditEvent` proxy shares `security_audit_event`; its queryset selects only finite Phase2 business actions/resources and defers private security metadata. The original raw Event remains unregistered, preserving the Phase1 boundary.
+
+Engagements0006/0007 and finance0014 change permission metadata only; security_audit0006 adds the proxy identity, not a physical table. The actual cumulative inventory remains31tables (18Phase1+13Phase2); proposed attachment table remains undelivered pending storage. [Populated migration/no-op evidence](../verification/p2-015/permissions-populated-upgrade.json) preserves all eight existing identity/security tables. No approved model/ERD relationship or financial SQL grant changes.
+
+An explicitly named isolated browser settings profile enables existing Admin only for the marked synthetic test DB/role/environment with phone-demo disabled. Caddy proxies `/admin/` through the same Django service and serves `/django-static/` from **only** the public collected-static subdirectory; private fixture JSON/key directories are never gateway mounts. Additive browser-key setup records initialization and refuses missing previously used material. [Setup](../setup/phase-2-admin-browser.md), [actual evidence and limitations](../verification/p2-015/README.md). Local/default/production authentication settings and the public Next.js application are unchanged.
+
 ## Foundation increment: P2-001 / P2-002
 
 The existing Django/DRF and Next.js shared-origin modular monolith is preserved. Four new Django app configs are installed; coaching, assessments and finance are currently scaffolds. Engagements supplies the short transaction gate, opaque command receipts, approved duration constants and one finite management worker. Existing public JWT/refresh/CSRF and separate Administrator security boundaries remain.

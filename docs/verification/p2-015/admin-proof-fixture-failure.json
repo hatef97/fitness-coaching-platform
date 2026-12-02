@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-02T11:20:38.486262+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phase2-test/compose.env",
+    "-f",
+    "infra/compose.phase2-test.yaml",
+    "-f",
+    "infra/compose.phase2-browser.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "browser_fixture",
+    "python",
+    "/probe/prepare-phase2-browser.py",
+    "--admin-proof"
+  ],
+  "exit_code": 1,
+  "stdout": "{\"error\": \"ContentEncryptionError\", \"fixture\": \"failed\"}\n",
+  "stderr": ""
+}

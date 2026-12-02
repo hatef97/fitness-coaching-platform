@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-02T11:33:41.373398+00:00",
+  "baseline": "d7c98a20aaa7bbc5021d7a6956225593c2045723",
+  "files": {
+    "backend/apps/admin_security/admin_site.py": "749d08316210959259a16572568b59c507428ac9f2aac8091d78679d6846894a",
+    "backend/apps/admin_security/phase2_admin.py": "50f164b2f5ac7cfbe9812fbf94e6f97e079fc848f9fc1c294ac694c9c8397d44",
+    "backend/apps/engagements/migrations/0006_commercial_view_permission.py": "36c46871849fdffe8ee0ba75c2c8eea209e4a859572aaac52b6336d271c8fd68",
+    "backend/apps/engagements/migrations/0007_readonly_operational_projection.py": "7d83fa824526fe946fbfcc0fcb9b0592ee4adf3f4fe2fe9a8c41427cc130b20c",
+    "backend/apps/engagements/models.py": "10d139dbd0afd20aa945488d729a3a2cd846f8cdae697eb19b0558593cfcca2b",
+    "backend/apps/finance/migrations/0014_financial_view_permission.py": "77d94f13446843f1981d6785b0b3e595c695a9f7b51d6e50a984cbbf4a13f8b9",
+    "backend/apps/finance/models.py": "23e79a69ab6d8b3c153f0a48a13a5b23314946e185b1b0e8500ef4cb57830f29",
+    "backend/apps/finance/tests/test_administration.py": "d89127dc7d5df2c13a6b59b4ec46ecb188b069a75bf5a1437d586cab7c18c0ee",
+    "backend/apps/security_audit/migrations/0006_readonly_operational_projection.py": "b383fe6543204bc9d325ae16f0e940a9727b943d26aefb1d0e685ba5e101902a",
+    "backend/apps/security_audit/models.py": "b3ba48c93caeeed20cce0cdd53c3362902fcfc799b10bb29693465eacf23570e",
+    "backend/config/settings/phase2_browser.py": "80682915c3501af36af99c555379759a7f6b58f3a5bf9ae8f399e828d585e433",
+    "backend/tests/test_phase2_admin_browser_configuration.py": "6dae76f12cfee359932aadef93399afb9787095b388597cce994eda4ff3aea21",
+    "infra/Caddyfile.phase2-browser": "b3e9bb385346490edc51a06acb20ff44b5f9a5c5d97a9ccf0d62de35f38addc1",
+    "infra/compose.phase2-browser.yaml": "dc9f0a58dddc1cd1b40329c499cf9d17d3c1983d53ec941f1d2b91409c5b6082",
+    "scripts/prepare-phase2-browser.mjs": "1b464b4a523894512d0043d82e66363309a3617b81fec843db266f67f11474d9",
+    "scripts/prepare-phase2-browser.py": "e7e4107f23e738bbc9a7d90a5265bcde4d1dd30c4ed2c33f28301400c2aa7297",
+    "tests/e2e/phase2-administration.spec.ts": "0e560b1bd78133e9d81ed5ab3e4393d2c05b15cd11ee353e89132687d59d2fae"
+  },
+  "frontend_source_unchanged_from_reviewed_p2014": true,
+  "phase1_historical_artifacts_unchanged": true
+}

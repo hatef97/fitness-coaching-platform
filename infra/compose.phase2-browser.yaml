@@ -4,7 +4,7 @@ services:
     image: fcp-phase2-backend-test
     command: ["uvicorn", "config.asgi:application", "--host", "0.0.0.0", "--port", "8000", "--no-proxy-headers"]
     environment:
-      DJANGO_SETTINGS_MODULE: config.settings.local
+      DJANGO_SETTINGS_MODULE: config.settings.phase2_browser
       FCP_ENVIRONMENT: test
       FCP_PHASE2_PROFILE: phase2-test
       DATABASE_HOST: postgres_test
@@ -23,7 +23,8 @@ services:
       FCP_DATA_ENVIRONMENT_ID: fcp-p2-test
       FCP_ASSESSMENT_KEY_FILE: /run/secrets/assessment_key
       FCP_BACKUP_KEY_FILE: /run/secrets/backup_key
-    secrets: [database_password, django_secret, browser_jwt_key, browser_limiter_pepper, assessment_key, backup_key]
+      ADMIN_MFA_KEY_FILE: /run/secrets/browser_admin_mfa_key
+    secrets: [database_password, django_secret, browser_jwt_key, browser_limiter_pepper, assessment_key, backup_key, browser_admin_mfa_key]
     volumes:
       - ../backend:/app:ro
     networks: [phase2_private, phase2_browser_edge]
@@ -56,6 +57,8 @@ services:
     ports: ["127.0.0.1:8089:8080"]
     volumes:
       - ./Caddyfile.phase2-browser:/etc/caddy/Caddyfile:ro
+      # Only public collected assets; the parent contains private fixture JSON.
+      - ${FCP_STATE_DIR:?}/browser/static:/srv/phase2-admin-static:ro
     networks:
       phase2_browser_edge: {ipv4_address: 172.29.196.2}
     mem_limit: 64m
@@ -69,7 +72,7 @@ services:
     environment:
       FCP_PHASE2_PROFILE: phase2-test
       PYTHONDONTWRITEBYTECODE: "1"
-    secrets: [database_password, django_secret, browser_jwt_key, browser_limiter_pepper]
+    secrets: [database_password, django_secret, browser_jwt_key, browser_limiter_pepper, assessment_key, backup_key, browser_admin_mfa_key]
     volumes:
       - ../backend:/app:ro
       - ../scripts:/probe:ro
@@ -88,3 +91,4 @@ networks:
 secrets:
   browser_jwt_key: {file: "${FCP_STATE_DIR:?}/secrets/browser_jwt_key"}
   browser_limiter_pepper: {file: "${FCP_STATE_DIR:?}/secrets/browser_limiter_pepper"}
+  browser_admin_mfa_key: {file: "${FCP_STATE_DIR:?}/secrets/browser_admin_mfa_key"}

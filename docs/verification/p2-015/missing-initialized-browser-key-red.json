@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-02T11:28:33.874988+00:00",
+  "command": [
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "backend/tests/test_phase2_admin_browser_configuration.py::test_browser_preparation_refuses_missing_previously_initialized_keys",
+    "-q",
+    "--tb=short",
+    "--junitxml=docs\\verification\\p2-015\\missing-initialized-browser-key-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n____ test_browser_preparation_refuses_missing_previously_initialized_keys _____\nbackend\\tests\\test_phase2_admin_browser_configuration.py:70: in test_browser_preparation_refuses_missing_previously_initialized_keys\n    assert denied.returncode!=0\nE   AssertionError: assert 0 != 0\nE    +  where 0 = CompletedProcess(args=['node', 'C:\\\\Users\\\\Asus\\\\Desktop\\\\my projects\\\\fitness-coaching-platform\\\\scripts\\\\prepare-pha...stdout=b'Prepared isolated Phase2 browser keys; existing files preserved; no credential values printed.\\n', stderr=b'').returncode\n=========================== short test summary info ===========================\nFAILED backend\\tests\\test_phase2_admin_browser_configuration.py::test_browser_preparation_refuses_missing_previously_initialized_keys\n1 failed in 0.60s\n",
+  "stderr": ""
+}

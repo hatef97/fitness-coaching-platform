@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="5.516" timestamp="2026-12-02T10:34:15.674276+00:00" hostname="ffb4a15fa029"><testcase classname="apps.finance.tests.test_administration" name="test_real_password_totp_admin_can_read_commercial_engagement_without_medical_content" time="3.930" /><testcase classname="apps.finance.tests.test_administration" name="test_commercial_view_requires_its_explicit_permission_after_real_mfa" time="1.002"><failure message="django.contrib.auth.models.Permission.DoesNotExist: Permission matching query does not exist.">apps/finance/tests/test_administration.py:34: in test_commercial_view_requires_its_explicit_permission_after_real_mfa
+    user.user_permissions.add(Permission.objects.get(content_type__app_label='engagements',codename='view_commercial_engagement'))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/manager.py:87: in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/query.py:635: in get
+    raise self.model.DoesNotExist(
+E   django.contrib.auth.models.Permission.DoesNotExist: Permission matching query does not exist.</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-02T11:13:18.594156+00:00",
+  "checks": [
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        ".local/phase2-test/compose.env",
+        "-f",
+        "infra/compose.phase2-test.yaml",
+        "-f",
+        "infra/compose.phase2-browser.yaml",
+        "--profile",
+        "browser",
+        "config",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "image",
+        "inspect",
+        "fcp-phase2-backend-test",
+        "--format",
+        "{{.Id}}"
+      ],
+      "exit_code": 0,
+      "stdout": "sha256:61090cd19300982394f023d64d17f50e235e5ac7abfb0a2c6c4e3b0e537f65b6\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--network=none",
+        "--memory=128m",
+        "-v",
+        "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/.local/phase2-test/secrets/browser_admin_mfa_key:/run/proof-key:ro",
+        "-v",
+        "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/.local/phase2-test/browser/static:/run/proof-static:ro",
+        "fcp-phase2-backend-test",
+        "python",
+        "-c",
+        "from pathlib import Path;from cryptography.fernet import Fernet;Fernet(Path(\"/run/proof-key\").read_bytes().strip());assert Path(\"/run/proof-static/admin/css/base.css\").is_file();print(\"new-binds-ready\")"
+      ],
+      "exit_code": 0,
+      "stdout": "new-binds-ready\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        ".local/phase2-test/compose.env",
+        "-f",
+        "infra/compose.phase2-test.yaml",
+        "-f",
+        "infra/compose.phase2-browser.yaml",
+        "--profile",
+        "browser",
+        "up",
+        "-d",
+        "--no-build",
+        "--no-deps",
+        "backend_browser"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Container fcp-p2-test-backend_browser-1  Recreate\nContainer fcp-p2-test-backend_browser-1  Recreated\nContainer fcp-p2-test-backend_browser-1  Starting\nContainer fcp-p2-test-backend_browser-1  Started\n"
+    }
+  ],
+  "scope": "Config/image/read-only new-bind/owned-backend-only checks; no volume deletion or unrelated service mutation"
+}

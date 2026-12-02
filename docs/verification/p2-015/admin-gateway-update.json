@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-02T11:15:13.624952+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phase2-test/compose.env",
+    "-f",
+    "infra/compose.phase2-test.yaml",
+    "-f",
+    "infra/compose.phase2-browser.yaml",
+    "--profile",
+    "browser",
+    "up",
+    "-d",
+    "--no-build",
+    "--no-deps",
+    "gateway_browser"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Container fcp-p2-test-gateway_browser-1  Recreate\nContainer fcp-p2-test-gateway_browser-1  Recreated\nno such service: backend_browser\n"
+}

@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-02T10:52:38.671946+00:00",
+  "command": [
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "backend/tests/test_phase2_admin_browser_configuration.py",
+    "--tb=short",
+    "-q",
+    "--junitxml=docs/verification/p2-015/admin-browser-startup-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n_ test_admin_browser_settings_enable_existing_admin_only_on_named_synthetic_target _\nbackend\\tests\\test_phase2_admin_browser_configuration.py:31: in test_admin_browser_settings_enable_existing_admin_only_on_named_synthetic_target\n    assert result.returncode==0,result.stderr\nE   AssertionError: Traceback (most recent call last):\nE       File \"<string>\", line 1, in <module>\nE         import config.settings.phase2_browser as s; assert s.FCP_ADMIN_LOGIN_ENABLED is True; assert s.PHONE_DEMO.enabled is False\nE         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE     ModuleNotFoundError: No module named 'config.settings.phase2_browser'\nE     \nE   assert 1 == 0\nE    +  where 1 = CompletedProcess(args=['C:\\\\Users\\\\Asus\\\\Desktop\\\\my projects\\\\fitness-coaching-platform\\\\backend\\\\.venv\\\\Scripts\\\\pyt...^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nModuleNotFoundError: No module named \\'config.settings.phase2_browser\\'\\n').returncode\n=========================== short test summary info ===========================\nFAILED backend\\tests\\test_phase2_admin_browser_configuration.py::test_admin_browser_settings_enable_existing_admin_only_on_named_synthetic_target\n1 failed in 0.48s\n",
+  "stderr": ""
+}

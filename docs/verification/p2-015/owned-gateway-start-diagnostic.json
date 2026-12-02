@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-02T11:19:43.529008+00:00",
+  "checks": [
+    {
+      "command": [
+        "docker",
+        "ps",
+        "-a",
+        "--filter",
+        "label=com.docker.compose.project=fcp-p2-test",
+        "--format",
+        "{{.Names}} {{.Status}}"
+      ],
+      "exit_code": 0,
+      "stdout": "fcp-p2-test-gateway_browser-1 Created\nfcp-p2-test-backend_browser-1 Up 6 minutes (healthy)\nfcp-p2-test-frontend_browser-1 Up 8 hours\nfcp-p2-test-redis_test-1 Up 14 hours (healthy)\nfcp-p2-test-minio-1 Exited (0) 6 days ago\nfcp-p2-test-postgres_test-1 Up 14 hours (healthy)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{.State.Status}} {{.Config.Image}} {{index .Config.Labels \"com.docker.compose.service\"}}",
+        "fcp-p2-test-gateway_browser-1"
+      ],
+      "exit_code": 0,
+      "stdout": "created caddy:2.11.9-alpine gateway_browser\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "start",
+        "fcp-p2-test-gateway_browser-1"
+      ],
+      "exit_code": 0,
+      "stdout": "fcp-p2-test-gateway_browser-1\n",
+      "stderr": ""
+    }
+  ],
+  "scope": "Inspect/start already-created owned stateless gateway only; no volume or unrelated-service mutation"
+}

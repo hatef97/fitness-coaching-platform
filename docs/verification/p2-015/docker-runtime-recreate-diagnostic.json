@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-02T11:08:56.937985+00:00",
+  "owned_probe_name": "fcp-p2-owned-probe-70411ffa51ab",
+  "checks": [
+    {
+      "command": [
+        "docker",
+        "run",
+        "--name",
+        "fcp-p2-owned-probe-70411ffa51ab",
+        "--rm",
+        "--network=none",
+        "--memory=64m",
+        "--read-only",
+        "fcp-phase2-backend-test",
+        "python",
+        "-c",
+        "print(\"isolated-runtime-ready\")"
+      ],
+      "exit_code": 0,
+      "stdout": "isolated-runtime-ready\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "exec",
+        "fcp-p2-test-backend_browser-1",
+        "python",
+        "-c",
+        "print(\"owned-exec-ready\")"
+      ],
+      "exit_code": 0,
+      "stdout": "owned-exec-ready\n",
+      "stderr": ""
+    }
+  ],
+  "scope": "Bounded no-network/no-volume owned runtime probe; no data or unrelated-container mutation"
+}

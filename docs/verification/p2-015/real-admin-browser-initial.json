@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-02T11:25:59.889466+00:00",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "phase2-administration.spec.ts",
+    "--workers=1"
+  ],
+  "cwd": "frontend",
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test phase2-administration.spec.ts --workers=1\n\n\nRunning 1 test using 1 worker\n\n  ok 1 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-administration.spec.ts:7:1 \u00e2\u20ac\u061b Phase2 Administrator uses password and MFA for explicit read-only commercial projections (6.9s)\n\n  1 passed (7.9s)\n",
+  "stderr": "(node:8320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "synthetic_fixture": "fixture-2b15b0ef7d574e42b9c892c508a9a6cb.json"
+}

@@ -2,6 +2,20 @@
 
 2026-11-26. This is actual incremental behavior, not a claim that the complete [approved API design](phase-2-proposed-contract.md) is delivered. Root README and the execution checkpoint establish current completion. Preserve all Phase1 authentication/session/API guarantees and the original `/api/v1/` boundary.
 
+## P2-015 secured Administrator projections
+
+The existing `/admin/` password/TOTP/current-session gate, including `accounts.view_user`, remains mandatory. Three additional independent permissions expose only read-only projections:
+
+| Permission | GET list/detail routes under `/admin/` |
+| --- | --- |
+| `engagements.view_commercial_engagement` | `engagements/engagement/` |
+| `finance.view_financial_records` | `finance/invoice/`, `finance/paymentattempt/`, `finance/providerevent/`, `finance/ledgerposting/`, `finance/refundobligation/` |
+| `engagements.view_phase2_operational_audit` | `engagements/workitem/`, `security_audit/businessauditevent/` |
+
+Detail uses `{id}/change/` because this is the existing Django Admin read-only convention; its name grants no mutation authority. Lists paginate25 and search opaque identifiers (business audit also finite action/resource names); filter/lookup/order surfaces are limited to displayed non-sensitive columns. Hidden-field filters400; missing permission, partial MFA, public JWT and add/change/delete POST403. Bulk actions are absent, including for superusers. Default `finance.view_invoice` alone does not grant the custom financial scope.
+
+No assessment/consent/private-file/credential/MockTransaction model or original raw Event is registered; those Admin routes404. Commercial views omit encrypted reasons; payment views omit merchant/request keys and Mock scenario controls; work views omit scope/dedupe bodies; business-audit views omit arbitrary metadata, operator claims and security reasons. Public assessment APIs still reject Admin-cookie-only authentication. No new public API or discretionary state/refund endpoint is introduced. Actual runtime financial SQL permissions remain unchanged. [Evidence](../verification/p2-015/README.md), [isolated browser setup](../setup/phase-2-admin-browser.md). Real attachment/version negatives remain P2-018.
+
 ## P2-005 professional profiles and directory
 
 | Method and route | Actual behavior |

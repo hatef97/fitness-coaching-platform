@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-02T11:30:52.418174+00:00",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "phase2-administration.spec.ts",
+    "--workers=1"
+  ],
+  "cwd": "frontend",
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test phase2-administration.spec.ts --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-administration.spec.ts:7:1 \u00e2\u20ac\u061b Phase2 Administrator uses password and MFA for explicit read-only commercial projections (7.4s)\n\n\n  1) [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-administration.spec.ts:7:1 \u00e2\u20ac\u061b Phase2 Administrator uses password and MFA for explicit read-only commercial projections \n\n    Error: Phase2 Administration failed at safe stage: private models, static boundary and mutation denial\n\n      73 |   } catch {\n      74 |     // Never let passwords, TOTP values or private response bodies reach reporters.\n    > 75 |     throw new Error(\"Phase2 Administration failed at safe stage: \" + stage);\n         |           ^\n      76 |   } finally {\n      77 |     await page.goto(\"about:blank\");\n      78 |   }\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-administration.spec.ts:75:11\n\n    Error Context: test-results\\phase2-administration-Phas-29652-only-commercial-projections-chromium\\error-context.md\n\n  1 failed\n    [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-administration.spec.ts:7:1 \u00e2\u20ac\u061b Phase2 Administrator uses password and MFA for explicit read-only commercial projections \n",
+  "stderr": "(node:1168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "synthetic_fixture": "fixture-ab82c3519022486a97157960ce81ef8e.json"
+}

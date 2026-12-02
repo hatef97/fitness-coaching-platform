@@ -35,3 +35,12 @@ class Event(models.Model):
 
     def delete(self, *args, **kwargs):
         raise ValueError("Security events are append-only.")
+
+
+class BusinessAuditEvent(Event):
+    """Admin projection identity only; shares the existing append-only table."""
+    class Meta:
+        proxy=True
+        default_permissions=()
+        verbose_name='رویداد غیرحساس فاز ۲'
+        verbose_name_plural='رویدادهای غیرحساس فاز ۲'

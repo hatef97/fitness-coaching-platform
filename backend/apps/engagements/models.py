@@ -86,6 +86,7 @@ class WorkItem(models.Model):
     completed_at = models.DateTimeField(null=True)
 
     class Meta:
+        permissions=[('view_phase2_operational_audit','Can view Phase2 operational and non-sensitive audit status')]
         constraints = [
             models.CheckConstraint(condition=models.Q(kind__in=WorkKind.values), name="work_kind_valid"),
             models.CheckConstraint(condition=models.Q(state__in=WorkState.values), name="work_state_valid"),
@@ -152,6 +153,7 @@ class Engagement(models.Model):
     updated_at = models.DateTimeField(default=Now, db_default=Now())
 
     class Meta:
+        permissions=[('view_commercial_engagement','Can view Phase2 commercial engagement information')]
         constraints = [
             models.UniqueConstraint(fields=["athlete_profile", "offering", "service_type"],
                 condition=models.Q(state__in=OPEN_STATES), name="engagement_one_open_triple"),

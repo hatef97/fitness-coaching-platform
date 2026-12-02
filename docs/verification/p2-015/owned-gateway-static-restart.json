@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-02T11:31:41.756295+00:00",
+  "operations": [
+    {
+      "command": [
+        "docker",
+        "restart",
+        "--time",
+        "5",
+        "fcp-p2-test-gateway_browser-1"
+      ],
+      "exit_code": 0,
+      "stdout": "fcp-p2-test-gateway_browser-1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        ".local/phase2-test/compose.env",
+        "-f",
+        "infra/compose.phase2-test.yaml",
+        "-f",
+        "infra/compose.phase2-browser.yaml",
+        "run",
+        "--rm",
+        "--no-deps",
+        "browser_fixture",
+        "python",
+        "/probe/prepare-phase2-browser.py",
+        "--admin-proof"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"fixture_file\": \"fixture-ee31b849782340a9b19d509aea73218c.json\", \"credentials\": \"written only to private ignored file\"}\n",
+      "stderr": ""
+    }
+  ],
+  "boundary": "Only owned stateless Caddy restarted to load route; admin API intentionally disabled; no data/service/volume deletion"
+}

@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-02T10:37:24.430101+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests/test_administration.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/financial-admin-read-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "..F                                                                      [100%]\n=================================== FAILURES ===================================\n_ test_financial_admin_reads_actual_records_without_gateway_keys_or_write_controls _\napps/finance/tests/test_administration.py:54: in test_financial_admin_reads_actual_records_without_gateway_keys_or_write_controls\n    assert response.status_code==200\nE   assert 404 == 200\nE    +  where 404 = <HttpResponseNotFound status_code=404, \"text/html; charset=utf-8\">.status_code\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering d6a0c3d8-5b7b-47a1-b902-a6dc79c9efe6; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Not Found: /admin/finance/invoice/5bff9ec7-dd4d-4944-b7a2-38ae6527302e/change/\n=========================== short test summary info ============================\nFAILED apps/finance/tests/test_administration.py::test_financial_admin_reads_actual_records_without_gateway_keys_or_write_controls\n1 failed, 2 passed in 6.47s\n",
+  "stderr": ""
+}

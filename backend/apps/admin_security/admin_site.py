@@ -36,3 +36,6 @@ class SecureAdminSite(OTPAdminSite):
 
 secure_admin_site = SecureAdminSite(name="admin")
 secure_admin_site.register(User, ReadOnlyAccountAdmin)
+
+from .phase2_admin import register_phase2_admin
+register_phase2_admin(secure_admin_site)

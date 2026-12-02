@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-02T10:34:21.773901+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests/test_administration.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/explicit-commercial-permission-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": ".F                                                                       [100%]\n=================================== FAILURES ===================================\n_____ test_commercial_view_requires_its_explicit_permission_after_real_mfa _____\napps/finance/tests/test_administration.py:34: in test_commercial_view_requires_its_explicit_permission_after_real_mfa\n    user.user_permissions.add(Permission.objects.get(content_type__app_label='engagements',codename='view_commercial_engagement'))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/venv/lib/python3.14/site-packages/django/db/models/manager.py:87: in manager_method\n    return getattr(self.get_queryset(), name)(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/venv/lib/python3.14/site-packages/django/db/models/query.py:635: in get\n    raise self.model.DoesNotExist(\nE   django.contrib.auth.models.Permission.DoesNotExist: Permission matching query does not exist.\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 01e69643-9fab-4667-a825-e7df832547e2; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Forbidden (Permission denied): /admin/engagements/engagement/f6e839cf-734f-402c-8f85-4a26dac05cba/change/\nTraceback (most recent call last):\n  File \"/opt/venv/lib/python3.14/site-packages/django/core/handlers/exception.py\", line 55, in inner\n    response = get_response(request)\n  File \"/opt/venv/lib/python3.14/site-packages/django/core/handlers/base.py\", line 197, in _get_response\n    response = wrapped_callback(request, *callback_args, **callback_kwargs)\n  File \"/opt/venv/lib/python3.14/site-packages/django/contrib/admin/options.py\", line 720, in wrapper\n    return self.admin_site.admin_view(view)(*args, **kwargs)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/opt/venv/lib/python3.14/site-packages/django/utils/decorators.py\", line 192, in _view_wrapper\n    result = _process_exception(request, e)\n  File \"/opt/venv/lib/python3.14/site-packages/django/utils/decorators.py\", line 190, in _view_wrapper\n    response = view_func(request, *args, **kwargs)\n  File \"/opt/venv/lib/python3.14/site-packages/django/views/decorators/cache.py\", line 80, in _view_wrapper\n    response = view_func(request, *args, **kwargs)\n  File \"/opt/venv/lib/python3.14/site-packages/django/contrib/admin/sites.py\", line 246, in inner\n    return view(request, *args, **kwargs)\n  File \"/opt/venv/lib/python3.14/site-packages/django/contrib/admin/options.py\", line 1988, in change_view\n    return self.changeform_view(request, object_id, form_url, extra_context)\n           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/venv/lib/python3.14/site-packages/django/utils/decorators.py\", line 48, in _wrapper\n    return bound_method(*args, **kwargs)\n  File \"/opt/venv/lib/python3.14/site-packages/django/utils/decorators.py\", line 192, in _view_wrapper\n    result = _process_exception(request, e)\n  File \"/opt/venv/lib/python3.14/site-packages/django/utils/decorators.py\", line 190, in _view_wrapper\n    response = view_func(request, *args, **kwargs)\n  File \"/opt/venv/lib/python3.14/site-packages/django/contrib/admin/options.py\", line 1841, in changeform_view\n    return self._changeform_view(request, object_id, form_url, extra_context)\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/venv/lib/python3.14/site-packages/django/contrib/admin/options.py\", line 1871, in _changeform_view\n    raise PermissionDenied\ndjango.core.exceptions.PermissionDenied\n=========================== short test summary info ============================\nFAILED apps/finance/tests/test_administration.py::test_commercial_view_requires_its_explicit_permission_after_real_mfa\n1 failed, 1 passed in 5.51s\n",
+  "stderr": ""
+}

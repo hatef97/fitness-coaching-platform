@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-02T11:35:28.940666+00:00",
+  "branch": "phase-2",
+  "head": "d7c98a20aaa7bbc5021d7a6956225593c2045723",
+  "intended_files": 101,
+  "prohibited_paths": [],
+  "bounded_secret_pattern_hits": [],
+  "missing_document_links": [],
+  "limitation": "Bounded hygiene inspection, not proof of absence of all unknown secrets; synthetic .example.test identifiers allowed"
+}

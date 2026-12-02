@@ -14,6 +14,7 @@ class Invoice(models.Model):
     created_at=models.DateTimeField(default=Now,db_default=Now())
 
     class Meta:
+        permissions=[('view_financial_records','Can view Phase2 financial records')]
         constraints=[models.CheckConstraint(condition=models.Q(amount_irr__gt=0)&Exact(Mod('amount_irr',10),models.Value(0)),name='invoice_whole_toman_amount'),
             models.CheckConstraint(condition=models.Q(currency='IRR'),name='invoice_currency_irr')]
 

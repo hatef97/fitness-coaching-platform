@@ -24,7 +24,18 @@
         }
     }
     handle /admin* {
-        respond "Not part of this browser fixture" 404
+        header Cache-Control "no-store, private"
+        reverse_proxy backend_browser:8000 {
+            header_up -Forwarded
+            header_up -X-Real-IP
+            header_up X-Forwarded-For {remote_host}
+            header_up X-FCP-Client-IP {remote_host}
+            header_up X-Forwarded-Proto {scheme}
+        }
+    }
+    handle_path /django-static/* {
+        root * /srv/phase2-admin-static
+        file_server
     }
     handle {
         reverse_proxy frontend_browser:3000

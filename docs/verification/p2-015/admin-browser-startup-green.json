@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-02T10:53:21.127247+00:00",
+  "command": [
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "backend/tests/test_phase2_admin_browser_configuration.py",
+    "--tb=short",
+    "-q",
+    "--junitxml=docs/verification/p2-015/admin-browser-startup-green.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n_ test_admin_browser_settings_enable_existing_admin_only_on_named_synthetic_target _\nbackend\\tests\\test_phase2_admin_browser_configuration.py:31: in test_admin_browser_settings_enable_existing_admin_only_on_named_synthetic_target\n    assert result.returncode==0,result.stderr\nE   AssertionError: Traceback (most recent call last):\nE       File \"<string>\", line 1, in <module>\nE         import config.settings.phase2_browser as s; assert s.FCP_ADMIN_LOGIN_ENABLED is True; assert s.PHONE_DEMO.enabled is False\nE         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       File \"C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\\config\\settings\\phase2_browser.py\", line 6, in <module>\nE         from .local import *\nE       File \"C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\\config\\settings\\local.py\", line 10, in <module>\nE         SECRET_KEY = secret_file(\"DJANGO_SECRET_KEY_FILE\")\nE       File \"C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\\config\\settings\\environment.py\", line 17, in secret_file\nE         raise ImproperlyConfigured(f\"{variable} is missing or unsafe.\")\nE     django.core.exceptions.ImproperlyConfigured: DJANGO_SECRET_KEY_FILE is missing or unsafe.\nE     \nE   assert 1 == 0\nE    +  where 1 = CompletedProcess(args=['C:\\\\Users\\\\Asus\\\\Desktop\\\\my projects\\\\fitness-coaching-platform\\\\backend\\\\.venv\\\\Scripts\\\\pyt... is missing or unsafe.\")\\ndjango.core.exceptions.ImproperlyConfigured: DJANGO_SECRET_KEY_FILE is missing or unsafe.\\n').returncode\n=========================== short test summary info ===========================\nFAILED backend\\tests\\test_phase2_admin_browser_configuration.py::test_admin_browser_settings_enable_existing_admin_only_on_named_synthetic_target\n1 failed in 0.85s\n",
+  "stderr": ""
+}

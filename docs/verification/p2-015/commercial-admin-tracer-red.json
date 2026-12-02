@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-02T10:31:41.130308+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests/test_administration.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/commercial-admin-tracer-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_real_password_totp_admin_can_read_commercial_engagement_without_medical_content _\napps/finance/tests/test_administration.py:14: in test_real_password_totp_admin_can_read_commercial_engagement_without_medical_content\n    assert response.status_code==200\nE   assert 404 == 200\nE    +  where 404 = <HttpResponseNotFound status_code=404, \"text/html; charset=utf-8\">.status_code\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering e66b6474-208a-4161-86c8-04a69d98aedc; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Not Found: /admin/engagements/engagement/8a343bd7-f697-414a-9fa7-68daebe7d966/change/\n=========================== short test summary info ============================\nFAILED apps/finance/tests/test_administration.py::test_real_password_totp_admin_can_read_commercial_engagement_without_medical_content\n1 failed in 5.70s\n",
+  "stderr": ""
+}

@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-02T10:41:48.519683+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests/test_administration.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/operational-audit-projection-green.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "....                                                                     [100%]\n4 passed in 7.95s\n",
+  "stderr": ""
+}

@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-02T10:54:33.879099+00:00",
+  "command": [
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "backend/tests/test_phase2_admin_browser_configuration.py",
+    "--tb=short",
+    "-q",
+    "--junitxml=docs/verification/p2-015/browser-private-preparation-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": ".F                                                                       [100%]\n================================== FAILURES ===================================\n_ test_browser_preparation_adds_separate_keys_and_never_replaces_existing_secrets _\nbackend\\tests\\test_phase2_admin_browser_configuration.py:43: in test_browser_preparation_adds_separate_keys_and_never_replaces_existing_secrets\n    assert first.returncode==0,first.stderr.decode()\nE   AssertionError: node:internal/modules/cjs/loader:1386\n\nE       throw err;\n\nE       ^\n\nE     \n\nE     Error: Cannot find module 'C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\scripts\\prepare-phase2-browser.mjs'\n\nE         at Function._resolveFilename (node:internal/modules/cjs/loader:1383:15)\n\nE         at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)\n\nE         at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)\n\nE         at Function._load (node:internal/modules/cjs/loader:1192:37)\n\nE         at TracingChannel.traceSync (node:diagnostics_channel:328:14)\n\nE         at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)\n\nE         at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n\nE         at node:internal/main/run_main_module:36:49 {\n\nE       code: 'MODULE_NOT_FOUND',\n\nE       requireStack: []\n\nE     }\n\nE     \n\nE     Node.js v22.22.0\n\nE     \nE   assert 1 == 0\nE    +  where 1 = CompletedProcess(args=['node', 'C:\\\\Users\\\\Asus\\\\Desktop\\\\my projects\\\\fitness-coaching-platform\\\\scripts\\\\prepare-pha...al/main/run_main_module:36:49 {\\r\\n  code: 'MODULE_NOT_FOUND',\\r\\n  requireStack: []\\r\\n}\\r\\n\\r\\nNode.js v22.22.0\\r\\n\").returncode\n=========================== short test summary info ===========================\nFAILED backend\\tests\\test_phase2_admin_browser_configuration.py::test_browser_preparation_adds_separate_keys_and_never_replaces_existing_secrets\n1 failed, 1 passed in 1.55s\n",
+  "stderr": ""
+}

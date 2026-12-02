@@ -5,8 +5,8 @@
 **ID:** P2-015
 **Publication:** owner-approved breakdown, published locally2026-11-26.
 **Execution authorization:** Owner final approval2026-11-26: CP2-01 v0.2.1 including C01-C07 and both C07 corrections is APPROVED. Consolidated implementation authorization RESUMED for eligible independent tickets. Storage qualification/adoption remains separately blocked; do not resume specialized SILO investigation. Stop at P2-026 or when no eligible independent work remains. Final release/tag/merge/push/deployment require separate authority.
-**Implementation evidence:** None; implementation not started.
-**Verification evidence:** Not executed; no acceptance set passed.
+**Implementation evidence:** Completed2026-12-02 after reviewed P2-014 milestoned7c98a20aaa7bbc5021d7a6956225593c2045723. Eight explicit read-only projections, three independent view permissions, existing password/TOTP/site/session boundary, private-field/filter/mutation denials; metadata/proxy migrations add no table. [Review/corrections](../../../docs/verification/p2-015/independent-review.md).
+**Verification evidence:** [Actual evidence](../../../docs/verification/p2-015/README.md):283affected backend passes,3host configuration/recovery passes,1corrected real shared-origin browser pass; runtime ledger probe and populated31-table upgrade/no-op preserved. Suites overlap; all98final acceptance sets remain unverified.
 
 **CP2-01 v0.2 contract:** approved in principle with owner conditions; synchronized for final review, not implementation. [Exact conditions](../../../docs/specifications/phase-2-amendment-01-academic-simplification.md), [ADR0009](../../../docs/adr/0009-cp2-01-academic-operational-boundaries.md). Every new file request reauthorizes; already-authorized response may finish. Restore application+ALL-Mock checkpoint together, discard later synthetic activity; CURRENT privacy manifest must have verified integrity/environment/checkpoint and established current deletion/consent-revocation state, otherwise private access stays disabled.30day retention/7day expiry remain.
 
@@ -43,8 +43,8 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 **Priority:** high
 **Vertical slice:** S03
 **Execution classification:** autonomous integrated capability/delivery after authorization
-**Implementation status:** not-started
-**Dependency eligibility:** Actual predecessor outcomes remain required under resumed implementation authority. Storage-dependent work additionally requires separate storage qualification/adoption; triage is not proof of prerequisite completion.
+**Implementation status:** complete
+**Dependency eligibility:** P2-010 and current financial/lifecycle increments verified complete; eligible under resumed consolidated authority. Storage-dependent work additionally requires separate storage qualification/adoption; triage is not proof of prerequisite completion.
 
 **Scope and integration:** Add explicit view permissions/field/search/order/filter/lookup whitelists in existing secured Django Admin. Do not register medical models/private reasons/keys/grants; no write or discretionary state/refund actions.
 
@@ -56,15 +56,15 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 
 **Acceptance criteria:**
 
-- [ ] Actual password+MFA+permission reveals only intended projection; partialMFA/missingpermission/public token deny.
-- [ ] Even superuser/general consent cannot read medical/private files/live links or infer hidden fields through filters/export.
-- [ ] Runtime ledger remains immutable and Admin has no add/edit/delete/bulk/state/refund actions.
-- [ ] Existing TOTP/recovery/session/account projections regress; P2-018 adds real file-version negatives.
-- [ ] Applicable current-actor/ownership/state/consent/deadline negatives, truthful failure/retry and shared completion/documentation contract above are satisfied with actual evidence.
+- [x] Actual password+MFA+permission reveals only intended projection; partialMFA/missingpermission/public token deny.
+- [x] Even superuser/general consent cannot read medical/private files/live links or infer hidden fields through filters/export.
+- [x] Runtime ledger remains immutable and Admin has no add/edit/delete/bulk/state/refund actions.
+- [x] Existing TOTP/recovery/session/account projections regress; P2-018 adds real file-version negatives.
+- [x] Applicable current-actor/ownership/state/consent/deadline negatives, truthful failure/retry and shared completion/documentation contract above are satisfied with actual evidence.
 
 **Verification:** A/B/P/O actual secured Admin, hidden lookup/directURL/export and privileged negatives, immutable grants and sentinel redaction. Categories and original observable cases remain in the acceptance contract. Targeted during development; full cumulative verification is P2-023.
 
-**Completion evidence:** actual implemented behavior; executed applicable tests and outcomes; independent review and corrected findings/affected reruns; incremental documentation; updated durable progress/next frontier. None exists yet. P2-026 additionally needs actual owner artifact judgment; P2-028 additionally needs separate covering Git authority and real object/checkpoint verification. No other routine ticket needs inter-ticket owner approval.
+**Completion evidence:** Actual behavior and executed verification linked above; independent Standards1P2 key-recovery correction with fresh focused0, Spec0. Parent static-prefix visual regression corrected red/green. API/architecture/setup/progress updated. P2-018 retains actual storage/file-version negatives; final whole acceptance remains023. Next eligible016;004 remains blocked. P2-026 additionally needs actual owner artifact judgment; P2-028 additionally needs separate covering Git authority and real object/checkpoint verification. No other routine ticket needs inter-ticket owner approval.
 
 ## Comments
 
@@ -73,3 +73,5 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 - 2026-11-26 CP2-01 v0.2: updated documentation under owner conditional in-principle approval. Final review and implementation resumption pending; no execution/acceptance/completion claimed. Unchanged ticket ID, filename, direct predecessors and execution classification; storage qualification approval is an additional explicit external condition within P2-004, not a new ticket or a completed human gate.
 
 - 2026-11-26 final CP2-01 approval/resumption: C01-C07 and both C07 corrections approved; eligible implementation resumed. Existing historical comments remain scoped to their date/state. Storage qualification/adoption and mandatory026/028 gates remain separate.
+
+- 2026-12-02: P2-015 completed with actual tests, independent review/correction and populated/browser/runtime evidence. No final AC pass, storage adoption or release operation. Continue016 under existing authority.

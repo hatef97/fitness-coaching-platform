@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="1.514" timestamp="2026-12-02T14:24:31.961846+03:30" hostname="DESKTOP-JBQ0NM0"><testcase classname="tests.test_phase2_admin_browser_configuration" name="test_admin_browser_settings_enable_existing_admin_only_on_named_synthetic_target" time="1.253" /><testcase classname="tests.test_phase2_admin_browser_configuration" name="test_browser_preparation_adds_separate_keys_and_never_replaces_existing_secrets" time="0.062"><failure message="AssertionError: node:internal/modules/cjs/loader:1386&#10;    throw err;&#10;    ^&#10;  &#10;  Error: Cannot find module 'C:\Users\Asus\Desktop\my projects\fitness-coaching-platform\scripts\prepare-phase2-browser.mjs'&#10;      at Function._resolveFilename (node:internal/modules/cjs/loader:1383:15)&#10;      at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)&#10;      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)&#10;      at Function._load (node:internal/modules/cjs/loader:1192:37)&#10;[+12 more lines; full report in element text]">backend\tests\test_phase2_admin_browser_configuration.py:43: in test_browser_preparation_adds_separate_keys_and_never_replaces_existing_secrets
+    assert first.returncode==0,first.stderr.decode()
+E   AssertionError: node:internal/modules/cjs/loader:1386
+E       throw err;
+E       ^
+E     
+E     Error: Cannot find module 'C:\Users\Asus\Desktop\my projects\fitness-coaching-platform\scripts\prepare-phase2-browser.mjs'
+E         at Function._resolveFilename (node:internal/modules/cjs/loader:1383:15)
+E         at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)
+E         at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)
+E         at Function._load (node:internal/modules/cjs/loader:1192:37)
+E         at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+E         at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)
+E         at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+E         at node:internal/main/run_main_module:36:49 {
+E       code: 'MODULE_NOT_FOUND',
+E       requireStack: []
+E     }
+E     
+E     Node.js v22.22.0
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['node', 'C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\scripts\\prepare-pha...al/main/run_main_module:36:49 {\r\n  code: 'MODULE_NOT_FOUND',\r\n  requireStack: []\r\n}\r\n\r\nNode.js v22.22.0\r\n").returncode</failure></testcase></testsuite></testsuites>

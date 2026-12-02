@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-02T10:53:48.188790+00:00",
+  "command": [
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "backend/tests/test_phase2_admin_browser_configuration.py",
+    "--tb=short",
+    "-q",
+    "--junitxml=docs/verification/p2-015/corrected-admin-browser-startup-green.xml"
+  ],
+  "exit_code": 0,
+  "stdout": ".                                                                        [100%]\n1 passed in 1.48s\n",
+  "stderr": ""
+}

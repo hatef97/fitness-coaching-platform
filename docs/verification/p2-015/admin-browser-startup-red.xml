@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.356" timestamp="2026-12-02T14:22:37.807396+03:30" hostname="DESKTOP-JBQ0NM0"><testcase classname="tests.test_phase2_admin_browser_configuration" name="test_admin_browser_settings_enable_existing_admin_only_on_named_synthetic_target" time="0.133"><failure message="AssertionError: Traceback (most recent call last):&#10;    File &quot;&lt;string&gt;&quot;, line 1, in &lt;module&gt;&#10;      import config.settings.phase2_browser as s; assert s.FCP_ADMIN_LOGIN_ENABLED is True; assert s.PHONE_DEMO.enabled is False&#10;      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  ModuleNotFoundError: No module named 'config.settings.phase2_browser'&#10;  &#10;assert 1 == 0&#10;[+1 more line; full report in element text]">backend\tests\test_phase2_admin_browser_configuration.py:31: in test_admin_browser_settings_enable_existing_admin_only_on_named_synthetic_target
+    assert result.returncode==0,result.stderr
+E   AssertionError: Traceback (most recent call last):
+E       File "&lt;string&gt;", line 1, in &lt;module&gt;
+E         import config.settings.phase2_browser as s; assert s.FCP_ADMIN_LOGIN_ENABLED is True; assert s.PHONE_DEMO.enabled is False
+E         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E     ModuleNotFoundError: No module named 'config.settings.phase2_browser'
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\\.venv\\Scripts\\pyt...^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named \'config.settings.phase2_browser\'\n').returncode</failure></testcase></testsuite></testsuites>

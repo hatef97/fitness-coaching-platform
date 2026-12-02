@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.795" timestamp="2026-12-02T14:23:20.042313+03:30" hostname="DESKTOP-JBQ0NM0"><testcase classname="tests.test_phase2_admin_browser_configuration" name="test_admin_browser_settings_enable_existing_admin_only_on_named_synthetic_target" time="0.601"><failure message="AssertionError: Traceback (most recent call last):&#10;    File &quot;&lt;string&gt;&quot;, line 1, in &lt;module&gt;&#10;      import config.settings.phase2_browser as s; assert s.FCP_ADMIN_LOGIN_ENABLED is True; assert s.PHONE_DEMO.enabled is False&#10;      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;    File &quot;C:\Users\Asus\Desktop\my projects\fitness-coaching-platform\backend\config\settings\phase2_browser.py&quot;, line 6, in &lt;module&gt;&#10;      from .local import *&#10;[+8 more lines; full report in element text]">backend\tests\test_phase2_admin_browser_configuration.py:31: in test_admin_browser_settings_enable_existing_admin_only_on_named_synthetic_target
+    assert result.returncode==0,result.stderr
+E   AssertionError: Traceback (most recent call last):
+E       File "&lt;string&gt;", line 1, in &lt;module&gt;
+E         import config.settings.phase2_browser as s; assert s.FCP_ADMIN_LOGIN_ENABLED is True; assert s.PHONE_DEMO.enabled is False
+E         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       File "C:\Users\Asus\Desktop\my projects\fitness-coaching-platform\backend\config\settings\phase2_browser.py", line 6, in &lt;module&gt;
+E         from .local import *
+E       File "C:\Users\Asus\Desktop\my projects\fitness-coaching-platform\backend\config\settings\local.py", line 10, in &lt;module&gt;
+E         SECRET_KEY = secret_file("DJANGO_SECRET_KEY_FILE")
+E       File "C:\Users\Asus\Desktop\my projects\fitness-coaching-platform\backend\config\settings\environment.py", line 17, in secret_file
+E         raise ImproperlyConfigured(f"{variable} is missing or unsafe.")
+E     django.core.exceptions.ImproperlyConfigured: DJANGO_SECRET_KEY_FILE is missing or unsafe.
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\\.venv\\Scripts\\pyt... is missing or unsafe.")\ndjango.core.exceptions.ImproperlyConfigured: DJANGO_SECRET_KEY_FILE is missing or unsafe.\n').returncode</failure></testcase></testsuite></testsuites>

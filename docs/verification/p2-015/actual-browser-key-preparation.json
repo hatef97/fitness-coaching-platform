@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-02T11:03:11.645845+00:00",
+  "command": [
+    "node",
+    "scripts/prepare-phase2-browser.mjs"
+  ],
+  "exit_code": 0,
+  "stdout": "Prepared isolated Phase2 browser keys; existing files preserved; no credential values printed.\n",
+  "stderr": "",
+  "existing_files_preserved": 13,
+  "new_file_names": [
+    "browser_admin_mfa_key"
+  ]
+}

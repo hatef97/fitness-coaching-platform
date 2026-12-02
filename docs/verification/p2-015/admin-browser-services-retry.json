@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-02T11:10:57.326361+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phase2-test/compose.env",
+    "-f",
+    "infra/compose.phase2-test.yaml",
+    "-f",
+    "infra/compose.phase2-browser.yaml",
+    "--profile",
+    "browser",
+    "up",
+    "-d",
+    "--no-build",
+    "backend_browser",
+    "frontend_browser",
+    "gateway_browser"
+  ],
+  "timed_out_after_seconds": 60
+}

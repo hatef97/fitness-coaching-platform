@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-02T10:39:47.478016+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/finance/tests/test_administration.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/operational-audit-projection-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "...F                                                                     [100%]\n=================================== FAILURES ===================================\n__ test_operational_audit_exposes_only_phase2_identifiers_and_status_metadata __\napps/finance/tests/test_administration.py:67: in test_operational_audit_exposes_only_phase2_identifiers_and_status_metadata\n    assert work.status_code==200\nE   assert 404 == 200\nE    +  where 404 = <HttpResponseNotFound status_code=404, \"text/html; charset=utf-8\">.status_code\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering d1781979-625b-4d7b-9076-297acc7f01ec; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Not Found: /admin/engagements/workitem/\n=========================== short test summary info ============================\nFAILED apps/finance/tests/test_administration.py::test_operational_audit_exposes_only_phase2_identifiers_and_status_metadata\n1 failed, 3 passed in 7.71s\n",
+  "stderr": ""
+}
