@@ -1,0 +1,4 @@
+{
+  "observed": "typecheck exited0 and its evidence was saved; subsequent Windows cp1256 console printing of the success checkmark raised UnicodeEncodeError, so the loop did not launch units",
+  "correction": "Run units separately and print only ASCII status; no application test failure or fabricated result"
+}

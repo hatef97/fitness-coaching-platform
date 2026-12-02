@@ -251,17 +251,18 @@ export async function readDashboard(role: "athlete" | "coach"): Promise<OwnAccou
 
 /** Existing memory-only session, generation and refresh safeguards for new owned APIs. */
 export async function requestAccountResource<T>(path: string, expectedAccountId: string,
-  mutation?: { body: unknown; revision?: number; requestKey: string; method?: "PATCH" | "POST" | "PUT" }): Promise<T> {
+  mutation?: { body: unknown; revision?: number; requestKey: string; method?: "PATCH" | "POST" | "PUT" | "DELETE" }): Promise<T> {
   if (!path.startsWith("/api/v1/")) throw new Error("Same-origin API path required");
   const expected = generation;
   if (!mutation) return authorizedRequest(path, {}, expectedAccountId);
   const csrf = await withNetworkBudget(signal => prepareBrowser(signal));
   requireGeneration(expected);
+  const multipart=typeof FormData!=="undefined"&&mutation.body instanceof FormData?mutation.body:null;
   return authorizedRequest(path, { method: mutation.method ?? "PATCH", headers: {
-    "X-CSRFToken": csrf, "Content-Type": "application/json",
+    "X-CSRFToken": csrf, ...(!multipart?{"Content-Type":"application/json"}:{}),
     ...(mutation.revision !== undefined ? { "If-Match": `"${mutation.revision}"` } : {}),
     "Idempotency-Key": mutation.requestKey,
-  }, body: JSON.stringify(mutation.body) }, expectedAccountId);
+  }, body: multipart??JSON.stringify(mutation.body) }, expectedAccountId);
 }
 
 export async function logoutPublicSession(expectedAccountId?: string): Promise<void> {

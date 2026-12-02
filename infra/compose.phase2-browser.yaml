@@ -2,7 +2,7 @@ services:
   backend_browser:
     profiles: [browser]
     image: fcp-phase2-backend-test
-    command: ["uvicorn", "config.asgi:application", "--host", "0.0.0.0", "--port", "8000", "--no-proxy-headers", "--workers", "1", "--limit-concurrency", "16"]
+    command: ["uvicorn", "config.asgi:application", "--host", "0.0.0.0", "--port", "8000", "--no-proxy-headers", "--workers", "1", "--limit-concurrency", "16", "--no-access-log"]
     environment:
       DJANGO_SETTINGS_MODULE: config.settings.phase2_browser
       FCP_ENVIRONMENT: test
@@ -40,7 +40,7 @@ services:
       interval: 3s
       timeout: 3s
       retries: 20
-    mem_limit: 384m
+    mem_limit: 512m
     tmpfs: ["/tmp:size=64m,mode=1777"]
     security_opt: ["no-new-privileges:true"]
   frontend_browser:

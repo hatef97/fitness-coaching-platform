@@ -1,0 +1,24 @@
+{
+  "base": "4a96912a171df3a730ae4e5ab24a721b626e715f",
+  "files": {
+    "backend/apps/assessments/file_api.py": "2b09e738b4e98695a8db9fe8309467df06c5d011b703952af0f3a55ffa27a384",
+    "backend/apps/assessments/files.py": "110990af42f4702ece5e576b71cf0eef556418dc2a769001549f3520cd97d950",
+    "backend/apps/assessments/media.py": "8fda4bd34229b87ba785d17a88609a8fd652955323836c6e7937f99aadcc39f5",
+    "backend/apps/assessments/migrations/0006_private_attachments.py": "5960339d82e5548b864d95c658ff809b222a72a962af820722ce85cbb04ba633",
+    "backend/apps/assessments/migrations/0007_attachment_integrity.py": "130d9cd45f002e88faa14faf95a64e2693ea09e7fdbb78b63fb866e5868b1240",
+    "backend/apps/assessments/models.py": "4f0ed4a8c4de52810f0ce0a51c9d76ad17ae274305c82af6aae1667c1c5516ac",
+    "backend/apps/assessments/privacy.py": "f012da459cfc4f6bbc769525a01e460d175eac2c08399027b028ff847fc6b26e",
+    "backend/apps/assessments/tests/test_media.py": "a18700301c17fb92598faa5405a8dc2b06dd264b82eaa7641541fbfee691c1cd",
+    "backend/apps/assessments/tests/test_uploads.py": "190a5262e2746a5faa22c2aea999af75bfd6e922dafad61f7dd89fbf42fbc434",
+    "backend/config/urls.py": "4fb9b7b128e075cac1d1cff753cdc9f1ec9e081d2787d95cd4f9677afd09ed2e",
+    "frontend/src/features/auth/publicSession.ts": "72c115cd607d8f1ddd038dcbe575db31c9b5a46a6c991a6e81c91e3bd6b33f07",
+    "frontend/src/features/engagements/AssessmentEditor.tsx": "4209e21459a9735bec4cf9fe0ef64552351e095b9f69edf015b50881941ba5ba",
+    "frontend/src/features/engagements/EngagementPages.tsx": "e47c8c5ed216ac2634877c569395c461d086f63d5110ac37bba4b18286db8fe5",
+    "frontend/src/features/engagements/PrivateFiles.tsx": "2dcb5ea1e50849352f6e07a980bbc6d6be976266e2af09cef6c0191805699731",
+    "frontend/src/features/engagements/fileApi.ts": "6e8e36fc70de1faff38e9c2dedef941ab080fd6b80ab32cae8d95332f176667a",
+    "infra/compose.phase2-browser.yaml": "f08d5ebc98d1a38aff8aa07dd9a777b73509549d3c5fb378b0ade04d849e20aa",
+    "infra/compose.phase2-storage-tests.yaml": "57ea19753244007dcee9136c008b50c0c9977dec869bcfe23d0c71e7a49e164f",
+    "tests/e2e/phase2-assessments.spec.ts": "b5b30bc73c87264d1359d673daef9a0c598173777c74a120cade36c74b855c07",
+    "tests/e2e/phase2-files.spec.ts": "055d13279a653916c0852451afede9c9a6b6b50ff9812dce4ae4aee65805106b"
+  }
+}

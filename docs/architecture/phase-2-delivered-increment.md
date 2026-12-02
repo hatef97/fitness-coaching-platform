@@ -2,6 +2,12 @@
 
 2026-11-26. This document distinguishes actual increments from the [approved proposed design](../specifications/phase-2-technical-plan.md). [README](../../README.md) remains the sole current-status entry point. No Phase2 academic release is complete.
 
+## P2-017 upload increment (reviewed complete)
+
+`assessments.media` performs ordinary bounded normalization in one short subprocess using the already locked Pillow/pikepdf dependencies. Current actor/CSRF/ownership/ACTIVE/draft checks precede reading/decoding; actual retained bytes are reserved in PostgreSQL before encrypted S3 IO outside the gate. Final publication rechecks current epoch/draft/eligibility. An uncertain result preserves deletion obligation and quota, never READY. Separate immutable upload content_revision and nullable consented shared_revision avoid changing AEAD identity when drafts are edited more often than they are shared. The new Attachment table and integrity/quota trigger add one physical table:32observed after the guarded populated rehearsal, with earlier identity/security rows preserved.
+
+Owner-only metadata/status/deletion services distinguish logical revocation from observed physical absence and retain pending writer/cleanup budgets. Current non-medical privacy export now includes attachment identities/revocation/deletion metadata for later manifest packaging. A real RTL control uses the existing account-bound client extended for FormData/DELETE, with no new authentication or framework. Full Coach file sharing/access remains018; operational retention/retries/backup/restore remain019-022. This paragraph describes current implemented paths;17 closure/review and final acceptance are not inferred. [Actual evolving evidence](../verification/p2-017/README.md).
+
 ## P2-004 approved private storage foundation
 
 Owner-approved SILO uses the exact multi-platform manifest in [ADR0010](../adr/0010-proposed-silo-academic-storage.md), a new separate volume and internal-only Docker service; it is a MinIO-derived S3-compatible fork, not official MinIO. SDK7.2.20 remains locked. A narrow `assessments.object_store` isolates bounded ciphertext IO from the short PostgreSQL gate and current domain authorization. Guarded provisioning rejects unexpected bucket policy/versioning and scopes runtime credentials to the owned environment namespace. Existing MinIO data/services remain preserved; no fresh registry/signature/attestation proof is inferred. EXT-03 professor confirmation and P2-024 clean-install/offline proof remain outstanding.

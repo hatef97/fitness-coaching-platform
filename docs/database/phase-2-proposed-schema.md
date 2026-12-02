@@ -191,6 +191,7 @@ Owner: **assessments**. Classification: **business**.
 | id | uuid PK | uuid4 | Opaque file identity |
 | section_id | uuid FK | required; assessments_assessmentsection | SENSITIVE section only |
 | content_revision | bigint | required | Draft/shared version association |
+| shared_revision | bigint NULL | NULL until explicit file sharing | Separate consented association; immutable content_revision remains the upload-time AEAD revision when drafts are saved multiple times before sharing |
 | state | varchar(24) | STAGED | STAGED/READY/SHARED/SUPERSEDED/DELETE_PENDING/DELETED/FAILED |
 | media_type | varchar(32) | required | image/jpeg,image/png,application/pdf |
 | reserved_bytes | integer | required; validated processed bytes1..10485760 | Atomically reserved actual processed retained bytes before encrypted PUT |

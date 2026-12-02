@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-02T17:25:41.416109+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "-f",
+    "infra/compose.phase2-storage-tests.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_uploads.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/owner-upload-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_active_owner_uploads_validated_encrypted_private_file_and_replay_does_not_duplicate _\napps/assessments/tests/test_uploads.py:45: in test_active_owner_uploads_validated_encrypted_private_file_and_replay_does_not_duplicate\n    result=upload();assert result.status_code==201\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   assert 404 == 201\nE    +  where 404 = <HttpResponseNotFound status_code=404, \"text/html; charset=utf-8\">.status_code\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering d55e2b82-808f-4543-af3f-8abc89d21392; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Not Found: /api/v1/engagements/a826529c-05d6-48bb-9988-5ca5cecc9d36/assessment-files/\n=========================== short test summary info ============================\nFAILED apps/assessments/tests/test_uploads.py::test_active_owner_uploads_validated_encrypted_private_file_and_replay_does_not_duplicate\n1 failed in 4.93s\n",
+  "stderr": ""
+}

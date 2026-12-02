@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-02T21:12:50.248958+00:00",
+  "command": [
+    "npm.cmd",
+    "test",
+    "--",
+    "--maxWorkers=2"
+  ],
+  "cwd": "frontend",
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 test\n> vitest run --maxWorkers=2\n\n\n RUN  v5.1.1 C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/frontend\n\n\n Test Files  6 passed (6)\n      Tests  89 passed (89)\n   Start at  00:42:48\n   Duration  1.25s (transform 45%, import 24%, worker 22%, tests 9%)\n\n    Isolate  6 workers spawned \u00b7 ~293ms startup each (spawn + environment, per file)\n             at least ~586ms faster with isolate: false \u2014 reuses workers across files instead of one per file\n\n",
+  "stderr": ""
+}

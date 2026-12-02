@@ -2,6 +2,19 @@
 
 2026-11-26. This is actual incremental behavior, not a claim that the complete [approved API design](phase-2-proposed-contract.md) is delivered. Root README and the execution checkpoint establish current completion. Preserve all Phase1 authentication/session/API guarantees and the original `/api/v1/` boundary.
 
+## P2-017 owner file operations (reviewed complete)
+
+All routes require the existing PublicJWT/current account/session; mutations require CSRF and UUID Idempotency-Key. No direct storage URL or filename is returned. `FileView.revision` is the current file access_epoch; DELETE expected_revision refers to it. MIME/input/output/quota checks are backend-authoritative.
+
+| Method / route under `/api/v1/` | Actual current behavior |
+| --- | --- |
+| POST `engagements/{id}/assessment-files/` | Own Athlete, ACTIVE, stored current SENSITIVE draft. Multipart `draft_revision`, `media_type`, `file`.201 READY after real normalized/encrypted PUT and current-state recheck;202 preserves uncertain cleanup/budget. No unconsented automatic sharing. |
+| GET `engagements/{id}/assessment-files/` | Current retained owner only in017. `{items,quota}` includes pending budgets and safe generated metadata. No medical-body decryption for metadata access; no Coach draft count/ID leakage. |
+| DELETE `assessment-files/{file}/` | Own retained file, JSON `{expected_revision}`. Revoke/increment epoch first; settled all-version absence permits200 DELETED and actual physical_verified_at/quota release. Uncertain IO returns202 with pending truth; optional deletion leaves coaching/money unchanged. |
+| GET `assessment-files/{file}/status/` | Own retained metadata only, including deletion_status/physical_verified_at. Closed-owner access ends at the same30day cutoff; unrelated IDs404. |
+
+10MiB input/output,10retained files/50MiB actual processed bytes,12MP static image and bounded processing limits are enforced with real service evidence. Superseding/share/file content/grant routes remain018, full operational cleanup019/020, backups/restoration021/022. These are reviewed delivered paths, not all98ACs passing. [Evidence and source applicability](../verification/p2-017/README.md).
+
 ## P2-016 active assessments and consent
 
 | Method / route under `/api/v1/` | Actual request and behavior |

@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-02T21:18:10.093771+00:00",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "phase2-files.spec.ts",
+    "--workers=1"
+  ],
+  "cwd": "frontend",
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test phase2-files.spec.ts --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [chromium] \u203a ..\\tests\\e2e\\phase2-files.spec.ts:47:1 \u203a active athlete uploads a real private image and deletes it without cancelling coaching (16.1s)\n\n\n  1) [chromium] \u203a ..\\tests\\e2e\\phase2-files.spec.ts:47:1 \u203a active athlete uploads a real private image and deletes it without cancelling coaching \n\n    Error: Private-file browser verification failed during last-slot committed upload replay after lost response; private credentials omitted\n\n      115 |     await files.screenshot({path:resolve(folder,\"verified-file-deletion-mobile.png\")});\n      116 |     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);\n    > 117 |   }catch {throw new Error(`Private-file browser verification failed during ${stage}; private credentials omitted`);}\n          |                 ^\n      118 |   finally {\n      119 |     try {if(createdEngagement)expect(await syntheticFileFixture(page,createdEngagement,\"cleanup\")).toBe(0);}\n      120 |     finally {await coachContext.close();}\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-files.spec.ts:117:17\n\n    Error Context: test-results\\phase2-files-active-athlet-f126e-without-cancelling-coaching-chromium\\error-context.md\n\n  1 failed\n    [chromium] \u203a ..\\tests\\e2e\\phase2-files.spec.ts:47:1 \u203a active athlete uploads a real private image and deletes it without cancelling coaching \n",
+  "stderr": "(node:11716) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "synthetic_fixture": "fixture-16eef01a68d24637a35e05adbe0b55ed.json"
+}

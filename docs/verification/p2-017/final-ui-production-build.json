@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-02T21:44:47.818054+00:00",
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network=none",
+    "--memory=1024m",
+    "--cpuset-cpus=0,1",
+    "-e",
+    "NODE_OPTIONS=--max-old-space-size=768",
+    "-e",
+    "NEXT_TELEMETRY_DISABLED=1",
+    "-v",
+    "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/frontend/src:/app/src:ro",
+    "-v",
+    "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/frontend/public:/app/public:ro",
+    "fcp-p1001-development_frontend",
+    "npm",
+    "run",
+    "build"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 build\n> next build\n\n\u25b2 Next.js 16.4.6 (Turbopack)\n\u2713 Running next.config.ts took 129ms\n\n  Creating an optimized production build ...\n\u2713 Compiled successfully in 5.9s\n  Running TypeScript ...\n  Finished TypeScript in 3.1s ...\n  Collecting page data using 3 workers ...\n  Generating static pages using 3 workers (0/16) ...\n  Generating static pages using 3 workers (4/16) \n  Generating static pages using 3 workers (8/16) \n  Generating static pages using 3 workers (12/16) \n\u2713 Generating static pages using 3 workers (16/16) in 441ms\n  Finalizing page optimization ...\n\nRoute (app)\n\u250c \u25cb /\n\u251c \u25cb /_not-found\n\u251c \u25cb /account/profile\n\u251c \u25cb /athlete/dashboard\n\u251c \u25cb /athlete/engagements\n\u251c \u0192 /athlete/engagements/[id]\n\u251c \u0192 /athlete/engagements/new\n\u251c \u25cb /coach/capacity\n\u251c \u25cb /coach/dashboard\n\u251c \u25cb /coach/engagements\n\u251c \u0192 /coach/engagements/[id]\n\u251c \u25cb /coach/packages\n\u251c \u25cb /coach/professional-profile\n\u251c \u25cb /coaches\n\u251c \u0192 /coaches/[coachId]\n\u251c \u25cb /complete-profile\n\u251c \u25cb /register\n\u2514 \u25cb /sign-in\n\n\n\u25cb  (Static)   prerendered as static content\n\u0192  (Dynamic)  server-rendered on demand\n\n",
+  "stderr": ""
+}

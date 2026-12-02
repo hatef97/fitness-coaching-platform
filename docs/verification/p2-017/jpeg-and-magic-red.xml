@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="0.736" timestamp="2026-12-02T17:22:33.261611+00:00" hostname="1926de3ca353"><testcase classname="apps.assessments.tests.test_media" name="test_normalized_png_preserves_pixels_but_removes_untrusted_image_metadata" time="0.477" /><testcase classname="apps.assessments.tests.test_media" name="test_normalized_jpeg_removes_exif_and_rejects_mismatched_magic_or_truncated_images" time="0.035"><failure message="apps.assessments.media.InvalidAssessmentFile: INVALID_ASSESSMENT_FILE">apps/assessments/tests/test_media.py:22: in test_normalized_jpeg_removes_exif_and_rejects_mismatched_magic_or_truncated_images
+    processed=validate_file_bytes(output.getvalue(),media_type='image/jpeg')
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/assessments/media.py:18: in validate_file_bytes
+    raise InvalidAssessmentFile()
+E   apps.assessments.media.InvalidAssessmentFile: INVALID_ASSESSMENT_FILE</failure></testcase></testsuite></testsuites>

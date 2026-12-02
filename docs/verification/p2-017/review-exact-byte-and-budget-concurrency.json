@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-02T21:24:50.650012+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "-f",
+    "infra/compose.phase2-storage-tests.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_uploads.py",
+    "-k",
+    "fifty_mib or exact_ten_mib",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/review-exact-byte-and-budget-concurrency.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "...                                                                      [100%]\n3 passed, 12 deselected in 15.44s\n",
+  "stderr": ""
+}

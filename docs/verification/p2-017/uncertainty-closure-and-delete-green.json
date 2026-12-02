@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-02T17:37:34.633586+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "-f",
+    "infra/compose.phase2-storage-tests.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_uploads.py",
+    "-k",
+    "unknown_storage or closure_during or owner_can_revoke",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/uncertainty-closure-and-delete-green.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "...                                                                      [100%]\n3 passed, 3 deselected in 8.92s\n",
+  "stderr": ""
+}

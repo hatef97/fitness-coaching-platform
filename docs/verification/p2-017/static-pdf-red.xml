@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="3" time="2.254" timestamp="2026-12-02T17:23:25.381557+00:00" hostname="1f21297896b4"><testcase classname="apps.assessments.tests.test_media" name="test_normalized_png_preserves_pixels_but_removes_untrusted_image_metadata" time="0.478" /><testcase classname="apps.assessments.tests.test_media" name="test_normalized_jpeg_removes_exif_and_rejects_mismatched_magic_or_truncated_images" time="1.373" /><testcase classname="apps.assessments.tests.test_media" name="test_static_pdf_is_rewritten_but_encrypted_or_action_bearing_pdf_is_rejected" time="0.191"><failure message="apps.assessments.media.InvalidAssessmentFile: INVALID_ASSESSMENT_FILE">apps/assessments/tests/test_media.py:36: in test_static_pdf_is_rewritten_but_encrypted_or_action_bearing_pdf_is_rejected
+    processed=validate_file_bytes(output.getvalue(),media_type='application/pdf')
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/assessments/media.py:25: in validate_file_bytes
+    raise InvalidAssessmentFile()
+E   apps.assessments.media.InvalidAssessmentFile: INVALID_ASSESSMENT_FILE</failure></testcase></testsuite></testsuites>

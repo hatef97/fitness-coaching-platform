@@ -51,3 +51,52 @@ class ConsentGrant(models.Model):
                 (models.Q(revoked_at__isnull=False) & ~models.Q(revocation_reason=''))), name='consent_revocation_consistent')]
         indexes = [models.Index(fields=['section','shared_revision'], name='consent_section_revision_idx'),
             models.Index(fields=['recipient_offering','granted_at','id'], name='consent_recipient_idx')]
+
+
+class Attachment(models.Model):
+    """One immutable ciphertext generation; retained budgets include pending IO."""
+    STATES=['STAGED','READY','SHARED','SUPERSEDED','DELETE_PENDING','DELETED','FAILED']
+    IO_STATES=['STAGED','UPLOADING','UNCERTAIN','SETTLED']
+    MEDIA_TYPES=['image/jpeg','image/png','application/pdf']
+    id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
+    section=models.ForeignKey(AssessmentSection,on_delete=models.PROTECT,related_name='attachments')
+    content_revision=models.PositiveBigIntegerField()
+    # Upload revision is immutable AEAD identity. A later explicitly consented
+    # shared revision is separate, because drafts can be saved more than once.
+    shared_revision=models.PositiveBigIntegerField(null=True)
+    state=models.CharField(max_length=24,choices=[(v,v) for v in STATES],default='STAGED')
+    media_type=models.CharField(max_length=32,choices=[(v,v) for v in MEDIA_TYPES])
+    reserved_bytes=models.PositiveIntegerField()
+    io_state=models.CharField(max_length=16,choices=[(v,v) for v in IO_STATES],default='STAGED')
+    plaintext_bytes=models.PositiveIntegerField(null=True)
+    object_key=models.CharField(max_length=200,unique=True)
+    object_generation=models.UUIDField(default=uuid.uuid4,editable=False)
+    encryption_kid=models.CharField(max_length=32,null=True)
+    nonce=models.CharField(max_length=24,null=True)
+    ciphertext_sha256=models.CharField(max_length=64,null=True)
+    access_epoch=models.PositiveBigIntegerField(default=0)
+    upload_digest=models.CharField(max_length=64,null=True)
+    reservation_due_at=models.DateTimeField()
+    deleted_at=models.DateTimeField(null=True)
+    physical_verified_at=models.DateTimeField(null=True)
+    created_at=models.DateTimeField(default=Now,db_default=Now())
+    updated_at=models.DateTimeField(default=Now,db_default=Now())
+
+    class Meta:
+        constraints=[models.CheckConstraint(condition=models.Q(state__in=['STAGED','READY','SHARED','SUPERSEDED','DELETE_PENDING','DELETED','FAILED']),name='attachment_state_valid'),
+            models.CheckConstraint(condition=models.Q(io_state__in=['STAGED','UPLOADING','UNCERTAIN','SETTLED']),name='attachment_io_valid'),
+            models.CheckConstraint(condition=models.Q(media_type__in=['image/jpeg','image/png','application/pdf']),name='attachment_media_valid'),
+            models.CheckConstraint(condition=models.Q(content_revision__gt=0),name='attachment_revision_positive'),
+            models.CheckConstraint(condition=models.Q(shared_revision__isnull=True)|models.Q(shared_revision__gt=0),name='attachment_shared_revision'),
+            models.CheckConstraint(condition=models.Q(reserved_bytes__lte=10485760),name='attachment_size_max'),
+            models.CheckConstraint(condition=(models.Q(state='DELETED',reserved_bytes=0,plaintext_bytes__isnull=True,
+                io_state='SETTLED',deleted_at__isnull=False,physical_verified_at__isnull=False,encryption_kid__isnull=True,
+                nonce__isnull=True,ciphertext_sha256__isnull=True,upload_digest__isnull=True,shared_revision__isnull=True)|
+                (~models.Q(state='DELETED')&models.Q(reserved_bytes__gt=0,plaintext_bytes__isnull=False,plaintext_bytes=models.F('reserved_bytes'),
+                    physical_verified_at__isnull=True))),name='attachment_retained_budget'),
+            models.CheckConstraint(condition=~models.Q(state='SHARED')|models.Q(shared_revision__isnull=False),name='attachment_shared_binding'),
+            models.CheckConstraint(condition=~models.Q(state__in=['READY','SHARED','SUPERSEDED'])|models.Q(io_state='SETTLED',
+                encryption_kid='data-v1',encryption_kid__isnull=False,nonce__isnull=False,ciphertext_sha256__isnull=False),name='attachment_ready_encrypted')]
+        indexes=[models.Index(fields=['section','content_revision','state'],name='attachment_section_revision'),
+            models.Index(fields=['state','reservation_due_at','id'],name='attachment_recovery_due'),
+            models.Index(fields=['state','deleted_at','id'],name='attachment_delete_due')]

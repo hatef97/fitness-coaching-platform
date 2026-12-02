@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-02T20:42:28.384659+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "-f",
+    "infra/compose.phase2-storage-tests.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_uploads.py",
+    "-k",
+    "fifty_mib or database_rejects",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/real-aggregate-and-sql-constraints.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "..                                                                       [100%]\n2 passed, 10 deselected in 14.25s\n",
+  "stderr": ""
+}

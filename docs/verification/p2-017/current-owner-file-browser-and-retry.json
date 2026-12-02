@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-02T21:10:25.489893+00:00",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "phase2-files.spec.ts",
+    "--workers=1"
+  ],
+  "cwd": "frontend",
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test phase2-files.spec.ts --workers=1\n\n\nRunning 1 test using 1 worker\n\n  ok 1 [chromium] \u203a ..\\tests\\e2e\\phase2-files.spec.ts:12:1 \u203a active athlete uploads a real private image and deletes it without cancelling coaching (8.0s)\n\n  1 passed (9.0s)\n",
+  "stderr": "(node:8196) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "synthetic_fixture": "fixture-3a7c05c3e83744d08f2e10b678bc436b.json"
+}

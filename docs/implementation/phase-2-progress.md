@@ -1,16 +1,24 @@
 # Phase2 implementation recovery checkpoint
 
-Updated2026-12-02. [README](../../README.md#current-project-status) is the sole current-status authority. This file is the concise execution checkpoint; [tracker/dependency graph](../../.scratch/phase-2/README.md) and [coverage](../../.scratch/phase-2/coverage.md) retain the approved28IDs/31edges/98AC/72stories/17decisions. Earlier execution notes remain in Git history and linked per-ticket evidence, not competing current instructions.
+Updated2026-12-03. [README](../../README.md#current-project-status) is the sole current-status authority. This file is the concise execution checkpoint; [tracker/dependency graph](../../.scratch/phase-2/README.md) and [coverage](../../.scratch/phase-2/coverage.md) retain the approved28IDs/31edges/98AC/72stories/17decisions. Earlier execution notes remain in Git history and linked per-ticket evidence, not competing current instructions.
 
 | Field | Observed state |
 | --- | --- |
-| Branch/source | phase-2, reviewed004base91d8fb873350f9b9b3be4c5a85a8a28e54399f73. P2-004 reviewed source/evidence pinned below; resolve its resulting local milestone from actual Git. Preserve two historical untracked evaluation files outside commits. |
+| Branch/source | phase-2, reviewed004 milestone4a96912a171df3a730ae4e5ab24a721b626e715f. P2-017 completed; next018; inspect actual Git. Preserve two historical untracked evaluation files outside commits. |
 | Stable release | v0.1.3 at ae1e38f4ba46230f8f7dccc39582d675681db106, all Phase1 release artifacts/tags preserved. Intendedv0.2.0 is not released. |
 | Authority | Q01-Q17/specification/acceptance/technical plan/tickets approved; CP2-01v0.2.1 C01-C07 and both C07 corrections finally approved; consolidated independent implementation resumed. Ordinary reviewed local milestone commits authorized. No tag/merge/push/deploy. |
-| Completed | 001-016:16complete;0blocked;0in-progress;12not-started. All98final acceptance sets remain unverified. |
-| Next frontier | P2-017 next, actual prerequisites004+016 complete, then018-025 under approved dependencies. No routine approval required; stop026. |
+| Completed | 001-017:17complete;0blocked;0in-progress;11not-started. All98final acceptance sets remain unverified. |
+| Next frontier | P2-018 dependency-eligible, actual prerequisite017 complete, then019-025 under approved dependencies. No routine approval required; stop026. |
 | Storage | ADR0010 accepted: exact SILO manifest pinned, new separate volume only, SDK7.2.20 retained. P2-004 complete:804app/45final/2browser passes, independent Standards0/Spec0. EXT-03 professor confirmation and P2-024 clean-install/offline/source-delivery proof outstanding. Preserve historical evaluation files outside commits; never execute specialized probes. |
 | Human gates | STOP026 for owner review of exact academic HTML/PDF artifacts;027onlyafterapproval;028separate final Git release authorization. EXT01/02owner-controlled academic qualifications, not technical blockers. |
+
+## Latest reviewed increment: P2-017
+
+[Evidence](../verification/p2-017/README.md), [independent review/corrections](../verification/p2-017/independent-review.md), [observed32-table schema/ACLs](../database/phase-2-delivered-schema.md). Delivered normalized JPEG/PNG/PDF, encrypted single-request uploads, authoritative processed quotas/concurrency, uncertain-write budgets, owner list/status/verified optional deletion and real RTL controls. No direct storage URL; current Coach sharing/download is018.
+
+Actual final117affected backend passes,89frontend units, typecheck/Linux production build success and16integrated browser passes. Earlier broad242passes/1fixture failure and browser9passes/7cascading failures remain documented; corrected affected checks passed. Counts overlap. Standards0; Spec2Medium corrected; independent focused recheck0. Original manifests preserved, final source/hygiene record linked. Phase1 history/locks unchanged; all98final ACs remain unverified.
+
+Next018: current authorized signed application file access, explicit selected-file consent and revocation. Continue under existing authority; no routine approval. Private helpers `.local/phase2-test/run-p2017-check.py` and `run-p2017-browser.py` remain ignored; never print private fixtures. Preserve historical untracked SILO files and all existing data.
 
 ## Latest reviewed increment: P2-004
 

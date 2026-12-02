@@ -6,6 +6,7 @@ import { normalizeDigits } from "../coaching/money";
 import { EngagementDetail,Section,saveAssessmentDraft,shareAssessment,withdrawSensitiveConsent } from "./api";
 import styles from "../coaching/coaching.module.css";
 import authStyles from "../auth/auth.module.css";
+import { PrivateFiles } from "./PrivateFiles";
 
 const labels:Record<string,string>={age_years:"سن اعلامی (سال)",height_cm:"قد (سانتی‌متر)",weight_kg:"وزن (کیلوگرم)",
   goal:"هدف",training_level:"سطح تمرین",experience_text:"سابقهٔ تمرین",training_location:"محل تمرین",equipment:"تجهیزات در دسترس",
@@ -94,6 +95,8 @@ export function AssessmentEditor({accountId,engagement,section,onChanged}:{accou
       {initial&&<p>اعلام سن کمتر از ۱۸ سال، همکاری‌های باز را می‌بندد و وجه تأییدشده را برای بازپرداخت کامل ثبت می‌کند؛ حساب قبلی شما باقی می‌ماند. این اعلام، تأیید رسمی سن نیست.</p>}
       <button className={authStyles.quietButton} type="submit">ذخیرهٔ پیش‌نویس خصوصی</button>
     </fieldset></form>
+    {!initial&&<PrivateFiles key={`${accountId}:${engagement.id}`} accountId={accountId} engagementId={engagement.id}
+      draftRevision={saved?current.draft_revision:0} onChanged={()=>setConsent(false)}/>}
     <fieldset disabled={pending} className={`${styles.form} ${styles.controlGroup}`}><legend>رضایت اشتراک همین نسخه</legend>
       <p>گیرنده: <bdi>{engagement.other_party.display_name}</bdi>؛ هدف: ادامهٔ مربیگری همین همکاری. دسترسی تا پایان همکاری یا پس‌گرفتن رضایت معتبر است. اشتراک تازه جای نسخهٔ قبلی را می‌گیرد.</p>
       <p>نسخه‌های قبلاً دریافت‌شده را نمی‌توان از دستگاه گیرنده پس گرفت یا پاک کرد. پس‌گرفتن رضایت، حذف محتوا نیست.</p>

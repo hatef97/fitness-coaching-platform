@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-02T17:22:34.525510+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "-f",
+    "infra/compose.phase2-storage-tests.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_media.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/jpeg-and-magic-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": ".F                                                                       [100%]\n=================================== FAILURES ===================================\n_ test_normalized_jpeg_removes_exif_and_rejects_mismatched_magic_or_truncated_images _\napps/assessments/tests/test_media.py:22: in test_normalized_jpeg_removes_exif_and_rejects_mismatched_magic_or_truncated_images\n    processed=validate_file_bytes(output.getvalue(),media_type='image/jpeg')\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\napps/assessments/media.py:18: in validate_file_bytes\n    raise InvalidAssessmentFile()\nE   apps.assessments.media.InvalidAssessmentFile: INVALID_ASSESSMENT_FILE\n=========================== short test summary info ============================\nFAILED apps/assessments/tests/test_media.py::test_normalized_jpeg_removes_exif_and_rejects_mismatched_magic_or_truncated_images\n1 failed, 1 passed in 0.73s\n",
+  "stderr": ""
+}

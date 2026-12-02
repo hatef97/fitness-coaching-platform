@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-02T17:28:29.603394+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "-v",
+    "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/backend/apps/assessments/migrations:/app/apps/assessments/migrations:rw",
+    "test_runner",
+    "python",
+    "manage.py",
+    "makemigrations",
+    "assessments",
+    "--name",
+    "private_attachments",
+    "--noinput"
+  ],
+  "exit_code": 0,
+  "stdout": "Migrations for 'assessments':\n  apps/assessments/migrations/0006_private_attachments.py\n    + Create model Attachment\n",
+  "stderr": ""
+}

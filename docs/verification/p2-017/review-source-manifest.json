@@ -1,0 +1,33 @@
+{
+  "base": "4a96912a171df3a730ae4e5ab24a721b626e715f",
+  "files": {
+    ".scratch/phase-2/README.md": "e1208a978c09338785047843e21b03bdc95fe965c1371bc150fdc9e6ef17096f",
+    ".scratch/phase-2/coverage.md": "8b42c4c0deb7c5ab7190ab4cc5fa29381dcd4d10bd7a8a6bfee8e6a6a53ecd50",
+    ".scratch/phase-2/issues/P2-017-validated-encrypted-uploads-and-owner-file-controls.md": "9f976f315d179660346ebbd824ae2ab1068fc9ab363c6347c191053a3bc29bb7",
+    "README.md": "a1f4bedf9852e1f14d1a995083f79498a9630123bcea09059df6b276e52a7236",
+    "backend/apps/assessments/file_api.py": "2b09e738b4e98695a8db9fe8309467df06c5d011b703952af0f3a55ffa27a384",
+    "backend/apps/assessments/files.py": "c4f3dfa1daf6784d0f72687a1263476856a8ca58ad88bda225d8fea8b109e0ce",
+    "backend/apps/assessments/media.py": "8fda4bd34229b87ba785d17a88609a8fd652955323836c6e7937f99aadcc39f5",
+    "backend/apps/assessments/migrations/0006_private_attachments.py": "5960339d82e5548b864d95c658ff809b222a72a962af820722ce85cbb04ba633",
+    "backend/apps/assessments/migrations/0007_attachment_integrity.py": "130d9cd45f002e88faa14faf95a64e2693ea09e7fdbb78b63fb866e5868b1240",
+    "backend/apps/assessments/models.py": "4f0ed4a8c4de52810f0ce0a51c9d76ad17ae274305c82af6aae1667c1c5516ac",
+    "backend/apps/assessments/privacy.py": "f012da459cfc4f6bbc769525a01e460d175eac2c08399027b028ff847fc6b26e",
+    "backend/apps/assessments/tests/test_media.py": "73f1a26b06078873b63cde7b89e3cb40f9da721b03a8c6b332794f8629478347",
+    "backend/apps/assessments/tests/test_uploads.py": "21fbe4149677622dc269c46fcfbacdbdd804aad9b218b477fff235fd8d9db617",
+    "backend/config/urls.py": "4fb9b7b128e075cac1d1cff753cdc9f1ec9e081d2787d95cd4f9677afd09ed2e",
+    "docs/api/phase-2-delivered-contract.md": "1b2dcd2e05a0165a96051e1f616c086754e66da0c16e499bd61bf3e72b5bf035",
+    "docs/api/phase-2-proposed-contract.md": "1cefc13c75fb89ee204a3cc3e14cadb1deea530c369bedc9a2615c7128e52344",
+    "docs/architecture/phase-2-delivered-increment.md": "b1cbdfacf85a8b5f59e609d9fb8210820991c6673a383b60bb695d023b588228",
+    "docs/database/phase-2-delivered-schema.md": "269f78f792916eedc8668e4f37071fd86c37bce23c1282fa2196a85a47fe6e74",
+    "docs/database/phase-2-proposed-schema.md": "9fe7803eb1b2296cccda3fbd22a0729531c8783994d012e388a5ff4c7ed6aeb7",
+    "docs/implementation/phase-2-progress.md": "b508a81108bc5af28c230afdb372de4556a03bb001559048cad094ac525774f5",
+    "frontend/src/features/auth/publicSession.ts": "72c115cd607d8f1ddd038dcbe575db31c9b5a46a6c991a6e81c91e3bd6b33f07",
+    "frontend/src/features/engagements/AssessmentEditor.tsx": "4209e21459a9735bec4cf9fe0ef64552351e095b9f69edf015b50881941ba5ba",
+    "frontend/src/features/engagements/EngagementPages.tsx": "e47c8c5ed216ac2634877c569395c461d086f63d5110ac37bba4b18286db8fe5",
+    "frontend/src/features/engagements/PrivateFiles.tsx": "751ba061a8a5edb05181b35843ec820efbd959e61301114a9584a4d00e20d7b3",
+    "frontend/src/features/engagements/fileApi.ts": "6e8e36fc70de1faff38e9c2dedef941ab080fd6b80ab32cae8d95332f176667a",
+    "infra/compose.phase2-browser.yaml": "f08d5ebc98d1a38aff8aa07dd9a777b73509549d3c5fb378b0ade04d849e20aa",
+    "infra/compose.phase2-storage-tests.yaml": "57ea19753244007dcee9136c008b50c0c9977dec869bcfe23d0c71e7a49e164f",
+    "tests/e2e/phase2-files.spec.ts": "f510989db3059b4fe8bde25007e2d11667abf7565ef15dd71f3fe2f25999e5a7"
+  }
+}

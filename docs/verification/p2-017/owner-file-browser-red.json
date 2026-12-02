@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-02T20:31:48.441232+00:00",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "phase2-files.spec.ts",
+    "--workers=1"
+  ],
+  "cwd": "frontend",
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test phase2-files.spec.ts --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-files.spec.ts:12:1 \u00e2\u20ac\u061b active athlete uploads a real private image and deletes it without cancelling coaching (2.0m)\n\n\n  1) [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-files.spec.ts:12:1 \u00e2\u20ac\u061b active athlete uploads a real private image and deletes it without cancelling coaching \n\n    Test timeout of 120000ms exceeded.\n\n    Error Context: test-results\\phase2-files-active-athlet-f126e-without-cancelling-coaching-chromium\\error-context.md\n\n  1 failed\n    [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-files.spec.ts:12:1 \u00e2\u20ac\u061b active athlete uploads a real private image and deletes it without cancelling coaching \n",
+  "stderr": "(node:10476) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "synthetic_fixture": "fixture-8aef23ae56a7438bbf7280de9c7715e9.json"
+}

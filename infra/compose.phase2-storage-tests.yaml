@@ -1,5 +1,6 @@
 services:
   test_runner:
+    mem_limit: 512m
     tmpfs: ["/tmp:size=64m,mode=1777"]
     environment:
       FCP_STORAGE_TEST: "1"

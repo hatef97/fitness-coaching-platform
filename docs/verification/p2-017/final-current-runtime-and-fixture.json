@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-02T21:51:22.730027+00:00",
+  "operations": [
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        ".local/phase2-test/compose.env",
+        "-f",
+        "infra/compose.phase2-test.yaml",
+        "-f",
+        "infra/compose.phase2-storage.yaml",
+        "-f",
+        "infra/compose.phase2-browser.yaml",
+        "up",
+        "-d",
+        "--no-deps",
+        "--force-recreate",
+        "backend_browser"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Container fcp-p2-test-backend_browser-1  Recreate\nContainer fcp-p2-test-backend_browser-1  Recreated\nContainer fcp-p2-test-backend_browser-1  Starting\nContainer fcp-p2-test-backend_browser-1  Started\n"
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        ".local/phase2-test/compose.env",
+        "-f",
+        "infra/compose.phase2-test.yaml",
+        "-f",
+        "infra/compose.phase2-storage.yaml",
+        "-f",
+        "infra/compose.phase2-browser.yaml",
+        "run",
+        "--rm",
+        "--no-deps",
+        "browser_fixture"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"fixture_file\": \"fixture-e6e3e7224a03441a9b7147db7b579053.json\", \"credentials\": \"written only to private ignored file\"}\n",
+      "stderr": ""
+    }
+  ]
+}

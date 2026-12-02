@@ -1,0 +1,1056 @@
+{
+  "config": {
+    "argv": [
+      "C:\\nvm4w\\nodejs\\node.exe",
+      "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "phase2-coaches.spec.ts",
+      "phase2-packages.spec.ts",
+      "phase2-capacity.spec.ts",
+      "phase2-requests.spec.ts",
+      "phase2-payments.spec.ts",
+      "phase2-consent.spec.ts",
+      "phase2-assessments.spec.ts",
+      "phase2-files.spec.ts",
+      "--workers=1"
+    ],
+    "configFile": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\playwright.config.ts",
+    "rootDir": "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e",
+        "snapshotDir": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:8089",
+          "trace": "off",
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\docs\\verification\\p2-017\\final-integrated-browser-regressions.report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "phase2-assessments.spec.ts",
+      "file": "phase2-assessments.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "active athlete privately edits, explicitly replaces and withdraws sensitive sharing without ending service",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 9741,
+                  "error": {
+                    "message": "Error: Active assessment browser failed at safe stage: private draft remains invisible to Coach",
+                    "stack": "Error: Active assessment browser failed at safe stage: private draft remains invisible to Coach\n    at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-assessments.spec.ts:142:16",
+                    "location": {
+                      "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-assessments.spec.ts",
+                      "column": 16,
+                      "line": 142
+                    },
+                    "snippet": " \u001b[90m 140 |\u001b[39m     \u001b[36mawait\u001b[39m expect(coach\u001b[33m.\u001b[39mgetByText(\u001b[32m\"پیش‌نویس کاملاً مصنوعی نگهداری‌شده پس از پایان\"\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m}))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 141 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mresolve(folder\u001b[33m,\u001b[39m\u001b[32m\"owner-retained-private-draft-after-closure.png\"\u001b[39m)\u001b[33m,\u001b[39mfullPage\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 142 |\u001b[39m   }\u001b[36mcatch\u001b[39m{\u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m\"Active assessment browser failed at safe stage: \"\u001b[39m\u001b[33m+\u001b[39mstage)\u001b[33m;\u001b[39m}\n \u001b[90m     |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 143 |\u001b[39m   \u001b[36mfinally\u001b[39m{\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m\"about:blank\"\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m coach\u001b[33m.\u001b[39mgoto(\u001b[32m\"about:blank\"\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m coachContext\u001b[33m.\u001b[39mclose()\u001b[33m;\u001b[39m}\n \u001b[90m 144 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 145 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-assessments.spec.ts",
+                        "column": 16,
+                        "line": 142
+                      },
+                      "message": "Error: Active assessment browser failed at safe stage: private draft remains invisible to Coach\n\n  140 |     await expect(coach.getByText(\"پیش‌نویس کاملاً مصنوعی نگهداری‌شده پس از پایان\",{exact:true})).toHaveCount(0);\n  141 |     await page.screenshot({path:resolve(folder,\"owner-retained-private-draft-after-closure.png\"),fullPage:true});\n> 142 |   }catch{throw new Error(\"Active assessment browser failed at safe stage: \"+stage);}\n      |                ^\n  143 |   finally{await page.goto(\"about:blank\");await coach.goto(\"about:blank\");await coachContext.close();}\n  144 | });\n  145 |\n    at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-assessments.spec.ts:142:16"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T21:51:24.972Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\test-results\\phase2-assessments-active--f7f2b-ring-without-ending-service-chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-assessments.spec.ts",
+                    "column": 16,
+                    "line": 142
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "56e90d1f9e9c17a0281b-e185c9f900cee98ba882",
+          "file": "phase2-assessments.spec.ts",
+          "line": 13,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "phase2-capacity.spec.ts",
+      "file": "phase2-capacity.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "coach edits shared capacity using real backend and current revision",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1579,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T21:51:35.486Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b0b4ef9acd2e2709589e-050adc0283a0d50099f9",
+          "file": "phase2-capacity.spec.ts",
+          "line": 20,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "phase2-coaches.spec.ts",
+      "file": "phase2-coaches.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "guest sees real eligible coach, honest provenance and responsive Persian profile",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-coaches.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1225,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T21:51:37.303Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-coaches.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0b437223a2deb2cdf29c-1e9cba0af09e56932068",
+          "file": "phase2-coaches.spec.ts",
+          "line": 32,
+          "column": 1
+        },
+        {
+          "title": "coach edits owned profile through real session restoration and persisted backend",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-coaches.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1618,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T21:51:38.597Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-coaches.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0b437223a2deb2cdf29c-2dac3cb2d62d23e28c2d",
+          "file": "phase2-coaches.spec.ts",
+          "line": 46,
+          "column": 1
+        },
+        {
+          "title": "athlete receives no coach editing controls",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-coaches.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 684,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T21:51:40.235Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-coaches.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0b437223a2deb2cdf29c-8735c17e988be5558654",
+          "file": "phase2-coaches.spec.ts",
+          "line": 65,
+          "column": 1
+        },
+        {
+          "title": "a retired StrictMode profile load cannot overwrite current unsaved input",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-coaches.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 682,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T21:51:40.936Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-coaches.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0b437223a2deb2cdf29c-6b214a7a42e9af7dfd4a",
+          "file": "phase2-coaches.spec.ts",
+          "line": 76,
+          "column": 1
+        },
+        {
+          "title": "catalog network failure has Persian feedback and retry returns real backend data",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-coaches.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 564,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T21:51:41.633Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-coaches.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0b437223a2deb2cdf29c-6f5d58aab6cfeaad4c50",
+          "file": "phase2-coaches.spec.ts",
+          "line": 100,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "phase2-consent.spec.ts",
+      "file": "phase2-consent.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "athlete knowingly withdraws initial consent; accepted cooperation closes and coach loses assessment",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5855,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/athlete\\/engagements\\/[0-9a-f-]+$/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost:8089/athlete/engagements/new?coach_id=93da9f10-a875-46ea-b8be-c431d5509fca&package_id=6ec09af8-0e42-4b86-bbd8-2b017e5ecb4b\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"fa\" dir=\"rtl\" class=\"vazirmatn_a477ad87-module__C2S6iq__variable\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://localhost:8089/athlete/engagements/new?coach_id=93da9f10-a875-46ea-b8be-c431d5509fca&package_id=6ec09af8-0e42-4b86-bbd8-2b017e5ecb4b\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/athlete\\/engagements\\/[0-9a-f-]+$/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost:8089/athlete/engagements/new?coach_id=93da9f10-a875-46ea-b8be-c431d5509fca&package_id=6ec09af8-0e42-4b86-bbd8-2b017e5ecb4b\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"fa\" dir=\"rtl\" class=\"vazirmatn_a477ad87-module__C2S6iq__variable\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://localhost:8089/athlete/engagements/new?coach_id=93da9f10-a875-46ea-b8be-c431d5509fca&package_id=6ec09af8-0e42-4b86-bbd8-2b017e5ecb4b\"\u001b[22m\n\n    at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-consent.spec.ts:27:22",
+                    "location": {
+                      "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-consent.spec.ts",
+                      "column": 22,
+                      "line": 27
+                    },
+                    "snippet": " \u001b[90m 25 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m\"با اشتراک همین ارزیابی اولیه با مربی مشخص‌شده موافقم\"\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mcheck()\u001b[33m;\u001b[39m\n \u001b[90m 26 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"button\"\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m\"ارسال درخواست همکاری\"\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 27 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/athlete\\/engagements\\/[0-9a-f-]+$/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 28 |\u001b[39m   \u001b[36mconst\u001b[39m id\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39murl()\u001b[33m.\u001b[39msplit(\u001b[32m\"/\"\u001b[39m)\u001b[33m.\u001b[39mat(\u001b[33m-\u001b[39m\u001b[35m1\u001b[39m)\u001b[33m!\u001b[39m\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m coachContext\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m browser\u001b[33m.\u001b[39mnewContext()\u001b[33m;\u001b[39m\n \u001b[90m 29 |\u001b[39m   \u001b[36mtry\u001b[39m{\n \u001b[90m 30 |\u001b[39m     \u001b[36mtry\u001b[39m{\u001b[36mawait\u001b[39m coachContext\u001b[33m.\u001b[39maddCookies([{name\u001b[33m:\u001b[39m\u001b[32m\"fcp_refresh\"\u001b[39m\u001b[33m,\u001b[39mvalue\u001b[33m:\u001b[39mfixture\u001b[33m!\u001b[39m\u001b[33m.\u001b[39mrequest_coach\u001b[33m.\u001b[39mrefresh\u001b[33m,\u001b[39mdomain\u001b[33m:\u001b[39m\u001b[32m\"localhost\"\u001b[39m\u001b[33m,\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-consent.spec.ts",
+                        "column": 22,
+                        "line": 27
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/athlete\\/engagements\\/[0-9a-f-]+$/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost:8089/athlete/engagements/new?coach_id=93da9f10-a875-46ea-b8be-c431d5509fca&package_id=6ec09af8-0e42-4b86-bbd8-2b017e5ecb4b\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"fa\" dir=\"rtl\" class=\"vazirmatn_a477ad87-module__C2S6iq__variable\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://localhost:8089/athlete/engagements/new?coach_id=93da9f10-a875-46ea-b8be-c431d5509fca&package_id=6ec09af8-0e42-4b86-bbd8-2b017e5ecb4b\"\u001b[22m\n\n\n  25 |   await page.getByLabel(\"با اشتراک همین ارزیابی اولیه با مربی مشخص‌شده موافقم\",{exact:true}).check();\n  26 |   await page.getByRole(\"button\",{name:\"ارسال درخواست همکاری\",exact:true}).click();\n> 27 |   await expect(page).toHaveURL(/\\/athlete\\/engagements\\/[0-9a-f-]+$/);\n     |                      ^\n  28 |   const id=page.url().split(\"/\").at(-1)!;const coachContext=await browser.newContext();\n  29 |   try{\n  30 |     try{await coachContext.addCookies([{name:\"fcp_refresh\",value:fixture!.request_coach.refresh,domain:\"localhost\",\n    at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-consent.spec.ts:27:22"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T21:51:42.217Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\test-results\\phase2-consent-athlete-kno-af80b--and-coach-loses-assessment-chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-consent.spec.ts",
+                    "column": 22,
+                    "line": 27
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6f21a2e643525771ba08-ebd715ccc6fcc59c3368",
+          "file": "phase2-consent.spec.ts",
+          "line": 15,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "phase2-files.spec.ts",
+      "file": "phase2-files.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "active athlete uploads a real private image and deletes it without cancelling coaching",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6111,
+                  "error": {
+                    "message": "Error: Private-file browser verification failed during request and initial consent; private credentials omitted",
+                    "stack": "Error: Private-file browser verification failed during request and initial consent; private credentials omitted\n    at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-files.spec.ts:129:17",
+                    "location": {
+                      "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-files.spec.ts",
+                      "column": 17,
+                      "line": 129
+                    },
+                    "snippet": " \u001b[90m 127 |\u001b[39m     \u001b[36mawait\u001b[39m files\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mresolve(folder\u001b[33m,\u001b[39m\u001b[32m\"verified-file-deletion-mobile.png\"\u001b[39m)})\u001b[33m;\u001b[39m\n \u001b[90m 128 |\u001b[39m     expect(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(()\u001b[33m=>\u001b[39mdocument\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollWidth\u001b[33m<=\u001b[39mwindow\u001b[33m.\u001b[39minnerWidth))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 129 |\u001b[39m   }\u001b[36mcatch\u001b[39m {\u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m`Private-file browser verification failed during ${stage}; private credentials omitted`\u001b[39m)\u001b[33m;\u001b[39m}\n \u001b[90m     |\u001b[39m                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 130 |\u001b[39m   \u001b[36mfinally\u001b[39m {\n \u001b[90m 131 |\u001b[39m     \u001b[36mtry\u001b[39m {\u001b[36mif\u001b[39m(createdEngagement)expect(\u001b[36mawait\u001b[39m syntheticFileFixture(page\u001b[33m,\u001b[39mcreatedEngagement\u001b[33m,\u001b[39m\u001b[32m\"cleanup\"\u001b[39m))\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m}\n \u001b[90m 132 |\u001b[39m     \u001b[36mfinally\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-files.spec.ts",
+                        "column": 17,
+                        "line": 129
+                      },
+                      "message": "Error: Private-file browser verification failed during request and initial consent; private credentials omitted\n\n  127 |     await files.screenshot({path:resolve(folder,\"verified-file-deletion-mobile.png\")});\n  128 |     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);\n> 129 |   }catch {throw new Error(`Private-file browser verification failed during ${stage}; private credentials omitted`);}\n      |                 ^\n  130 |   finally {\n  131 |     try {if(createdEngagement)expect(await syntheticFileFixture(page,createdEngagement,\"cleanup\")).toBe(0);}\n  132 |     finally {\n    at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-files.spec.ts:129:17"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T21:51:48.676Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\test-results\\phase2-files-active-athlet-f126e-without-cancelling-coaching-chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-files.spec.ts",
+                    "column": 17,
+                    "line": 129
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c6de73c851683373af4-764d49ffa24468d8d818",
+          "file": "phase2-files.spec.ts",
+          "line": 59,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "phase2-packages.spec.ts",
+      "file": "phase2-packages.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "coach creates and edits exact-price package and public profile uses persisted terms",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-packages.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1846,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T21:51:55.512Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-packages.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "41e14e38086ccd4bbe2e-fa026104af9b63459790",
+          "file": "phase2-packages.spec.ts",
+          "line": 31,
+          "column": 1
+        },
+        {
+          "title": "a failed package list is unavailable rather than empty and retry preserves the draft",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-packages.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 808,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T21:51:57.588Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-packages.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "41e14e38086ccd4bbe2e-ea9d452b2a651fcaa0df",
+          "file": "phase2-packages.spec.ts",
+          "line": 59,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "phase2-payments.spec.ts",
+      "file": "phase2-payments.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "real Mock failure retry and pending reload lead to activation, then truthful full-refund cancellation",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5889,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/athlete\\/engagements\\/[0-9a-f-]+$/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost:8089/athlete/engagements/new?coach_id=93da9f10-a875-46ea-b8be-c431d5509fca&package_id=6ec09af8-0e42-4b86-bbd8-2b017e5ecb4b\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"fa\" dir=\"rtl\" class=\"vazirmatn_a477ad87-module__C2S6iq__variable\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://localhost:8089/athlete/engagements/new?coach_id=93da9f10-a875-46ea-b8be-c431d5509fca&package_id=6ec09af8-0e42-4b86-bbd8-2b017e5ecb4b\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/athlete\\/engagements\\/[0-9a-f-]+$/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost:8089/athlete/engagements/new?coach_id=93da9f10-a875-46ea-b8be-c431d5509fca&package_id=6ec09af8-0e42-4b86-bbd8-2b017e5ecb4b\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"fa\" dir=\"rtl\" class=\"vazirmatn_a477ad87-module__C2S6iq__variable\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://localhost:8089/athlete/engagements/new?coach_id=93da9f10-a875-46ea-b8be-c431d5509fca&package_id=6ec09af8-0e42-4b86-bbd8-2b017e5ecb4b\"\u001b[22m\n\n    at acceptedCheckout (C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-payments.spec.ts:45:22)\n    at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-payments.spec.ts:60:33",
+                    "location": {
+                      "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-payments.spec.ts",
+                      "column": 22,
+                      "line": 45
+                    },
+                    "snippet": " \u001b[90m 43 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m\"با اشتراک همین ارزیابی اولیه با مربی مشخص‌شده موافقم\"\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mcheck()\u001b[33m;\u001b[39m\n \u001b[90m 44 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"button\"\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m\"ارسال درخواست همکاری\"\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 45 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/athlete\\/engagements\\/[0-9a-f-]+$/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 46 |\u001b[39m   \u001b[36mconst\u001b[39m id\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39murl()\u001b[33m.\u001b[39msplit(\u001b[32m\"/\"\u001b[39m)\u001b[33m.\u001b[39mat(\u001b[33m-\u001b[39m\u001b[35m1\u001b[39m)\u001b[33m!\u001b[39m\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m coachContext\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m browser\u001b[33m.\u001b[39mnewContext()\u001b[33m;\u001b[39m\n \u001b[90m 47 |\u001b[39m   \u001b[36mtry\u001b[39m{\n \u001b[90m 48 |\u001b[39m     \u001b[36mtry\u001b[39m{\u001b[36mawait\u001b[39m coachContext\u001b[33m.\u001b[39maddCookies([{name\u001b[33m:\u001b[39m\u001b[32m\"fcp_refresh\"\u001b[39m\u001b[33m,\u001b[39mvalue\u001b[33m:\u001b[39mfixture\u001b[33m!\u001b[39m\u001b[33m.\u001b[39mrequest_coach\u001b[33m.\u001b[39mrefresh\u001b[33m,\u001b[39mdomain\u001b[33m:\u001b[39m\u001b[32m\"localhost\"\u001b[39m\u001b[33m,\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-payments.spec.ts",
+                        "column": 22,
+                        "line": 45
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/athlete\\/engagements\\/[0-9a-f-]+$/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost:8089/athlete/engagements/new?coach_id=93da9f10-a875-46ea-b8be-c431d5509fca&package_id=6ec09af8-0e42-4b86-bbd8-2b017e5ecb4b\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"fa\" dir=\"rtl\" class=\"vazirmatn_a477ad87-module__C2S6iq__variable\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://localhost:8089/athlete/engagements/new?coach_id=93da9f10-a875-46ea-b8be-c431d5509fca&package_id=6ec09af8-0e42-4b86-bbd8-2b017e5ecb4b\"\u001b[22m\n\n\n  43 |   await page.getByLabel(\"با اشتراک همین ارزیابی اولیه با مربی مشخص‌شده موافقم\",{exact:true}).check();\n  44 |   await page.getByRole(\"button\",{name:\"ارسال درخواست همکاری\",exact:true}).click();\n> 45 |   await expect(page).toHaveURL(/\\/athlete\\/engagements\\/[0-9a-f-]+$/);\n     |                      ^\n  46 |   const id=page.url().split(\"/\").at(-1)!;const coachContext=await browser.newContext();\n  47 |   try{\n  48 |     try{await coachContext.addCookies([{name:\"fcp_refresh\",value:fixture!.request_coach.refresh,domain:\"localhost\",\n    at acceptedCheckout (C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-payments.spec.ts:45:22)\n    at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-payments.spec.ts:60:33"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T21:51:58.421Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\test-results\\phase2-payments-real-Mock--ddfe5-ul-full-refund-cancellation-chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-payments.spec.ts",
+                    "column": 22,
+                    "line": 45
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5ffa779722c27c115ab3-f74590b8175efa89739f",
+          "file": "phase2-payments.spec.ts",
+          "line": 58,
+          "column": 1
+        },
+        {
+          "title": "delayed genuine activation response cannot restore state after concurrent coach cancellation",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5999,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/athlete\\/engagements\\/[0-9a-f-]+$/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost:8089/athlete/engagements/new?coach_id=93da9f10-a875-46ea-b8be-c431d5509fca&package_id=6ec09af8-0e42-4b86-bbd8-2b017e5ecb4b\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"fa\" dir=\"rtl\" class=\"vazirmatn_a477ad87-module__C2S6iq__variable\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://localhost:8089/athlete/engagements/new?coach_id=93da9f10-a875-46ea-b8be-c431d5509fca&package_id=6ec09af8-0e42-4b86-bbd8-2b017e5ecb4b\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/athlete\\/engagements\\/[0-9a-f-]+$/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost:8089/athlete/engagements/new?coach_id=93da9f10-a875-46ea-b8be-c431d5509fca&package_id=6ec09af8-0e42-4b86-bbd8-2b017e5ecb4b\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"fa\" dir=\"rtl\" class=\"vazirmatn_a477ad87-module__C2S6iq__variable\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://localhost:8089/athlete/engagements/new?coach_id=93da9f10-a875-46ea-b8be-c431d5509fca&package_id=6ec09af8-0e42-4b86-bbd8-2b017e5ecb4b\"\u001b[22m\n\n    at acceptedCheckout (C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-payments.spec.ts:45:22)\n    at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-payments.spec.ts:148:30",
+                    "location": {
+                      "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-payments.spec.ts",
+                      "column": 22,
+                      "line": 45
+                    },
+                    "snippet": " \u001b[90m 43 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m\"با اشتراک همین ارزیابی اولیه با مربی مشخص‌شده موافقم\"\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mcheck()\u001b[33m;\u001b[39m\n \u001b[90m 44 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"button\"\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m\"ارسال درخواست همکاری\"\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 45 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/athlete\\/engagements\\/[0-9a-f-]+$/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 46 |\u001b[39m   \u001b[36mconst\u001b[39m id\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39murl()\u001b[33m.\u001b[39msplit(\u001b[32m\"/\"\u001b[39m)\u001b[33m.\u001b[39mat(\u001b[33m-\u001b[39m\u001b[35m1\u001b[39m)\u001b[33m!\u001b[39m\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m coachContext\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m browser\u001b[33m.\u001b[39mnewContext()\u001b[33m;\u001b[39m\n \u001b[90m 47 |\u001b[39m   \u001b[36mtry\u001b[39m{\n \u001b[90m 48 |\u001b[39m     \u001b[36mtry\u001b[39m{\u001b[36mawait\u001b[39m coachContext\u001b[33m.\u001b[39maddCookies([{name\u001b[33m:\u001b[39m\u001b[32m\"fcp_refresh\"\u001b[39m\u001b[33m,\u001b[39mvalue\u001b[33m:\u001b[39mfixture\u001b[33m!\u001b[39m\u001b[33m.\u001b[39mrequest_coach\u001b[33m.\u001b[39mrefresh\u001b[33m,\u001b[39mdomain\u001b[33m:\u001b[39m\u001b[32m\"localhost\"\u001b[39m\u001b[33m,\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-payments.spec.ts",
+                        "column": 22,
+                        "line": 45
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/athlete\\/engagements\\/[0-9a-f-]+$/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost:8089/athlete/engagements/new?coach_id=93da9f10-a875-46ea-b8be-c431d5509fca&package_id=6ec09af8-0e42-4b86-bbd8-2b017e5ecb4b\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"fa\" dir=\"rtl\" class=\"vazirmatn_a477ad87-module__C2S6iq__variable\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://localhost:8089/athlete/engagements/new?coach_id=93da9f10-a875-46ea-b8be-c431d5509fca&package_id=6ec09af8-0e42-4b86-bbd8-2b017e5ecb4b\"\u001b[22m\n\n\n  43 |   await page.getByLabel(\"با اشتراک همین ارزیابی اولیه با مربی مشخص‌شده موافقم\",{exact:true}).check();\n  44 |   await page.getByRole(\"button\",{name:\"ارسال درخواست همکاری\",exact:true}).click();\n> 45 |   await expect(page).toHaveURL(/\\/athlete\\/engagements\\/[0-9a-f-]+$/);\n     |                      ^\n  46 |   const id=page.url().split(\"/\").at(-1)!;const coachContext=await browser.newContext();\n  47 |   try{\n  48 |     try{await coachContext.addCookies([{name:\"fcp_refresh\",value:fixture!.request_coach.refresh,domain:\"localhost\",\n    at acceptedCheckout (C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-payments.spec.ts:45:22)\n    at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-payments.spec.ts:148:30"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T21:52:04.981Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\test-results\\phase2-payments-delayed-ge-f1fa4-ncurrent-coach-cancellation-chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-payments.spec.ts",
+                    "column": 22,
+                    "line": 45
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5ffa779722c27c115ab3-0b83c473334b3dbf3864",
+          "file": "phase2-payments.spec.ts",
+          "line": 146,
+          "column": 1
+        },
+        {
+          "title": "first history read refreshes a pending header after actual refund while history was closed",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6004,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/athlete\\/engagements\\/[0-9a-f-]+$/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost:8089/athlete/engagements/new?coach_id=93da9f10-a875-46ea-b8be-c431d5509fca&package_id=6ec09af8-0e42-4b86-bbd8-2b017e5ecb4b\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"fa\" dir=\"rtl\" class=\"vazirmatn_a477ad87-module__C2S6iq__variable\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://localhost:8089/athlete/engagements/new?coach_id=93da9f10-a875-46ea-b8be-c431d5509fca&package_id=6ec09af8-0e42-4b86-bbd8-2b017e5ecb4b\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/athlete\\/engagements\\/[0-9a-f-]+$/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost:8089/athlete/engagements/new?coach_id=93da9f10-a875-46ea-b8be-c431d5509fca&package_id=6ec09af8-0e42-4b86-bbd8-2b017e5ecb4b\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"fa\" dir=\"rtl\" class=\"vazirmatn_a477ad87-module__C2S6iq__variable\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://localhost:8089/athlete/engagements/new?coach_id=93da9f10-a875-46ea-b8be-c431d5509fca&package_id=6ec09af8-0e42-4b86-bbd8-2b017e5ecb4b\"\u001b[22m\n\n    at acceptedCheckout (C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-payments.spec.ts:45:22)\n    at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-payments.spec.ts:179:27",
+                    "location": {
+                      "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-payments.spec.ts",
+                      "column": 22,
+                      "line": 45
+                    },
+                    "snippet": " \u001b[90m 43 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m\"با اشتراک همین ارزیابی اولیه با مربی مشخص‌شده موافقم\"\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mcheck()\u001b[33m;\u001b[39m\n \u001b[90m 44 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"button\"\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m\"ارسال درخواست همکاری\"\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 45 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/athlete\\/engagements\\/[0-9a-f-]+$/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 46 |\u001b[39m   \u001b[36mconst\u001b[39m id\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39murl()\u001b[33m.\u001b[39msplit(\u001b[32m\"/\"\u001b[39m)\u001b[33m.\u001b[39mat(\u001b[33m-\u001b[39m\u001b[35m1\u001b[39m)\u001b[33m!\u001b[39m\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m coachContext\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m browser\u001b[33m.\u001b[39mnewContext()\u001b[33m;\u001b[39m\n \u001b[90m 47 |\u001b[39m   \u001b[36mtry\u001b[39m{\n \u001b[90m 48 |\u001b[39m     \u001b[36mtry\u001b[39m{\u001b[36mawait\u001b[39m coachContext\u001b[33m.\u001b[39maddCookies([{name\u001b[33m:\u001b[39m\u001b[32m\"fcp_refresh\"\u001b[39m\u001b[33m,\u001b[39mvalue\u001b[33m:\u001b[39mfixture\u001b[33m!\u001b[39m\u001b[33m.\u001b[39mrequest_coach\u001b[33m.\u001b[39mrefresh\u001b[33m,\u001b[39mdomain\u001b[33m:\u001b[39m\u001b[32m\"localhost\"\u001b[39m\u001b[33m,\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-payments.spec.ts",
+                        "column": 22,
+                        "line": 45
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/athlete\\/engagements\\/[0-9a-f-]+$/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost:8089/athlete/engagements/new?coach_id=93da9f10-a875-46ea-b8be-c431d5509fca&package_id=6ec09af8-0e42-4b86-bbd8-2b017e5ecb4b\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"fa\" dir=\"rtl\" class=\"vazirmatn_a477ad87-module__C2S6iq__variable\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://localhost:8089/athlete/engagements/new?coach_id=93da9f10-a875-46ea-b8be-c431d5509fca&package_id=6ec09af8-0e42-4b86-bbd8-2b017e5ecb4b\"\u001b[22m\n\n\n  43 |   await page.getByLabel(\"با اشتراک همین ارزیابی اولیه با مربی مشخص‌شده موافقم\",{exact:true}).check();\n  44 |   await page.getByRole(\"button\",{name:\"ارسال درخواست همکاری\",exact:true}).click();\n> 45 |   await expect(page).toHaveURL(/\\/athlete\\/engagements\\/[0-9a-f-]+$/);\n     |                      ^\n  46 |   const id=page.url().split(\"/\").at(-1)!;const coachContext=await browser.newContext();\n  47 |   try{\n  48 |     try{await coachContext.addCookies([{name:\"fcp_refresh\",value:fixture!.request_coach.refresh,domain:\"localhost\",\n    at acceptedCheckout (C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-payments.spec.ts:45:22)\n    at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-payments.spec.ts:179:27"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T21:52:11.686Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\test-results\\phase2-payments-first-hist-3b4eb-nd-while-history-was-closed-chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-payments.spec.ts",
+                    "column": 22,
+                    "line": 45
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5ffa779722c27c115ab3-10da891f4a5262d2e337",
+          "file": "phase2-payments.spec.ts",
+          "line": 177,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "phase2-requests.spec.ts",
+      "file": "phase2-requests.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "athlete submits reviewed terms and initial consent; associated coach reads real initial assessment",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6222,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/athlete\\/engagements\\/[0-9a-f-]+$/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost:8089/athlete/engagements/new?coach_id=93da9f10-a875-46ea-b8be-c431d5509fca&package_id=6ec09af8-0e42-4b86-bbd8-2b017e5ecb4b\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"fa\" dir=\"rtl\" class=\"vazirmatn_a477ad87-module__C2S6iq__variable\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://localhost:8089/athlete/engagements/new?coach_id=93da9f10-a875-46ea-b8be-c431d5509fca&package_id=6ec09af8-0e42-4b86-bbd8-2b017e5ecb4b\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/athlete\\/engagements\\/[0-9a-f-]+$/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost:8089/athlete/engagements/new?coach_id=93da9f10-a875-46ea-b8be-c431d5509fca&package_id=6ec09af8-0e42-4b86-bbd8-2b017e5ecb4b\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"fa\" dir=\"rtl\" class=\"vazirmatn_a477ad87-module__C2S6iq__variable\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://localhost:8089/athlete/engagements/new?coach_id=93da9f10-a875-46ea-b8be-c431d5509fca&package_id=6ec09af8-0e42-4b86-bbd8-2b017e5ecb4b\"\u001b[22m\n\n    at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-requests.spec.ts:45:22",
+                    "location": {
+                      "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-requests.spec.ts",
+                      "column": 22,
+                      "line": 45
+                    },
+                    "snippet": " \u001b[90m 43 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m\"سن اعلامی (سال)\"\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m}))\u001b[33m.\u001b[39mtoHaveValue(\u001b[32m\"۲۵\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 44 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"button\"\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m\"ارسال درخواست همکاری\"\u001b[39m\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 45 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/athlete\\/engagements\\/[0-9a-f-]+$/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 46 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m\"در انتظار پاسخ مربی\"\u001b[39m\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 47 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m\"۱۰۰٬۰۰۰ تومان\"\u001b[39m\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 48 |\u001b[39m   expect(commandKeys)\u001b[33m.\u001b[39mtoHaveLength(\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-requests.spec.ts",
+                        "column": 22,
+                        "line": 45
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/athlete\\/engagements\\/[0-9a-f-]+$/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost:8089/athlete/engagements/new?coach_id=93da9f10-a875-46ea-b8be-c431d5509fca&package_id=6ec09af8-0e42-4b86-bbd8-2b017e5ecb4b\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"fa\" dir=\"rtl\" class=\"vazirmatn_a477ad87-module__C2S6iq__variable\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://localhost:8089/athlete/engagements/new?coach_id=93da9f10-a875-46ea-b8be-c431d5509fca&package_id=6ec09af8-0e42-4b86-bbd8-2b017e5ecb4b\"\u001b[22m\n\n\n  43 |   await expect(page.getByLabel(\"سن اعلامی (سال)\",{exact:true})).toHaveValue(\"۲۵\");\n  44 |   await page.getByRole(\"button\", { name: \"ارسال درخواست همکاری\", exact: true }).click();\n> 45 |   await expect(page).toHaveURL(/\\/athlete\\/engagements\\/[0-9a-f-]+$/);\n     |                      ^\n  46 |   await expect(page.getByText(\"در انتظار پاسخ مربی\", { exact: true })).toBeVisible();\n  47 |   await expect(page.getByText(\"۱۰۰٬۰۰۰ تومان\", { exact: true })).toBeVisible();\n  48 |   expect(commandKeys).toHaveLength(2);\n    at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-requests.spec.ts:45:22"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T21:52:18.398Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\test-results\\phase2-requests-athlete-su-e2378-ads-real-initial-assessment-chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-requests.spec.ts",
+                    "column": 22,
+                    "line": 45
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "83c047f08570cf3f0074-53df831f7874578945a0",
+          "file": "phase2-requests.spec.ts",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "nutrition requests use their own schema and remain independent of training",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1632,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T21:52:25.397Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "83c047f08570cf3f0074-17a414cad876c089e9a0",
+          "file": "phase2-requests.spec.ts",
+          "line": 113,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-02T21:51:23.861Z",
+    "duration": 63393.24600000001,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 7,
+    "flaky": 0
+  }
+}

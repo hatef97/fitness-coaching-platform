@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-02T21:33:13.816912+00:00",
+  "base": "4a96912a171df3a730ae4e5ab24a721b626e715f",
+  "files": {
+    "backend/apps/assessments/files.py": "110990af42f4702ece5e576b71cf0eef556418dc2a769001549f3520cd97d950",
+    "frontend/src/features/engagements/PrivateFiles.tsx": "2dcb5ea1e50849352f6e07a980bbc6d6be976266e2af09cef6c0191805699731",
+    "backend/apps/assessments/tests/test_media.py": "a18700301c17fb92598faa5405a8dc2b06dd264b82eaa7641541fbfee691c1cd",
+    "backend/apps/assessments/tests/test_uploads.py": "4af85d7f57224a8a316146a888c810da55331eb7740574610a9d9cd6684981fe",
+    "tests/e2e/phase2-files.spec.ts": "19950fa61c4da329a23a437a78da43465727ad9541c1f6381998726a1e4b8ea8"
+  }
+}

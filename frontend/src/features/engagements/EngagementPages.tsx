@@ -12,6 +12,7 @@ import authStyles from "../auth/auth.module.css";
 import { PaymentPanel, PaymentRetry } from "./PaymentPanel";
 import { FinancialHistory } from "./FinancialHistory";
 import { AssessmentEditor } from "./AssessmentEditor";
+import { PrivateFiles } from "./PrivateFiles";
 
 type Role="ATHLETE"|"COACH";
 const home=(role:Role)=>role==="ATHLETE"?"/athlete/engagements":"/coach/engagements";
@@ -197,6 +198,8 @@ function Detail({account,id}:{account:OwnAccount;id:string}) {
     {account.role==="ATHLETE"&&value.effective_state==="ACTIVE"&&!assessmentError&&sections.map(section=>
       <AssessmentEditor key={`${account.id}:${section.id}:${section.draft_revision}:${section.shared_revision}:${section.consent?.id}`}
         accountId={account.id} engagement={value} section={section} onChanged={refresh}/>)}
+    {account.role==="ATHLETE"&&value.effective_state!=="ACTIVE"&&<PrivateFiles key={`${account.id}:${value.id}`}
+      accountId={account.id} engagementId={value.id}/>}
   </>;
 }
 

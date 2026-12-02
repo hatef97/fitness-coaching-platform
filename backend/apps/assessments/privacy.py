@@ -13,7 +13,7 @@ from apps.accounts.models import User,AthleteProfile
 from apps.coaching.models import CoachOffering
 from apps.engagements.models import Engagement
 from apps.engagements.commands import domain_transaction,database_now
-from .models import AssessmentSection,ConsentGrant
+from .models import AssessmentSection,ConsentGrant,Attachment
 
 
 def current_privacy_metadata():
@@ -29,5 +29,7 @@ def current_privacy_metadata():
             'sections':list(AssessmentSection.objects.order_by('pk').values('id','engagement_id','kind','shared_revision',
                 'access_epoch','deletion_effective_at','purge_due_at')),
             'consents':list(ConsentGrant.objects.order_by('pk').values('id','section_id','shared_revision','recipient_offering_id',
-                'granted_at','revoked_at','revocation_reason'))}
+                'granted_at','revoked_at','revocation_reason')),
+            'attachments':list(Attachment.objects.order_by('pk').values('id','section_id','content_revision','shared_revision',
+                'state','io_state','access_epoch','deleted_at','physical_verified_at','object_key','object_generation'))}
     return json.loads(json.dumps(value,cls=DjangoJSONEncoder))

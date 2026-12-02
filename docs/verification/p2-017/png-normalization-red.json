@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-02T17:21:28.884030+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "-f",
+    "infra/compose.phase2-storage-tests.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_media.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/png-normalization-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n__ test_normalized_png_preserves_pixels_but_removes_untrusted_image_metadata ___\napps/assessments/tests/test_media.py:8: in test_normalized_png_preserves_pixels_but_removes_untrusted_image_metadata\n    from apps.assessments.media import validate_file_bytes\nE   ModuleNotFoundError: No module named 'apps.assessments.media'\n=========================== short test summary info ============================\nFAILED apps/assessments/tests/test_media.py::test_normalized_png_preserves_pixels_but_removes_untrusted_image_metadata\n1 failed in 0.31s\n",
+  "stderr": ""
+}

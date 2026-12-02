@@ -42,7 +42,8 @@ test("active athlete privately edits, explicitly replaces and withdraws sensitiv
     stage="private draft remains invisible to Coach";
     await sensitive.getByLabel("محدودیت‌های پزشکی مرتبط (اختیاری)",{exact:true}).fill("محدودیت کاملاً مصنوعی نسخهٔ نخست");
     await sensitive.getByRole("button",{name:"ذخیرهٔ پیش‌نویس خصوصی",exact:true}).click();
-    await expect(sensitive.getByRole("status")).toHaveText("پیش‌نویس خصوصی ذخیره شد؛ هنوز با مربی به اشتراک گذاشته نشده است.");
+    stage="first private draft saved status";
+    await expect(sensitive.getByText("پیش‌نویس خصوصی ذخیره شد؛ هنوز با مربی به اشتراک گذاشته نشده است.",{exact:true})).toBeVisible();
     stage="retry displays the actual newer draft before fresh consent";
     const anotherTab=await context.newPage();
     const draftRoute=`**/api/v1/engagements/${id}/assessment/SENSITIVE/draft/`;
@@ -57,22 +58,25 @@ test("active athlete privately edits, explicitly replaces and withdraws sensitiv
         const otherEditor=anotherTab.getByRole("region",{name:"ارزیابی حساس اختیاری",exact:true});
         await otherEditor.getByLabel("محدودیت‌های پزشکی مرتبط (اختیاری)",{exact:true}).fill("محدودیت کاملاً مصنوعی نسخهٔ نخست");
         await otherEditor.getByRole("button",{name:"ذخیرهٔ پیش‌نویس خصوصی",exact:true}).click();
-        await expect(otherEditor.getByRole("status")).toHaveText("پیش‌نویس خصوصی ذخیره شد؛ هنوز با مربی به اشتراک گذاشته نشده است.");
+        await expect(otherEditor.getByText("پیش‌نویس خصوصی ذخیره شد؛ هنوز با مربی به اشتراک گذاشته نشده است.",{exact:true})).toBeVisible();
       }finally{await route.abort("connectionfailed");}
     });
     await sensitive.getByLabel("محدودیت‌های پزشکی مرتبط (اختیاری)",{exact:true}).fill("متن محلی قدیمی پیش از پاسخ نامطمئن");
     await sensitive.getByRole("button",{name:"ذخیرهٔ پیش‌نویس خصوصی",exact:true}).click();
     await expect(sensitive.getByRole("alert")).toBeVisible();
     await sensitive.getByRole("button",{name:"ذخیرهٔ پیش‌نویس خصوصی",exact:true}).click();
-    await expect(sensitive.getByRole("status")).toHaveText("پیش‌نویس خصوصی ذخیره شد؛ هنوز با مربی به اشتراک گذاشته نشده است.");
+    await expect(sensitive.getByText("پیش‌نویس خصوصی ذخیره شد؛ هنوز با مربی به اشتراک گذاشته نشده است.",{exact:true})).toBeVisible();
     await expect(sensitive.getByLabel("محدودیت‌های پزشکی مرتبط (اختیاری)",{exact:true})).toHaveValue("محدودیت کاملاً مصنوعی نسخهٔ نخست");
     await anotherTab.goto("about:blank");await anotherTab.close();await page.unroute(draftRoute);
     stage="private draft remains invisible to Coach";
     await coach.getByRole("button",{name:"به‌روزرسانی وضعیت",exact:true}).click();
     await expect(coach.getByText("همکاری فعال",{exact:true})).toBeVisible();
     await expect(coach.getByText("محدودیت کاملاً مصنوعی نسخهٔ نخست",{exact:true})).toHaveCount(0);
+    stage="fresh sensitive consent checkbox";
     await sensitive.getByLabel("با اشتراک همین نسخهٔ ذخیره‌شده با مربی مشخص‌شده موافقم",{exact:true}).check();
+    stage="submit first shared sensitive version";
     await sensitive.getByRole("button",{name:"اشتراک نسخهٔ تازه",exact:true}).click();
+    stage="first shared sensitive version result";
     await expect(sensitive.getByText("نسخهٔ مشترک ثبت‌شده: ۱",{exact:true})).toBeVisible();
     await expect(sensitive.getByRole("button",{name:"پس‌گرفتن رضایت ارزیابی حساس",exact:true})).toBeVisible();
     await coach.getByRole("button",{name:"به‌روزرسانی وضعیت",exact:true}).click();
@@ -81,7 +85,7 @@ test("active athlete privately edits, explicitly replaces and withdraws sensitiv
     await sensitive.getByLabel("محدودیت‌های پزشکی مرتبط (اختیاری)",{exact:true}).fill("محدودیت کاملاً مصنوعی نسخهٔ دوم");
     await expect(sensitive.getByRole("button",{name:"اشتراک نسخهٔ تازه",exact:true})).toBeDisabled();
     await sensitive.getByRole("button",{name:"ذخیرهٔ پیش‌نویس خصوصی",exact:true}).click();
-    await expect(sensitive.getByRole("status")).toHaveText("پیش‌نویس خصوصی ذخیره شد؛ هنوز با مربی به اشتراک گذاشته نشده است.");
+    await expect(sensitive.getByText("پیش‌نویس خصوصی ذخیره شد؛ هنوز با مربی به اشتراک گذاشته نشده است.",{exact:true})).toBeVisible();
     await coach.getByRole("button",{name:"به‌روزرسانی وضعیت",exact:true}).click();
     await expect(coach.getByText("محدودیت کاملاً مصنوعی نسخهٔ نخست",{exact:true})).toBeVisible();
     await expect(coach.getByText("محدودیت کاملاً مصنوعی نسخهٔ دوم",{exact:true})).toHaveCount(0);
@@ -107,7 +111,7 @@ test("active athlete privately edits, explicitly replaces and withdraws sensitiv
     const initial=page.getByRole("region",{name:"ویرایش ارزیابی اولیه",exact:true});
     await initial.getByLabel("هدف",{exact:true}).fill("هدف مصنوعی تازه با رضایت تازه");
     await initial.getByRole("button",{name:"ذخیرهٔ پیش‌نویس خصوصی",exact:true}).click();
-    await expect(initial.getByRole("status")).toHaveText("پیش‌نویس خصوصی ذخیره شد؛ هنوز با مربی به اشتراک گذاشته نشده است.");
+    await expect(initial.getByText("پیش‌نویس خصوصی ذخیره شد؛ هنوز با مربی به اشتراک گذاشته نشده است.",{exact:true})).toBeVisible();
     await initial.getByLabel("با اشتراک همین نسخهٔ ذخیره‌شده با مربی مشخص‌شده موافقم",{exact:true}).check();
     stage="active initial replacement explicit sharing";
     await initial.getByRole("button",{name:"اشتراک نسخهٔ تازه",exact:true}).click();
@@ -117,7 +121,7 @@ test("active athlete privately edits, explicitly replaces and withdraws sensitiv
     await expect(coach.getByText("هدف مصنوعی تازه با رضایت تازه",{exact:true})).toBeVisible();
     stage="fresh sensitive re-sharing after withdrawal";
     await sensitive.getByRole("button",{name:"ذخیرهٔ پیش‌نویس خصوصی",exact:true}).click();
-    await expect(sensitive.getByRole("status")).toHaveText("پیش‌نویس خصوصی ذخیره شد؛ هنوز با مربی به اشتراک گذاشته نشده است.");
+    await expect(sensitive.getByText("پیش‌نویس خصوصی ذخیره شد؛ هنوز با مربی به اشتراک گذاشته نشده است.",{exact:true})).toBeVisible();
     await sensitive.getByLabel("با اشتراک همین نسخهٔ ذخیره‌شده با مربی مشخص‌شده موافقم",{exact:true}).check();
     await sensitive.getByRole("button",{name:"اشتراک نسخهٔ تازه",exact:true}).click();
     await expect(sensitive.getByText("نسخهٔ مشترک ثبت‌شده: ۳",{exact:true})).toBeVisible();
@@ -129,7 +133,7 @@ test("active athlete privately edits, explicitly replaces and withdraws sensitiv
     stage="essential withdrawal closes service while retaining the owner's private draft";
     await sensitive.getByLabel("آسیب‌های مرتبط (اختیاری)",{exact:true}).fill("پیش‌نویس کاملاً مصنوعی نگهداری‌شده پس از پایان");
     await sensitive.getByRole("button",{name:"ذخیرهٔ پیش‌نویس خصوصی",exact:true}).click();
-    await expect(sensitive.getByRole("status")).toHaveText("پیش‌نویس خصوصی ذخیره شد؛ هنوز با مربی به اشتراک گذاشته نشده است.");
+    await expect(sensitive.getByText("پیش‌نویس خصوصی ذخیره شد؛ هنوز با مربی به اشتراک گذاشته نشده است.",{exact:true})).toBeVisible();
     await page.getByRole("button",{name:"پس‌گرفتن رضایت ارزیابی اولیه",exact:true}).click();
     await page.getByLabel("پیامد بستن همکاری و بازپرداخت را می‌پذیرم",{exact:true}).check();
     await page.getByRole("button",{name:"تأیید پس‌گرفتن رضایت",exact:true}).click();
