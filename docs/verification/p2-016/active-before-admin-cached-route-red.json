@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-02T15:30:30.595671+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_active_sections.py::test_active_owner_saves_private_sensitive_draft_without_sharing_or_changing_money",
+    "apps/finance/tests/test_administration.py::test_real_password_totp_admin_can_read_commercial_engagement_without_medical_content",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/active-before-admin-cached-route-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": ".F                                                                       [100%]\n=================================== FAILURES ===================================\n_ test_real_password_totp_admin_can_read_commercial_engagement_without_medical_content _\napps/finance/tests/test_administration.py:12: in test_real_password_totp_admin_can_read_commercial_engagement_without_medical_content\n    client,_=verified_client(admin_context)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\napps/admin_security/tests/test_gate.py:93: in verified_client\n    password_login(client, context)\napps/admin_security/tests/test_gate.py:56: in password_login\n    response = post_form(client, \"/admin/login/\", {\"username\": user.email, \"password\": password})\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\napps/admin_security/tests/test_gate.py:50: in post_form\n    assert match is not None\nE   assert None is not None\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 21ac36b5-ef23-449a-8763-ed0cb4efcc72; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Forbidden: /admin/login/\n=========================== short test summary info ============================\nFAILED apps/finance/tests/test_administration.py::test_real_password_totp_admin_can_read_commercial_engagement_without_medical_content\n1 failed, 1 passed in 5.19s\n",
+  "stderr": ""
+}

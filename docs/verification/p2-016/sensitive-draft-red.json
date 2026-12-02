@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-02T11:37:51.354790+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_active_sections.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/sensitive-draft-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_active_owner_saves_private_sensitive_draft_without_sharing_or_changing_money _\napps/assessments/tests/test_active_sections.py:24: in test_active_owner_saves_private_sensitive_draft_without_sharing_or_changing_money\n    assert saved.status_code==200\nE   assert 404 == 200\nE    +  where 404 = <HttpResponseNotFound status_code=404, \"text/html; charset=utf-8\">.status_code\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering de583a64-0267-481e-940a-947b29e25077; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Not Found: /api/v1/engagements/2e25c4ef-70eb-4888-80e7-399960055298/assessment/SENSITIVE/draft/\n=========================== short test summary info ============================\nFAILED apps/assessments/tests/test_active_sections.py::test_active_owner_saves_private_sensitive_draft_without_sharing_or_changing_money\n1 failed in 4.71s\n",
+  "stderr": ""
+}

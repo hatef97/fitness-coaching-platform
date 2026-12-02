@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-02T11:40:03.906083+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_active_sections.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/sensitive-sharing-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": ".F                                                                       [100%]\n=================================== FAILURES ===================================\n_ test_sensitive_sharing_replaces_only_consented_version_and_withdrawal_keeps_active_service _\napps/assessments/tests/test_active_sections.py:51: in test_sensitive_sharing_replaces_only_consented_version_and_withdrawal_keeps_active_service\n    assert shared.status_code==200\nE   assert 404 == 200\nE    +  where 404 = <HttpResponseNotFound status_code=404, \"text/html; charset=utf-8\">.status_code\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 194e17e2-b9d6-48e2-ac58-74fc22de7dba; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Not Found: /api/v1/engagements/cc2616b0-e86c-4d06-9880-c52811646c23/assessment/SENSITIVE/share/\n=========================== short test summary info ============================\nFAILED apps/assessments/tests/test_active_sections.py::test_sensitive_sharing_replaces_only_consented_version_and_withdrawal_keeps_active_service\n1 failed, 1 passed in 5.21s\n",
+  "stderr": ""
+}

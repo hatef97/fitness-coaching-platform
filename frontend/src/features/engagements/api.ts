@@ -44,6 +44,7 @@ export type TransitionBody={expected_revision:number;reason_code?:"USER_REASON";
 export const transitionEngagement=(accountId:string,id:string,action:TransitionAction,body:TransitionBody,requestKey:string)=>
   requestAccountResource<EngagementDetail>(`/api/v1/engagements/${encodeURIComponent(id)}/${action}/`,accountId,{body,requestKey,method:"POST"});
 export type Section = { id: string; kind: "INITIAL" | "SENSITIVE"; schema_version: number; shared_revision: number;
+  draft_payload?:Record<string,unknown>|null;draft_revision?:number;
   payload: Record<string, unknown>; consent: { id: string; purpose: string; recipient_display_name: string;
     notice_version: number; granted_at: string; access_until: string | null; revoked_at: string | null } | null };
 export type InitialConsentWithdrawal={consent_id:string;expected_revision:number;acknowledge_closure:boolean};
@@ -60,6 +61,17 @@ export const readEngagements = (accountId: string, role: "ATHLETE" | "COACH", cu
 export const readAssessment = (accountId: string, id: string) =>
   requestAccountResource<{ sections: Section[]; retention_due_at: string | null }>(
     `/api/v1/engagements/${encodeURIComponent(id)}/assessment/`, accountId);
+export const saveAssessmentDraft=(accountId:string,id:string,kind:Section["kind"],payload:Record<string,unknown>,revision:number,requestKey:string)=>
+  requestAccountResource<Section>(`/api/v1/engagements/${encodeURIComponent(id)}/assessment/${kind}/draft/`,accountId,
+    {body:{schema_version:1,payload},revision,requestKey,method:"PUT"});
+export const shareAssessment=(accountId:string,id:string,section:Section,requestKey:string)=>
+  requestAccountResource<Section>(`/api/v1/engagements/${encodeURIComponent(id)}/assessment/${section.kind}/share/`,accountId,
+    {body:{draft_revision:section.draft_revision,expected_revision:section.shared_revision,attachment_ids:[],
+      consent:{confirmed:true,notice_version:1,scope:section.kind}},requestKey,method:"POST"});
+export const withdrawSensitiveConsent=(accountId:string,id:string,section:Section,requestKey:string)=>
+  requestAccountResource<{engagement:EngagementDetail;consent_id:string;revoked:boolean}>(
+    `/api/v1/engagements/${encodeURIComponent(id)}/assessment/SENSITIVE/withdraw-consent/`,accountId,
+    {body:{consent_id:section.consent?.id,expected_revision:section.shared_revision},requestKey,method:"POST"});
 export const stateLabel = (state: string) => ({ REQUESTED: "در انتظار پاسخ مربی", ACCEPTED: "پذیرفته‌شده؛ در انتظار پرداخت",
   ACTIVE: "همکاری فعال", REJECTED: "درخواست رد شده", RESPONSE_EXPIRED: "مهلت پاسخ پایان یافته", PAYMENT_EXPIRED: "مهلت پرداخت پایان یافته",
   CANCELLED: "همکاری لغو شده", UNFULFILLED: "پایان دوره بدون انجام تعهد" }[state] ?? "وضعیت نامشخص؛ دوباره دریافت کنید");

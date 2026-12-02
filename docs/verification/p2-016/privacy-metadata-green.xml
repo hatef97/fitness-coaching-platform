@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="8" time="11.411" timestamp="2026-12-02T11:46:32.022417+00:00" hostname="42e76c0d351c"><testcase classname="apps.assessments.tests.test_active_sections" name="test_active_owner_saves_private_sensitive_draft_without_sharing_or_changing_money" time="3.712" /><testcase classname="apps.assessments.tests.test_active_sections" name="test_sensitive_sharing_replaces_only_consented_version_and_withdrawal_keeps_active_service" time="1.337" /><testcase classname="apps.assessments.tests.test_active_sections" name="test_initial_draft_is_partial_but_sharing_requires_complete_fresh_explicit_consent" time="1.238" /><testcase classname="apps.assessments.tests.test_active_sections" name="test_draft_commands_enforce_ownership_csrf_revision_schema_and_terminal_state" time="1.144" /><testcase classname="apps.assessments.tests.test_active_sections" name="test_underage_active_draft_declaration_closes_and_refunds_without_changing_phase1_account[17]" time="0.795" /><testcase classname="apps.assessments.tests.test_active_sections" name="test_underage_active_draft_declaration_closes_and_refunds_without_changing_phase1_account[17.0_0]" time="0.811" /><testcase classname="apps.assessments.tests.test_active_sections" name="test_underage_active_draft_declaration_closes_and_refunds_without_changing_phase1_account[17.0_1]" time="0.848" /><testcase classname="apps.assessments.tests.test_active_sections" name="test_current_privacy_metadata_exports_revoked_versions_and_closure_without_content" time="0.880"><failure message="django.core.exceptions.FieldError: Cannot resolve keyword 'eligibility_epoch' into field. Choices are: capacity_limit, coach_profile, coach_profile_id, collaboration_conditions, created_at, eligibility, engagements, id, introduction, occupied_count, packages, provenance_code, provisioned_at, provisioned_by, received_consents, revision, specialties, updated_at">/opt/venv/lib/python3.14/site-packages/django/db/models/sql/query.py:2245: in add_fields
+    join_info = self.setup_joins(
+/opt/venv/lib/python3.14/site-packages/django/db/models/sql/query.py:1908: in setup_joins
+    path, final_field, targets, rest = self.names_to_path(
+/opt/venv/lib/python3.14/site-packages/django/db/models/sql/query.py:1813: in names_to_path
+    raise FieldError(
+E   django.core.exceptions.FieldError: Cannot resolve keyword 'eligibility_epoch' into field. Choices are: capacity_limit, coach_profile, coach_profile_id, collaboration_conditions, created_at, eligibility, engagements, id, introduction, occupied_count, packages, provenance_code, provisioned_at, provisioned_by, received_consents, revision, specialties, updated_at
+
+During handling of the above exception, another exception occurred:
+apps/assessments/tests/test_active_sections.py:143: in test_current_privacy_metadata_exports_revoked_versions_and_closure_without_content
+    snapshot=current_privacy_metadata()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/assessments/privacy.py:26: in current_privacy_metadata
+    'offerings':list(CoachOffering.objects.order_by('pk').values('id','coach_profile_id','eligibility','eligibility_epoch')),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/query.py:1370: in values
+    clone = self._values(*fields, **expressions)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/db/models/query.py:1365: in _values
+    clone.query.set_values(fields)
+/opt/venv/lib/python3.14/site-packages/django/db/models/sql/query.py:2584: in set_values
+    self.add_fields(field_names, True)
+/opt/venv/lib/python3.14/site-packages/django/db/models/sql/query.py:2286: in add_fields
+    raise FieldError(
+E   django.core.exceptions.FieldError: Cannot resolve keyword 'eligibility_epoch' into field. Choices are: capacity_limit, coach_profile, coach_profile_id, collaboration_conditions, created_at, eligibility, engagements, id, introduction, occupied_count, packages, provenance_code, provisioned_at, provisioned_by, received_consents, revision, specialties, updated_at</failure></testcase></testsuite></testsuites>

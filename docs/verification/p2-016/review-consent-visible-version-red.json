@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-02T11:57:59.760921+00:00",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "phase2-assessments.spec.ts",
+    "--workers=1"
+  ],
+  "cwd": "frontend",
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test phase2-assessments.spec.ts --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-assessments.spec.ts:13:1 \u00e2\u20ac\u061b active athlete privately edits, explicitly replaces and withdraws sensitive sharing without ending service (10.2s)\n\n\n  1) [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-assessments.spec.ts:13:1 \u00e2\u20ac\u061b active athlete privately edits, explicitly replaces and withdraws sensitive sharing without ending service \n\n    Error: Active assessment browser failed at safe stage: retry displays the actual newer draft before fresh consent\n\n      121 |     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);\n      122 |     await page.screenshot({path:resolve(folder,\"athlete-withdrawn-sensitive-assessment-mobile.png\"),fullPage:true});\n    > 123 |   }catch{throw new Error(\"Active assessment browser failed at safe stage: \"+stage);}\n          |                ^\n      124 |   finally{await page.goto(\"about:blank\");await coach.goto(\"about:blank\");await coachContext.close();}\n      125 | });\n      126 |\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-assessments.spec.ts:123:16\n\n    Error Context: test-results\\phase2-assessments-active--f7f2b-ring-without-ending-service-chromium\\error-context.md\n\n  1 failed\n    [chromium] \u00e2\u20ac\u061b ..\\tests\\e2e\\phase2-assessments.spec.ts:13:1 \u00e2\u20ac\u061b active athlete privately edits, explicitly replaces and withdraws sensitive sharing without ending service \n",
+  "stderr": "(node:16040) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "synthetic_fixture": "fixture-9c13351f0aec43b9a12946b8d375c53c.json"
+}

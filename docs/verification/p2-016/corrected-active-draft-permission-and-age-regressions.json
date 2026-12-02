@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-02T11:45:06.936458+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_active_sections.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/corrected-active-draft-permission-and-age-regressions.xml"
+  ],
+  "exit_code": 0,
+  "stdout": ".......                                                                  [100%]\n7 passed in 10.61s\n",
+  "stderr": ""
+}

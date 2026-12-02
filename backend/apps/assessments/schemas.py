@@ -41,20 +41,32 @@ def initial_schema(service_type):
         'required':['age_years','height_cm','weight_kg','goal','training_level','experience_text', *extra]}
 
 
-def validate_initial(payload, service_type):
+def assessment_schema(kind,service_type,*,partial=False):
+    if kind=='INITIAL':
+        schema=initial_schema(service_type)
+        if partial:schema={**schema,'required':[]}
+        return schema
+    if kind!='SENSITIVE':raise CommandError('NOT_FOUND',404)
+    fields={'injuries':TEXT,'medical_limitations':TEXT}
+    if service_type=='NUTRITION':fields['food_allergies']=TEXT
+    return {'type':'object','properties':fields,'additionalProperties':False}
+
+
+def validate_section(payload,kind,service_type,*,partial=False):
+    schema=assessment_schema(kind,service_type,partial=partial)
     if not isinstance(payload,dict):raise CommandError('INVALID_ASSESSMENT',400)
-    payload['age_years']=declared_age(payload.get('age_years'))
-    schema = initial_schema(service_type)
-    if not Draft202012Validator(schema).is_valid(payload):
-        raise CommandError('INVALID_ASSESSMENT',400)
+    if kind=='INITIAL' and 'age_years' in payload:payload['age_years']=declared_age(payload['age_years'])
+    if not Draft202012Validator(schema).is_valid(payload):raise CommandError('INVALID_ASSESSMENT',400)
     try:
-        if any(not Decimal(payload[key]).is_finite() or Decimal(payload[key]) <= 0 for key in ['height_cm','weight_kg']):
-            raise ValueError
+        for field in ('height_cm','weight_kg'):
+            if field in payload and (not Decimal(payload[field]).is_finite() or Decimal(payload[field])<=0):raise ValueError
         for value in payload.values():
-            values = value if isinstance(value,list) else [value]
-            for text in values:
+            for text in value if isinstance(value,list) else [value]:
                 if isinstance(text,str) and (not text.strip() or any(unicodedata.category(c) in {'Cc','Cs'} and c not in '\n\t' for c in text)):
                     raise ValueError
-    except (InvalidOperation, ValueError):
-        raise CommandError('INVALID_ASSESSMENT',400) from None
+    except (InvalidOperation,ValueError):raise CommandError('INVALID_ASSESSMENT',400) from None
     return schema
+
+
+def validate_initial(payload, service_type):
+    return validate_section(payload,'INITIAL',service_type)

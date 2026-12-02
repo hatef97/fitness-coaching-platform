@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-02T11:46:43.982714+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_active_sections.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/privacy-metadata-green.xml"
+  ],
+  "exit_code": 1,
+  "stdout": ".......F                                                                 [100%]\n=================================== FAILURES ===================================\n_ test_current_privacy_metadata_exports_revoked_versions_and_closure_without_content _\n/opt/venv/lib/python3.14/site-packages/django/db/models/sql/query.py:2245: in add_fields\n    join_info = self.setup_joins(\n/opt/venv/lib/python3.14/site-packages/django/db/models/sql/query.py:1908: in setup_joins\n    path, final_field, targets, rest = self.names_to_path(\n/opt/venv/lib/python3.14/site-packages/django/db/models/sql/query.py:1813: in names_to_path\n    raise FieldError(\nE   django.core.exceptions.FieldError: Cannot resolve keyword 'eligibility_epoch' into field. Choices are: capacity_limit, coach_profile, coach_profile_id, collaboration_conditions, created_at, eligibility, engagements, id, introduction, occupied_count, packages, provenance_code, provisioned_at, provisioned_by, received_consents, revision, specialties, updated_at\n\nDuring handling of the above exception, another exception occurred:\napps/assessments/tests/test_active_sections.py:143: in test_current_privacy_metadata_exports_revoked_versions_and_closure_without_content\n    snapshot=current_privacy_metadata()\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\napps/assessments/privacy.py:26: in current_privacy_metadata\n    'offerings':list(CoachOffering.objects.order_by('pk').values('id','coach_profile_id','eligibility','eligibility_epoch')),\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/venv/lib/python3.14/site-packages/django/db/models/query.py:1370: in values\n    clone = self._values(*fields, **expressions)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/venv/lib/python3.14/site-packages/django/db/models/query.py:1365: in _values\n    clone.query.set_values(fields)\n/opt/venv/lib/python3.14/site-packages/django/db/models/sql/query.py:2584: in set_values\n    self.add_fields(field_names, True)\n/opt/venv/lib/python3.14/site-packages/django/db/models/sql/query.py:2286: in add_fields\n    raise FieldError(\nE   django.core.exceptions.FieldError: Cannot resolve keyword 'eligibility_epoch' into field. Choices are: capacity_limit, coach_profile, coach_profile_id, collaboration_conditions, created_at, eligibility, engagements, id, introduction, occupied_count, packages, provenance_code, provisioned_at, provisioned_by, received_consents, revision, specialties, updated_at\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering d982b167-fc76-4a7c-9ef9-cb400258790e; eligibility updated, credentials remain unverified.\n=========================== short test summary info ============================\nFAILED apps/assessments/tests/test_active_sections.py::test_current_privacy_metadata_exports_revoked_versions_and_closure_without_content\n1 failed, 7 passed in 11.40s\n",
+  "stderr": ""
+}

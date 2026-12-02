@@ -6,6 +6,7 @@ from apps.admin_security.views import administration_unavailable
 from apps.public_auth.api import RegistrationRequestView, LoginRequestView
 from apps.public_auth.api import RegistrationVerifyView, LoginVerifyView, RefreshView, LogoutView, OwnAccountView, DashboardView
 from apps.accounts.api import OwnProfileView
+from apps.assessments.api import AssessmentDraftView,AssessmentShareView,SensitiveConsentWithdrawalView
 from apps.coaching.api import (CoachListView, CoachDetailView, OwnProfessionalProfileView,
     PublicPackageListView, OwnedPackageListView, OwnedPackageDetailView, OwnCapacityView)
 from apps.engagements.api import (AthleteEngagementListView, CoachEngagementListView, EngagementDetailView,
@@ -17,6 +18,9 @@ from apps.finance.api import (PaymentAttemptCreateView,MockOutcomeView,PaymentAt
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
 urlpatterns = [
+    path('api/v1/engagements/<uuid:engagement_id>/assessment/<str:kind>/draft/',AssessmentDraftView.as_view(),name='assessment-draft'),
+    path('api/v1/engagements/<uuid:engagement_id>/assessment/<str:kind>/share/',AssessmentShareView.as_view(),name='assessment-share'),
+    path('api/v1/engagements/<uuid:engagement_id>/assessment/SENSITIVE/withdraw-consent/',SensitiveConsentWithdrawalView.as_view(),name='sensitive-consent-withdrawal'),
     path('api/v1/engagements/<uuid:engagement_id>/financial-history/',EngagementFinancialHistoryView.as_view(),name='engagement-financial-history'),
     path('api/v1/engagements/<uuid:engagement_id>/refunds/',EngagementRefundHistoryView.as_view(),name='engagement-refund-history'),
     path('api/v1/engagements/<uuid:engagement_id>/payment-attempts/',PaymentAttemptCreateView.as_view(),name='payment-attempt-create'),

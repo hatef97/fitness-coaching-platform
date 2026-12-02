@@ -2,6 +2,20 @@
 
 2026-11-26. This is actual incremental behavior, not a claim that the complete [approved API design](phase-2-proposed-contract.md) is delivered. Root README and the execution checkpoint establish current completion. Preserve all Phase1 authentication/session/API guarantees and the original `/api/v1/` boundary.
 
+## P2-016 active assessments and consent
+
+| Method / route under `/api/v1/` | Actual request and behavior |
+| --- | --- |
+| PUT `engagements/{id}/assessment/{kind}/draft/` | Owning Athlete/current session/CSRF, UUID Idempotency-Key, required If-Match of draft_revision. Body `{schema_version:1,payload}`; ACTIVE/eligible/not-deleted only. Schema-valid partial payload permitted.200 current owner SectionView, including draft_payload/draft_revision; saving never changes shared content/grant or money |
+| POST `engagements/{id}/assessment/{kind}/share/` | Owner/ACTIVE/current draft and shared revision. `{draft_revision,expected_revision,attachment_ids:[],consent:{confirmed:true,notice_version:1,scope:kind}}`. Complete initial schema, optional service-specific sensitive schema;200 current owner SectionView. Fresh consent/supersession/epoch/new encrypted shared revision atomically replace old sharing; no historical medical body archive |
+| POST `engagements/{id}/assessment/SENSITIVE/withdraw-consent/` | Owner/current named consent and shared revision, `{consent_id,expected_revision}`.200 `{engagement,consent_id,revoked:true}`. Revoke grant/increment epoch; keep ACTIVE/capacity/escrow unchanged. Existing INITIAL withdrawal still requires closure acknowledgment and canonical full-refund closure |
+
+The existing assessment GET now decrypts only latest authorized INITIAL/SENSITIVE content, with private draft fields **only for the retained owner**. Coaches never receive drafts, empty/unshared sensitive sections, revoked/superseded content or unrelated assessment IDs. Closed/ineligible Coach access ends immediately; a retained never-shared owner draft remains readable within the existing30-day cutoff. No old-version read endpoint exists. Owner UI separates retained private drafts from shared content and labels revoked sharing truthfully.
+
+Kinds are INITIAL/SENSITIVE only. Draft initial fields use the same common full/partial validator as submission; sensitive fields are optional injuries/medical_limitations plus NUTRITION-only food_allergies. Unknown fields, invalid types, controls or cross-service data400; missing revision428, stale revision/invalid state409, wrong role403, unrelated404, expired owner retention410. All new mutations retain current public authentication/CSRF/idempotency and TP5 ordered locks; no key/provider/storage IO under the gate. Underage integral declarations on save or retained-draft share commit eligibility loss/full-refund closure and return403, preserving otherwise-active Phase1 identity/session. Replayed commands return current authorized content, never frozen medical receipts; the editor synchronizes to that actual body and clears consent before enabling fresh sharing.
+
+Nonempty attachment_ids currently400 `ATTACHMENTS_UNAVAILABLE`: actual qualified file association belongs017/018, not a fabricated storage flow. Field/section deletion/purge/status and full operational restore remain019-022. `assessments.privacy.current_privacy_metadata()` provides a non-medical, environment/time-identified current snapshot seam only; no public export endpoint or complete integrity/freshness/readiness claim. [Actual evidence/review](../verification/p2-016/README.md).
+
 ## P2-015 secured Administrator projections
 
 The existing `/admin/` password/TOTP/current-session gate, including `accounts.view_user`, remains mandatory. Three additional independent permissions expose only read-only projections:

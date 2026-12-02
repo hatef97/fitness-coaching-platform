@@ -11,6 +11,7 @@ import styles from "../coaching/coaching.module.css";
 import authStyles from "../auth/auth.module.css";
 import { PaymentPanel, PaymentRetry } from "./PaymentPanel";
 import { FinancialHistory } from "./FinancialHistory";
+import { AssessmentEditor } from "./AssessmentEditor";
 
 type Role="ATHLETE"|"COACH";
 const home=(role:Role)=>role==="ATHLETE"?"/athlete/engagements":"/coach/engagements";
@@ -178,9 +179,9 @@ function Detail({account,id}:{account:OwnAccount;id:string}) {
         onSettled={message=>{setActionError(message??"");setSaved(!message);refresh();}}/>}
       <FinancialHistory accountId={account.id} engagementId={value.id} financial={value.financial} onChanged={refresh}/>
     </section>}
-    <section className={styles.panel}><h2>ارزیابی اولیهٔ مجاز</h2>
+    <section className={styles.panel}><h2>ارزیابی مجاز همکاری</h2>
       {assessmentError?<p role="alert" className={styles.error}>{assessmentError}</p>:sections.length===0?<p>ارزیابی قابل‌نمایشی در دسترس نیست.</p>:
-        sections.map(section=><AssessmentSummary key={section.id} section={section}/>)}
+        sections.map(section=><AssessmentSummary key={section.id} section={section} owner={account.role==="ATHLETE"}/>)}
       {account.role==="ATHLETE"&&initial&&["REQUESTED","ACCEPTED","ACTIVE"].includes(value.effective_state)&&
         <fieldset disabled={saving} aria-busy={saving} className={`${styles.form} ${styles.controlGroup}`}>
           {!confirmWithdrawal?<button className={authStyles.quietButton} onClick={()=>setConfirmWithdrawal(true)}>پس‌گرفتن رضایت ارزیابی اولیه</button>:<div className={styles.confirmation} role="group" aria-label="تأیید پس‌گرفتن رضایت اولیه">
@@ -193,12 +194,16 @@ function Detail({account,id}:{account:OwnAccount;id:string}) {
         </fieldset>}
       <p className={styles.notice}>اطلاعات حساس اختیاری فقط پس از فعال‌شدن همکاری و رضایت جداگانه در دسترس قرار می‌گیرد.</p>
     </section>
+    {account.role==="ATHLETE"&&value.effective_state==="ACTIVE"&&!assessmentError&&sections.map(section=>
+      <AssessmentEditor key={`${account.id}:${section.id}:${section.draft_revision}:${section.shared_revision}:${section.consent?.id}`}
+        accountId={account.id} engagement={value} section={section} onChanged={refresh}/>)}
   </>;
 }
 
 const labels:Record<string,string>={age_years:"سن اعلامی",height_cm:"قد (سانتی‌متر)",weight_kg:"وزن (کیلوگرم)",goal:"هدف",training_level:"سطح تمرین",
   experience_text:"سابقهٔ تمرین",training_location:"محل تمرین",equipment:"تجهیزات",available_days:"روزهای تمرین",activity_level:"سطح فعالیت",
-  gender:"جنسیت",dietary_preferences:"ترجیحات غذایی",food_budget_toman:"بودجهٔ غذا (تومان)"};
+  gender:"جنسیت",dietary_preferences:"ترجیحات غذایی",food_budget_toman:"بودجهٔ غذا (تومان)",
+  injuries:"آسیب‌های مرتبط",medical_limitations:"محدودیت‌های پزشکی مرتبط",food_allergies:"حساسیت‌های غذایی"};
 const choices:Record<string,string>={BEGINNER:"تازه‌کار",INTERMEDIATE:"متوسط",ADVANCED:"پیشرفته",SEDENTARY:"کم‌تحرک",LIGHT:"سبک",MODERATE:"متوسط",HIGH:"زیاد"};
 const weekdays=["شنبه","یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه"];
 function display(field:string,value:unknown):string {
@@ -207,8 +212,13 @@ function display(field:string,value:unknown):string {
   if(typeof value==="string")return choices[value]??value;
   return "";
 }
-function AssessmentSummary({section}:{section:Section}) {
-  return <><dl>{Object.entries(section.payload).filter(([field])=>field in labels).map(([field,value])=><div key={field}>
-    <dt>{labels[field]}</dt><dd className={styles.prewrap}><bdi>{display(field,value)}</bdi></dd></div>)}</dl>
-    {section.consent&&<p>مخاطب رضایت: <bdi>{section.consent.recipient_display_name}</bdi>؛ ثبت رضایت: <bdi>{date(section.consent.granted_at)}</bdi></p>}</>;
+function AssessmentValues({payload}:{payload:Record<string,unknown>}) {
+  return <dl>{Object.entries(payload).filter(([field])=>field in labels).map(([field,value])=><div key={field}>
+    <dt>{labels[field]}</dt><dd className={styles.prewrap}><bdi>{display(field,value)}</bdi></dd></div>)}</dl>;
+}
+function AssessmentSummary({section,owner}:{section:Section;owner:boolean}) {
+  return <><h3>{section.kind==="INITIAL"?"ارزیابی اولیه":"ارزیابی حساس"}</h3><AssessmentValues payload={section.payload}/>
+    {owner&&section.draft_payload&&<><h4>پیش‌نویس خصوصی نگهداری‌شده؛ برای مربی قابل مشاهده نیست</h4><AssessmentValues payload={section.draft_payload}/></>}
+    {section.consent&&<p>مخاطب رضایت: <bdi>{section.consent.recipient_display_name}</bdi>؛ ثبت رضایت: <bdi>{date(section.consent.granted_at)}</bdi></p>}
+    {section.consent?.revoked_at&&<p>این اشتراک پایان یافته است؛ نمایش محتوا به مالک به‌معنای دسترسی فعلی مربی نیست.</p>}</>;
 }

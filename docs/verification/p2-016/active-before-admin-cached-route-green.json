@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-02T15:31:15.499311+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_active_sections.py::test_active_owner_saves_private_sensitive_draft_without_sharing_or_changing_money",
+    "apps/finance/tests/test_administration.py::test_real_password_totp_admin_can_read_commercial_engagement_without_medical_content",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/active-before-admin-cached-route-green.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "..                                                                       [100%]\n2 passed in 5.51s\n",
+  "stderr": ""
+}

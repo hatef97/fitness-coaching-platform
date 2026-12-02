@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-02T11:49:58.565239+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_active_sections.py::test_sharing_retained_underage_draft_cannot_publish_or_leave_paid_service_active",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/retained-underage-sharing-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_sharing_retained_underage_draft_cannot_publish_or_leave_paid_service_active _\napps/assessments/tests/test_active_sections.py:202: in test_sharing_retained_underage_draft_cannot_publish_or_leave_paid_service_active\n    assert result.status_code==403 and result.json()['code']=='UNDERAGE_PARTICIPATION'\nE   assert (200 == 403)\nE    +  where 200 = <Response status_code=200, \"application/json\">.status_code\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 8d7a86ff-b24f-4e5f-9b07-85dc095f6f85; eligibility updated, credentials remain unverified.\n=========================== short test summary info ============================\nFAILED apps/assessments/tests/test_active_sections.py::test_sharing_retained_underage_draft_cannot_publish_or_leave_paid_service_active\n1 failed in 5.14s\n",
+  "stderr": ""
+}

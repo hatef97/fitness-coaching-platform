@@ -251,7 +251,7 @@ export async function readDashboard(role: "athlete" | "coach"): Promise<OwnAccou
 
 /** Existing memory-only session, generation and refresh safeguards for new owned APIs. */
 export async function requestAccountResource<T>(path: string, expectedAccountId: string,
-  mutation?: { body: unknown; revision?: number; requestKey: string; method?: "PATCH" | "POST" }): Promise<T> {
+  mutation?: { body: unknown; revision?: number; requestKey: string; method?: "PATCH" | "POST" | "PUT" }): Promise<T> {
   if (!path.startsWith("/api/v1/")) throw new Error("Same-origin API path required");
   const expected = generation;
   if (!mutation) return authorizedRequest(path, {}, expectedAccountId);

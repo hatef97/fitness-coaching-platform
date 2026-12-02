@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-02T11:47:36.340024+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_active_sections.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/privacy-and-concurrent-drafts-green.xml"
+  ],
+  "exit_code": 0,
+  "stdout": ".........                                                                [100%]\n9 passed in 12.35s\n",
+  "stderr": ""
+}

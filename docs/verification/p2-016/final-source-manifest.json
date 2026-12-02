@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-02T15:38:20.400257+00:00",
+  "baseline": "145f21df8e94dbc591ad6b4519ef8b9bbdef7ff5",
+  "files": {
+    "backend/apps/assessments/active.py": "79610ebcb4f350a5395b89aa92d6a2f49436266a99abc0a2fb180910a98fc7d3",
+    "backend/apps/assessments/api.py": "c178f968ca2bfc5b7d470625237b66c30599ff2a0b796117fa1670ed2913a575",
+    "backend/apps/assessments/privacy.py": "8363d2af4ce601c26c546d986d6f04a629a26779f681970034ebdb8fa9cc1833",
+    "backend/apps/assessments/schemas.py": "de301b0a8768f2ef5f43a5935cd2fb551a2aaf9242a81c26be6e8246c7c3fd88",
+    "backend/apps/assessments/services.py": "d920aaa675bd0f2e503b399a0bd0fc0fa16a37b31ae9672a592355c2910ef436",
+    "backend/apps/assessments/tests/test_active_sections.py": "a731d518c85ba327adb7d07d98b7994ed5465b91c310303df33571e46122fd6e",
+    "backend/apps/finance/tests/administration_urls.py": "41e874cd68b6b1c7465735ba5a5e778e4849a840dad0e754ec1985f0194703c5",
+    "backend/apps/finance/tests/test_administration.py": "fa4940799c06a4e4ec76e021b9a5ff9938ca898bf64132c762345aeaa62ec834",
+    "backend/apps/security_audit/services.py": "06c03f9d3bca4f2cf1440faa41ddf8542aadf6da32baff761bb0cca908aa6dd3",
+    "backend/config/urls.py": "b6a24a8e5c7a77f8decd93d66aaa26109f905f32ae6667cd218b86c3ef095229",
+    "frontend/src/features/auth/publicSession.ts": "212700aa007fc1a92e4f4729e047f33115b40f608c4237e9086c91fd8f5caade",
+    "frontend/src/features/engagements/AssessmentEditor.tsx": "b260ae74c6622ca116276ceee5b869ef0fe99e5fd2b2c622c320ff780c9655de",
+    "frontend/src/features/engagements/EngagementPages.tsx": "da45d24e00d141c590d072046f4be3b8712f7becb4e545a8c96d69d0974ccdd0",
+    "frontend/src/features/engagements/api.ts": "3857aa8a7b0266c41c9b3aedf97b27bf9b852cf532293910662c041ce11521bb",
+    "tests/e2e/phase2-assessments.spec.ts": "feeaddc617fb03b3c5a877677717e4ef49456f429d675d5f37466c6d7a77a305"
+  },
+  "new_migrations": false,
+  "dependency_changes": false,
+  "runtime_configuration_changes": false,
+  "after_independent_recheck": "Routine visible shared-revision feedback and browser synchronization; parent-diagnosed private test URLConf isolation; one additional real nutrition/empty-sensitive API case; no authorization/runtime boundary weakened",
+  "verification_scope": "258-case final backend run precedes addition of nutrition-only test, which passed separately; application sources unchanged between those runs. Final frontend typecheck/89units/build match current frontend source."
+}

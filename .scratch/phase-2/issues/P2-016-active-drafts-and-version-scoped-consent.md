@@ -5,8 +5,8 @@
 **ID:** P2-016
 **Publication:** owner-approved breakdown, published locally2026-11-26.
 **Execution authorization:** Owner final approval2026-11-26: CP2-01 v0.2.1 including C01-C07 and both C07 corrections is APPROVED. Consolidated implementation authorization RESUMED for eligible independent tickets. Storage qualification/adoption remains separately blocked; do not resume specialized SILO investigation. Stop at P2-026 or when no eligible independent work remains. Final release/tag/merge/push/deployment require separate authority.
-**Implementation evidence:** None; implementation not started.
-**Verification evidence:** Not executed; no acceptance set passed.
+**Implementation evidence:** Started after reviewed P2-015 commit145f21df8e94dbc591ad6b4519ef8b9bbdef7ff5. Completed at active text-assessment/consent seam; private encrypted partial drafts, latest explicitly shared replacement, sensitive withdrawal without closure, declared-age guards, current non-medical export and real RTL forms. P2-013 prerequisite verified; no new model/migration/dependency/runtime/storage choice.
+**Verification evidence:** [Actual evidence](../../../docs/verification/p2-016/README.md):258serialized affected backend passes;1additional nutrition integration pass;15real shared-origin browser passes;89frontend units/typecheck/Linux production build. Suites overlap; all98final acceptance sets remain unverified.
 
 **CP2-01 v0.2 contract:** approved in principle with owner conditions; synchronized for final review, not implementation. [Exact conditions](../../../docs/specifications/phase-2-amendment-01-academic-simplification.md), [ADR0009](../../../docs/adr/0009-cp2-01-academic-operational-boundaries.md). Every new file request reauthorizes; already-authorized response may finish. Restore application+ALL-Mock checkpoint together, discard later synthetic activity; CURRENT privacy manifest must have verified integrity/environment/checkpoint and established current deletion/consent-revocation state, otherwise private access stays disabled.30day retention/7day expiry remain.
 
@@ -43,7 +43,7 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 **Priority:** high
 **Vertical slice:** S04
 **Execution classification:** autonomous integrated capability/delivery after authorization
-**Implementation status:** not-started
+**Implementation status:** complete
 **Dependency eligibility:** Actual predecessor outcomes remain required under resumed implementation authority. Storage-dependent work additionally requires separate storage qualification/adoption; triage is not proof of prerequisite completion.
 
 **Scope and integration:** Implement active private drafts, explicitly shared replacements, version-scoped consent and withdrawal using normal transactional state/access epochs and simple encryption. No journal or per-chunk authorization machinery.
@@ -56,13 +56,13 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 
 **Acceptance criteria:**
 
-- [ ] Only latest explicitly shared content is visible; drafts/superseded medical content and cross-account/Coach references deny. Optional sensitive withdrawal keeps service; essential withdrawal closes/refunds.
-- [ ] Current deletion/consent-revocation metadata is exportable for operator restore without medical bodies. New protected reads always use current guards.
-- [ ] Applicable preserved role/ownership/state/consent/CSRF/deadline checks, actual targeted verification, independent review/corrections, incremental documentation and durable status evidence satisfy the common completion contract. No final multi-ticket AC is marked passed prematurely.
+- [x] Only latest explicitly shared content is visible; drafts/superseded medical content and cross-account/Coach references deny. Optional sensitive withdrawal keeps service; essential withdrawal closes/refunds.
+- [x] Current deletion/consent-revocation metadata is exportable for operator restore without medical bodies. New protected reads always use current guards.
+- [x] Applicable preserved role/ownership/state/consent/CSRF/deadline checks, actual targeted verification, independent review/corrections, incremental documentation and durable status evidence satisfy the common completion contract. No final multi-ticket AC is marked passed prematurely.
 
 **Verification:** Targeted tests at the actual changed application seam; ordinary role/ownership/IDOR/CSRF and relevant financial/concurrency/error/retry checks. Real isolated PG/Redis and separately qualified storage where required; new-request file access and operator-controlled matched-checkpoint/current-manifest restore cases as applicable. No vulnerability reproduction/exploit generation or specialized third-party research. Cumulative formal verification remains P2-023, with026/028 human gates.
 
-**Completion evidence:** actual implemented behavior; executed applicable tests and outcomes; independent review and corrected findings/affected reruns; incremental documentation; updated durable progress/next frontier. None exists yet. P2-026 additionally needs actual owner artifact judgment; P2-028 additionally needs separate covering Git authority and real object/checkpoint verification. No other routine ticket needs inter-ticket owner approval.
+**Completion evidence:** Actual implementation/tests/review and source identity linked above; Standards0hard/1optionalLow validator duplication corrected, SpecP1 exact-consent/display andP2 retained owner draft corrected, fresh focused0. Actual red/green proof and final reruns preserved, including invalid overlapping-test run and corrected test-order fixture. API/architecture/progress updated. Actual attachments/deletion-purge/restore remain017-022; whole ACs remain023. No eligible independent ticket after016;004 external qualification/adoption remains blocked. P2-026 additionally needs actual owner artifact judgment; P2-028 additionally needs separate covering Git authority and real object/checkpoint verification. No other routine ticket needs inter-ticket owner approval.
 
 ## Comments
 
@@ -73,3 +73,5 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 - 2026-11-26 final CP2-01 approval/resumption: C01-C07 and both C07 corrections approved; eligible implementation resumed. Existing historical comments remain scoped to their date/state. Storage qualification/adoption and mandatory026/028 gates remain separate.
 
 - 2026-12-01 integration guidance from P2-008: Reuse P2-008 assessments.schemas.declared_age before the adult-participation decision for initial replacement/sharing. JSON Schema integer accepts integral JSON floats: 17.0 and 17e0 must normalize consistently to17 and invoke eligibility loss, never become ADULT_DECLARED merely because schema validation succeeded. Preserve original account/session behavior and use the P2-012 canonical closure/refund path.
+
+- 2026-12-02: P2-016 completed with actual API/browser/financial/permission/concurrency/nutrition verification, independent review/corrections and no-op31table rehearsal. No final AC pass, storage adoption or release operation. P2-004 remains blocked;017and later dependency chain cannot proceed.

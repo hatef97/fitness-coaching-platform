@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-02T15:33:43.689740+00:00",
+  "branch": "phase-2",
+  "head": "145f21df8e94dbc591ad6b4519ef8b9bbdef7ff5",
+  "scope": "Read-only model/migration/configuration inventory; actual31-table rehearsal follows separately",
+  "new_model_or_migration_changes": [],
+  "dependency_or_runtime_change": []
+}

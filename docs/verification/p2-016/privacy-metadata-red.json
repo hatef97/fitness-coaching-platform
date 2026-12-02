@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-02T11:46:08.878507+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_active_sections.py::test_current_privacy_metadata_exports_revoked_versions_and_closure_without_content",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/privacy-metadata-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_current_privacy_metadata_exports_revoked_versions_and_closure_without_content _\napps/assessments/tests/test_active_sections.py:141: in test_current_privacy_metadata_exports_revoked_versions_and_closure_without_content\n    from apps.assessments.privacy import current_privacy_metadata\nE   ModuleNotFoundError: No module named 'apps.assessments.privacy'\n=========================== short test summary info ============================\nFAILED apps/assessments/tests/test_active_sections.py::test_current_privacy_metadata_exports_revoked_versions_and_closure_without_content\n1 failed in 2.87s\n",
+  "stderr": ""
+}

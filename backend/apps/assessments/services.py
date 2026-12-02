@@ -12,7 +12,7 @@ from apps.engagements.services import own_engagement, effective_lifecycle
 from apps.security_audit.services import record_business_event
 from .encryption import configured_cipher, ContentContext
 from .models import AssessmentSection,ConsentGrant
-from .schemas import initial_schema
+from .schemas import assessment_schema
 
 
 def lock_assessment_rows(engagement_ids):
@@ -94,20 +94,19 @@ def read_assessment(*, user, session_id, engagement_id):
             raise CommandError('ASSESSMENT_ACCESS_ENDED',403)
         values=[]
         for section in engagement.assessment_sections.filter(deletion_effective_at__isnull=True).order_by('kind'):
-            if not section.shared_payload:continue
+            if not section.shared_payload and not (owner and (state=='ACTIVE' or section.draft_payload)):continue
             if not owner and (section.kind=='SENSITIVE' and state!='ACTIVE'):continue
             consent=ConsentGrant.objects.filter(section=section,shared_revision=section.shared_revision,
                 recipient_offering=engagement.offering).order_by('-granted_at').first()
-            if not owner and (consent is None or consent.revoked_at is not None):continue
+            if not owner and (not section.shared_payload or consent is None or consent.revoked_at is not None):continue
             values.append((section,section.shared_payload,consent))
             record_business_event('ASSESSMENT_ACCESS_AUTHORIZED',actor=actor,resource_kind='assessment_section',resource_id=section.pk,
                 metadata={'revision':section.shared_revision})
     # The request was authorized under the gate; no streaming or file IO under it.
     sections=[]
     for section,envelope,consent in values:
-        if section.kind!='INITIAL':continue  # Active sensitive schemas/projections ship in P2-016.
-        payload=cipher.decrypt_json(envelope,schema=initial_schema(engagement.service_type),
-            context=ContentContext(engagement.pk,section.pk,section.kind,section.shared_revision))
+        payload=cipher.decrypt_json(envelope,schema=assessment_schema(section.kind,engagement.service_type),
+            context=ContentContext(engagement.pk,section.pk,section.kind,section.shared_revision)) if envelope else {}
         value={'id':str(section.pk),'kind':section.kind,'schema_version':section.schema_version,
             'shared_revision':section.shared_revision,'payload':payload,'attachments':[],
             'consent':{'id':str(consent.pk),'purpose':consent.purpose,
@@ -115,6 +114,9 @@ def read_assessment(*, user, session_id, engagement_id):
                 'notice_version':consent.notice_version,'granted_at':consent.granted_at,
                 'access_until':engagement.ends_at or engagement.payment_due_at or engagement.response_due_at,
                 'revoked_at':consent.revoked_at} if consent else None}
-        if owner:value.update(draft_payload=None,draft_revision=section.draft_revision)
+        if owner:
+            draft=cipher.decrypt_json(section.draft_payload,schema=assessment_schema(section.kind,engagement.service_type,partial=True),
+                context=ContentContext(engagement.pk,section.pk,section.kind,section.draft_revision)) if section.draft_payload else None
+            value.update(draft_payload=draft,draft_revision=section.draft_revision)
         sections.append(value)
     return {'sections':sections,'retention_due_at':retention_due,'server_now':now}

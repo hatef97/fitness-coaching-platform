@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="8.448" timestamp="2026-12-02T11:55:31.701154+00:00" hostname="38ae9dedfc76"><testcase classname="apps.assessments.tests.test_active_sections" name="test_closed_owner_retains_never_shared_sensitive_draft_until_retention_cutoff" time="7.717"><failure message="assert (None is not None)">apps/assessments/tests/test_active_sections.py:245: in test_closed_owner_retains_never_shared_sensitive_draft_until_retention_cutoff
+    assert retained is not None and retained['draft_payload']=={'injuries':'Synthetic retained private draft'}
+E   assert (None is not None)</failure></testcase></testsuite></testsuites>

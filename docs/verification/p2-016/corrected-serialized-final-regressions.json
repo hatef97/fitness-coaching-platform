@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-02T15:35:17.928322+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests",
+    "apps/engagements/tests",
+    "apps/finance/tests",
+    "tests/test_public_contract.py",
+    "tests/test_security.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/corrected-serialized-final-regressions.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "........................................................................ [ 27%]\n........................................................................ [ 55%]\n........................................................................ [ 83%]\n..........................................                               [100%]\n258 passed in 201.04s (0:03:21)\n",
+  "stderr": ""
+}

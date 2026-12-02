@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-02T15:41:16.134215+00:00",
+  "branch": "phase-2",
+  "baseline": "145f21df8e94dbc591ad6b4519ef8b9bbdef7ff5",
+  "intended_files_checked": 114,
+  "prohibited_paths": [],
+  "bounded_secret_pattern_hits": [],
+  "private_fixture_value_hits": [],
+  "missing_document_links": [],
+  "ticket_count": 28,
+  "dependency_edges": 31,
+  "acyclic": true,
+  "ticket_states": {
+    "blocked": 1,
+    "complete": 15,
+    "not-started": 12
+  },
+  "unfinished_dependency_frontier": [
+    "P2-004"
+  ],
+  "historical_phase1_files_changed": [],
+  "limitation": "Bounded hygiene and exact known ignored fixture-value checks; not proof of absence of all unknown secrets or final release acceptance"
+}

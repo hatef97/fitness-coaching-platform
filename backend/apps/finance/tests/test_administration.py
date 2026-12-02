@@ -7,7 +7,7 @@ from apps.finance.tests.test_checkout import checkout_scenario
 
 @pytest.mark.django_db(transaction=True)
 def test_real_password_totp_admin_can_read_commercial_engagement_without_medical_content(admin_context,settings,demo_operator,assessment_keys):
-    settings.ROOT_URLCONF='config.urls'
+    settings.ROOT_URLCONF='apps.finance.tests.administration_urls'
     athlete,csrf,headers,coach,coach_headers,engagement_id=checkout_scenario()
     client,_=verified_client(admin_context)
     response=client.get(f'/admin/engagements/engagement/{engagement_id}/change/')
@@ -24,7 +24,7 @@ def test_real_password_totp_admin_can_read_commercial_engagement_without_medical
 @pytest.mark.django_db(transaction=True)
 def test_commercial_view_requires_its_explicit_permission_after_real_mfa(admin_context,settings,demo_operator,assessment_keys):
     from django.contrib.auth.models import Permission
-    settings.ROOT_URLCONF='config.urls'
+    settings.ROOT_URLCONF='apps.finance.tests.administration_urls'
     athlete,csrf,headers,coach,coach_headers,engagement_id=checkout_scenario()
     user=admin_context[0];user.is_superuser=False;user.save(update_fields=['is_superuser'])
     user.user_permissions.add(Permission.objects.get(content_type__app_label='accounts',codename='view_user'))
@@ -39,7 +39,7 @@ def test_commercial_view_requires_its_explicit_permission_after_real_mfa(admin_c
 def test_financial_admin_reads_actual_records_without_gateway_keys_or_write_controls(admin_context,settings,demo_operator,assessment_keys):
     from uuid import uuid4
     from apps.finance.models import Invoice,PaymentAttempt,ProviderEvent,LedgerPosting,RefundObligation
-    settings.ROOT_URLCONF='config.urls'
+    settings.ROOT_URLCONF='apps.finance.tests.administration_urls'
     athlete,csrf,headers,coach,coach_headers,engagement_id=checkout_scenario()
     args=dict(content_type='application/json',HTTP_X_CSRFTOKEN=csrf,**headers)
     attempt=athlete.post(f'/api/v1/engagements/{engagement_id}/payment-attempts/',{},HTTP_IDEMPOTENCY_KEY=str(uuid4()),**args).json()
@@ -66,7 +66,7 @@ def test_financial_admin_reads_actual_records_without_gateway_keys_or_write_cont
 
 @pytest.mark.django_db(transaction=True)
 def test_operational_audit_exposes_only_phase2_identifiers_and_status_metadata(admin_context,settings,demo_operator,assessment_keys):
-    settings.ROOT_URLCONF='config.urls'
+    settings.ROOT_URLCONF='apps.finance.tests.administration_urls'
     athlete,csrf,headers,coach,coach_headers,engagement_id=checkout_scenario()
     client,_=verified_client(admin_context)
     work=client.get('/admin/engagements/workitem/')
@@ -86,7 +86,7 @@ def test_operational_audit_exposes_only_phase2_identifiers_and_status_metadata(a
 ])
 def test_three_explicit_view_scopes_do_not_grant_each_other_or_medical_access(permission,allowed,admin_context,settings):
     from django.contrib.auth.models import Permission
-    settings.ROOT_URLCONF='config.urls'
+    settings.ROOT_URLCONF='apps.finance.tests.administration_urls'
     user=admin_context[0];user.is_superuser=False;user.save(update_fields=['is_superuser'])
     user.user_permissions.add(Permission.objects.get(content_type__app_label='accounts',codename='view_user'),
         Permission.objects.get(content_type__app_label='finance',codename='view_invoice'))
@@ -104,7 +104,7 @@ def test_three_explicit_view_scopes_do_not_grant_each_other_or_medical_access(pe
 @pytest.mark.django_db(transaction=True)
 def test_new_admin_views_keep_password_only_and_public_credentials_out(admin_context,settings,demo_operator,assessment_keys):
     from tests.test_security import gateway_client
-    settings.ROOT_URLCONF='config.urls'
+    settings.ROOT_URLCONF='apps.finance.tests.administration_urls'
     athlete,csrf,headers,coach,coach_headers,engagement_id=checkout_scenario()
     password_only=gateway_client();password_login(password_only,admin_context)
     for path in ['/admin/engagements/engagement/','/admin/finance/invoice/','/admin/engagements/workitem/',
@@ -118,7 +118,7 @@ def test_new_admin_views_keep_password_only_and_public_credentials_out(admin_con
 def test_even_superuser_cannot_write_or_probe_hidden_private_fields(admin_context,settings,demo_operator,assessment_keys):
     from apps.engagements.models import Engagement
     from apps.finance.models import Invoice
-    settings.ROOT_URLCONF='config.urls'
+    settings.ROOT_URLCONF='apps.finance.tests.administration_urls'
     athlete,csrf,headers,coach,coach_headers,engagement_id=checkout_scenario()
     client,_=verified_client(admin_context)
     targets=[('engagements/engagement',Engagement.objects.get(pk=engagement_id)),

@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-02T11:42:43.276322+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_active_sections.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/active-draft-permission-and-age-regressions.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "....FFF                                                                  [100%]\n=================================== FAILURES ===================================\n_ test_underage_active_draft_declaration_closes_and_refunds_without_changing_phase1_account[17] _\napps/assessments/tests/test_active_sections.py:130: in test_underage_active_draft_declaration_closes_and_refunds_without_changing_phase1_account\n    assert result.status_code==403 and result.json()['error']['code']=='UNDERAGE_PARTICIPATION'\n                                       ^^^^^^^^^^^^^^^^^^^^^^\nE   KeyError: 'error'\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering bc7db559-babb-4c25-bd69-9c2eb5f057e4; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Forbidden: /api/v1/engagements/3f0ab3ed-f7a6-462e-9e2a-50a365036336/assessment/INITIAL/draft/\n_ test_underage_active_draft_declaration_closes_and_refunds_without_changing_phase1_account[17.0_0] _\napps/assessments/tests/test_active_sections.py:130: in test_underage_active_draft_declaration_closes_and_refunds_without_changing_phase1_account\n    assert result.status_code==403 and result.json()['error']['code']=='UNDERAGE_PARTICIPATION'\n                                       ^^^^^^^^^^^^^^^^^^^^^^\nE   KeyError: 'error'\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 9702f0cc-9585-4ce5-995e-1265861762f9; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Forbidden: /api/v1/engagements/56131d9e-576d-4b17-87ce-10913118e786/assessment/INITIAL/draft/\n_ test_underage_active_draft_declaration_closes_and_refunds_without_changing_phase1_account[17.0_1] _\napps/assessments/tests/test_active_sections.py:130: in test_underage_active_draft_declaration_closes_and_refunds_without_changing_phase1_account\n    assert result.status_code==403 and result.json()['error']['code']=='UNDERAGE_PARTICIPATION'\n                                       ^^^^^^^^^^^^^^^^^^^^^^\nE   KeyError: 'error'\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering d4b051a2-a9e5-4380-b21e-0d5c97341da2; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Forbidden: /api/v1/engagements/7202d0be-329c-4024-b55d-20d3ff3af7c6/assessment/INITIAL/draft/\n=========================== short test summary info ============================\nFAILED apps/assessments/tests/test_active_sections.py::test_underage_active_draft_declaration_closes_and_refunds_without_changing_phase1_account[17]\nFAILED apps/assessments/tests/test_active_sections.py::test_underage_active_draft_declaration_closes_and_refunds_without_changing_phase1_account[17.0_0]\nFAILED apps/assessments/tests/test_active_sections.py::test_underage_active_draft_declaration_closes_and_refunds_without_changing_phase1_account[17.0_1]\n3 failed, 4 passed in 10.76s\n",
+  "stderr": ""
+}

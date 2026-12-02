@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-02T11:48:56.841792+00:00",
+  "operations": [
+    {
+      "command": [
+        "docker",
+        "restart",
+        "--time",
+        "5",
+        "fcp-p2-test-backend_browser-1"
+      ],
+      "exit_code": 0,
+      "stdout": "fcp-p2-test-backend_browser-1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        ".local/phase2-test/compose.env",
+        "-f",
+        "infra/compose.phase2-test.yaml",
+        "-f",
+        "infra/compose.phase2-browser.yaml",
+        "run",
+        "--rm",
+        "--no-deps",
+        "browser_fixture"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"fixture_file\": \"fixture-09f8229827014b3fb57c4feb26c35c6d.json\", \"credentials\": \"written only to private ignored file\"}\n",
+      "stderr": ""
+    }
+  ],
+  "boundary": "Owned stateless backend restart; no data/service/volume deletion; synthetic actors only"
+}

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="5.141" timestamp="2026-12-02T11:49:52.857967+00:00" hostname="ffb73e530ea4"><testcase classname="apps.assessments.tests.test_active_sections" name="test_sharing_retained_underage_draft_cannot_publish_or_leave_paid_service_active" time="4.178"><failure message="assert (200 == 403)&#10; +  where 200 = &lt;Response status_code=200, &quot;application/json&quot;&gt;.status_code">apps/assessments/tests/test_active_sections.py:202: in test_sharing_retained_underage_draft_cannot_publish_or_leave_paid_service_active
+    assert result.status_code==403 and result.json()['code']=='UNDERAGE_PARTICIPATION'
+E   assert (200 == 403)
+E    +  where 200 = &lt;Response status_code=200, "application/json"&gt;.status_code</failure></testcase></testsuite></testsuites>
