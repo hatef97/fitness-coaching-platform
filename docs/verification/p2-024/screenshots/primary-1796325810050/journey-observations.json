@@ -1,0 +1,19 @@
+{
+  "observedUTC": "2026-12-03T19:23:49.704Z",
+  "origin": "http://localhost:8087",
+  "enteredActualPhoneOtp": true,
+  "controlledCoachProvisioning": true,
+  "realBackendAndStorage": true,
+  "coachPhone": "+989000000165",
+  "athletePhone": "+989000000166",
+  "coachOfferingId": "b0230b59-bcc7-4aab-833d-3e7967b680cb",
+  "engagementId": "703a73e4-1911-4963-ba08-003c8b2ffdec",
+  "snapshotToman": "100000",
+  "durationDays": 30,
+  "privateFileDownloadedThenOldGrantDenied": true,
+  "deletionPhysicallyVerified": true,
+  "refundProviderConfirmed": true,
+  "phoneOwnershipVerified": false,
+  "credentialsProfessionallyReviewed": false,
+  "syntheticOnly": true
+}

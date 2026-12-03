@@ -1,0 +1,4829 @@
+{
+  "role": "fcp_phase2_bootstrap",
+  "marker": "fcp-phase2-isolated-v1",
+  "columns": [
+    {
+      "name": "id",
+      "type": "uuid",
+      "table": "accounts_athleteprofile",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "table": "accounts_athleteprofile",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "user_id",
+      "type": "uuid",
+      "table": "accounts_athleteprofile",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "participation_epoch",
+      "type": "bigint",
+      "table": "accounts_athleteprofile",
+      "default": "0",
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "participation_status",
+      "type": "character varying(20)",
+      "table": "accounts_athleteprofile",
+      "default": "'UNKNOWN'::character varying",
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "participation_updated_at",
+      "type": "timestamp with time zone",
+      "table": "accounts_athleteprofile",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "table": "accounts_coachprofile",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "credential_verified",
+      "type": "boolean",
+      "table": "accounts_coachprofile",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "table": "accounts_coachprofile",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "user_id",
+      "type": "uuid",
+      "table": "accounts_coachprofile",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "last_login",
+      "type": "timestamp with time zone",
+      "table": "accounts_user",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "is_superuser",
+      "type": "boolean",
+      "table": "accounts_user",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "table": "accounts_user",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "email",
+      "type": "character varying(254)",
+      "table": "accounts_user",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "account_category",
+      "type": "character varying(16)",
+      "table": "accounts_user",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "display_name",
+      "type": "character varying(80)",
+      "table": "accounts_user",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "password",
+      "type": "character varying(128)",
+      "table": "accounts_user",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "is_active",
+      "type": "boolean",
+      "table": "accounts_user",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "is_staff",
+      "type": "boolean",
+      "table": "accounts_user",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "email_verified_at",
+      "type": "timestamp with time zone",
+      "table": "accounts_user",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "admin_security_version",
+      "type": "bigint",
+      "table": "accounts_user",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "mfa_version",
+      "type": "bigint",
+      "table": "accounts_user",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "table": "accounts_user",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "table": "accounts_user",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "demo_otp_confirmed_at",
+      "type": "timestamp with time zone",
+      "table": "accounts_user",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "identity_kind",
+      "type": "character varying(16)",
+      "table": "accounts_user",
+      "default": "'EMAIL'::character varying",
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "phone",
+      "type": "character varying(13)",
+      "table": "accounts_user",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "phone_verified_at",
+      "type": "timestamp with time zone",
+      "table": "accounts_user",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "id",
+      "type": "bigint",
+      "table": "accounts_user_groups",
+      "default": null,
+      "identity": "d",
+      "nullable": false
+    },
+    {
+      "name": "user_id",
+      "type": "uuid",
+      "table": "accounts_user_groups",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "group_id",
+      "type": "integer",
+      "table": "accounts_user_groups",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "id",
+      "type": "bigint",
+      "table": "accounts_user_user_permissions",
+      "default": null,
+      "identity": "d",
+      "nullable": false
+    },
+    {
+      "name": "user_id",
+      "type": "uuid",
+      "table": "accounts_user_user_permissions",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "permission_id",
+      "type": "integer",
+      "table": "accounts_user_user_permissions",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "name",
+      "type": "character varying(64)",
+      "table": "admin_security_admintotpdevice",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "throttling_failure_timestamp",
+      "type": "timestamp with time zone",
+      "table": "admin_security_admintotpdevice",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "throttling_failure_count",
+      "type": "integer",
+      "table": "admin_security_admintotpdevice",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "table": "admin_security_admintotpdevice",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "last_used_at",
+      "type": "timestamp with time zone",
+      "table": "admin_security_admintotpdevice",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "table": "admin_security_admintotpdevice",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "confirmed",
+      "type": "boolean",
+      "table": "admin_security_admintotpdevice",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "issued_mfa_version",
+      "type": "bigint",
+      "table": "admin_security_admintotpdevice",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "secret_ciphertext",
+      "type": "text",
+      "table": "admin_security_admintotpdevice",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "key_id",
+      "type": "character varying(32)",
+      "table": "admin_security_admintotpdevice",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "last_accepted_step",
+      "type": "bigint",
+      "table": "admin_security_admintotpdevice",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "user_id",
+      "type": "uuid",
+      "table": "admin_security_admintotpdevice",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "table": "admin_security_enrollmentgrant",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "token_digest",
+      "type": "character varying(64)",
+      "table": "admin_security_enrollmentgrant",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "issued_mfa_version",
+      "type": "bigint",
+      "table": "admin_security_enrollmentgrant",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "expires_at",
+      "type": "timestamp with time zone",
+      "table": "admin_security_enrollmentgrant",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "used_at",
+      "type": "timestamp with time zone",
+      "table": "admin_security_enrollmentgrant",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "revoked_at",
+      "type": "timestamp with time zone",
+      "table": "admin_security_enrollmentgrant",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "operator_id",
+      "type": "character varying(64)",
+      "table": "admin_security_enrollmentgrant",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "table": "admin_security_enrollmentgrant",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "user_id",
+      "type": "uuid",
+      "table": "admin_security_enrollmentgrant",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "table": "admin_security_recoverycode",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "issued_mfa_version",
+      "type": "bigint",
+      "table": "admin_security_recoverycode",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "code_digest",
+      "type": "character varying(64)",
+      "table": "admin_security_recoverycode",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "table": "admin_security_recoverycode",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "consumed_at",
+      "type": "timestamp with time zone",
+      "table": "admin_security_recoverycode",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "revoked_at",
+      "type": "timestamp with time zone",
+      "table": "admin_security_recoverycode",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "user_id",
+      "type": "uuid",
+      "table": "admin_security_recoverycode",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "table": "assessments_assessmentsection",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "kind",
+      "type": "character varying(12)",
+      "table": "assessments_assessmentsection",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "schema_version",
+      "type": "integer",
+      "table": "assessments_assessmentsection",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "draft_payload",
+      "type": "jsonb",
+      "table": "assessments_assessmentsection",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "shared_payload",
+      "type": "jsonb",
+      "table": "assessments_assessmentsection",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "draft_revision",
+      "type": "bigint",
+      "table": "assessments_assessmentsection",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "shared_revision",
+      "type": "bigint",
+      "table": "assessments_assessmentsection",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "access_epoch",
+      "type": "bigint",
+      "table": "assessments_assessmentsection",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "deletion_effective_at",
+      "type": "timestamp with time zone",
+      "table": "assessments_assessmentsection",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "purge_due_at",
+      "type": "timestamp with time zone",
+      "table": "assessments_assessmentsection",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "table": "assessments_assessmentsection",
+      "default": "statement_timestamp()",
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "engagement_id",
+      "type": "uuid",
+      "table": "assessments_assessmentsection",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "table": "assessments_attachment",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "content_revision",
+      "type": "bigint",
+      "table": "assessments_attachment",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "shared_revision",
+      "type": "bigint",
+      "table": "assessments_attachment",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "state",
+      "type": "character varying(24)",
+      "table": "assessments_attachment",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "media_type",
+      "type": "character varying(32)",
+      "table": "assessments_attachment",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "reserved_bytes",
+      "type": "integer",
+      "table": "assessments_attachment",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "io_state",
+      "type": "character varying(16)",
+      "table": "assessments_attachment",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "plaintext_bytes",
+      "type": "integer",
+      "table": "assessments_attachment",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "object_key",
+      "type": "character varying(200)",
+      "table": "assessments_attachment",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "object_generation",
+      "type": "uuid",
+      "table": "assessments_attachment",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "encryption_kid",
+      "type": "character varying(32)",
+      "table": "assessments_attachment",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "nonce",
+      "type": "character varying(24)",
+      "table": "assessments_attachment",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "ciphertext_sha256",
+      "type": "character varying(64)",
+      "table": "assessments_attachment",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "access_epoch",
+      "type": "bigint",
+      "table": "assessments_attachment",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "upload_digest",
+      "type": "character varying(64)",
+      "table": "assessments_attachment",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "reservation_due_at",
+      "type": "timestamp with time zone",
+      "table": "assessments_attachment",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "deleted_at",
+      "type": "timestamp with time zone",
+      "table": "assessments_attachment",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "physical_verified_at",
+      "type": "timestamp with time zone",
+      "table": "assessments_attachment",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "table": "assessments_attachment",
+      "default": "statement_timestamp()",
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "table": "assessments_attachment",
+      "default": "statement_timestamp()",
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "section_id",
+      "type": "uuid",
+      "table": "assessments_attachment",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "table": "assessments_consentgrant",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "shared_revision",
+      "type": "bigint",
+      "table": "assessments_consentgrant",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "purpose",
+      "type": "character varying(32)",
+      "table": "assessments_consentgrant",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "notice_version",
+      "type": "integer",
+      "table": "assessments_consentgrant",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "scope_code",
+      "type": "character varying(32)",
+      "table": "assessments_consentgrant",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "granted_at",
+      "type": "timestamp with time zone",
+      "table": "assessments_consentgrant",
+      "default": "statement_timestamp()",
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "revoked_at",
+      "type": "timestamp with time zone",
+      "table": "assessments_consentgrant",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "revocation_reason",
+      "type": "character varying(32)",
+      "table": "assessments_consentgrant",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "recipient_offering_id",
+      "type": "uuid",
+      "table": "assessments_consentgrant",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "section_id",
+      "type": "uuid",
+      "table": "assessments_consentgrant",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "id",
+      "type": "integer",
+      "table": "auth_group",
+      "default": null,
+      "identity": "d",
+      "nullable": false
+    },
+    {
+      "name": "name",
+      "type": "character varying(150)",
+      "table": "auth_group",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "id",
+      "type": "bigint",
+      "table": "auth_group_permissions",
+      "default": null,
+      "identity": "d",
+      "nullable": false
+    },
+    {
+      "name": "group_id",
+      "type": "integer",
+      "table": "auth_group_permissions",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "permission_id",
+      "type": "integer",
+      "table": "auth_group_permissions",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "id",
+      "type": "integer",
+      "table": "auth_permission",
+      "default": null,
+      "identity": "d",
+      "nullable": false
+    },
+    {
+      "name": "name",
+      "type": "character varying(255)",
+      "table": "auth_permission",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "content_type_id",
+      "type": "integer",
+      "table": "auth_permission",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "codename",
+      "type": "character varying(100)",
+      "table": "auth_permission",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "table": "coaching_coachoffering",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "introduction",
+      "type": "text",
+      "table": "coaching_coachoffering",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "specialties",
+      "type": "jsonb",
+      "table": "coaching_coachoffering",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "collaboration_conditions",
+      "type": "text",
+      "table": "coaching_coachoffering",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "eligibility",
+      "type": "character varying(20)",
+      "table": "coaching_coachoffering",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "provenance_code",
+      "type": "character varying(32)",
+      "table": "coaching_coachoffering",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "provisioned_by",
+      "type": "character varying(64)",
+      "table": "coaching_coachoffering",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "provisioned_at",
+      "type": "timestamp with time zone",
+      "table": "coaching_coachoffering",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "capacity_limit",
+      "type": "integer",
+      "table": "coaching_coachoffering",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "occupied_count",
+      "type": "integer",
+      "table": "coaching_coachoffering",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "revision",
+      "type": "bigint",
+      "table": "coaching_coachoffering",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "table": "coaching_coachoffering",
+      "default": "statement_timestamp()",
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "table": "coaching_coachoffering",
+      "default": "statement_timestamp()",
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "coach_profile_id",
+      "type": "uuid",
+      "table": "coaching_coachoffering",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "table": "coaching_servicepackage",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "service_type",
+      "type": "character varying(12)",
+      "table": "coaching_servicepackage",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "title",
+      "type": "character varying(160)",
+      "table": "coaching_servicepackage",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "description",
+      "type": "text",
+      "table": "coaching_servicepackage",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "duration_days",
+      "type": "integer",
+      "table": "coaching_servicepackage",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "price_irr",
+      "type": "bigint",
+      "table": "coaching_servicepackage",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "revision_count",
+      "type": "integer",
+      "table": "coaching_servicepackage",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "is_available",
+      "type": "boolean",
+      "table": "coaching_servicepackage",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "revision",
+      "type": "bigint",
+      "table": "coaching_servicepackage",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "table": "coaching_servicepackage",
+      "default": "statement_timestamp()",
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "table": "coaching_servicepackage",
+      "default": "statement_timestamp()",
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "offering_id",
+      "type": "uuid",
+      "table": "coaching_servicepackage",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "id",
+      "type": "integer",
+      "table": "django_admin_log",
+      "default": null,
+      "identity": "d",
+      "nullable": false
+    },
+    {
+      "name": "action_time",
+      "type": "timestamp with time zone",
+      "table": "django_admin_log",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "object_id",
+      "type": "text",
+      "table": "django_admin_log",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "object_repr",
+      "type": "character varying(200)",
+      "table": "django_admin_log",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "action_flag",
+      "type": "smallint",
+      "table": "django_admin_log",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "change_message",
+      "type": "text",
+      "table": "django_admin_log",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "content_type_id",
+      "type": "integer",
+      "table": "django_admin_log",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "user_id",
+      "type": "uuid",
+      "table": "django_admin_log",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "id",
+      "type": "integer",
+      "table": "django_content_type",
+      "default": null,
+      "identity": "d",
+      "nullable": false
+    },
+    {
+      "name": "app_label",
+      "type": "character varying(100)",
+      "table": "django_content_type",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "model",
+      "type": "character varying(100)",
+      "table": "django_content_type",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "id",
+      "type": "bigint",
+      "table": "django_migrations",
+      "default": null,
+      "identity": "d",
+      "nullable": false
+    },
+    {
+      "name": "app",
+      "type": "character varying(255)",
+      "table": "django_migrations",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "name",
+      "type": "character varying(255)",
+      "table": "django_migrations",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "applied",
+      "type": "timestamp with time zone",
+      "table": "django_migrations",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "session_key",
+      "type": "character varying(40)",
+      "table": "django_session",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "session_data",
+      "type": "text",
+      "table": "django_session",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "expire_date",
+      "type": "timestamp with time zone",
+      "table": "django_session",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "table": "engagements_commandreceipt",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "operation",
+      "type": "character varying(48)",
+      "table": "engagements_commandreceipt",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "request_key",
+      "type": "uuid",
+      "table": "engagements_commandreceipt",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "request_hmac",
+      "type": "character varying(64)",
+      "table": "engagements_commandreceipt",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "resource_type",
+      "type": "character varying(32)",
+      "table": "engagements_commandreceipt",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "resource_id",
+      "type": "uuid",
+      "table": "engagements_commandreceipt",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "status_code",
+      "type": "smallint",
+      "table": "engagements_commandreceipt",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "table": "engagements_commandreceipt",
+      "default": "statement_timestamp()",
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "actor_user_id",
+      "type": "uuid",
+      "table": "engagements_commandreceipt",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "table": "engagements_engagement",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "service_type",
+      "type": "character varying(12)",
+      "table": "engagements_engagement",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "state",
+      "type": "character varying(24)",
+      "table": "engagements_engagement",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "closure_reason",
+      "type": "character varying(40)",
+      "table": "engagements_engagement",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "commercial_snapshot",
+      "type": "jsonb",
+      "table": "engagements_engagement",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "price_irr",
+      "type": "bigint",
+      "table": "engagements_engagement",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "duration_days",
+      "type": "integer",
+      "table": "engagements_engagement",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "revision_count",
+      "type": "integer",
+      "table": "engagements_engagement",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "requested_at",
+      "type": "timestamp with time zone",
+      "table": "engagements_engagement",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "response_due_at",
+      "type": "timestamp with time zone",
+      "table": "engagements_engagement",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "accepted_at",
+      "type": "timestamp with time zone",
+      "table": "engagements_engagement",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "payment_due_at",
+      "type": "timestamp with time zone",
+      "table": "engagements_engagement",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "activated_at",
+      "type": "timestamp with time zone",
+      "table": "engagements_engagement",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "ends_at",
+      "type": "timestamp with time zone",
+      "table": "engagements_engagement",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "closed_at",
+      "type": "timestamp with time zone",
+      "table": "engagements_engagement",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "access_epoch",
+      "type": "bigint",
+      "table": "engagements_engagement",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "private_reason",
+      "type": "jsonb",
+      "table": "engagements_engagement",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "version",
+      "type": "bigint",
+      "table": "engagements_engagement",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "table": "engagements_engagement",
+      "default": "statement_timestamp()",
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "table": "engagements_engagement",
+      "default": "statement_timestamp()",
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "athlete_profile_id",
+      "type": "uuid",
+      "table": "engagements_engagement",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "offering_id",
+      "type": "uuid",
+      "table": "engagements_engagement",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "package_id",
+      "type": "uuid",
+      "table": "engagements_engagement",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "table": "engagements_workitem",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "kind",
+      "type": "character varying(32)",
+      "table": "engagements_workitem",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "dedupe_key",
+      "type": "character varying(160)",
+      "table": "engagements_workitem",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "resource_type",
+      "type": "character varying(32)",
+      "table": "engagements_workitem",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "resource_id",
+      "type": "uuid",
+      "table": "engagements_workitem",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "scope",
+      "type": "jsonb",
+      "table": "engagements_workitem",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "state",
+      "type": "character varying(16)",
+      "table": "engagements_workitem",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "due_at",
+      "type": "timestamp with time zone",
+      "table": "engagements_workitem",
+      "default": "statement_timestamp()",
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "attempts",
+      "type": "integer",
+      "table": "engagements_workitem",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "last_error_code",
+      "type": "character varying(48)",
+      "table": "engagements_workitem",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "table": "engagements_workitem",
+      "default": "statement_timestamp()",
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "table": "engagements_workitem",
+      "default": "statement_timestamp()",
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "completed_at",
+      "type": "timestamp with time zone",
+      "table": "engagements_workitem",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "table": "finance_invoice",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "amount_irr",
+      "type": "bigint",
+      "table": "finance_invoice",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "currency",
+      "type": "character varying(3)",
+      "table": "finance_invoice",
+      "default": "'IRR'::character varying",
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "table": "finance_invoice",
+      "default": "statement_timestamp()",
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "engagement_id",
+      "type": "uuid",
+      "table": "finance_invoice",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "primary_charge_event_id",
+      "type": "uuid",
+      "table": "finance_invoice",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "table": "finance_ledgerposting",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "business_key",
+      "type": "character varying(140)",
+      "table": "finance_ledgerposting",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "kind",
+      "type": "character varying(32)",
+      "table": "finance_ledgerposting",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "from_bucket",
+      "type": "character varying(24)",
+      "table": "finance_ledgerposting",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "to_bucket",
+      "type": "character varying(24)",
+      "table": "finance_ledgerposting",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "amount_irr",
+      "type": "bigint",
+      "table": "finance_ledgerposting",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "occurred_at",
+      "type": "timestamp with time zone",
+      "table": "finance_ledgerposting",
+      "default": "statement_timestamp()",
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "closure_reference",
+      "type": "uuid",
+      "table": "finance_ledgerposting",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "invoice_id",
+      "type": "uuid",
+      "table": "finance_ledgerposting",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "provider_event_id",
+      "type": "uuid",
+      "table": "finance_ledgerposting",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "source_charge_event_id",
+      "type": "uuid",
+      "table": "finance_ledgerposting",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "table": "finance_mocktransaction",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "kind",
+      "type": "character varying(8)",
+      "table": "finance_mocktransaction",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "merchant_request_key",
+      "type": "character varying(100)",
+      "table": "finance_mocktransaction",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "invoice_reference",
+      "type": "uuid",
+      "table": "finance_mocktransaction",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "amount_irr",
+      "type": "bigint",
+      "table": "finance_mocktransaction",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "currency",
+      "type": "character varying(3)",
+      "table": "finance_mocktransaction",
+      "default": "'IRR'::character varying",
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "status",
+      "type": "character varying(16)",
+      "table": "finance_mocktransaction",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "scenario",
+      "type": "character varying(32)",
+      "table": "finance_mocktransaction",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "resolve_after",
+      "type": "timestamp with time zone",
+      "table": "finance_mocktransaction",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "confirmed_at",
+      "type": "timestamp with time zone",
+      "table": "finance_mocktransaction",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "table": "finance_mocktransaction",
+      "default": "statement_timestamp()",
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "table": "finance_mocktransaction",
+      "default": "statement_timestamp()",
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "parent_charge_id",
+      "type": "uuid",
+      "table": "finance_mocktransaction",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "table": "finance_paymentattempt",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "request_key",
+      "type": "uuid",
+      "table": "finance_paymentattempt",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "provider_request_key",
+      "type": "character varying(100)",
+      "table": "finance_paymentattempt",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "status",
+      "type": "character varying(24)",
+      "table": "finance_paymentattempt",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "provider_charge_id",
+      "type": "uuid",
+      "table": "finance_paymentattempt",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "last_checked_at",
+      "type": "timestamp with time zone",
+      "table": "finance_paymentattempt",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "next_check_at",
+      "type": "timestamp with time zone",
+      "table": "finance_paymentattempt",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "table": "finance_paymentattempt",
+      "default": "statement_timestamp()",
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "table": "finance_paymentattempt",
+      "default": "statement_timestamp()",
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "invoice_id",
+      "type": "uuid",
+      "table": "finance_paymentattempt",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "mock_scenario",
+      "type": "character varying(16)",
+      "table": "finance_paymentattempt",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "table": "finance_providerevent",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "provider_transaction_id",
+      "type": "uuid",
+      "table": "finance_providerevent",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "event_kind",
+      "type": "character varying(24)",
+      "table": "finance_providerevent",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "disposition",
+      "type": "character varying(16)",
+      "table": "finance_providerevent",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "amount_irr",
+      "type": "bigint",
+      "table": "finance_providerevent",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "currency",
+      "type": "character varying(3)",
+      "table": "finance_providerevent",
+      "default": "'IRR'::character varying",
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "provider_confirmed_at",
+      "type": "timestamp with time zone",
+      "table": "finance_providerevent",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "observed_at",
+      "type": "timestamp with time zone",
+      "table": "finance_providerevent",
+      "default": "statement_timestamp()",
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "attempt_id",
+      "type": "uuid",
+      "table": "finance_providerevent",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "charge_event_id",
+      "type": "uuid",
+      "table": "finance_providerevent",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "invoice_id",
+      "type": "uuid",
+      "table": "finance_providerevent",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "table": "finance_refundobligation",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "amount_irr",
+      "type": "bigint",
+      "table": "finance_refundobligation",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "provider_request_key",
+      "type": "character varying(100)",
+      "table": "finance_refundobligation",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "state",
+      "type": "character varying(16)",
+      "table": "finance_refundobligation",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "last_error_code",
+      "type": "character varying(40)",
+      "table": "finance_refundobligation",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "table": "finance_refundobligation",
+      "default": "statement_timestamp()",
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "table": "finance_refundobligation",
+      "default": "statement_timestamp()",
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "charge_event_id",
+      "type": "uuid",
+      "table": "finance_refundobligation",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "confirmed_event_id",
+      "type": "uuid",
+      "table": "finance_refundobligation",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "invoice_id",
+      "type": "uuid",
+      "table": "finance_refundobligation",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "table": "public_auth_otpchallenge",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "purpose",
+      "type": "character varying(16)",
+      "table": "public_auth_otpchallenge",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "email",
+      "type": "character varying(254)",
+      "table": "public_auth_otpchallenge",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "selected_category",
+      "type": "character varying(16)",
+      "table": "public_auth_otpchallenge",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "eligible",
+      "type": "boolean",
+      "table": "public_auth_otpchallenge",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "code_digest",
+      "type": "character varying(64)",
+      "table": "public_auth_otpchallenge",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "mail_payload_ciphertext",
+      "type": "text",
+      "table": "public_auth_otpchallenge",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "table": "public_auth_otpchallenge",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "expires_at",
+      "type": "timestamp with time zone",
+      "table": "public_auth_otpchallenge",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "consumed_at",
+      "type": "timestamp with time zone",
+      "table": "public_auth_otpchallenge",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "invalidated_at",
+      "type": "timestamp with time zone",
+      "table": "public_auth_otpchallenge",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "failed_attempts",
+      "type": "smallint",
+      "table": "public_auth_otpchallenge",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "delivery_status",
+      "type": "character varying(16)",
+      "table": "public_auth_otpchallenge",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "delivery_attempts",
+      "type": "smallint",
+      "table": "public_auth_otpchallenge",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "next_attempt_at",
+      "type": "timestamp with time zone",
+      "table": "public_auth_otpchallenge",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "lease_until",
+      "type": "timestamp with time zone",
+      "table": "public_auth_otpchallenge",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "subject_user_id",
+      "type": "uuid",
+      "table": "public_auth_otpchallenge",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "channel",
+      "type": "character varying(16)",
+      "table": "public_auth_otpchallenge",
+      "default": "'EMAIL'::character varying",
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "phone",
+      "type": "character varying(13)",
+      "table": "public_auth_otpchallenge",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "table": "public_auth_publicsession",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "refresh_digest",
+      "type": "character varying(64)",
+      "table": "public_auth_publicsession",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "table": "public_auth_publicsession",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "expires_at",
+      "type": "timestamp with time zone",
+      "table": "public_auth_publicsession",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "revoked_at",
+      "type": "timestamp with time zone",
+      "table": "public_auth_publicsession",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "user_id",
+      "type": "uuid",
+      "table": "public_auth_publicsession",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "table": "security_audit_event",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "action",
+      "type": "character varying(48)",
+      "table": "security_audit_event",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "outcome",
+      "type": "character varying(16)",
+      "table": "security_audit_event",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "occurred_at",
+      "type": "timestamp with time zone",
+      "table": "security_audit_event",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "target_reference",
+      "type": "uuid",
+      "table": "security_audit_event",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "operator_id",
+      "type": "character varying(64)",
+      "table": "security_audit_event",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "unverified_operator_claim",
+      "type": "character varying(64)",
+      "table": "security_audit_event",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "correlation_id",
+      "type": "uuid",
+      "table": "security_audit_event",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "reason",
+      "type": "character varying(240)",
+      "table": "security_audit_event",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "administrator_actor_id",
+      "type": "uuid",
+      "table": "security_audit_event",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "target_id",
+      "type": "uuid",
+      "table": "security_audit_event",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "actor_user_id",
+      "type": "uuid",
+      "table": "security_audit_event",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    },
+    {
+      "name": "metadata",
+      "type": "jsonb",
+      "table": "security_audit_event",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "resource_kind",
+      "type": "character varying(32)",
+      "table": "security_audit_event",
+      "default": null,
+      "identity": "",
+      "nullable": false
+    },
+    {
+      "name": "resource_reference",
+      "type": "uuid",
+      "table": "security_audit_event",
+      "default": null,
+      "identity": "",
+      "nullable": true
+    }
+  ],
+  "indexes": [
+    {
+      "name": "accounts_athleteprofile_pkey",
+      "table": "accounts_athleteprofile",
+      "definition": "CREATE UNIQUE INDEX accounts_athleteprofile_pkey ON public.accounts_athleteprofile USING btree (id)"
+    },
+    {
+      "name": "accounts_athleteprofile_user_id_key",
+      "table": "accounts_athleteprofile",
+      "definition": "CREATE UNIQUE INDEX accounts_athleteprofile_user_id_key ON public.accounts_athleteprofile USING btree (user_id)"
+    },
+    {
+      "name": "accounts_coachprofile_pkey",
+      "table": "accounts_coachprofile",
+      "definition": "CREATE UNIQUE INDEX accounts_coachprofile_pkey ON public.accounts_coachprofile USING btree (id)"
+    },
+    {
+      "name": "accounts_coachprofile_user_id_key",
+      "table": "accounts_coachprofile",
+      "definition": "CREATE UNIQUE INDEX accounts_coachprofile_user_id_key ON public.accounts_coachprofile USING btree (user_id)"
+    },
+    {
+      "name": "accounts_user_email_b2644a56_like",
+      "table": "accounts_user",
+      "definition": "CREATE INDEX accounts_user_email_b2644a56_like ON public.accounts_user USING btree (email varchar_pattern_ops)"
+    },
+    {
+      "name": "accounts_user_email_key",
+      "table": "accounts_user",
+      "definition": "CREATE UNIQUE INDEX accounts_user_email_key ON public.accounts_user USING btree (email)"
+    },
+    {
+      "name": "accounts_user_phone_c603acdd_like",
+      "table": "accounts_user",
+      "definition": "CREATE INDEX accounts_user_phone_c603acdd_like ON public.accounts_user USING btree (phone varchar_pattern_ops)"
+    },
+    {
+      "name": "accounts_user_phone_key",
+      "table": "accounts_user",
+      "definition": "CREATE UNIQUE INDEX accounts_user_phone_key ON public.accounts_user USING btree (phone)"
+    },
+    {
+      "name": "accounts_user_pkey",
+      "table": "accounts_user",
+      "definition": "CREATE UNIQUE INDEX accounts_user_pkey ON public.accounts_user USING btree (id)"
+    },
+    {
+      "name": "accounts_user_groups_group_id_bd11a704",
+      "table": "accounts_user_groups",
+      "definition": "CREATE INDEX accounts_user_groups_group_id_bd11a704 ON public.accounts_user_groups USING btree (group_id)"
+    },
+    {
+      "name": "accounts_user_groups_pkey",
+      "table": "accounts_user_groups",
+      "definition": "CREATE UNIQUE INDEX accounts_user_groups_pkey ON public.accounts_user_groups USING btree (id)"
+    },
+    {
+      "name": "accounts_user_groups_user_id_52b62117",
+      "table": "accounts_user_groups",
+      "definition": "CREATE INDEX accounts_user_groups_user_id_52b62117 ON public.accounts_user_groups USING btree (user_id)"
+    },
+    {
+      "name": "accounts_user_groups_user_id_group_id_59c0b32f_uniq",
+      "table": "accounts_user_groups",
+      "definition": "CREATE UNIQUE INDEX accounts_user_groups_user_id_group_id_59c0b32f_uniq ON public.accounts_user_groups USING btree (user_id, group_id)"
+    },
+    {
+      "name": "accounts_user_user_permi_user_id_permission_id_2ab516c2_uniq",
+      "table": "accounts_user_user_permissions",
+      "definition": "CREATE UNIQUE INDEX accounts_user_user_permi_user_id_permission_id_2ab516c2_uniq ON public.accounts_user_user_permissions USING btree (user_id, permission_id)"
+    },
+    {
+      "name": "accounts_user_user_permissions_permission_id_113bb443",
+      "table": "accounts_user_user_permissions",
+      "definition": "CREATE INDEX accounts_user_user_permissions_permission_id_113bb443 ON public.accounts_user_user_permissions USING btree (permission_id)"
+    },
+    {
+      "name": "accounts_user_user_permissions_pkey",
+      "table": "accounts_user_user_permissions",
+      "definition": "CREATE UNIQUE INDEX accounts_user_user_permissions_pkey ON public.accounts_user_user_permissions USING btree (id)"
+    },
+    {
+      "name": "accounts_user_user_permissions_user_id_e4f0a161",
+      "table": "accounts_user_user_permissions",
+      "definition": "CREATE INDEX accounts_user_user_permissions_user_id_e4f0a161 ON public.accounts_user_user_permissions USING btree (user_id)"
+    },
+    {
+      "name": "admin_one_totp_device",
+      "table": "admin_security_admintotpdevice",
+      "definition": "CREATE UNIQUE INDEX admin_one_totp_device ON public.admin_security_admintotpdevice USING btree (user_id)"
+    },
+    {
+      "name": "admin_security_admintotpdevice_pkey",
+      "table": "admin_security_admintotpdevice",
+      "definition": "CREATE UNIQUE INDEX admin_security_admintotpdevice_pkey ON public.admin_security_admintotpdevice USING btree (id)"
+    },
+    {
+      "name": "admin_security_admintotpdevice_user_id_6b1741ff",
+      "table": "admin_security_admintotpdevice",
+      "definition": "CREATE INDEX admin_security_admintotpdevice_user_id_6b1741ff ON public.admin_security_admintotpdevice USING btree (user_id)"
+    },
+    {
+      "name": "admin_one_pending_grant",
+      "table": "admin_security_enrollmentgrant",
+      "definition": "CREATE UNIQUE INDEX admin_one_pending_grant ON public.admin_security_enrollmentgrant USING btree (user_id) WHERE ((revoked_at IS NULL) AND (used_at IS NULL))"
+    },
+    {
+      "name": "admin_security_enrollmentgrant_pkey",
+      "table": "admin_security_enrollmentgrant",
+      "definition": "CREATE UNIQUE INDEX admin_security_enrollmentgrant_pkey ON public.admin_security_enrollmentgrant USING btree (id)"
+    },
+    {
+      "name": "admin_security_enrollmentgrant_token_digest_2dffe5f0_like",
+      "table": "admin_security_enrollmentgrant",
+      "definition": "CREATE INDEX admin_security_enrollmentgrant_token_digest_2dffe5f0_like ON public.admin_security_enrollmentgrant USING btree (token_digest varchar_pattern_ops)"
+    },
+    {
+      "name": "admin_security_enrollmentgrant_token_digest_key",
+      "table": "admin_security_enrollmentgrant",
+      "definition": "CREATE UNIQUE INDEX admin_security_enrollmentgrant_token_digest_key ON public.admin_security_enrollmentgrant USING btree (token_digest)"
+    },
+    {
+      "name": "admin_security_enrollmentgrant_user_id_f98ab26d",
+      "table": "admin_security_enrollmentgrant",
+      "definition": "CREATE INDEX admin_security_enrollmentgrant_user_id_f98ab26d ON public.admin_security_enrollmentgrant USING btree (user_id)"
+    },
+    {
+      "name": "admin_security_recoverycode_code_digest_01d315c9_like",
+      "table": "admin_security_recoverycode",
+      "definition": "CREATE INDEX admin_security_recoverycode_code_digest_01d315c9_like ON public.admin_security_recoverycode USING btree (code_digest varchar_pattern_ops)"
+    },
+    {
+      "name": "admin_security_recoverycode_code_digest_key",
+      "table": "admin_security_recoverycode",
+      "definition": "CREATE UNIQUE INDEX admin_security_recoverycode_code_digest_key ON public.admin_security_recoverycode USING btree (code_digest)"
+    },
+    {
+      "name": "admin_security_recoverycode_pkey",
+      "table": "admin_security_recoverycode",
+      "definition": "CREATE UNIQUE INDEX admin_security_recoverycode_pkey ON public.admin_security_recoverycode USING btree (id)"
+    },
+    {
+      "name": "admin_security_recoverycode_user_id_d4ab88fb",
+      "table": "admin_security_recoverycode",
+      "definition": "CREATE INDEX admin_security_recoverycode_user_id_d4ab88fb ON public.admin_security_recoverycode USING btree (user_id)"
+    },
+    {
+      "name": "assessment_one_section_kind",
+      "table": "assessments_assessmentsection",
+      "definition": "CREATE UNIQUE INDEX assessment_one_section_kind ON public.assessments_assessmentsection USING btree (engagement_id, kind)"
+    },
+    {
+      "name": "assessment_purge_due_idx",
+      "table": "assessments_assessmentsection",
+      "definition": "CREATE INDEX assessment_purge_due_idx ON public.assessments_assessmentsection USING btree (purge_due_at) WHERE (purge_due_at IS NOT NULL)"
+    },
+    {
+      "name": "assessments_assessmentsection_engagement_id_ab707087",
+      "table": "assessments_assessmentsection",
+      "definition": "CREATE INDEX assessments_assessmentsection_engagement_id_ab707087 ON public.assessments_assessmentsection USING btree (engagement_id)"
+    },
+    {
+      "name": "assessments_assessmentsection_pkey",
+      "table": "assessments_assessmentsection",
+      "definition": "CREATE UNIQUE INDEX assessments_assessmentsection_pkey ON public.assessments_assessmentsection USING btree (id)"
+    },
+    {
+      "name": "assessments_attachment_object_key_b5f125b3_like",
+      "table": "assessments_attachment",
+      "definition": "CREATE INDEX assessments_attachment_object_key_b5f125b3_like ON public.assessments_attachment USING btree (object_key varchar_pattern_ops)"
+    },
+    {
+      "name": "assessments_attachment_object_key_key",
+      "table": "assessments_attachment",
+      "definition": "CREATE UNIQUE INDEX assessments_attachment_object_key_key ON public.assessments_attachment USING btree (object_key)"
+    },
+    {
+      "name": "assessments_attachment_pkey",
+      "table": "assessments_attachment",
+      "definition": "CREATE UNIQUE INDEX assessments_attachment_pkey ON public.assessments_attachment USING btree (id)"
+    },
+    {
+      "name": "assessments_attachment_section_id_bf8d5ea3",
+      "table": "assessments_attachment",
+      "definition": "CREATE INDEX assessments_attachment_section_id_bf8d5ea3 ON public.assessments_attachment USING btree (section_id)"
+    },
+    {
+      "name": "attachment_delete_due",
+      "table": "assessments_attachment",
+      "definition": "CREATE INDEX attachment_delete_due ON public.assessments_attachment USING btree (state, deleted_at, id)"
+    },
+    {
+      "name": "attachment_recovery_due",
+      "table": "assessments_attachment",
+      "definition": "CREATE INDEX attachment_recovery_due ON public.assessments_attachment USING btree (state, reservation_due_at, id)"
+    },
+    {
+      "name": "attachment_section_revision",
+      "table": "assessments_attachment",
+      "definition": "CREATE INDEX attachment_section_revision ON public.assessments_attachment USING btree (section_id, content_revision, state)"
+    },
+    {
+      "name": "assessments_consentgrant_pkey",
+      "table": "assessments_consentgrant",
+      "definition": "CREATE UNIQUE INDEX assessments_consentgrant_pkey ON public.assessments_consentgrant USING btree (id)"
+    },
+    {
+      "name": "assessments_consentgrant_recipient_offering_id_99a36a03",
+      "table": "assessments_consentgrant",
+      "definition": "CREATE INDEX assessments_consentgrant_recipient_offering_id_99a36a03 ON public.assessments_consentgrant USING btree (recipient_offering_id)"
+    },
+    {
+      "name": "assessments_consentgrant_section_id_5b387980",
+      "table": "assessments_consentgrant",
+      "definition": "CREATE INDEX assessments_consentgrant_section_id_5b387980 ON public.assessments_consentgrant USING btree (section_id)"
+    },
+    {
+      "name": "consent_one_current_grant",
+      "table": "assessments_consentgrant",
+      "definition": "CREATE UNIQUE INDEX consent_one_current_grant ON public.assessments_consentgrant USING btree (section_id) WHERE (revoked_at IS NULL)"
+    },
+    {
+      "name": "consent_recipient_idx",
+      "table": "assessments_consentgrant",
+      "definition": "CREATE INDEX consent_recipient_idx ON public.assessments_consentgrant USING btree (recipient_offering_id, granted_at, id)"
+    },
+    {
+      "name": "consent_section_revision_idx",
+      "table": "assessments_consentgrant",
+      "definition": "CREATE INDEX consent_section_revision_idx ON public.assessments_consentgrant USING btree (section_id, shared_revision)"
+    },
+    {
+      "name": "auth_group_name_a6ea08ec_like",
+      "table": "auth_group",
+      "definition": "CREATE INDEX auth_group_name_a6ea08ec_like ON public.auth_group USING btree (name varchar_pattern_ops)"
+    },
+    {
+      "name": "auth_group_name_key",
+      "table": "auth_group",
+      "definition": "CREATE UNIQUE INDEX auth_group_name_key ON public.auth_group USING btree (name)"
+    },
+    {
+      "name": "auth_group_pkey",
+      "table": "auth_group",
+      "definition": "CREATE UNIQUE INDEX auth_group_pkey ON public.auth_group USING btree (id)"
+    },
+    {
+      "name": "auth_group_permissions_group_id_b120cbf9",
+      "table": "auth_group_permissions",
+      "definition": "CREATE INDEX auth_group_permissions_group_id_b120cbf9 ON public.auth_group_permissions USING btree (group_id)"
+    },
+    {
+      "name": "auth_group_permissions_group_id_permission_id_0cd325b0_uniq",
+      "table": "auth_group_permissions",
+      "definition": "CREATE UNIQUE INDEX auth_group_permissions_group_id_permission_id_0cd325b0_uniq ON public.auth_group_permissions USING btree (group_id, permission_id)"
+    },
+    {
+      "name": "auth_group_permissions_permission_id_84c5c92e",
+      "table": "auth_group_permissions",
+      "definition": "CREATE INDEX auth_group_permissions_permission_id_84c5c92e ON public.auth_group_permissions USING btree (permission_id)"
+    },
+    {
+      "name": "auth_group_permissions_pkey",
+      "table": "auth_group_permissions",
+      "definition": "CREATE UNIQUE INDEX auth_group_permissions_pkey ON public.auth_group_permissions USING btree (id)"
+    },
+    {
+      "name": "auth_permission_content_type_id_2f476e4b",
+      "table": "auth_permission",
+      "definition": "CREATE INDEX auth_permission_content_type_id_2f476e4b ON public.auth_permission USING btree (content_type_id)"
+    },
+    {
+      "name": "auth_permission_content_type_id_codename_01ab375a_uniq",
+      "table": "auth_permission",
+      "definition": "CREATE UNIQUE INDEX auth_permission_content_type_id_codename_01ab375a_uniq ON public.auth_permission USING btree (content_type_id, codename)"
+    },
+    {
+      "name": "auth_permission_pkey",
+      "table": "auth_permission",
+      "definition": "CREATE UNIQUE INDEX auth_permission_pkey ON public.auth_permission USING btree (id)"
+    },
+    {
+      "name": "coaching_coachoffering_coach_profile_id_key",
+      "table": "coaching_coachoffering",
+      "definition": "CREATE UNIQUE INDEX coaching_coachoffering_coach_profile_id_key ON public.coaching_coachoffering USING btree (coach_profile_id)"
+    },
+    {
+      "name": "coaching_coachoffering_pkey",
+      "table": "coaching_coachoffering",
+      "definition": "CREATE UNIQUE INDEX coaching_coachoffering_pkey ON public.coaching_coachoffering USING btree (id)"
+    },
+    {
+      "name": "offering_directory_idx",
+      "table": "coaching_coachoffering",
+      "definition": "CREATE INDEX offering_directory_idx ON public.coaching_coachoffering USING btree (eligibility, updated_at, id)"
+    },
+    {
+      "name": "coaching_servicepackage_offering_id_dc14a958",
+      "table": "coaching_servicepackage",
+      "definition": "CREATE INDEX coaching_servicepackage_offering_id_dc14a958 ON public.coaching_servicepackage USING btree (offering_id)"
+    },
+    {
+      "name": "coaching_servicepackage_pkey",
+      "table": "coaching_servicepackage",
+      "definition": "CREATE UNIQUE INDEX coaching_servicepackage_pkey ON public.coaching_servicepackage USING btree (id)"
+    },
+    {
+      "name": "package_available_idx",
+      "table": "coaching_servicepackage",
+      "definition": "CREATE INDEX package_available_idx ON public.coaching_servicepackage USING btree (offering_id, is_available, service_type, id)"
+    },
+    {
+      "name": "django_admin_log_content_type_id_c4bce8eb",
+      "table": "django_admin_log",
+      "definition": "CREATE INDEX django_admin_log_content_type_id_c4bce8eb ON public.django_admin_log USING btree (content_type_id)"
+    },
+    {
+      "name": "django_admin_log_pkey",
+      "table": "django_admin_log",
+      "definition": "CREATE UNIQUE INDEX django_admin_log_pkey ON public.django_admin_log USING btree (id)"
+    },
+    {
+      "name": "django_admin_log_user_id_c564eba6",
+      "table": "django_admin_log",
+      "definition": "CREATE INDEX django_admin_log_user_id_c564eba6 ON public.django_admin_log USING btree (user_id)"
+    },
+    {
+      "name": "django_content_type_app_label_model_76bd3d3b_uniq",
+      "table": "django_content_type",
+      "definition": "CREATE UNIQUE INDEX django_content_type_app_label_model_76bd3d3b_uniq ON public.django_content_type USING btree (app_label, model)"
+    },
+    {
+      "name": "django_content_type_pkey",
+      "table": "django_content_type",
+      "definition": "CREATE UNIQUE INDEX django_content_type_pkey ON public.django_content_type USING btree (id)"
+    },
+    {
+      "name": "django_migrations_pkey",
+      "table": "django_migrations",
+      "definition": "CREATE UNIQUE INDEX django_migrations_pkey ON public.django_migrations USING btree (id)"
+    },
+    {
+      "name": "django_session_expire_date_a5c62663",
+      "table": "django_session",
+      "definition": "CREATE INDEX django_session_expire_date_a5c62663 ON public.django_session USING btree (expire_date)"
+    },
+    {
+      "name": "django_session_pkey",
+      "table": "django_session",
+      "definition": "CREATE UNIQUE INDEX django_session_pkey ON public.django_session USING btree (session_key)"
+    },
+    {
+      "name": "django_session_session_key_c0390e0f_like",
+      "table": "django_session",
+      "definition": "CREATE INDEX django_session_session_key_c0390e0f_like ON public.django_session USING btree (session_key varchar_pattern_ops)"
+    },
+    {
+      "name": "command_actor_operation_key_unique",
+      "table": "engagements_commandreceipt",
+      "definition": "CREATE UNIQUE INDEX command_actor_operation_key_unique ON public.engagements_commandreceipt USING btree (actor_user_id, operation, request_key) NULLS NOT DISTINCT"
+    },
+    {
+      "name": "command_created_idx",
+      "table": "engagements_commandreceipt",
+      "definition": "CREATE INDEX command_created_idx ON public.engagements_commandreceipt USING btree (created_at)"
+    },
+    {
+      "name": "command_resource_idx",
+      "table": "engagements_commandreceipt",
+      "definition": "CREATE INDEX command_resource_idx ON public.engagements_commandreceipt USING btree (resource_type, resource_id)"
+    },
+    {
+      "name": "engagements_commandreceipt_actor_user_id_afc7067c",
+      "table": "engagements_commandreceipt",
+      "definition": "CREATE INDEX engagements_commandreceipt_actor_user_id_afc7067c ON public.engagements_commandreceipt USING btree (actor_user_id)"
+    },
+    {
+      "name": "engagements_commandreceipt_pkey",
+      "table": "engagements_commandreceipt",
+      "definition": "CREATE UNIQUE INDEX engagements_commandreceipt_pkey ON public.engagements_commandreceipt USING btree (id)"
+    },
+    {
+      "name": "engagement_athlete_idx",
+      "table": "engagements_engagement",
+      "definition": "CREATE INDEX engagement_athlete_idx ON public.engagements_engagement USING btree (athlete_profile_id, created_at, id)"
+    },
+    {
+      "name": "engagement_one_open_triple",
+      "table": "engagements_engagement",
+      "definition": "CREATE UNIQUE INDEX engagement_one_open_triple ON public.engagements_engagement USING btree (athlete_profile_id, offering_id, service_type) WHERE ((state)::text = ANY ((ARRAY['REQUESTED'::character varying, 'ACCEPTED'::character varying, 'ACTIVE'::character varying])::text[]))"
+    },
+    {
+      "name": "engagement_payment_due_idx",
+      "table": "engagements_engagement",
+      "definition": "CREATE INDEX engagement_payment_due_idx ON public.engagements_engagement USING btree (state, payment_due_at, id)"
+    },
+    {
+      "name": "engagement_response_idx",
+      "table": "engagements_engagement",
+      "definition": "CREATE INDEX engagement_response_idx ON public.engagements_engagement USING btree (offering_id, state, response_due_at, id)"
+    },
+    {
+      "name": "engagement_retention_idx",
+      "table": "engagements_engagement",
+      "definition": "CREATE INDEX engagement_retention_idx ON public.engagements_engagement USING btree (closed_at) WHERE ((state)::text = ANY ((ARRAY['REJECTED'::character varying, 'RESPONSE_EXPIRED'::character varying, 'PAYMENT_EXPIRED'::character varying, 'CANCELLED'::character varying, 'UNFULFILLED'::character varying])::text[]))"
+    },
+    {
+      "name": "engagement_term_due_idx",
+      "table": "engagements_engagement",
+      "definition": "CREATE INDEX engagement_term_due_idx ON public.engagements_engagement USING btree (state, ends_at, id)"
+    },
+    {
+      "name": "engagements_engagement_athlete_profile_id_e2bc68a4",
+      "table": "engagements_engagement",
+      "definition": "CREATE INDEX engagements_engagement_athlete_profile_id_e2bc68a4 ON public.engagements_engagement USING btree (athlete_profile_id)"
+    },
+    {
+      "name": "engagements_engagement_offering_id_e1fb8d2b",
+      "table": "engagements_engagement",
+      "definition": "CREATE INDEX engagements_engagement_offering_id_e1fb8d2b ON public.engagements_engagement USING btree (offering_id)"
+    },
+    {
+      "name": "engagements_engagement_package_id_58813f30",
+      "table": "engagements_engagement",
+      "definition": "CREATE INDEX engagements_engagement_package_id_58813f30 ON public.engagements_engagement USING btree (package_id)"
+    },
+    {
+      "name": "engagements_engagement_pkey",
+      "table": "engagements_engagement",
+      "definition": "CREATE UNIQUE INDEX engagements_engagement_pkey ON public.engagements_engagement USING btree (id)"
+    },
+    {
+      "name": "engagements_workitem_dedupe_key_55e276cd_like",
+      "table": "engagements_workitem",
+      "definition": "CREATE INDEX engagements_workitem_dedupe_key_55e276cd_like ON public.engagements_workitem USING btree (dedupe_key varchar_pattern_ops)"
+    },
+    {
+      "name": "engagements_workitem_dedupe_key_key",
+      "table": "engagements_workitem",
+      "definition": "CREATE UNIQUE INDEX engagements_workitem_dedupe_key_key ON public.engagements_workitem USING btree (dedupe_key)"
+    },
+    {
+      "name": "engagements_workitem_pkey",
+      "table": "engagements_workitem",
+      "definition": "CREATE UNIQUE INDEX engagements_workitem_pkey ON public.engagements_workitem USING btree (id)"
+    },
+    {
+      "name": "work_pending_due_idx",
+      "table": "engagements_workitem",
+      "definition": "CREATE INDEX work_pending_due_idx ON public.engagements_workitem USING btree (state, due_at, id)"
+    },
+    {
+      "name": "work_resource_idx",
+      "table": "engagements_workitem",
+      "definition": "CREATE INDEX work_resource_idx ON public.engagements_workitem USING btree (resource_type, resource_id)"
+    },
+    {
+      "name": "finance_invoice_engagement_id_key",
+      "table": "finance_invoice",
+      "definition": "CREATE UNIQUE INDEX finance_invoice_engagement_id_key ON public.finance_invoice USING btree (engagement_id)"
+    },
+    {
+      "name": "finance_invoice_pkey",
+      "table": "finance_invoice",
+      "definition": "CREATE UNIQUE INDEX finance_invoice_pkey ON public.finance_invoice USING btree (id)"
+    },
+    {
+      "name": "finance_invoice_primary_charge_event_id_key",
+      "table": "finance_invoice",
+      "definition": "CREATE UNIQUE INDEX finance_invoice_primary_charge_event_id_key ON public.finance_invoice USING btree (primary_charge_event_id)"
+    },
+    {
+      "name": "finance_ledgerposting_business_key_3bcc4f13_like",
+      "table": "finance_ledgerposting",
+      "definition": "CREATE INDEX finance_ledgerposting_business_key_3bcc4f13_like ON public.finance_ledgerposting USING btree (business_key varchar_pattern_ops)"
+    },
+    {
+      "name": "finance_ledgerposting_business_key_key",
+      "table": "finance_ledgerposting",
+      "definition": "CREATE UNIQUE INDEX finance_ledgerposting_business_key_key ON public.finance_ledgerposting USING btree (business_key)"
+    },
+    {
+      "name": "finance_ledgerposting_invoice_id_a9f63460",
+      "table": "finance_ledgerposting",
+      "definition": "CREATE INDEX finance_ledgerposting_invoice_id_a9f63460 ON public.finance_ledgerposting USING btree (invoice_id)"
+    },
+    {
+      "name": "finance_ledgerposting_pkey",
+      "table": "finance_ledgerposting",
+      "definition": "CREATE UNIQUE INDEX finance_ledgerposting_pkey ON public.finance_ledgerposting USING btree (id)"
+    },
+    {
+      "name": "finance_ledgerposting_provider_event_id_9079edaa",
+      "table": "finance_ledgerposting",
+      "definition": "CREATE INDEX finance_ledgerposting_provider_event_id_9079edaa ON public.finance_ledgerposting USING btree (provider_event_id)"
+    },
+    {
+      "name": "finance_ledgerposting_source_charge_event_id_cf629f5e",
+      "table": "finance_ledgerposting",
+      "definition": "CREATE INDEX finance_ledgerposting_source_charge_event_id_cf629f5e ON public.finance_ledgerposting USING btree (source_charge_event_id)"
+    },
+    {
+      "name": "ledger_charge_kind_idx",
+      "table": "finance_ledgerposting",
+      "definition": "CREATE INDEX ledger_charge_kind_idx ON public.finance_ledgerposting USING btree (source_charge_event_id, kind)"
+    },
+    {
+      "name": "ledger_invoice_history_idx",
+      "table": "finance_ledgerposting",
+      "definition": "CREATE INDEX ledger_invoice_history_idx ON public.finance_ledgerposting USING btree (invoice_id, occurred_at, id)"
+    },
+    {
+      "name": "ledger_one_capture_per_charge",
+      "table": "finance_ledgerposting",
+      "definition": "CREATE UNIQUE INDEX ledger_one_capture_per_charge ON public.finance_ledgerposting USING btree (source_charge_event_id) WHERE ((kind)::text = ANY ((ARRAY['CAPTURE_HOLD'::character varying, 'CAPTURE_REFUND_DUE'::character varying])::text[]))"
+    },
+    {
+      "name": "ledger_one_move_per_charge",
+      "table": "finance_ledgerposting",
+      "definition": "CREATE UNIQUE INDEX ledger_one_move_per_charge ON public.finance_ledgerposting USING btree (source_charge_event_id) WHERE ((kind)::text = 'HOLD_TO_REFUND_DUE'::text)"
+    },
+    {
+      "name": "finance_mocktransaction_parent_charge_id_e4180231",
+      "table": "finance_mocktransaction",
+      "definition": "CREATE INDEX finance_mocktransaction_parent_charge_id_e4180231 ON public.finance_mocktransaction USING btree (parent_charge_id)"
+    },
+    {
+      "name": "finance_mocktransaction_pkey",
+      "table": "finance_mocktransaction",
+      "definition": "CREATE UNIQUE INDEX finance_mocktransaction_pkey ON public.finance_mocktransaction USING btree (id)"
+    },
+    {
+      "name": "mock_invoice_history_idx",
+      "table": "finance_mocktransaction",
+      "definition": "CREATE INDEX mock_invoice_history_idx ON public.finance_mocktransaction USING btree (invoice_reference, created_at, id)"
+    },
+    {
+      "name": "mock_kind_merchant_key_unique",
+      "table": "finance_mocktransaction",
+      "definition": "CREATE UNIQUE INDEX mock_kind_merchant_key_unique ON public.finance_mocktransaction USING btree (kind, merchant_request_key)"
+    },
+    {
+      "name": "mock_one_refund_per_charge",
+      "table": "finance_mocktransaction",
+      "definition": "CREATE UNIQUE INDEX mock_one_refund_per_charge ON public.finance_mocktransaction USING btree (parent_charge_id) WHERE ((kind)::text = 'REFUND'::text)"
+    },
+    {
+      "name": "mock_pending_resolution_idx",
+      "table": "finance_mocktransaction",
+      "definition": "CREATE INDEX mock_pending_resolution_idx ON public.finance_mocktransaction USING btree (status, resolve_after, id)"
+    },
+    {
+      "name": "attempt_invoice_history_idx",
+      "table": "finance_paymentattempt",
+      "definition": "CREATE INDEX attempt_invoice_history_idx ON public.finance_paymentattempt USING btree (invoice_id, created_at, id)"
+    },
+    {
+      "name": "attempt_invoice_request_unique",
+      "table": "finance_paymentattempt",
+      "definition": "CREATE UNIQUE INDEX attempt_invoice_request_unique ON public.finance_paymentattempt USING btree (invoice_id, request_key)"
+    },
+    {
+      "name": "attempt_one_unresolved_invoice",
+      "table": "finance_paymentattempt",
+      "definition": "CREATE UNIQUE INDEX attempt_one_unresolved_invoice ON public.finance_paymentattempt USING btree (invoice_id) WHERE ((status)::text = ANY ((ARRAY['CREATED'::character varying, 'PENDING'::character varying])::text[]))"
+    },
+    {
+      "name": "attempt_pending_check_idx",
+      "table": "finance_paymentattempt",
+      "definition": "CREATE INDEX attempt_pending_check_idx ON public.finance_paymentattempt USING btree (status, next_check_at, id)"
+    },
+    {
+      "name": "finance_paymentattempt_invoice_id_984cd20a",
+      "table": "finance_paymentattempt",
+      "definition": "CREATE INDEX finance_paymentattempt_invoice_id_984cd20a ON public.finance_paymentattempt USING btree (invoice_id)"
+    },
+    {
+      "name": "finance_paymentattempt_pkey",
+      "table": "finance_paymentattempt",
+      "definition": "CREATE UNIQUE INDEX finance_paymentattempt_pkey ON public.finance_paymentattempt USING btree (id)"
+    },
+    {
+      "name": "finance_paymentattempt_provider_request_key_e1ee65bf_like",
+      "table": "finance_paymentattempt",
+      "definition": "CREATE INDEX finance_paymentattempt_provider_request_key_e1ee65bf_like ON public.finance_paymentattempt USING btree (provider_request_key varchar_pattern_ops)"
+    },
+    {
+      "name": "finance_paymentattempt_provider_request_key_key",
+      "table": "finance_paymentattempt",
+      "definition": "CREATE UNIQUE INDEX finance_paymentattempt_provider_request_key_key ON public.finance_paymentattempt USING btree (provider_request_key)"
+    },
+    {
+      "name": "event_charge_kind_idx",
+      "table": "finance_providerevent",
+      "definition": "CREATE INDEX event_charge_kind_idx ON public.finance_providerevent USING btree (charge_event_id, event_kind)"
+    },
+    {
+      "name": "event_invoice_observed_idx",
+      "table": "finance_providerevent",
+      "definition": "CREATE INDEX event_invoice_observed_idx ON public.finance_providerevent USING btree (invoice_id, observed_at, id)"
+    },
+    {
+      "name": "event_one_refund_per_charge",
+      "table": "finance_providerevent",
+      "definition": "CREATE UNIQUE INDEX event_one_refund_per_charge ON public.finance_providerevent USING btree (charge_event_id) WHERE ((event_kind)::text = 'REFUND_CONFIRMED'::text)"
+    },
+    {
+      "name": "finance_providerevent_attempt_id_8a826a34",
+      "table": "finance_providerevent",
+      "definition": "CREATE INDEX finance_providerevent_attempt_id_8a826a34 ON public.finance_providerevent USING btree (attempt_id)"
+    },
+    {
+      "name": "finance_providerevent_charge_event_id_f5778079",
+      "table": "finance_providerevent",
+      "definition": "CREATE INDEX finance_providerevent_charge_event_id_f5778079 ON public.finance_providerevent USING btree (charge_event_id)"
+    },
+    {
+      "name": "finance_providerevent_invoice_id_72e44eea",
+      "table": "finance_providerevent",
+      "definition": "CREATE INDEX finance_providerevent_invoice_id_72e44eea ON public.finance_providerevent USING btree (invoice_id)"
+    },
+    {
+      "name": "finance_providerevent_pkey",
+      "table": "finance_providerevent",
+      "definition": "CREATE UNIQUE INDEX finance_providerevent_pkey ON public.finance_providerevent USING btree (id)"
+    },
+    {
+      "name": "finance_providerevent_provider_transaction_id_key",
+      "table": "finance_providerevent",
+      "definition": "CREATE UNIQUE INDEX finance_providerevent_provider_transaction_id_key ON public.finance_providerevent USING btree (provider_transaction_id)"
+    },
+    {
+      "name": "finance_refundobligation_charge_event_id_key",
+      "table": "finance_refundobligation",
+      "definition": "CREATE UNIQUE INDEX finance_refundobligation_charge_event_id_key ON public.finance_refundobligation USING btree (charge_event_id)"
+    },
+    {
+      "name": "finance_refundobligation_confirmed_event_id_key",
+      "table": "finance_refundobligation",
+      "definition": "CREATE UNIQUE INDEX finance_refundobligation_confirmed_event_id_key ON public.finance_refundobligation USING btree (confirmed_event_id)"
+    },
+    {
+      "name": "finance_refundobligation_invoice_id_91ae2735",
+      "table": "finance_refundobligation",
+      "definition": "CREATE INDEX finance_refundobligation_invoice_id_91ae2735 ON public.finance_refundobligation USING btree (invoice_id)"
+    },
+    {
+      "name": "finance_refundobligation_pkey",
+      "table": "finance_refundobligation",
+      "definition": "CREATE UNIQUE INDEX finance_refundobligation_pkey ON public.finance_refundobligation USING btree (id)"
+    },
+    {
+      "name": "finance_refundobligation_provider_request_key_13df7906_like",
+      "table": "finance_refundobligation",
+      "definition": "CREATE INDEX finance_refundobligation_provider_request_key_13df7906_like ON public.finance_refundobligation USING btree (provider_request_key varchar_pattern_ops)"
+    },
+    {
+      "name": "finance_refundobligation_provider_request_key_key",
+      "table": "finance_refundobligation",
+      "definition": "CREATE UNIQUE INDEX finance_refundobligation_provider_request_key_key ON public.finance_refundobligation USING btree (provider_request_key)"
+    },
+    {
+      "name": "refund_pending_updated_idx",
+      "table": "finance_refundobligation",
+      "definition": "CREATE INDEX refund_pending_updated_idx ON public.finance_refundobligation USING btree (state, updated_at, id)"
+    },
+    {
+      "name": "otp_due_delivery",
+      "table": "public_auth_otpchallenge",
+      "definition": "CREATE INDEX otp_due_delivery ON public.public_auth_otpchallenge USING btree (next_attempt_at) WHERE ((delivery_status)::text = ANY ((ARRAY['PENDING'::character varying, 'LEASED'::character varying])::text[]))"
+    },
+    {
+      "name": "otp_email_purpose_created",
+      "table": "public_auth_otpchallenge",
+      "definition": "CREATE INDEX otp_email_purpose_created ON public.public_auth_otpchallenge USING btree (email, purpose, created_at)"
+    },
+    {
+      "name": "otp_phone_purpose_created",
+      "table": "public_auth_otpchallenge",
+      "definition": "CREATE INDEX otp_phone_purpose_created ON public.public_auth_otpchallenge USING btree (phone, purpose, created_at)"
+    },
+    {
+      "name": "public_auth_otpchallenge_pkey",
+      "table": "public_auth_otpchallenge",
+      "definition": "CREATE UNIQUE INDEX public_auth_otpchallenge_pkey ON public.public_auth_otpchallenge USING btree (id)"
+    },
+    {
+      "name": "public_auth_otpchallenge_subject_user_id_b30577d3",
+      "table": "public_auth_otpchallenge",
+      "definition": "CREATE INDEX public_auth_otpchallenge_subject_user_id_b30577d3 ON public.public_auth_otpchallenge USING btree (subject_user_id)"
+    },
+    {
+      "name": "public_auth_publicsession_pkey",
+      "table": "public_auth_publicsession",
+      "definition": "CREATE UNIQUE INDEX public_auth_publicsession_pkey ON public.public_auth_publicsession USING btree (id)"
+    },
+    {
+      "name": "public_auth_publicsession_refresh_digest_2acd8520_like",
+      "table": "public_auth_publicsession",
+      "definition": "CREATE INDEX public_auth_publicsession_refresh_digest_2acd8520_like ON public.public_auth_publicsession USING btree (refresh_digest varchar_pattern_ops)"
+    },
+    {
+      "name": "public_auth_publicsession_refresh_digest_key",
+      "table": "public_auth_publicsession",
+      "definition": "CREATE UNIQUE INDEX public_auth_publicsession_refresh_digest_key ON public.public_auth_publicsession USING btree (refresh_digest)"
+    },
+    {
+      "name": "public_auth_publicsession_user_id_194608ff",
+      "table": "public_auth_publicsession",
+      "definition": "CREATE INDEX public_auth_publicsession_user_id_194608ff ON public.public_auth_publicsession USING btree (user_id)"
+    },
+    {
+      "name": "public_session_active_expiry",
+      "table": "public_auth_publicsession",
+      "definition": "CREATE INDEX public_session_active_expiry ON public.public_auth_publicsession USING btree (expires_at) WHERE (revoked_at IS NULL)"
+    },
+    {
+      "name": "public_session_user_expiry",
+      "table": "public_auth_publicsession",
+      "definition": "CREATE INDEX public_session_user_expiry ON public.public_auth_publicsession USING btree (user_id, expires_at)"
+    },
+    {
+      "name": "audit_occurred_idx",
+      "table": "security_audit_event",
+      "definition": "CREATE INDEX audit_occurred_idx ON public.security_audit_event USING btree (occurred_at)"
+    },
+    {
+      "name": "audit_target_time_idx",
+      "table": "security_audit_event",
+      "definition": "CREATE INDEX audit_target_time_idx ON public.security_audit_event USING btree (target_reference, occurred_at)"
+    },
+    {
+      "name": "security_audit_event_actor_user_id_5868a363",
+      "table": "security_audit_event",
+      "definition": "CREATE INDEX security_audit_event_actor_user_id_5868a363 ON public.security_audit_event USING btree (actor_user_id)"
+    },
+    {
+      "name": "security_audit_event_administrator_actor_id_5859d454",
+      "table": "security_audit_event",
+      "definition": "CREATE INDEX security_audit_event_administrator_actor_id_5859d454 ON public.security_audit_event USING btree (administrator_actor_id)"
+    },
+    {
+      "name": "security_audit_event_pkey",
+      "table": "security_audit_event",
+      "definition": "CREATE UNIQUE INDEX security_audit_event_pkey ON public.security_audit_event USING btree (id)"
+    },
+    {
+      "name": "security_audit_event_target_id_2bfff1c9",
+      "table": "security_audit_event",
+      "definition": "CREATE INDEX security_audit_event_target_id_2bfff1c9 ON public.security_audit_event USING btree (target_id)"
+    }
+  ],
+  "database": "fcp_phase2_test",
+  "triggers": [
+    {
+      "name": "phase2_unpaid_age_eligibility",
+      "table": "accounts_athleteprofile",
+      "enabled": "O",
+      "definition": "CREATE TRIGGER phase2_unpaid_age_eligibility AFTER UPDATE ON public.accounts_athleteprofile FOR EACH ROW EXECUTE FUNCTION fcp_unpaid_eligibility_trigger()"
+    },
+    {
+      "name": "phase2_unpaid_user_eligibility",
+      "table": "accounts_user",
+      "enabled": "O",
+      "definition": "CREATE TRIGGER phase2_unpaid_user_eligibility AFTER UPDATE ON public.accounts_user FOR EACH ROW EXECUTE FUNCTION fcp_unpaid_eligibility_trigger()"
+    },
+    {
+      "name": "assessment_section_guard",
+      "table": "assessments_assessmentsection",
+      "enabled": "O",
+      "definition": "CREATE TRIGGER assessment_section_guard BEFORE INSERT OR DELETE OR UPDATE ON public.assessments_assessmentsection FOR EACH ROW EXECUTE FUNCTION fcp_assessment_section_guard()"
+    },
+    {
+      "name": "section_consent_association_guard",
+      "table": "assessments_assessmentsection",
+      "enabled": "O",
+      "definition": "CREATE CONSTRAINT TRIGGER section_consent_association_guard AFTER INSERT OR UPDATE ON public.assessments_assessmentsection DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION fcp_consent_association_guard()"
+    },
+    {
+      "name": "attachment_integrity",
+      "table": "assessments_attachment",
+      "enabled": "O",
+      "definition": "CREATE TRIGGER attachment_integrity BEFORE INSERT OR DELETE OR UPDATE ON public.assessments_attachment FOR EACH ROW EXECUTE FUNCTION fcp_attachment_guard()"
+    },
+    {
+      "name": "consent_association_guard",
+      "table": "assessments_consentgrant",
+      "enabled": "O",
+      "definition": "CREATE CONSTRAINT TRIGGER consent_association_guard AFTER INSERT OR UPDATE ON public.assessments_consentgrant DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION fcp_consent_association_guard()"
+    },
+    {
+      "name": "consent_guard",
+      "table": "assessments_consentgrant",
+      "enabled": "O",
+      "definition": "CREATE TRIGGER consent_guard BEFORE INSERT OR DELETE OR UPDATE ON public.assessments_consentgrant FOR EACH ROW EXECUTE FUNCTION fcp_consent_guard()"
+    },
+    {
+      "name": "offering_capacity_guard",
+      "table": "coaching_coachoffering",
+      "enabled": "O",
+      "definition": "CREATE TRIGGER offering_capacity_guard BEFORE INSERT OR UPDATE ON public.coaching_coachoffering FOR EACH ROW EXECUTE FUNCTION fcp_offering_capacity_guard()"
+    },
+    {
+      "name": "phase2_unpaid_coach_eligibility",
+      "table": "coaching_coachoffering",
+      "enabled": "O",
+      "definition": "CREATE TRIGGER phase2_unpaid_coach_eligibility AFTER UPDATE ON public.coaching_coachoffering FOR EACH ROW EXECUTE FUNCTION fcp_unpaid_eligibility_trigger()"
+    },
+    {
+      "name": "package_identity_guard",
+      "table": "coaching_servicepackage",
+      "enabled": "O",
+      "definition": "CREATE TRIGGER package_identity_guard BEFORE UPDATE ON public.coaching_servicepackage FOR EACH ROW EXECUTE FUNCTION fcp_package_identity_guard()"
+    },
+    {
+      "name": "phase2_receipt_guard",
+      "table": "engagements_commandreceipt",
+      "enabled": "O",
+      "definition": "CREATE TRIGGER phase2_receipt_guard BEFORE INSERT OR DELETE OR UPDATE ON public.engagements_commandreceipt FOR EACH ROW EXECUTE FUNCTION fcp_phase2_receipt_guard()"
+    },
+    {
+      "name": "accepted_invoice_guard",
+      "table": "engagements_engagement",
+      "enabled": "O",
+      "definition": "CREATE CONSTRAINT TRIGGER accepted_invoice_guard AFTER INSERT OR UPDATE ON public.engagements_engagement DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION fcp_accepted_invoice_guard()"
+    },
+    {
+      "name": "engagement_financial_guard",
+      "table": "engagements_engagement",
+      "enabled": "O",
+      "definition": "CREATE CONSTRAINT TRIGGER engagement_financial_guard AFTER UPDATE ON public.engagements_engagement DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION fcp_engagement_financial_guard()"
+    },
+    {
+      "name": "engagement_guard",
+      "table": "engagements_engagement",
+      "enabled": "O",
+      "definition": "CREATE TRIGGER engagement_guard BEFORE INSERT OR DELETE OR UPDATE ON public.engagements_engagement FOR EACH ROW EXECUTE FUNCTION fcp_engagement_guard()"
+    },
+    {
+      "name": "engagement_history_guard",
+      "table": "engagements_engagement",
+      "enabled": "O",
+      "definition": "CREATE TRIGGER engagement_history_guard BEFORE UPDATE ON public.engagements_engagement FOR EACH ROW EXECUTE FUNCTION fcp_engagement_history_guard()"
+    },
+    {
+      "name": "engagement_package_guard",
+      "table": "engagements_engagement",
+      "enabled": "O",
+      "definition": "CREATE CONSTRAINT TRIGGER engagement_package_guard AFTER INSERT ON public.engagements_engagement DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION fcp_engagement_package_guard()"
+    },
+    {
+      "name": "deletion_work_guard",
+      "table": "engagements_workitem",
+      "enabled": "O",
+      "definition": "CREATE TRIGGER deletion_work_guard BEFORE INSERT OR DELETE OR UPDATE ON public.engagements_workitem FOR EACH ROW EXECUTE FUNCTION fcp_deletion_work_guard()"
+    },
+    {
+      "name": "invoice_guard",
+      "table": "finance_invoice",
+      "enabled": "O",
+      "definition": "CREATE TRIGGER invoice_guard BEFORE INSERT OR DELETE OR UPDATE ON public.finance_invoice FOR EACH ROW EXECUTE FUNCTION fcp_invoice_guard()"
+    },
+    {
+      "name": "ledger_guard",
+      "table": "finance_ledgerposting",
+      "enabled": "O",
+      "definition": "CREATE TRIGGER ledger_guard BEFORE INSERT ON public.finance_ledgerposting FOR EACH ROW EXECUTE FUNCTION fcp_ledger_guard()"
+    },
+    {
+      "name": "ledger_posting_immutable",
+      "table": "finance_ledgerposting",
+      "enabled": "O",
+      "definition": "CREATE TRIGGER ledger_posting_immutable BEFORE DELETE OR UPDATE ON public.finance_ledgerposting FOR EACH ROW EXECUTE FUNCTION fcp_financial_immutable()"
+    },
+    {
+      "name": "ledger_refund_obligation",
+      "table": "finance_ledgerposting",
+      "enabled": "O",
+      "definition": "CREATE CONSTRAINT TRIGGER ledger_refund_obligation AFTER INSERT ON public.finance_ledgerposting DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION fcp_refund_obligation_complete()"
+    },
+    {
+      "name": "mock_fact_guard",
+      "table": "finance_mocktransaction",
+      "enabled": "O",
+      "definition": "CREATE TRIGGER mock_fact_guard BEFORE INSERT OR DELETE OR UPDATE ON public.finance_mocktransaction FOR EACH ROW EXECUTE FUNCTION fcp_mock_fact_guard()"
+    },
+    {
+      "name": "attempt_guard",
+      "table": "finance_paymentattempt",
+      "enabled": "O",
+      "definition": "CREATE TRIGGER attempt_guard BEFORE INSERT OR DELETE OR UPDATE ON public.finance_paymentattempt FOR EACH ROW EXECUTE FUNCTION fcp_attempt_guard()"
+    },
+    {
+      "name": "attempt_mock_choice_guard",
+      "table": "finance_paymentattempt",
+      "enabled": "O",
+      "definition": "CREATE TRIGGER attempt_mock_choice_guard BEFORE INSERT OR UPDATE ON public.finance_paymentattempt FOR EACH ROW EXECUTE FUNCTION fcp_mock_choice_guard()"
+    },
+    {
+      "name": "event_posting_complete",
+      "table": "finance_providerevent",
+      "enabled": "O",
+      "definition": "CREATE CONSTRAINT TRIGGER event_posting_complete AFTER INSERT ON public.finance_providerevent DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION fcp_event_posting_complete()"
+    },
+    {
+      "name": "provider_event_guard",
+      "table": "finance_providerevent",
+      "enabled": "O",
+      "definition": "CREATE TRIGGER provider_event_guard BEFORE INSERT ON public.finance_providerevent FOR EACH ROW EXECUTE FUNCTION fcp_provider_event_guard()"
+    },
+    {
+      "name": "provider_event_immutable",
+      "table": "finance_providerevent",
+      "enabled": "O",
+      "definition": "CREATE TRIGGER provider_event_immutable BEFORE DELETE OR UPDATE ON public.finance_providerevent FOR EACH ROW EXECUTE FUNCTION fcp_financial_immutable()"
+    },
+    {
+      "name": "refund_obligation_complete",
+      "table": "finance_refundobligation",
+      "enabled": "O",
+      "definition": "CREATE CONSTRAINT TRIGGER refund_obligation_complete AFTER INSERT OR UPDATE ON public.finance_refundobligation DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION fcp_refund_obligation_complete()"
+    },
+    {
+      "name": "refund_obligation_guard",
+      "table": "finance_refundobligation",
+      "enabled": "O",
+      "definition": "CREATE TRIGGER refund_obligation_guard BEFORE INSERT OR DELETE OR UPDATE ON public.finance_refundobligation FOR EACH ROW EXECUTE FUNCTION fcp_refund_obligation_guard()"
+    },
+    {
+      "name": "phase2_business_audit_guard",
+      "table": "security_audit_event",
+      "enabled": "O",
+      "definition": "CREATE TRIGGER phase2_business_audit_guard BEFORE INSERT OR DELETE OR UPDATE ON public.security_audit_event FOR EACH ROW EXECUTE FUNCTION fcp_phase2_audit_guard()"
+    }
+  ],
+  "read_only": "on",
+  "constraints": [
+    {
+      "kind": "c",
+      "name": "accounts_athleteprofile_participation_epoch_check",
+      "table": "accounts_athleteprofile",
+      "validated": true,
+      "definition": "CHECK ((participation_epoch >= 0))"
+    },
+    {
+      "kind": "p",
+      "name": "accounts_athleteprofile_pkey",
+      "table": "accounts_athleteprofile",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "kind": "f",
+      "name": "accounts_athleteprofile_user_id_46c5cd53_fk_accounts_user_id",
+      "table": "accounts_athleteprofile",
+      "validated": true,
+      "definition": "FOREIGN KEY (user_id) REFERENCES accounts_user(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "u",
+      "name": "accounts_athleteprofile_user_id_key",
+      "table": "accounts_athleteprofile",
+      "validated": true,
+      "definition": "UNIQUE (user_id)"
+    },
+    {
+      "kind": "c",
+      "name": "athlete_participation_valid",
+      "table": "accounts_athleteprofile",
+      "validated": true,
+      "definition": "CHECK (((participation_status)::text = ANY ((ARRAY['UNKNOWN'::character varying, 'ADULT_DECLARED'::character varying, 'UNDERAGE_DECLARED'::character varying])::text[])))"
+    },
+    {
+      "kind": "p",
+      "name": "accounts_coachprofile_pkey",
+      "table": "accounts_coachprofile",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "kind": "f",
+      "name": "accounts_coachprofile_user_id_9eec5bec_fk_accounts_user_id",
+      "table": "accounts_coachprofile",
+      "validated": true,
+      "definition": "FOREIGN KEY (user_id) REFERENCES accounts_user(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "u",
+      "name": "accounts_coachprofile_user_id_key",
+      "table": "accounts_coachprofile",
+      "validated": true,
+      "definition": "UNIQUE (user_id)"
+    },
+    {
+      "kind": "c",
+      "name": "accounts_user_admin_security_version_check",
+      "table": "accounts_user",
+      "validated": true,
+      "definition": "CHECK ((admin_security_version >= 0))"
+    },
+    {
+      "kind": "u",
+      "name": "accounts_user_email_key",
+      "table": "accounts_user",
+      "validated": true,
+      "definition": "UNIQUE (email)"
+    },
+    {
+      "kind": "c",
+      "name": "accounts_user_mfa_version_check",
+      "table": "accounts_user",
+      "validated": true,
+      "definition": "CHECK ((mfa_version >= 0))"
+    },
+    {
+      "kind": "u",
+      "name": "accounts_user_phone_key",
+      "table": "accounts_user",
+      "validated": true,
+      "definition": "UNIQUE (phone)"
+    },
+    {
+      "kind": "p",
+      "name": "accounts_user_pkey",
+      "table": "accounts_user",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "kind": "c",
+      "name": "user_category_flags",
+      "table": "accounts_user",
+      "validated": true,
+      "definition": "CHECK (((((account_category)::text = ANY ((ARRAY['ATHLETE'::character varying, 'COACH'::character varying])::text[])) AND (NOT is_staff) AND (NOT is_superuser)) OR (((account_category)::text = 'ADMINISTRATOR'::text) AND is_staff)))"
+    },
+    {
+      "kind": "c",
+      "name": "user_category_password",
+      "table": "accounts_user",
+      "validated": true,
+      "definition": "CHECK (((((account_category)::text = ANY ((ARRAY['ATHLETE'::character varying, 'COACH'::character varying])::text[])) AND ((password)::text ~~ '!%'::text)) OR (((account_category)::text = 'ADMINISTRATOR'::text) AND ((password)::text ~~ 'argon2$%'::text))))"
+    },
+    {
+      "kind": "c",
+      "name": "user_category_valid",
+      "table": "accounts_user",
+      "validated": true,
+      "definition": "CHECK (((account_category)::text = ANY ((ARRAY['ATHLETE'::character varying, 'COACH'::character varying, 'ADMINISTRATOR'::character varying])::text[])))"
+    },
+    {
+      "kind": "c",
+      "name": "user_display_name_length",
+      "table": "accounts_user",
+      "validated": true,
+      "definition": "CHECK ((((display_name)::text = ''::text) OR ((length((display_name)::text) >= 2) AND (length((display_name)::text) <= 80))))"
+    },
+    {
+      "kind": "c",
+      "name": "user_email_ascii_visible",
+      "table": "accounts_user",
+      "validated": true,
+      "definition": "CHECK ((((email)::text ~ '^[!-~]+$'::text) AND (NOT ((email)::text ~ '[^!-~]'::text))))"
+    },
+    {
+      "kind": "c",
+      "name": "user_email_lowercase",
+      "table": "accounts_user",
+      "validated": true,
+      "definition": "CHECK (((email)::text = lower((email)::text)))"
+    },
+    {
+      "kind": "c",
+      "name": "user_identity_proof_context",
+      "table": "accounts_user",
+      "validated": true,
+      "definition": "CHECK ((((demo_otp_confirmed_at IS NULL) AND (email IS NOT NULL) AND ((identity_kind)::text = 'EMAIL'::text) AND (phone IS NULL) AND (phone_verified_at IS NULL) AND (((account_category)::text = 'ADMINISTRATOR'::text) OR (email_verified_at IS NOT NULL))) OR (((account_category)::text = ANY ((ARRAY['ATHLETE'::character varying, 'COACH'::character varying])::text[])) AND (demo_otp_confirmed_at IS NOT NULL) AND (email IS NULL) AND (email_verified_at IS NULL) AND ((identity_kind)::text = 'PHONE_DEMO'::text) AND (phone IS NOT NULL) AND (phone_verified_at IS NULL))))"
+    },
+    {
+      "kind": "c",
+      "name": "user_phone_canonical",
+      "table": "accounts_user",
+      "validated": true,
+      "definition": "CHECK (((phone IS NULL) OR (((phone)::text ~ '^\\+989[0-9]{9}$'::text) AND (NOT (((phone)::text ~ '[^+0-9]'::text) AND (phone IS NOT NULL))))))"
+    },
+    {
+      "kind": "f",
+      "name": "accounts_user_groups_group_id_bd11a704_fk_auth_group_id",
+      "table": "accounts_user_groups",
+      "validated": true,
+      "definition": "FOREIGN KEY (group_id) REFERENCES auth_group(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "p",
+      "name": "accounts_user_groups_pkey",
+      "table": "accounts_user_groups",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "kind": "f",
+      "name": "accounts_user_groups_user_id_52b62117_fk_accounts_user_id",
+      "table": "accounts_user_groups",
+      "validated": true,
+      "definition": "FOREIGN KEY (user_id) REFERENCES accounts_user(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "u",
+      "name": "accounts_user_groups_user_id_group_id_59c0b32f_uniq",
+      "table": "accounts_user_groups",
+      "validated": true,
+      "definition": "UNIQUE (user_id, group_id)"
+    },
+    {
+      "kind": "f",
+      "name": "accounts_user_user_p_permission_id_113bb443_fk_auth_perm",
+      "table": "accounts_user_user_permissions",
+      "validated": true,
+      "definition": "FOREIGN KEY (permission_id) REFERENCES auth_permission(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "f",
+      "name": "accounts_user_user_p_user_id_e4f0a161_fk_accounts_",
+      "table": "accounts_user_user_permissions",
+      "validated": true,
+      "definition": "FOREIGN KEY (user_id) REFERENCES accounts_user(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "u",
+      "name": "accounts_user_user_permi_user_id_permission_id_2ab516c2_uniq",
+      "table": "accounts_user_user_permissions",
+      "validated": true,
+      "definition": "UNIQUE (user_id, permission_id)"
+    },
+    {
+      "kind": "p",
+      "name": "accounts_user_user_permissions_pkey",
+      "table": "accounts_user_user_permissions",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "kind": "u",
+      "name": "admin_one_totp_device",
+      "table": "admin_security_admintotpdevice",
+      "validated": true,
+      "definition": "UNIQUE (user_id)"
+    },
+    {
+      "kind": "f",
+      "name": "admin_security_admin_user_id_6b1741ff_fk_accounts_",
+      "table": "admin_security_admintotpdevice",
+      "validated": true,
+      "definition": "FOREIGN KEY (user_id) REFERENCES accounts_user(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "c",
+      "name": "admin_security_admintotpdevice_issued_mfa_version_check",
+      "table": "admin_security_admintotpdevice",
+      "validated": true,
+      "definition": "CHECK ((issued_mfa_version >= 0))"
+    },
+    {
+      "kind": "p",
+      "name": "admin_security_admintotpdevice_pkey",
+      "table": "admin_security_admintotpdevice",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "kind": "c",
+      "name": "admin_security_admintotpdevice_throttling_failure_count_check",
+      "table": "admin_security_admintotpdevice",
+      "validated": true,
+      "definition": "CHECK ((throttling_failure_count >= 0))"
+    },
+    {
+      "kind": "f",
+      "name": "admin_security_enrol_user_id_f98ab26d_fk_accounts_",
+      "table": "admin_security_enrollmentgrant",
+      "validated": true,
+      "definition": "FOREIGN KEY (user_id) REFERENCES accounts_user(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "c",
+      "name": "admin_security_enrollmentgrant_issued_mfa_version_check",
+      "table": "admin_security_enrollmentgrant",
+      "validated": true,
+      "definition": "CHECK ((issued_mfa_version >= 0))"
+    },
+    {
+      "kind": "p",
+      "name": "admin_security_enrollmentgrant_pkey",
+      "table": "admin_security_enrollmentgrant",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "kind": "u",
+      "name": "admin_security_enrollmentgrant_token_digest_key",
+      "table": "admin_security_enrollmentgrant",
+      "validated": true,
+      "definition": "UNIQUE (token_digest)"
+    },
+    {
+      "kind": "f",
+      "name": "admin_security_recov_user_id_d4ab88fb_fk_accounts_",
+      "table": "admin_security_recoverycode",
+      "validated": true,
+      "definition": "FOREIGN KEY (user_id) REFERENCES accounts_user(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "u",
+      "name": "admin_security_recoverycode_code_digest_key",
+      "table": "admin_security_recoverycode",
+      "validated": true,
+      "definition": "UNIQUE (code_digest)"
+    },
+    {
+      "kind": "c",
+      "name": "admin_security_recoverycode_issued_mfa_version_check",
+      "table": "admin_security_recoverycode",
+      "validated": true,
+      "definition": "CHECK ((issued_mfa_version >= 0))"
+    },
+    {
+      "kind": "p",
+      "name": "admin_security_recoverycode_pkey",
+      "table": "admin_security_recoverycode",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "kind": "c",
+      "name": "assessment_deleted_payload_absent",
+      "table": "assessments_assessmentsection",
+      "validated": true,
+      "definition": "CHECK (((deletion_effective_at IS NULL) OR ((draft_payload IS NULL) AND (shared_payload IS NULL))))"
+    },
+    {
+      "kind": "c",
+      "name": "assessment_encrypted_envelopes",
+      "table": "assessments_assessmentsection",
+      "validated": true,
+      "definition": "CHECK (((fcp_assessment_envelope_valid(draft_payload) IS TRUE) AND (fcp_assessment_envelope_valid(shared_payload) IS TRUE)))"
+    },
+    {
+      "kind": "c",
+      "name": "assessment_kind_valid",
+      "table": "assessments_assessmentsection",
+      "validated": true,
+      "definition": "CHECK (((kind)::text = ANY ((ARRAY['INITIAL'::character varying, 'SENSITIVE'::character varying])::text[])))"
+    },
+    {
+      "kind": "u",
+      "name": "assessment_one_section_kind",
+      "table": "assessments_assessmentsection",
+      "validated": true,
+      "definition": "UNIQUE (engagement_id, kind)"
+    },
+    {
+      "kind": "c",
+      "name": "assessment_schema_v1",
+      "table": "assessments_assessmentsection",
+      "validated": true,
+      "definition": "CHECK ((schema_version = 1))"
+    },
+    {
+      "kind": "f",
+      "name": "assessments_assessme_engagement_id_ab707087_fk_engagemen",
+      "table": "assessments_assessmentsection",
+      "validated": true,
+      "definition": "FOREIGN KEY (engagement_id) REFERENCES engagements_engagement(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "c",
+      "name": "assessments_assessmentsection_access_epoch_check",
+      "table": "assessments_assessmentsection",
+      "validated": true,
+      "definition": "CHECK ((access_epoch >= 0))"
+    },
+    {
+      "kind": "c",
+      "name": "assessments_assessmentsection_draft_revision_check",
+      "table": "assessments_assessmentsection",
+      "validated": true,
+      "definition": "CHECK ((draft_revision >= 0))"
+    },
+    {
+      "kind": "p",
+      "name": "assessments_assessmentsection_pkey",
+      "table": "assessments_assessmentsection",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "kind": "c",
+      "name": "assessments_assessmentsection_schema_version_check",
+      "table": "assessments_assessmentsection",
+      "validated": true,
+      "definition": "CHECK ((schema_version >= 0))"
+    },
+    {
+      "kind": "c",
+      "name": "assessments_assessmentsection_shared_revision_check",
+      "table": "assessments_assessmentsection",
+      "validated": true,
+      "definition": "CHECK ((shared_revision >= 0))"
+    },
+    {
+      "kind": "t",
+      "name": "section_consent_association_guard",
+      "table": "assessments_assessmentsection",
+      "validated": true,
+      "definition": "TRIGGER DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "f",
+      "name": "assessments_attachme_section_id_bf8d5ea3_fk_assessmen",
+      "table": "assessments_attachment",
+      "validated": true,
+      "definition": "FOREIGN KEY (section_id) REFERENCES assessments_assessmentsection(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "c",
+      "name": "assessments_attachment_access_epoch_check",
+      "table": "assessments_attachment",
+      "validated": true,
+      "definition": "CHECK ((access_epoch >= 0))"
+    },
+    {
+      "kind": "c",
+      "name": "assessments_attachment_content_revision_check",
+      "table": "assessments_attachment",
+      "validated": true,
+      "definition": "CHECK ((content_revision >= 0))"
+    },
+    {
+      "kind": "u",
+      "name": "assessments_attachment_object_key_key",
+      "table": "assessments_attachment",
+      "validated": true,
+      "definition": "UNIQUE (object_key)"
+    },
+    {
+      "kind": "p",
+      "name": "assessments_attachment_pkey",
+      "table": "assessments_attachment",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "kind": "c",
+      "name": "assessments_attachment_plaintext_bytes_check",
+      "table": "assessments_attachment",
+      "validated": true,
+      "definition": "CHECK ((plaintext_bytes >= 0))"
+    },
+    {
+      "kind": "c",
+      "name": "assessments_attachment_reserved_bytes_check",
+      "table": "assessments_attachment",
+      "validated": true,
+      "definition": "CHECK ((reserved_bytes >= 0))"
+    },
+    {
+      "kind": "c",
+      "name": "assessments_attachment_shared_revision_check",
+      "table": "assessments_attachment",
+      "validated": true,
+      "definition": "CHECK ((shared_revision >= 0))"
+    },
+    {
+      "kind": "c",
+      "name": "attachment_io_valid",
+      "table": "assessments_attachment",
+      "validated": true,
+      "definition": "CHECK (((io_state)::text = ANY ((ARRAY['STAGED'::character varying, 'UPLOADING'::character varying, 'UNCERTAIN'::character varying, 'SETTLED'::character varying])::text[])))"
+    },
+    {
+      "kind": "c",
+      "name": "attachment_media_valid",
+      "table": "assessments_attachment",
+      "validated": true,
+      "definition": "CHECK (((media_type)::text = ANY ((ARRAY['image/jpeg'::character varying, 'image/png'::character varying, 'application/pdf'::character varying])::text[])))"
+    },
+    {
+      "kind": "c",
+      "name": "attachment_ready_encrypted",
+      "table": "assessments_attachment",
+      "validated": true,
+      "definition": "CHECK (((NOT ((state)::text = ANY ((ARRAY['READY'::character varying, 'SHARED'::character varying, 'SUPERSEDED'::character varying])::text[]))) OR ((ciphertext_sha256 IS NOT NULL) AND ((encryption_kid)::text = 'data-v1'::text) AND (encryption_kid IS NOT NULL) AND ((io_state)::text = 'SETTLED'::text) AND (nonce IS NOT NULL))))"
+    },
+    {
+      "kind": "c",
+      "name": "attachment_retained_budget",
+      "table": "assessments_attachment",
+      "validated": true,
+      "definition": "CHECK ((((ciphertext_sha256 IS NULL) AND (deleted_at IS NOT NULL) AND (encryption_kid IS NULL) AND ((io_state)::text = 'SETTLED'::text) AND (nonce IS NULL) AND (physical_verified_at IS NOT NULL) AND (plaintext_bytes IS NULL) AND (reserved_bytes = 0) AND (shared_revision IS NULL) AND ((state)::text = 'DELETED'::text) AND (upload_digest IS NULL)) OR ((NOT ((state)::text = 'DELETED'::text)) AND (physical_verified_at IS NULL) AND (plaintext_bytes = reserved_bytes) AND (plaintext_bytes IS NOT NULL) AND (reserved_bytes > 0))))"
+    },
+    {
+      "kind": "c",
+      "name": "attachment_revision_positive",
+      "table": "assessments_attachment",
+      "validated": true,
+      "definition": "CHECK ((content_revision > 0))"
+    },
+    {
+      "kind": "c",
+      "name": "attachment_shared_binding",
+      "table": "assessments_attachment",
+      "validated": true,
+      "definition": "CHECK (((NOT ((state)::text = 'SHARED'::text)) OR (shared_revision IS NOT NULL)))"
+    },
+    {
+      "kind": "c",
+      "name": "attachment_shared_revision",
+      "table": "assessments_attachment",
+      "validated": true,
+      "definition": "CHECK (((shared_revision IS NULL) OR (shared_revision > 0)))"
+    },
+    {
+      "kind": "c",
+      "name": "attachment_size_max",
+      "table": "assessments_attachment",
+      "validated": true,
+      "definition": "CHECK ((reserved_bytes <= 10485760))"
+    },
+    {
+      "kind": "c",
+      "name": "attachment_state_valid",
+      "table": "assessments_attachment",
+      "validated": true,
+      "definition": "CHECK (((state)::text = ANY ((ARRAY['STAGED'::character varying, 'READY'::character varying, 'SHARED'::character varying, 'SUPERSEDED'::character varying, 'DELETE_PENDING'::character varying, 'DELETED'::character varying, 'FAILED'::character varying])::text[])))"
+    },
+    {
+      "kind": "f",
+      "name": "assessments_consentg_recipient_offering_i_99a36a03_fk_coaching_",
+      "table": "assessments_consentgrant",
+      "validated": true,
+      "definition": "FOREIGN KEY (recipient_offering_id) REFERENCES coaching_coachoffering(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "f",
+      "name": "assessments_consentg_section_id_5b387980_fk_assessmen",
+      "table": "assessments_consentgrant",
+      "validated": true,
+      "definition": "FOREIGN KEY (section_id) REFERENCES assessments_assessmentsection(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "c",
+      "name": "assessments_consentgrant_notice_version_check",
+      "table": "assessments_consentgrant",
+      "validated": true,
+      "definition": "CHECK ((notice_version >= 0))"
+    },
+    {
+      "kind": "p",
+      "name": "assessments_consentgrant_pkey",
+      "table": "assessments_consentgrant",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "kind": "c",
+      "name": "assessments_consentgrant_shared_revision_check",
+      "table": "assessments_consentgrant",
+      "validated": true,
+      "definition": "CHECK ((shared_revision >= 0))"
+    },
+    {
+      "kind": "t",
+      "name": "consent_association_guard",
+      "table": "assessments_consentgrant",
+      "validated": true,
+      "definition": "TRIGGER DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "c",
+      "name": "consent_revocation_consistent",
+      "table": "assessments_consentgrant",
+      "validated": true,
+      "definition": "CHECK (((((revocation_reason)::text = ''::text) AND (revoked_at IS NULL)) OR ((revoked_at IS NOT NULL) AND (NOT ((revocation_reason)::text = ''::text)))))"
+    },
+    {
+      "kind": "c",
+      "name": "consent_version_scope_valid",
+      "table": "assessments_consentgrant",
+      "validated": true,
+      "definition": "CHECK (((notice_version = 1) AND ((scope_code)::text = 'ENGAGEMENT_CURRENT_SECTION'::text) AND (shared_revision > 0)))"
+    },
+    {
+      "kind": "u",
+      "name": "auth_group_name_key",
+      "table": "auth_group",
+      "validated": true,
+      "definition": "UNIQUE (name)"
+    },
+    {
+      "kind": "p",
+      "name": "auth_group_pkey",
+      "table": "auth_group",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "kind": "f",
+      "name": "auth_group_permissio_permission_id_84c5c92e_fk_auth_perm",
+      "table": "auth_group_permissions",
+      "validated": true,
+      "definition": "FOREIGN KEY (permission_id) REFERENCES auth_permission(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "f",
+      "name": "auth_group_permissions_group_id_b120cbf9_fk_auth_group_id",
+      "table": "auth_group_permissions",
+      "validated": true,
+      "definition": "FOREIGN KEY (group_id) REFERENCES auth_group(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "u",
+      "name": "auth_group_permissions_group_id_permission_id_0cd325b0_uniq",
+      "table": "auth_group_permissions",
+      "validated": true,
+      "definition": "UNIQUE (group_id, permission_id)"
+    },
+    {
+      "kind": "p",
+      "name": "auth_group_permissions_pkey",
+      "table": "auth_group_permissions",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "kind": "f",
+      "name": "auth_permission_content_type_id_2f476e4b_fk_django_co",
+      "table": "auth_permission",
+      "validated": true,
+      "definition": "FOREIGN KEY (content_type_id) REFERENCES django_content_type(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "u",
+      "name": "auth_permission_content_type_id_codename_01ab375a_uniq",
+      "table": "auth_permission",
+      "validated": true,
+      "definition": "UNIQUE (content_type_id, codename)"
+    },
+    {
+      "kind": "p",
+      "name": "auth_permission_pkey",
+      "table": "auth_permission",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "kind": "f",
+      "name": "coaching_coachofferi_coach_profile_id_a795b7ae_fk_accounts_",
+      "table": "coaching_coachoffering",
+      "validated": true,
+      "definition": "FOREIGN KEY (coach_profile_id) REFERENCES accounts_coachprofile(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "c",
+      "name": "coaching_coachoffering_capacity_limit_check",
+      "table": "coaching_coachoffering",
+      "validated": true,
+      "definition": "CHECK ((capacity_limit >= 0))"
+    },
+    {
+      "kind": "u",
+      "name": "coaching_coachoffering_coach_profile_id_key",
+      "table": "coaching_coachoffering",
+      "validated": true,
+      "definition": "UNIQUE (coach_profile_id)"
+    },
+    {
+      "kind": "c",
+      "name": "coaching_coachoffering_occupied_count_check",
+      "table": "coaching_coachoffering",
+      "validated": true,
+      "definition": "CHECK ((occupied_count >= 0))"
+    },
+    {
+      "kind": "p",
+      "name": "coaching_coachoffering_pkey",
+      "table": "coaching_coachoffering",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "kind": "c",
+      "name": "coaching_coachoffering_revision_check",
+      "table": "coaching_coachoffering",
+      "validated": true,
+      "definition": "CHECK ((revision >= 0))"
+    },
+    {
+      "kind": "c",
+      "name": "offering_demo_provenance_present",
+      "table": "coaching_coachoffering",
+      "validated": true,
+      "definition": "CHECK (((NOT ((eligibility)::text = 'DEMO_ELIGIBLE'::text)) OR (((provenance_code)::text = 'DEMO_CONTROLLED'::text) AND (provisioned_at IS NOT NULL) AND (NOT ((provisioned_by)::text = ''::text)))))"
+    },
+    {
+      "kind": "c",
+      "name": "offering_eligibility_valid",
+      "table": "coaching_coachoffering",
+      "validated": true,
+      "definition": "CHECK (((eligibility)::text = ANY ((ARRAY['UNVERIFIED'::character varying, 'DEMO_ELIGIBLE'::character varying, 'REVOKED'::character varying])::text[])))"
+    },
+    {
+      "kind": "c",
+      "name": "offering_occupancy_bounded",
+      "table": "coaching_coachoffering",
+      "validated": true,
+      "definition": "CHECK ((occupied_count <= capacity_limit))"
+    },
+    {
+      "kind": "f",
+      "name": "coaching_servicepack_offering_id_dc14a958_fk_coaching_",
+      "table": "coaching_servicepackage",
+      "validated": true,
+      "definition": "FOREIGN KEY (offering_id) REFERENCES coaching_coachoffering(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "c",
+      "name": "coaching_servicepackage_duration_days_check",
+      "table": "coaching_servicepackage",
+      "validated": true,
+      "definition": "CHECK ((duration_days >= 0))"
+    },
+    {
+      "kind": "p",
+      "name": "coaching_servicepackage_pkey",
+      "table": "coaching_servicepackage",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "kind": "c",
+      "name": "coaching_servicepackage_revision_check",
+      "table": "coaching_servicepackage",
+      "validated": true,
+      "definition": "CHECK ((revision >= 0))"
+    },
+    {
+      "kind": "c",
+      "name": "coaching_servicepackage_revision_count_check",
+      "table": "coaching_servicepackage",
+      "validated": true,
+      "definition": "CHECK ((revision_count >= 0))"
+    },
+    {
+      "kind": "c",
+      "name": "package_duration_positive",
+      "table": "coaching_servicepackage",
+      "validated": true,
+      "definition": "CHECK ((duration_days > 0))"
+    },
+    {
+      "kind": "c",
+      "name": "package_service_valid",
+      "table": "coaching_servicepackage",
+      "validated": true,
+      "definition": "CHECK (((service_type)::text = ANY ((ARRAY['TRAINING'::character varying, 'NUTRITION'::character varying])::text[])))"
+    },
+    {
+      "kind": "c",
+      "name": "package_whole_toman_irr",
+      "table": "coaching_servicepackage",
+      "validated": true,
+      "definition": "CHECK (((price_irr > 0) AND (mod(price_irr, (10)::bigint) = 0)))"
+    },
+    {
+      "kind": "c",
+      "name": "django_admin_log_action_flag_check",
+      "table": "django_admin_log",
+      "validated": true,
+      "definition": "CHECK ((action_flag >= 0))"
+    },
+    {
+      "kind": "f",
+      "name": "django_admin_log_content_type_id_c4bce8eb_fk_django_co",
+      "table": "django_admin_log",
+      "validated": true,
+      "definition": "FOREIGN KEY (content_type_id) REFERENCES django_content_type(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "p",
+      "name": "django_admin_log_pkey",
+      "table": "django_admin_log",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "kind": "f",
+      "name": "django_admin_log_user_id_c564eba6_fk_accounts_user_id",
+      "table": "django_admin_log",
+      "validated": true,
+      "definition": "FOREIGN KEY (user_id) REFERENCES accounts_user(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "u",
+      "name": "django_content_type_app_label_model_76bd3d3b_uniq",
+      "table": "django_content_type",
+      "validated": true,
+      "definition": "UNIQUE (app_label, model)"
+    },
+    {
+      "kind": "p",
+      "name": "django_content_type_pkey",
+      "table": "django_content_type",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "kind": "p",
+      "name": "django_migrations_pkey",
+      "table": "django_migrations",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "kind": "p",
+      "name": "django_session_pkey",
+      "table": "django_session",
+      "validated": true,
+      "definition": "PRIMARY KEY (session_key)"
+    },
+    {
+      "kind": "u",
+      "name": "command_actor_operation_key_unique",
+      "table": "engagements_commandreceipt",
+      "validated": true,
+      "definition": "UNIQUE NULLS NOT DISTINCT (actor_user_id, operation, request_key)"
+    },
+    {
+      "kind": "c",
+      "name": "command_operation_valid",
+      "table": "engagements_commandreceipt",
+      "validated": true,
+      "definition": "CHECK (((operation)::text = ANY ((ARRAY['UPDATE_COACH_PROFILE'::character varying, 'PROVISION_COACH'::character varying, 'REVOKE_COACH'::character varying, 'CREATE_PACKAGE'::character varying, 'UPDATE_PACKAGE'::character varying, 'UPDATE_CAPACITY'::character varying, 'SUBMIT_REQUEST'::character varying, 'ACCEPT_REQUEST'::character varying, 'REJECT_REQUEST'::character varying, 'WITHDRAW_REQUEST'::character varying, 'CANCEL_ENGAGEMENT'::character varying, 'EXPIRE_ENGAGEMENT'::character varying, 'UPDATE_ASSESSMENT'::character varying, 'SHARE_ASSESSMENT'::character varying, 'WITHDRAW_CONSENT'::character varying, 'DELETE_ASSESSMENT'::character varying, 'CREATE_PAYMENT'::character varying, 'VERIFY_PAYMENT'::character varying, 'VERIFY_REFUND'::character varying, 'CHANGE_ELIGIBILITY'::character varying, 'UPLOAD_ATTACHMENT'::character varying, 'DELETE_ATTACHMENT'::character varying])::text[])))"
+    },
+    {
+      "kind": "c",
+      "name": "command_success_status",
+      "table": "engagements_commandreceipt",
+      "validated": true,
+      "definition": "CHECK (((status_code >= 200) AND (status_code <= 299)))"
+    },
+    {
+      "kind": "f",
+      "name": "engagements_commandr_actor_user_id_afc7067c_fk_accounts_",
+      "table": "engagements_commandreceipt",
+      "validated": true,
+      "definition": "FOREIGN KEY (actor_user_id) REFERENCES accounts_user(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "p",
+      "name": "engagements_commandreceipt_pkey",
+      "table": "engagements_commandreceipt",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "kind": "c",
+      "name": "engagements_commandreceipt_status_code_check",
+      "table": "engagements_commandreceipt",
+      "validated": true,
+      "definition": "CHECK ((status_code >= 0))"
+    },
+    {
+      "kind": "t",
+      "name": "accepted_invoice_guard",
+      "table": "engagements_engagement",
+      "validated": true,
+      "definition": "TRIGGER DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "c",
+      "name": "engagement_closure_coherent",
+      "table": "engagements_engagement",
+      "validated": true,
+      "definition": "CHECK ((((closed_at IS NOT NULL) AND ((closure_reason)::text = ANY ((ARRAY['ATHLETE_WITHDRAWAL'::character varying, 'COACH_REJECTION'::character varying, 'PARTY_CANCELLATION'::character varying, 'ESSENTIAL_CONSENT_WITHDRAWN'::character varying, 'ATHLETE_INACTIVE'::character varying, 'COACH_INACTIVE'::character varying, 'COACH_ELIGIBILITY_REVOKED'::character varying, 'UNDERAGE_DISCOVERED'::character varying, 'RESPONSE_DEADLINE'::character varying, 'PAYMENT_DEADLINE'::character varying, 'TERM_UNFULFILLED'::character varying])::text[])) AND ((state)::text = ANY ((ARRAY['REJECTED'::character varying, 'RESPONSE_EXPIRED'::character varying, 'PAYMENT_EXPIRED'::character varying, 'CANCELLED'::character varying, 'UNFULFILLED'::character varying])::text[]))) OR ((closed_at IS NULL) AND ((closure_reason)::text = ''::text) AND ((state)::text = ANY ((ARRAY['REQUESTED'::character varying, 'ACCEPTED'::character varying, 'ACTIVE'::character varying])::text[])))))"
+    },
+    {
+      "kind": "t",
+      "name": "engagement_financial_guard",
+      "table": "engagements_engagement",
+      "validated": true,
+      "definition": "TRIGGER DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "t",
+      "name": "engagement_package_guard",
+      "table": "engagements_engagement",
+      "validated": true,
+      "definition": "TRIGGER DEFERRABLE"
+    },
+    {
+      "kind": "c",
+      "name": "engagement_service_valid",
+      "table": "engagements_engagement",
+      "validated": true,
+      "definition": "CHECK (((service_type)::text = ANY ((ARRAY['TRAINING'::character varying, 'NUTRITION'::character varying])::text[])))"
+    },
+    {
+      "kind": "c",
+      "name": "engagement_state_valid",
+      "table": "engagements_engagement",
+      "validated": true,
+      "definition": "CHECK (((state)::text = ANY ((ARRAY['REQUESTED'::character varying, 'ACCEPTED'::character varying, 'ACTIVE'::character varying, 'REJECTED'::character varying, 'RESPONSE_EXPIRED'::character varying, 'PAYMENT_EXPIRED'::character varying, 'CANCELLED'::character varying, 'UNFULFILLED'::character varying])::text[])))"
+    },
+    {
+      "kind": "c",
+      "name": "engagement_terms_positive",
+      "table": "engagements_engagement",
+      "validated": true,
+      "definition": "CHECK (((duration_days > 0) AND (price_irr > 0)))"
+    },
+    {
+      "kind": "f",
+      "name": "engagements_engageme_athlete_profile_id_e2bc68a4_fk_accounts_",
+      "table": "engagements_engagement",
+      "validated": true,
+      "definition": "FOREIGN KEY (athlete_profile_id) REFERENCES accounts_athleteprofile(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "f",
+      "name": "engagements_engageme_offering_id_e1fb8d2b_fk_coaching_",
+      "table": "engagements_engagement",
+      "validated": true,
+      "definition": "FOREIGN KEY (offering_id) REFERENCES coaching_coachoffering(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "f",
+      "name": "engagements_engageme_package_id_58813f30_fk_coaching_",
+      "table": "engagements_engagement",
+      "validated": true,
+      "definition": "FOREIGN KEY (package_id) REFERENCES coaching_servicepackage(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "c",
+      "name": "engagements_engagement_access_epoch_check",
+      "table": "engagements_engagement",
+      "validated": true,
+      "definition": "CHECK ((access_epoch >= 0))"
+    },
+    {
+      "kind": "c",
+      "name": "engagements_engagement_duration_days_check",
+      "table": "engagements_engagement",
+      "validated": true,
+      "definition": "CHECK ((duration_days >= 0))"
+    },
+    {
+      "kind": "p",
+      "name": "engagements_engagement_pkey",
+      "table": "engagements_engagement",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "kind": "c",
+      "name": "engagements_engagement_revision_count_check",
+      "table": "engagements_engagement",
+      "validated": true,
+      "definition": "CHECK ((revision_count >= 0))"
+    },
+    {
+      "kind": "c",
+      "name": "engagements_engagement_version_check",
+      "table": "engagements_engagement",
+      "validated": true,
+      "definition": "CHECK ((version >= 0))"
+    },
+    {
+      "kind": "c",
+      "name": "engagements_workitem_attempts_check",
+      "table": "engagements_workitem",
+      "validated": true,
+      "definition": "CHECK ((attempts >= 0))"
+    },
+    {
+      "kind": "u",
+      "name": "engagements_workitem_dedupe_key_key",
+      "table": "engagements_workitem",
+      "validated": true,
+      "definition": "UNIQUE (dedupe_key)"
+    },
+    {
+      "kind": "p",
+      "name": "engagements_workitem_pkey",
+      "table": "engagements_workitem",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "kind": "c",
+      "name": "work_completion_consistent",
+      "table": "engagements_workitem",
+      "validated": true,
+      "definition": "CHECK ((((completed_at IS NOT NULL) AND ((state)::text = 'DONE'::text)) OR ((NOT ((state)::text = 'DONE'::text)) AND (completed_at IS NULL))))"
+    },
+    {
+      "kind": "c",
+      "name": "work_kind_valid",
+      "table": "engagements_workitem",
+      "validated": true,
+      "definition": "CHECK (((kind)::text = ANY ((ARRAY['EXPIRE_ENGAGEMENT'::character varying, 'VERIFY_PAYMENT'::character varying, 'REFUND'::character varying, 'DELETE_SCOPE'::character varying, 'EXPIRE_RETENTION'::character varying, 'CLEAN_ORPHAN'::character varying, 'CHECK_CONSISTENCY'::character varying])::text[])))"
+    },
+    {
+      "kind": "c",
+      "name": "work_state_valid",
+      "table": "engagements_workitem",
+      "validated": true,
+      "definition": "CHECK (((state)::text = ANY ((ARRAY['PENDING'::character varying, 'RUNNING'::character varying, 'RETRY'::character varying, 'DONE'::character varying, 'BLOCKED'::character varying])::text[])))"
+    },
+    {
+      "kind": "f",
+      "name": "finance_invoice_engagement_id_f371d77d_fk_engagemen",
+      "table": "finance_invoice",
+      "validated": true,
+      "definition": "FOREIGN KEY (engagement_id) REFERENCES engagements_engagement(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "u",
+      "name": "finance_invoice_engagement_id_key",
+      "table": "finance_invoice",
+      "validated": true,
+      "definition": "UNIQUE (engagement_id)"
+    },
+    {
+      "kind": "p",
+      "name": "finance_invoice_pkey",
+      "table": "finance_invoice",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "kind": "f",
+      "name": "finance_invoice_primary_charge_event_44fb91d3_fk_finance_p",
+      "table": "finance_invoice",
+      "validated": true,
+      "definition": "FOREIGN KEY (primary_charge_event_id) REFERENCES finance_providerevent(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "u",
+      "name": "finance_invoice_primary_charge_event_id_key",
+      "table": "finance_invoice",
+      "validated": true,
+      "definition": "UNIQUE (primary_charge_event_id)"
+    },
+    {
+      "kind": "c",
+      "name": "invoice_currency_irr",
+      "table": "finance_invoice",
+      "validated": true,
+      "definition": "CHECK (((currency)::text = 'IRR'::text))"
+    },
+    {
+      "kind": "c",
+      "name": "invoice_whole_toman_amount",
+      "table": "finance_invoice",
+      "validated": true,
+      "definition": "CHECK (((amount_irr > 0) AND (mod(amount_irr, (10)::bigint) = 0)))"
+    },
+    {
+      "kind": "f",
+      "name": "finance_ledgerpostin_provider_event_id_9079edaa_fk_finance_p",
+      "table": "finance_ledgerposting",
+      "validated": true,
+      "definition": "FOREIGN KEY (provider_event_id) REFERENCES finance_providerevent(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "f",
+      "name": "finance_ledgerpostin_source_charge_event__cf629f5e_fk_finance_p",
+      "table": "finance_ledgerposting",
+      "validated": true,
+      "definition": "FOREIGN KEY (source_charge_event_id) REFERENCES finance_providerevent(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "u",
+      "name": "finance_ledgerposting_business_key_key",
+      "table": "finance_ledgerposting",
+      "validated": true,
+      "definition": "UNIQUE (business_key)"
+    },
+    {
+      "kind": "f",
+      "name": "finance_ledgerposting_invoice_id_a9f63460_fk_finance_invoice_id",
+      "table": "finance_ledgerposting",
+      "validated": true,
+      "definition": "FOREIGN KEY (invoice_id) REFERENCES finance_invoice(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "p",
+      "name": "finance_ledgerposting_pkey",
+      "table": "finance_ledgerposting",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "kind": "c",
+      "name": "ledger_allowed_transfer",
+      "table": "finance_ledgerposting",
+      "validated": true,
+      "definition": "CHECK (((((from_bucket)::text = 'PROVIDER_CLEARING'::text) AND ((kind)::text = 'CAPTURE_HOLD'::text) AND ((to_bucket)::text = 'ESCROW_HELD'::text)) OR (((from_bucket)::text = 'PROVIDER_CLEARING'::text) AND ((kind)::text = 'CAPTURE_REFUND_DUE'::text) AND ((to_bucket)::text = 'REFUND_DUE'::text)) OR (((from_bucket)::text = 'ESCROW_HELD'::text) AND ((kind)::text = 'HOLD_TO_REFUND_DUE'::text) AND ((to_bucket)::text = 'REFUND_DUE'::text)) OR (((from_bucket)::text = 'REFUND_DUE'::text) AND ((kind)::text = 'REFUND_CONFIRMED'::text) AND ((to_bucket)::text = 'PROVIDER_RETURNED'::text))))"
+    },
+    {
+      "kind": "c",
+      "name": "ledger_positive_amount",
+      "table": "finance_ledgerposting",
+      "validated": true,
+      "definition": "CHECK ((amount_irr > 0))"
+    },
+    {
+      "kind": "t",
+      "name": "ledger_refund_obligation",
+      "table": "finance_ledgerposting",
+      "validated": true,
+      "definition": "TRIGGER DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "f",
+      "name": "finance_mocktransact_parent_charge_id_e4180231_fk_finance_m",
+      "table": "finance_mocktransaction",
+      "validated": true,
+      "definition": "FOREIGN KEY (parent_charge_id) REFERENCES finance_mocktransaction(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "p",
+      "name": "finance_mocktransaction_pkey",
+      "table": "finance_mocktransaction",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "kind": "c",
+      "name": "mock_confirmation_coherent",
+      "table": "finance_mocktransaction",
+      "validated": true,
+      "definition": "CHECK ((((confirmed_at IS NOT NULL) AND ((status)::text = 'SUCCESS'::text)) OR ((NOT ((status)::text = 'SUCCESS'::text)) AND (confirmed_at IS NULL))))"
+    },
+    {
+      "kind": "u",
+      "name": "mock_kind_merchant_key_unique",
+      "table": "finance_mocktransaction",
+      "validated": true,
+      "definition": "UNIQUE (kind, merchant_request_key)"
+    },
+    {
+      "kind": "c",
+      "name": "mock_kind_valid",
+      "table": "finance_mocktransaction",
+      "validated": true,
+      "definition": "CHECK (((kind)::text = ANY ((ARRAY['CHARGE'::character varying, 'REFUND'::character varying])::text[])))"
+    },
+    {
+      "kind": "c",
+      "name": "mock_parent_kind_coherent",
+      "table": "finance_mocktransaction",
+      "validated": true,
+      "definition": "CHECK (((((kind)::text = 'CHARGE'::text) AND (parent_charge_id IS NULL)) OR (((kind)::text = 'REFUND'::text) AND (parent_charge_id IS NOT NULL))))"
+    },
+    {
+      "kind": "c",
+      "name": "mock_positive_irr_amount",
+      "table": "finance_mocktransaction",
+      "validated": true,
+      "definition": "CHECK (((amount_irr > 0) AND ((currency)::text = 'IRR'::text)))"
+    },
+    {
+      "kind": "c",
+      "name": "mock_status_valid",
+      "table": "finance_mocktransaction",
+      "validated": true,
+      "definition": "CHECK (((status)::text = ANY ((ARRAY['PENDING'::character varying, 'SUCCESS'::character varying, 'FAILED'::character varying, 'CANCELLED'::character varying])::text[])))"
+    },
+    {
+      "kind": "u",
+      "name": "attempt_invoice_request_unique",
+      "table": "finance_paymentattempt",
+      "validated": true,
+      "definition": "UNIQUE (invoice_id, request_key)"
+    },
+    {
+      "kind": "c",
+      "name": "attempt_status_valid",
+      "table": "finance_paymentattempt",
+      "validated": true,
+      "definition": "CHECK (((status)::text = ANY ((ARRAY['CREATED'::character varying, 'PENDING'::character varying, 'FAILED'::character varying, 'CANCELLED'::character varying, 'CONFIRMED'::character varying])::text[])))"
+    },
+    {
+      "kind": "f",
+      "name": "finance_paymentattem_invoice_id_984cd20a_fk_finance_i",
+      "table": "finance_paymentattempt",
+      "validated": true,
+      "definition": "FOREIGN KEY (invoice_id) REFERENCES finance_invoice(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "p",
+      "name": "finance_paymentattempt_pkey",
+      "table": "finance_paymentattempt",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "kind": "u",
+      "name": "finance_paymentattempt_provider_request_key_key",
+      "table": "finance_paymentattempt",
+      "validated": true,
+      "definition": "UNIQUE (provider_request_key)"
+    },
+    {
+      "kind": "c",
+      "name": "event_disposition_valid",
+      "table": "finance_providerevent",
+      "validated": true,
+      "definition": "CHECK (((disposition)::text = ANY ((ARRAY['NORMAL'::character varying, 'REFUND_ONLY'::character varying])::text[])))"
+    },
+    {
+      "kind": "c",
+      "name": "event_kind_origin_valid",
+      "table": "finance_providerevent",
+      "validated": true,
+      "definition": "CHECK ((((charge_event_id IS NULL) AND ((event_kind)::text = 'CHARGE_CONFIRMED'::text)) OR ((charge_event_id IS NOT NULL) AND ((disposition)::text = 'NORMAL'::text) AND ((event_kind)::text = 'REFUND_CONFIRMED'::text))))"
+    },
+    {
+      "kind": "c",
+      "name": "event_positive_irr_amount",
+      "table": "finance_providerevent",
+      "validated": true,
+      "definition": "CHECK (((amount_irr > 0) AND ((currency)::text = 'IRR'::text)))"
+    },
+    {
+      "kind": "t",
+      "name": "event_posting_complete",
+      "table": "finance_providerevent",
+      "validated": true,
+      "definition": "TRIGGER DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "f",
+      "name": "finance_providereven_attempt_id_8a826a34_fk_finance_p",
+      "table": "finance_providerevent",
+      "validated": true,
+      "definition": "FOREIGN KEY (attempt_id) REFERENCES finance_paymentattempt(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "f",
+      "name": "finance_providereven_charge_event_id_f5778079_fk_finance_p",
+      "table": "finance_providerevent",
+      "validated": true,
+      "definition": "FOREIGN KEY (charge_event_id) REFERENCES finance_providerevent(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "f",
+      "name": "finance_providerevent_invoice_id_72e44eea_fk_finance_invoice_id",
+      "table": "finance_providerevent",
+      "validated": true,
+      "definition": "FOREIGN KEY (invoice_id) REFERENCES finance_invoice(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "p",
+      "name": "finance_providerevent_pkey",
+      "table": "finance_providerevent",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "kind": "u",
+      "name": "finance_providerevent_provider_transaction_id_key",
+      "table": "finance_providerevent",
+      "validated": true,
+      "definition": "UNIQUE (provider_transaction_id)"
+    },
+    {
+      "kind": "f",
+      "name": "finance_refundobliga_charge_event_id_9d099973_fk_finance_p",
+      "table": "finance_refundobligation",
+      "validated": true,
+      "definition": "FOREIGN KEY (charge_event_id) REFERENCES finance_providerevent(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "f",
+      "name": "finance_refundobliga_confirmed_event_id_8034b747_fk_finance_p",
+      "table": "finance_refundobligation",
+      "validated": true,
+      "definition": "FOREIGN KEY (confirmed_event_id) REFERENCES finance_providerevent(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "f",
+      "name": "finance_refundobliga_invoice_id_91ae2735_fk_finance_i",
+      "table": "finance_refundobligation",
+      "validated": true,
+      "definition": "FOREIGN KEY (invoice_id) REFERENCES finance_invoice(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "u",
+      "name": "finance_refundobligation_charge_event_id_key",
+      "table": "finance_refundobligation",
+      "validated": true,
+      "definition": "UNIQUE (charge_event_id)"
+    },
+    {
+      "kind": "u",
+      "name": "finance_refundobligation_confirmed_event_id_key",
+      "table": "finance_refundobligation",
+      "validated": true,
+      "definition": "UNIQUE (confirmed_event_id)"
+    },
+    {
+      "kind": "p",
+      "name": "finance_refundobligation_pkey",
+      "table": "finance_refundobligation",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "kind": "u",
+      "name": "finance_refundobligation_provider_request_key_key",
+      "table": "finance_refundobligation",
+      "validated": true,
+      "definition": "UNIQUE (provider_request_key)"
+    },
+    {
+      "kind": "c",
+      "name": "refund_confirmation_coherent",
+      "table": "finance_refundobligation",
+      "validated": true,
+      "definition": "CHECK ((((confirmed_event_id IS NOT NULL) AND ((state)::text = 'CONFIRMED'::text)) OR ((confirmed_event_id IS NULL) AND ((state)::text = ANY ((ARRAY['PENDING'::character varying, 'RUNNING'::character varying])::text[])))))"
+    },
+    {
+      "kind": "t",
+      "name": "refund_obligation_complete",
+      "table": "finance_refundobligation",
+      "validated": true,
+      "definition": "TRIGGER DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "c",
+      "name": "refund_positive_amount",
+      "table": "finance_refundobligation",
+      "validated": true,
+      "definition": "CHECK ((amount_irr > 0))"
+    },
+    {
+      "kind": "c",
+      "name": "refund_state_valid",
+      "table": "finance_refundobligation",
+      "validated": true,
+      "definition": "CHECK (((state)::text = ANY ((ARRAY['PENDING'::character varying, 'RUNNING'::character varying, 'CONFIRMED'::character varying])::text[])))"
+    },
+    {
+      "kind": "c",
+      "name": "otp_channel_contact_delivery",
+      "table": "public_auth_otpchallenge",
+      "validated": true,
+      "definition": "CHECK (((((channel)::text = 'EMAIL'::text) AND (email IS NOT NULL) AND (phone IS NULL)) OR (((channel)::text = 'PHONE_DEMO'::text) AND (delivery_attempts = 0) AND ((delivery_status)::text = ANY ((ARRAY['SUPPRESSED'::character varying, 'INVALIDATED'::character varying, 'EXPIRED'::character varying])::text[])) AND (email IS NULL) AND (lease_until IS NULL) AND (mail_payload_ciphertext IS NULL) AND (phone IS NOT NULL) AND ((phone)::text ~ '^\\+989[0-9]{9}$'::text) AND (NOT (((phone)::text ~ '[^+0-9]'::text) AND (phone IS NOT NULL))))))"
+    },
+    {
+      "kind": "c",
+      "name": "otp_delivery_state",
+      "table": "public_auth_otpchallenge",
+      "validated": true,
+      "definition": "CHECK (((delivery_status)::text = ANY ((ARRAY['PENDING'::character varying, 'LEASED'::character varying, 'SENT'::character varying, 'SUPPRESSED'::character varying, 'FAILED'::character varying, 'EXPIRED'::character varying, 'INVALIDATED'::character varying])::text[])))"
+    },
+    {
+      "kind": "c",
+      "name": "otp_expiry_after_creation",
+      "table": "public_auth_otpchallenge",
+      "validated": true,
+      "definition": "CHECK ((expires_at > created_at))"
+    },
+    {
+      "kind": "c",
+      "name": "otp_max_delivery_attempts",
+      "table": "public_auth_otpchallenge",
+      "validated": true,
+      "definition": "CHECK ((delivery_attempts <= 3))"
+    },
+    {
+      "kind": "c",
+      "name": "otp_max_failures",
+      "table": "public_auth_otpchallenge",
+      "validated": true,
+      "definition": "CHECK ((failed_attempts <= 5))"
+    },
+    {
+      "kind": "c",
+      "name": "otp_purpose_context",
+      "table": "public_auth_otpchallenge",
+      "validated": true,
+      "definition": "CHECK (((((purpose)::text = 'REGISTRATION'::text) AND ((selected_category)::text = ANY ((ARRAY['ATHLETE'::character varying, 'COACH'::character varying])::text[])) AND (selected_category IS NOT NULL) AND (subject_user_id IS NULL)) OR (((purpose)::text = 'LOGIN'::text) AND (selected_category IS NULL))))"
+    },
+    {
+      "kind": "f",
+      "name": "public_auth_otpchall_subject_user_id_b30577d3_fk_accounts_",
+      "table": "public_auth_otpchallenge",
+      "validated": true,
+      "definition": "FOREIGN KEY (subject_user_id) REFERENCES accounts_user(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "c",
+      "name": "public_auth_otpchallenge_delivery_attempts_check",
+      "table": "public_auth_otpchallenge",
+      "validated": true,
+      "definition": "CHECK ((delivery_attempts >= 0))"
+    },
+    {
+      "kind": "c",
+      "name": "public_auth_otpchallenge_failed_attempts_check",
+      "table": "public_auth_otpchallenge",
+      "validated": true,
+      "definition": "CHECK ((failed_attempts >= 0))"
+    },
+    {
+      "kind": "p",
+      "name": "public_auth_otpchallenge_pkey",
+      "table": "public_auth_otpchallenge",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "kind": "p",
+      "name": "public_auth_publicsession_pkey",
+      "table": "public_auth_publicsession",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "kind": "u",
+      "name": "public_auth_publicsession_refresh_digest_key",
+      "table": "public_auth_publicsession",
+      "validated": true,
+      "definition": "UNIQUE (refresh_digest)"
+    },
+    {
+      "kind": "f",
+      "name": "public_auth_publicsession_user_id_194608ff_fk_accounts_user_id",
+      "table": "public_auth_publicsession",
+      "validated": true,
+      "definition": "FOREIGN KEY (user_id) REFERENCES accounts_user(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "c",
+      "name": "public_session_expiry_after_creation",
+      "table": "public_auth_publicsession",
+      "validated": true,
+      "definition": "CHECK ((expires_at > created_at))"
+    },
+    {
+      "kind": "f",
+      "name": "security_audit_event_actor_user_id_5868a363_fk_accounts_user_id",
+      "table": "security_audit_event",
+      "validated": true,
+      "definition": "FOREIGN KEY (actor_user_id) REFERENCES accounts_user(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "f",
+      "name": "security_audit_event_administrator_actor__5859d454_fk_accounts_",
+      "table": "security_audit_event",
+      "validated": true,
+      "definition": "FOREIGN KEY (administrator_actor_id) REFERENCES accounts_user(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "kind": "p",
+      "name": "security_audit_event_pkey",
+      "table": "security_audit_event",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "kind": "f",
+      "name": "security_audit_event_target_id_2bfff1c9_fk_accounts_user_id",
+      "table": "security_audit_event",
+      "validated": true,
+      "definition": "FOREIGN KEY (target_id) REFERENCES accounts_user(id) DEFERRABLE INITIALLY DEFERRED"
+    }
+  ],
+  "observed_utc": "2026-12-03T18:46:13.950169+00:00",
+  "source_commit": "3de1347bd3cb4456346102cbce83d85496ccc3a2",
+  "application_rows_exported": false
+}

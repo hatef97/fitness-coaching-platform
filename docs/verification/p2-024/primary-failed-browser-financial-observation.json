@@ -1,0 +1,46 @@
+{
+  "work": [
+    {
+      "kind": "VERIFY_PAYMENT",
+      "state": "DONE",
+      "last_error_code": "",
+      "count": 1
+    },
+    {
+      "kind": "CLEAN_ORPHAN",
+      "state": "DONE",
+      "last_error_code": "",
+      "count": 1
+    },
+    {
+      "kind": "EXPIRE_ENGAGEMENT",
+      "state": "PENDING",
+      "last_error_code": "",
+      "count": 3
+    },
+    {
+      "kind": "REFUND",
+      "state": "DONE",
+      "last_error_code": "",
+      "count": 1
+    },
+    {
+      "kind": "EXPIRE_RETENTION",
+      "state": "PENDING",
+      "last_error_code": "",
+      "count": 1
+    },
+    {
+      "kind": "DELETE_SCOPE",
+      "state": "DONE",
+      "last_error_code": "",
+      "count": 1
+    }
+  ],
+  "refunds": [
+    {
+      "state": "CONFIRMED",
+      "count": 1
+    }
+  ]
+}

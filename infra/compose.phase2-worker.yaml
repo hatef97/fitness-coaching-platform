@@ -1,0 +1,12 @@
+# The existing singleton command, not a separate queue/framework or operator.
+# Include after the Phase2 test/storage/browser files. Stop for browser fixtures
+# that deliberately observe pending work; backup maintenance stops/restores it.
+services:
+  phase2_worker:
+    profiles: [demo-worker]
+    extends: {file: compose.phase2-browser.yaml, service: backend_browser}
+    command: ["python", "manage.py", "run_phase2_work"]
+    healthcheck: {disable: true}
+    read_only: true
+    mem_limit: 192m
+    restart: unless-stopped

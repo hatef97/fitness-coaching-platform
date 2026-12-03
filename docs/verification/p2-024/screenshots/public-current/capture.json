@@ -1,0 +1,10 @@
+{
+  "observedUTC": "2026-12-03T22:49:21.538Z",
+  "paths": [
+    "http://localhost:8087/coaches",
+    "http://localhost:8087/coaches/b0230b59-bcc7-4aab-833d-3e7967b680cb"
+  ],
+  "syntheticOnly": true,
+  "authenticationUsed": false,
+  "processing": "original browser screenshot, no pixel editing"
+}

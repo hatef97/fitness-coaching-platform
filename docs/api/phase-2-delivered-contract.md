@@ -1,5 +1,23 @@
 # Phase2 delivered API increments
 
+**Current cumulative delivery2026-12-03:** P2-001–023 reviewed complete. [Actual generated OpenAPI](phase-2-openapi.json) was fetched from the production-built guarded phone application;46 paths, titlePhase2/version0.2.0-candidate, [source/runtime/hash receipt](../verification/p2-024/current-runtime-and-openapi.json). This does not establish stable release/human approval. The incremental sections below retain their original dates/future-stage wording as history; current [architecture](../architecture/phase-2-delivered-architecture.md), [SRS](../specifications/phase-2-srs-delivered.md), [full schema](../database/phase-2-physical-erd.md) and [demonstration](../demo/phase-2-professor-demonstration.md) consolidate delivered behavior.
+
+## Cumulative API conventions
+
+All product routes remain under `/api/v1/`. Public Coach/package reads are anonymous; other product operations use the existing memory-only Bearer/current PostgreSQL session. Unsafe browser operations additionally enforce CSRF. Domain-changing commands use UUID `Idempotency-Key` and expected revisions where required; an access-grant is a read capability, not a business mutation. Foreign resource identifiers are not an ownership bypass.400validation,401authentication,403currentpermission/consent,404unrelated/missing resource,409stale/conflictingcommand/state,410expiredretention,413size,429limits and503unavailable/pendingoperationalreadiness remain truthful structured API errors. Exact response bodies/error codes and request serializers are in the generated schema and owning implementation below; statuses are not interchangeable retry instructions.
+
+| Area | Actual route families / boundary |
+| --- | --- |
+| Public offerings | `/coaches/`, `/coaches/{id}/`, public Coach packages; current eligible available offerings only |
+| Coach management | own professional-profile, packages and capacity; Coach role/ownership, exact integer price and safe occupancy constraints |
+| Engagements | Athlete/Coach lists, detail, request submission, accept/reject/withdraw/cancel, invoice/financial summary; canonical transition guards/deadlines/snapshots |
+| Finance | engagement payment-attempts, attempt detail/mock-outcome/verify, financial-history/refunds; actual verified local Mock/immutable history, no ledger CRUD/payout |
+| Assessments | INITIAL/SENSITIVE read/draft/share/withdraw-consent/delete/optional-field delete/deletion-status; ownership/current state/version/consent/retention |
+| Files | engagement assessment-files, file status/delete/access-grant/content; authenticated signed application URI, no object URL, current reauthorization on every new request |
+| Administration and operations | Existing secured `/admin/` explicitly permission-controlled read-only commercial/financial/nonmedical audit; no private payloads. Maintenance/backup/restore are guarded local commands, not generic HTTP CRUD. |
+
+`/api/schema/` and `/api/docs/` are local nonproduction documentation endpoints; production retains secured administration documentation. No source schema exposes a live token, medical value or file grant. Existing Phase1 account/auth/dashboard routes remain in the cumulative schema. API-browser redirects/auth restorations do not weaken backend enforcement.
+
 2026-11-26. This is actual incremental behavior, not a claim that the complete [approved API design](phase-2-proposed-contract.md) is delivered. Root README and the execution checkpoint establish current completion. Preserve all Phase1 authentication/session/API guarantees and the original `/api/v1/` boundary.
 
 ## P2-020 operational boundary (reviewed complete)

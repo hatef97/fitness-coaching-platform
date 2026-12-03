@@ -1,0 +1,87 @@
+# Extend the ORIGINAL exact guarded phone-demo, never another authentication
+# profile. Reuse the approved private SILO server with a different bucket,
+# namespace, IAM identity and assessment keys. No existing volume is migrated.
+services:
+  backend:
+    image: fcp-phase2-academic-backend
+    build: {context: ../backend, target: runtime}
+    command: ["uvicorn", "config.asgi:application", "--host", "0.0.0.0", "--port", "8000", "--no-proxy-headers", "--workers", "1", "--limit-concurrency", "16", "--no-access-log"]
+    environment: &phone_phase2_storage_environment
+      FCP_DATA_ENVIRONMENT_ID: fcp-phone-demo
+      FCP_ASSESSMENT_KEY_FILE: /run/secrets/phone_phase2_data_key
+      FCP_BACKUP_KEY_FILE: /run/secrets/phone_phase2_backup_key
+      FCP_PRIVATE_UPLOADS_ENABLED: "1"
+      TMPDIR: /tmp
+      FCP_STORAGE_ENDPOINT: silo:9000
+      FCP_STORAGE_BUCKET: fcp-phone-demo-private
+      FCP_STORAGE_TLS: "0"
+      FCP_STORAGE_ACCESS_KEY_FILE: /run/secrets/phone_phase2_storage_access
+      FCP_STORAGE_SECRET_KEY_FILE: /run/secrets/phone_phase2_storage_secret
+    secrets: &phone_phase2_storage_secrets [phone_phase2_data_key, phone_phase2_backup_key, phone_phase2_storage_access, phone_phase2_storage_secret]
+    networks: [private, phase2_storage_private]
+    mem_limit: 384m
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+  frontend:
+    image: fcp-phase2-academic-frontend
+    build: {context: ../frontend, target: runtime}
+    mem_limit: 256m
+  operations:
+    image: fcp-phase2-academic-backend
+    build: {context: ../backend, target: runtime}
+    volumes:
+      - ../scripts:/probe:ro
+      - ${FCP_STATE_DIR:?}/synthetic-phones.json:/run/phase2-synthetic-phones.json:ro
+    mem_limit: 256m
+  phone_phase2_worker:
+    profiles: [phase2-phone-worker]
+    # An extends reference to this overlay's partial backend does not include
+    # earlier-file environment/credentials on Compose2.7. Inherit the complete
+    # base explicitly, then apply this same storage configuration and phone gate.
+    extends: {file: compose.yaml, service: backend}
+    image: fcp-phase2-academic-backend
+    environment:
+      <<: *phone_phase2_storage_environment
+      FCP_LOCAL_PROFILE: phone-demo
+      FCP_PHONE_DEMO_ENABLED: ${FCP_PHONE_DEMO_ENABLED:?}
+      FCP_PRIVATE_UPLOADS_ENABLED: "0"
+    secrets: *phone_phase2_storage_secrets
+    networks: [private, phase2_storage_private]
+    command: ["python", "manage.py", "run_phase2_work"]
+    healthcheck: {disable: true}
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    mem_limit: 192m
+    restart: unless-stopped
+  phone_storage_setup:
+    profiles: [phase2-phone-setup]
+    image: fcp-phase2-backend-test
+    command: ["python", "/probe/prepare-phase2-storage.py", "--phone-demo"]
+    environment:
+      FCP_ENVIRONMENT: demo
+      FCP_LOCAL_PROFILE: phone-demo
+      FCP_PHONE_DEMO_ENABLED: "1"
+      FCP_DATA_ENVIRONMENT_ID: fcp-phone-demo
+    secrets:
+      - {source: phone_setup_silo_root_user, target: minio_root_user}
+      - {source: phone_setup_silo_root_password, target: minio_root_password}
+      - {source: phone_phase2_storage_access, target: minio_app_access}
+      - {source: phone_phase2_storage_secret, target: minio_app_secret}
+    volumes:
+      - ../scripts:/probe:ro
+      - ${FCP_STATE_DIR:?}/phase2-extension.json:/run/phone-phase2-extension.json:ro
+    networks: [phase2_storage_private]
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    mem_limit: 128m
+    security_opt: ["no-new-privileges:true"]
+networks:
+  phase2_storage_private:
+    external: true
+    name: fcp-p2-test_phase2_private
+secrets:
+  phone_phase2_data_key: {file: "${FCP_STATE_DIR:?}/secrets/phase2_data_key"}
+  phone_phase2_backup_key: {file: "${FCP_STATE_DIR:?}/secrets/phase2_backup_key"}
+  phone_phase2_storage_access: {file: "${FCP_STATE_DIR:?}/secrets/phase2_storage_access"}
+  phone_phase2_storage_secret: {file: "${FCP_STATE_DIR:?}/secrets/phase2_storage_secret"}
+  phone_setup_silo_root_user: {file: "${FCP_P2_STORAGE_STATE_DIR:?}/secrets/minio_root_user"}
+  phone_setup_silo_root_password: {file: "${FCP_P2_STORAGE_STATE_DIR:?}/secrets/minio_root_password"}

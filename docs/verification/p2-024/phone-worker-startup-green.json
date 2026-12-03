@@ -1,0 +1,90 @@
+{
+  "records": [
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        ".local/phone-demo/phase2-compose.env",
+        "-f",
+        "infra/compose.yaml",
+        "-f",
+        "infra/compose.phone-demo.yaml",
+        "-f",
+        "infra/compose.admin.yaml",
+        "-f",
+        "infra/compose.phone-admin.yaml",
+        "-f",
+        "infra/compose.phase2-phone-demo.yaml",
+        "up",
+        "-d",
+        "--no-deps",
+        "--force-recreate",
+        "backend"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Container fcp-p1001-phone-demo-backend-1  Recreate\nContainer fcp-p1001-phone-demo-backend-1  Recreated\nno such service: postgres\n"
+    },
+    {
+      "command": [
+        "docker",
+        "start",
+        "fcp-p1001-phone-demo-backend-1"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        ".local/phone-demo/phase2-compose.env",
+        "-f",
+        "infra/compose.yaml",
+        "-f",
+        "infra/compose.phone-demo.yaml",
+        "-f",
+        "infra/compose.admin.yaml",
+        "-f",
+        "infra/compose.phone-admin.yaml",
+        "-f",
+        "infra/compose.phase2-phone-demo.yaml",
+        "up",
+        "-d",
+        "--no-deps",
+        "--force-recreate",
+        "phone_phase2_worker"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Container fcp-p1001-phone-demo-phone_phase2_worker-1  Recreate\nContainer fcp-p1001-phone-demo-phone_phase2_worker-1  Recreated\nno such service: redis\n"
+    },
+    {
+      "command": [
+        "docker",
+        "start",
+        "fcp-p1001-phone-demo-phone_phase2_worker-1"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "docker",
+        "exec",
+        "fcp-p1001-phone-demo-backend-1",
+        "python",
+        "manage.py",
+        "run_phase2_work",
+        "--once"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "CommandError: A Phase2 worker is already running\n",
+      "expected_singleton_denial": true
+    }
+  ],
+  "worker_running": true,
+  "second_worker_refused": true,
+  "original_authentication_guard_unchanged": true
+}

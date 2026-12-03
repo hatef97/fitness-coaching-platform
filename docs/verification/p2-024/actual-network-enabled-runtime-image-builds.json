@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-03T18:47:48.278188+00:00",
+  "records": [
+    {
+      "command": [
+        "docker",
+        "stop",
+        "fcp-p2-test-backend_browser-1"
+      ],
+      "exit_code": 0,
+      "stdout": "fcp-p2-test-backend_browser-1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "stop",
+        "fcp-p2-test-phase2_worker-1"
+      ],
+      "exit_code": 0,
+      "stdout": "fcp-p2-test-phase2_worker-1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "stop",
+        "fcp-p2-test-frontend_browser-1"
+      ],
+      "exit_code": 0,
+      "stdout": "fcp-p2-test-frontend_browser-1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "stop",
+        "fcp-p1001-phone-demo-backend-1"
+      ],
+      "exit_code": 0,
+      "stdout": "fcp-p1001-phone-demo-backend-1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "stop",
+        "fcp-p1001-phone-demo-frontend-1"
+      ],
+      "exit_code": 0,
+      "stdout": "fcp-p1001-phone-demo-frontend-1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "build",
+        "--network=default",
+        "--memory=1024m",
+        "--cpuset-cpus=0,1",
+        "--target",
+        "runtime",
+        "-t",
+        "fcp-phase2-academic-backend",
+        "backend"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "#1 [internal] load build definition from Dockerfile\n#1 sha256:0dc51e05539658b43b23127409ca456de3c1e7eda02c57471a04bdefd5c19279\n#1 transferring dockerfile: 32B done\n#1 DONE 0.0s\n\n#2 [internal] load .dockerignore\n#2 sha256:799a129948f3566883c3aa22571617946d48bb3cd91aebbacff85d3a4389fe19\n#2 transferring context: 34B done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/library/python:3.14.10-slim-bookworm\n#3 sha256:83b53bd47a558372ebfdae9db66cec790fc62130955ca4d9dba57474324c38e8\n#3 DONE 0.0s\n\n#12 [base 1/7] FROM docker.io/library/python:3.14.10-slim-bookworm\n#12 sha256:53fa5fb9d18b947681230c324e3c68fdbb80f46e0aae40d2d92486f63b1cae6c\n#12 DONE 0.0s\n\n#6 [internal] load build context\n#6 sha256:824595c6bf11cc1224842b244121e1da1283c06b14018e8c82a7e4bf2c0e1ad7\n#6 transferring context: 20.13kB 0.0s done\n#6 DONE 0.1s\n\n#4 [base 2/7] WORKDIR /app\n#4 sha256:3d601f8004bba007dc14a78c8f5fb7463048a65a55d6bf4bd7152fe9f6908bd8\n#4 CACHED\n\n#5 [base 3/7] RUN pip install --no-cache-dir uv==0.13.7\n#5 sha256:9f085fdfee1b80d274814b8a223486281b6f62812bd76672f415c70974772dae\n#5 CACHED\n\n#7 [base 4/7] COPY pyproject.toml uv.lock ./\n#7 sha256:950a00a8539621f73b9dc3907c8ca2255dbcced9cc61d433842c16d829405316\n#7 CACHED\n\n#8 [base 5/7] RUN uv sync --frozen --no-dev\n#8 sha256:4d85d2df9812f5da411007836b3c9734fcee67e8b9f99c211660f98d7a0b48d2\n#8 CACHED\n\n#9 [base 6/7] COPY . .\n#9 sha256:145b308b3125ac831229812dded30e133b2754e7c3a720359367f865b5b44bb4\n#9 DONE 0.1s\n\n#10 [base 7/7] RUN DJANGO_SETTINGS_MODULE=config.settings.assets /opt/venv/bin/python manage.py collectstatic --noinput\n#10 sha256:edbfc42852121f05db59cae2e3769d24f50693445803fc4d30c6d7d7c76714ed\n#10 3.118 \n#10 3.118 170 static files copied to '/app/static-collected'.\n#10 DONE 3.3s\n\n#11 [runtime 1/1] RUN useradd --uid 10001 --create-home app\n#11 sha256:47791dd60240780fffdbda0a5329b5cdb90b24833f3fceccb71cb34621b637b4\n#11 DONE 0.4s\n\n#13 exporting to image\n#13 sha256:e8c613e07b0b7ff33893b694f7759a10d42e180f2b4dc349fb57dc6b71dcab00\n#13 exporting layers 0.1s done\n#13 writing image sha256:68acdeffe8d3cda612cce6f4979d8b61dd16d322ad73766955d7dd215fac44b3 done\n#13 naming to docker.io/library/fcp-phase2-academic-backend done\n#13 DONE 0.1s\n\nUse 'docker scan' to run Snyk tests against images to find vulnerabilities and learn how to fix them\n"
+    },
+    {
+      "command": [
+        "docker",
+        "build",
+        "--network=default",
+        "--memory=1024m",
+        "--cpuset-cpus=0,1",
+        "--target",
+        "runtime",
+        "-t",
+        "fcp-phase2-academic-frontend",
+        "frontend"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "#1 [internal] load build definition from Dockerfile\n#1 sha256:30fd0812485470598255b473763618ba0f1349768c2bde93a1f02dc5f6d9cd93\n#1 transferring dockerfile: 937B done\n#1 DONE 0.0s\n\n#2 [internal] load .dockerignore\n#2 sha256:b1b71ef37fbb66ca2cfd8cc3a457c62dbae060b88d298e974dd8fbc32a69303f\n#2 transferring context: 34B done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/library/node:24.22.3-bookworm-slim\n#3 sha256:38c53013fdc8cd24075a822b7e2ef6feb9b008e47e62e7fc8ac0c45e75a20203\n#3 DONE 0.0s\n\n#4 [dependencies 1/4] FROM docker.io/library/node:24.22.3-bookworm-slim\n#4 sha256:4659674837161bddeadf33f45de35c06e6827361bc90b3d25cd895cf5fb26f7f\n#4 DONE 0.0s\n\n#13 [internal] load build context\n#13 sha256:7dc086fb8fcbb99d8c3c7b8f17fbb339baf1fd8edf487560aae109a515bfb145\n#13 transferring context: 225.63kB 0.0s done\n#13 DONE 0.0s\n\n#5 [dependencies 2/4] WORKDIR /app\n#5 sha256:2ec78b84e88967078359615c63e0f1b6405aa9638ead2e652876d2c4b0ed7306\n#5 CACHED\n\n#6 [dependencies 3/4] COPY package.json package-lock.json ./\n#6 sha256:58dd846eeeb5726755b9414b4e1eab185763f4320b123917e523d21a98dacb0f\n#6 CACHED\n\n#7 [dependencies 4/4] RUN --mount=type=cache,id=fcp-p1001-npm,target=/root/.npm npm ci --fetch-retries=3 --fetch-timeout=600000 --loglevel=info\n#7 sha256:f21a07e078e0a21c0c4ce42f0649228dc56ddc83683f7bc4e4dfdb68eceff311\n#7 CACHED\n\n#8 [build 1/2] COPY . .\n#8 sha256:8815c3466f10d72950760c4930c6b6074653a3c0fd7a78a3cbf803f0fc643464\n#8 DONE 0.1s\n\n#9 [build 2/2] RUN NODE_OPTIONS=\"--max-old-space-size=768\" npm run typecheck && NODE_OPTIONS=\"--max-old-space-size=768\" npm run build\n#9 sha256:f47ca4f21d523089ed8d3bfd75d0df68551b20f1975d1f9e742a079a062bda20\n#9 0.833 \n#9 0.833 > fitness-coaching-frontend@0.0.0 typecheck\n#9 0.833 > next typegen && tsc --noEmit\n#9 0.833 \n#9 1.389 Generating route types...\n#9 1.433 \u2713 Types generated successfully\n#9 3.076 \n#9 3.076 > fitness-coaching-frontend@0.0.0 build\n#9 3.076 > next build\n#9 3.076 \n#9 3.505 \u25b2 Next.js 16.4.6 (Turbopack)\n#9 3.541 \u2713 Running next.config.ts took 35ms\n#9 3.553 \n#9 3.585   Creating an optimized production build ...\n#9 7.641 \u2713 Compiled successfully in 4.1s\n#9 7.644   Running TypeScript ...\n#9 10.20   Finished TypeScript in 2.5s ...\n#9 10.23   Collecting page data using 3 workers ...\n#9 10.99   Generating static pages using 3 workers (0/16) ...\n#9 11.29   Generating static pages using 3 workers (4/16) \n#9 11.29   Generating static pages using 3 workers (8/16) \n#9 11.42   Generating static pages using 3 workers (12/16) \n#9 11.42 \u2713 Generating static pages using 3 workers (16/16) in 430ms\n#9 11.43   Finalizing page optimization ...\n#9 12.70 \n#9 12.70 Route (app)\n#9 12.70 \u250c \u25cb /\n#9 12.70 \u251c \u25cb /_not-found\n#9 12.70 \u251c \u25cb /account/profile\n#9 12.70 \u251c \u25cb /athlete/dashboard\n#9 12.70 \u251c \u25cb /athlete/engagements\n#9 12.70 \u251c \u0192 /athlete/engagements/[id]\n#9 12.70 \u251c \u0192 /athlete/engagements/new\n#9 12.70 \u251c \u25cb /coach/capacity\n#9 12.70 \u251c \u25cb /coach/dashboard\n#9 12.70 \u251c \u25cb /coach/engagements\n#9 12.70 \u251c \u0192 /coach/engagements/[id]\n#9 12.70 \u251c \u25cb /coach/packages\n#9 12.70 \u251c \u25cb /coach/professional-profile\n#9 12.70 \u251c \u25cb /coaches\n#9 12.70 \u251c \u0192 /coaches/[coachId]\n#9 12.70 \u251c \u25cb /complete-profile\n#9 12.70 \u251c \u25cb /register\n#9 12.70 \u2514 \u25cb /sign-in\n#9 12.70 \n#9 12.70 \n#9 12.70 \u25cb  (Static)   prerendered as static content\n#9 12.70 \u0192  (Dynamic)  server-rendered on demand\n#9 12.70 \n#9 DONE 13.6s\n\n#10 [runtime 3/5] COPY --from=build --chown=node:node /app/public ./public\n#10 sha256:04f6fb92578edef6ef732a3e0d62679cb12f1db5e0bd3e52563b48623357dde7\n#10 CACHED\n\n#11 [runtime 4/5] COPY --from=build --chown=node:node /app/.next/standalone ./\n#11 sha256:35c03ba789bea5728e76b0c6a4d37b0ab1536255e4950e209fe016f090067c7e\n#11 DONE 1.0s\n\n#12 [runtime 5/5] COPY --from=build --chown=node:node /app/.next/static ./.next/static\n#12 sha256:8e984e70a184d2c4b12392e14afd1a9cd94f17697a6b804c4bfc99bc742148cb\n#12 DONE 0.1s\n\n#14 exporting to image\n#14 sha256:e8c613e07b0b7ff33893b694f7759a10d42e180f2b4dc349fb57dc6b71dcab00\n#14 exporting layers\n#14 exporting layers 0.4s done\n#14 writing image sha256:3d2f336df6ec5dcf00ad00a78c34cb04b97addd47c436fb5a4417104ce6d0a69 done\n#14 naming to docker.io/library/fcp-phase2-academic-frontend done\n#14 DONE 0.5s\n\nUse 'docker scan' to run Snyk tests against images to find vulnerabilities and learn how to fix them\n"
+    },
+    {
+      "command": [
+        "docker",
+        "start",
+        "fcp-p2-test-backend_browser-1"
+      ],
+      "exit_code": 0,
+      "stdout": "fcp-p2-test-backend_browser-1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "start",
+        "fcp-p2-test-phase2_worker-1"
+      ],
+      "exit_code": 0,
+      "stdout": "fcp-p2-test-phase2_worker-1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "start",
+        "fcp-p2-test-frontend_browser-1"
+      ],
+      "exit_code": 0,
+      "stdout": "fcp-p2-test-frontend_browser-1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "start",
+        "fcp-p1001-phone-demo-backend-1"
+      ],
+      "exit_code": 0,
+      "stdout": "fcp-p1001-phone-demo-backend-1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "start",
+        "fcp-p1001-phone-demo-frontend-1"
+      ],
+      "exit_code": 0,
+      "stdout": "fcp-p1001-phone-demo-frontend-1\n",
+      "stderr": ""
+    }
+  ],
+  "owned_stateless_paused": [
+    "fcp-p2-test-backend_browser-1",
+    "fcp-p2-test-phase2_worker-1",
+    "fcp-p2-test-frontend_browser-1",
+    "fcp-p1001-phone-demo-backend-1",
+    "fcp-p1001-phone-demo-frontend-1"
+  ],
+  "restore_results": [
+    {
+      "name": "fcp-p2-test-backend_browser-1",
+      "exit_code": 0
+    },
+    {
+      "name": "fcp-p2-test-phase2_worker-1",
+      "exit_code": 0
+    },
+    {
+      "name": "fcp-p2-test-frontend_browser-1",
+      "exit_code": 0
+    },
+    {
+      "name": "fcp-p1001-phone-demo-backend-1",
+      "exit_code": 0
+    },
+    {
+      "name": "fcp-p1001-phone-demo-frontend-1",
+      "exit_code": 0
+    }
+  ],
+  "data_services_stopped": false,
+  "volumes_deleted": false
+}

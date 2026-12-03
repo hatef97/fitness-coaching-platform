@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-03T18:25:03.834674+00:00",
+  "records": [
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        ".local/phase2-test/compose.env",
+        "-f",
+        "infra/compose.phase2-test.yaml",
+        "-f",
+        "infra/compose.phase2-storage.yaml",
+        "-f",
+        "infra/compose.phase2-browser.yaml",
+        "-f",
+        "infra/compose.phase2-worker.yaml",
+        "--profile",
+        "demo-worker",
+        "config",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        ".local/phase2-test/compose.env",
+        "-f",
+        "infra/compose.phase2-test.yaml",
+        "-f",
+        "infra/compose.phase2-storage.yaml",
+        "-f",
+        "infra/compose.phase2-browser.yaml",
+        "-f",
+        "infra/compose.phase2-worker.yaml",
+        "--profile",
+        "demo-worker",
+        "up",
+        "-d",
+        "--no-deps",
+        "phase2_worker"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Container fcp-p2-test-phase2_worker-1  Creating\nContainer fcp-p2-test-phase2_worker-1  Created\nContainer fcp-p2-test-phase2_worker-1  Starting\nContainer fcp-p2-test-phase2_worker-1  Started\n"
+    },
+    {
+      "command": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{json .State}}",
+        "fcp-p2-test-phase2_worker-1"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"Status\":\"running\",\"Running\":true,\"Paused\":false,\"Restarting\":false,\"OOMKilled\":false,\"Dead\":false,\"Pid\":84233,\"ExitCode\":0,\"Error\":\"\",\"StartedAt\":\"2026-12-03T18:24:56.9290775Z\",\"FinishedAt\":\"0001-01-01T00:00:00Z\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "exec",
+        "fcp-p2-test-backend_browser-1",
+        "python",
+        "manage.py",
+        "run_phase2_work",
+        "--once"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "CommandError: A Phase2 worker is already running\n"
+    }
+  ],
+  "worker_running": true,
+  "second_worker_refused": true,
+  "volumes_deleted": false,
+  "operator_storage_keys_added": false
+}

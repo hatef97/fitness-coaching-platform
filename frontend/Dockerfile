@@ -10,8 +10,9 @@ EXPOSE 3000
 CMD ["npm", "run", "dev"]
 
 FROM dependencies AS build
+ARG FCP_BUILD_NODE_OPTIONS=--max-old-space-size=768
 COPY . .
-RUN npm run typecheck && npm run build
+RUN NODE_OPTIONS="$FCP_BUILD_NODE_OPTIONS" npm run typecheck && NODE_OPTIONS="$FCP_BUILD_NODE_OPTIONS" npm run build
 
 FROM node:24.22.3-bookworm-slim AS runtime
 WORKDIR /app

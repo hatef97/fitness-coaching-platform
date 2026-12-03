@@ -15,6 +15,8 @@ def test_openapi_documents_actual_csrf_and_registration_request_contracts():
     assert response.status_code == 200
     schema = json.loads(response.content)
     assert schema["openapi"] == "3.1.0"
+    assert schema["info"]["title"] == "Hamghadam Fitness Coaching Platform — Phase 2"
+    assert schema["info"]["version"] == "0.2.0-candidate"
     assert "/api/v1/auth/csrf/" in schema["paths"]
     operation = schema["paths"]["/api/v1/auth/registration/request/"]["post"]
     assert set(operation["responses"]) >= {"202", "400", "403", "429", "503"}

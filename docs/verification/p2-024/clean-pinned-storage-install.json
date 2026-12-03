@@ -1,0 +1,214 @@
+{
+  "started": "2026-12-03T18:26:03.304894+00:00",
+  "records": [
+    {
+      "command": [
+        "docker",
+        "image",
+        "inspect",
+        "--format",
+        "{{json .}}",
+        "docker.io/pgsty/silo@sha256:a72e17773bdeb151999f9bf9d3bd842fb03850a577b730ab8c63343bb1f468fd"
+      ],
+      "exit_code": 0,
+      "stdout": "Public image identity extracted into artifact_identity",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{json .}}",
+        "fcp-p1001-phone-demo-frontend-1"
+      ],
+      "exit_code": 0,
+      "stdout": "Owned frontend identity/state verified; runtime environment omitted",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "stop",
+        "fcp-p1001-phone-demo-frontend-1"
+      ],
+      "exit_code": 0,
+      "stdout": "fcp-p1001-phone-demo-frontend-1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\docs\\verification\\p2-004\\silo-compatibility\\prepare-evaluation.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"project\": \"fcp-silo-compat-dc44fbebfaa4\", \"env_file\": \"C:\\\\Users\\\\Asus\\\\Desktop\\\\my projects\\\\fitness-coaching-platform\\\\.local\\\\fcp-silo-compat-dc44fbebfaa4\\\\compose.env\", \"credentials\": \"New ignored files only; values not printed\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\.local\\fcp-silo-compat-dc44fbebfaa4\\compose.env",
+        "-f",
+        "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\docs\\verification\\p2-004\\silo-compatibility\\compose.yaml",
+        "config",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\.local\\fcp-silo-compat-dc44fbebfaa4\\compose.env",
+        "-f",
+        "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\docs\\verification\\p2-004\\silo-compatibility\\compose.yaml",
+        "run",
+        "--rm",
+        "--no-deps",
+        "initialize"
+      ],
+      "exit_code": 0,
+      "stdout": "Two fresh evaluation volumes initialized; no existing data targeted\n",
+      "stderr": "Network fcp-silo-compat-dc44fbebfaa4_private  Creating\nNetwork fcp-silo-compat-dc44fbebfaa4_private  Created\nVolume \"fcp-silo-compat-dc44fbebfaa4_candidate_data\"  Creating\nVolume \"fcp-silo-compat-dc44fbebfaa4_candidate_data\"  Created\nVolume \"fcp-silo-compat-dc44fbebfaa4_recovery_data\"  Creating\nVolume \"fcp-silo-compat-dc44fbebfaa4_recovery_data\"  Created\n"
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\.local\\fcp-silo-compat-dc44fbebfaa4\\compose.env",
+        "-f",
+        "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\docs\\verification\\p2-004\\silo-compatibility\\compose.yaml",
+        "up",
+        "-d",
+        "--no-deps",
+        "storage",
+        "recovery"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Container fcp-silo-compat-dc44fbebfaa4-storage-1  Creating\nContainer fcp-silo-compat-dc44fbebfaa4-recovery-1  Creating\nContainer fcp-silo-compat-dc44fbebfaa4-recovery-1  Created\nContainer fcp-silo-compat-dc44fbebfaa4-storage-1  Created\nContainer fcp-silo-compat-dc44fbebfaa4-recovery-1  Starting\nContainer fcp-silo-compat-dc44fbebfaa4-storage-1  Starting\nContainer fcp-silo-compat-dc44fbebfaa4-recovery-1  Started\nContainer fcp-silo-compat-dc44fbebfaa4-storage-1  Started\n"
+    },
+    {
+      "command": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{.State.Health.Status}}",
+        "fcp-silo-compat-dc44fbebfaa4-storage-1",
+        "fcp-silo-compat-dc44fbebfaa4-recovery-1"
+      ],
+      "exit_code": 0,
+      "stdout": "starting\nstarting\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{.State.Health.Status}}",
+        "fcp-silo-compat-dc44fbebfaa4-storage-1",
+        "fcp-silo-compat-dc44fbebfaa4-recovery-1"
+      ],
+      "exit_code": 0,
+      "stdout": "starting\nstarting\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{.State.Health.Status}}",
+        "fcp-silo-compat-dc44fbebfaa4-storage-1",
+        "fcp-silo-compat-dc44fbebfaa4-recovery-1"
+      ],
+      "exit_code": 0,
+      "stdout": "starting\nstarting\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{.State.Health.Status}}",
+        "fcp-silo-compat-dc44fbebfaa4-storage-1",
+        "fcp-silo-compat-dc44fbebfaa4-recovery-1"
+      ],
+      "exit_code": 0,
+      "stdout": "healthy\nhealthy\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\.local\\fcp-silo-compat-dc44fbebfaa4\\compose.env",
+        "-f",
+        "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\docs\\verification\\p2-004\\silo-compatibility\\compose.yaml",
+        "run",
+        "--rm",
+        "--no-deps",
+        "check"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"all_explicit_versions_and_markers_removed\": true, \"authenticated_put_get_list_delete\": true, \"date\": \"2026-12-03T18:26:16.005212+00:00\", \"default_versioning_disabled\": true, \"deleted_objects_absent_via_get_and_all_version_listing\": true, \"encrypted_logical_backup_to_separate_instance\": true, \"existing_application_cipher_roundtrip\": true, \"limits\": [\"Not a vulnerability test\", \"Not completed Django gateway/adapter integration\", \"Not full PostgreSQL/Mock/current-manifest restore or seven-day expiry acceptance\", \"API-visible absence is not forensic disk erasure\"], \"minio_sdk\": \"7.2.20\", \"private_bucket_and_bucket_scoped_credentials\": true, \"project\": \"fcp-silo-compat-dc44fbebfaa4\", \"separate_enabled_version_probe_delete_markers\": 1, \"separate_enabled_version_probe_versions\": 2, \"synthetic_formats\": [\"JPEG\", \"PNG\", \"PDF\"], \"unauthenticated_read_status\": 403}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\.local\\fcp-silo-compat-dc44fbebfaa4\\compose.env",
+        "-f",
+        "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\docs\\verification\\p2-004\\silo-compatibility\\compose.yaml",
+        "stop",
+        "storage",
+        "recovery"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Container fcp-silo-compat-dc44fbebfaa4-recovery-1  Stopping\nContainer fcp-silo-compat-dc44fbebfaa4-storage-1  Stopping\nContainer fcp-silo-compat-dc44fbebfaa4-recovery-1  Stopped\nContainer fcp-silo-compat-dc44fbebfaa4-storage-1  Stopped\n"
+    },
+    {
+      "command": [
+        "docker",
+        "start",
+        "fcp-p1001-phone-demo-frontend-1"
+      ],
+      "exit_code": 0,
+      "stdout": "fcp-p1001-phone-demo-frontend-1\n",
+      "stderr": ""
+    }
+  ],
+  "artifact": "docker.io/pgsty/silo@sha256:a72e17773bdeb151999f9bf9d3bd842fb03850a577b730ab8c63343bb1f468fd",
+  "fresh_registry_pull_verified": false,
+  "signature_or_attestation_verified": false,
+  "existing_volumes_deleted": false,
+  "driver_sha256": {
+    "compose.yaml": "affa7d4ce17682387c2673c244255ed5b70aa1ac06bf9e779ad4da9f66037a34",
+    "prepare-evaluation.py": "3c0605f9c5e454ff8ffde8c5b3ce1738762a4e806c84ac8b73089279cef95d1c",
+    "check.py": "3f82ebbccacdb642a1ab57d96cf601ab46424df6605dbd966d609bb1f5ae0eec"
+  },
+  "artifact_identity": {
+    "image_id": "sha256:b66fc699ae680f7fe8a0b5ec374a16fedfc9141da92d07ca845f0e0a8827c09a",
+    "repo_digests": [
+      "pgsty/silo@sha256:a72e17773bdeb151999f9bf9d3bd842fb03850a577b730ab8c63343bb1f468fd"
+    ],
+    "platform": "linux/amd64"
+  },
+  "new_project": "fcp-silo-compat-dc44fbebfaa4",
+  "fresh_volume_install_and_standard_sdk_checks_passed": true,
+  "new_services_stopped_and_owned_frontend_restored": true,
+  "finished": "2026-12-03T18:26:18.363342+00:00"
+}

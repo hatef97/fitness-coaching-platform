@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-03T19:01:41.660968+00:00",
+  "records": [
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        ".local/phone-demo/phase2-compose.env",
+        "-f",
+        "infra/compose.yaml",
+        "-f",
+        "infra/compose.phone-demo.yaml",
+        "-f",
+        "infra/compose.admin.yaml",
+        "-f",
+        "infra/compose.phone-admin.yaml",
+        "-f",
+        "infra/compose.phase2-phone-demo.yaml",
+        "config",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        ".local/phone-demo/phase2-compose.env",
+        "-f",
+        "infra/compose.yaml",
+        "-f",
+        "infra/compose.phone-demo.yaml",
+        "-f",
+        "infra/compose.admin.yaml",
+        "-f",
+        "infra/compose.phone-admin.yaml",
+        "-f",
+        "infra/compose.phase2-phone-demo.yaml",
+        "up",
+        "-d",
+        "--no-deps",
+        "backend"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Container fcp-p1001-phone-demo-backend-1  Recreate\nContainer fcp-p1001-phone-demo-backend-1  Recreated\nno such service: postgres\n"
+    },
+    {
+      "command": [
+        "docker",
+        "start",
+        "fcp-p1001-phone-demo-backend-1"
+      ],
+      "exit_code": 0,
+      "stdout": "fcp-p1001-phone-demo-backend-1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        ".local/phone-demo/phase2-compose.env",
+        "-f",
+        "infra/compose.yaml",
+        "-f",
+        "infra/compose.phone-demo.yaml",
+        "-f",
+        "infra/compose.admin.yaml",
+        "-f",
+        "infra/compose.phone-admin.yaml",
+        "-f",
+        "infra/compose.phase2-phone-demo.yaml",
+        "up",
+        "-d",
+        "--no-deps",
+        "frontend"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Container fcp-p1001-phone-demo-frontend-1  Recreate\nContainer fcp-p1001-phone-demo-frontend-1  Recreated\nContainer fcp-p1001-phone-demo-frontend-1  Starting\nContainer fcp-p1001-phone-demo-frontend-1  Started\n"
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        ".local/phone-demo/phase2-compose.env",
+        "-f",
+        "infra/compose.yaml",
+        "-f",
+        "infra/compose.phone-demo.yaml",
+        "-f",
+        "infra/compose.admin.yaml",
+        "-f",
+        "infra/compose.phone-admin.yaml",
+        "-f",
+        "infra/compose.phase2-phone-demo.yaml",
+        "up",
+        "-d",
+        "--no-deps",
+        "phone_phase2_worker"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Container fcp-p1001-phone-demo-phone_phase2_worker-1  Creating\nContainer fcp-p1001-phone-demo-phone_phase2_worker-1  Created\nContainer fcp-p1001-phone-demo-phone_phase2_worker-1  Starting\nContainer fcp-p1001-phone-demo-phone_phase2_worker-1  Started\n"
+    }
+  ],
+  "existing_volumes_deleted": false,
+  "original_phone_authentication_guard_changed": false,
+  "storage_namespace": "separate fcp-phone-demo-private bucket and credentials on existing approvedSILO"
+}

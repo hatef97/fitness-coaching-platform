@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-03T18:44:47.288923+00:00",
+  "records": [
+    {
+      "command": [
+        "docker",
+        "stop",
+        "fcp-p2-test-backend_browser-1"
+      ],
+      "exit_code": 0,
+      "stdout": "fcp-p2-test-backend_browser-1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "stop",
+        "fcp-p2-test-phase2_worker-1"
+      ],
+      "exit_code": 0,
+      "stdout": "fcp-p2-test-phase2_worker-1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "stop",
+        "fcp-p2-test-frontend_browser-1"
+      ],
+      "exit_code": 0,
+      "stdout": "fcp-p2-test-frontend_browser-1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "stop",
+        "fcp-p1001-phone-demo-backend-1"
+      ],
+      "exit_code": 0,
+      "stdout": "fcp-p1001-phone-demo-backend-1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "stop",
+        "fcp-p1001-phone-demo-frontend-1"
+      ],
+      "exit_code": 0,
+      "stdout": "fcp-p1001-phone-demo-frontend-1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "build",
+        "--network=none",
+        "--memory=1024m",
+        "--cpuset-cpus=0,1",
+        "--target",
+        "runtime",
+        "-t",
+        "fcp-phase2-academic-backend",
+        "backend"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "#2 [internal] load .dockerignore\n#2 sha256:730dd50b97e49a9e9cf272e6ca5427ce310cc3a2545bc1a5d3f78b751948d46d\n#2 transferring context: 115B 0.0s done\n#2 DONE 0.1s\n\n#1 [internal] load build definition from Dockerfile\n#1 sha256:d65832abe0a17c19fd3da223c4597b150583f8dd9a20784244ce80cb9e288f41\n#1 transferring dockerfile: 699B 0.0s done\n#1 DONE 0.1s\n\n#3 [internal] load metadata for docker.io/library/python:3.14.10-slim-bookworm\n#3 sha256:83b53bd47a558372ebfdae9db66cec790fc62130955ca4d9dba57474324c38e8\n#3 DONE 0.0s\n\n#4 [base 1/7] FROM docker.io/library/python:3.14.10-slim-bookworm\n#4 sha256:53fa5fb9d18b947681230c324e3c68fdbb80f46e0aae40d2d92486f63b1cae6c\n#4 DONE 0.0s\n\n#5 [base 2/7] WORKDIR /app\n#5 sha256:3d601f8004bba007dc14a78c8f5fb7463048a65a55d6bf4bd7152fe9f6908bd8\n#5 CACHED\n\n#7 [internal] load build context\n#7 sha256:735ed1537395c0297bd46dc02fccfcba2bd3b849c916a6b04d1e0c5e2eff0c6c\n#7 transferring context: 1.59MB 0.1s done\n#7 DONE 0.1s\n\n#6 [base 3/7] RUN pip install --no-cache-dir uv==0.13.7\n#6 sha256:bee23f7574f7db8d543a95670f688085242f6f291bf2e2991083ea3ce14d3ac7\n#6 1.838 WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError(\"HTTPSConnection(host='pypi.org', port=443): Failed to resolve 'pypi.org' ([Errno -3] Temporary failure in name resolution)\")': /simple/uv/\n#6 2.338 WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError(\"HTTPSConnection(host='pypi.org', port=443): Failed to resolve 'pypi.org' ([Errno -3] Temporary failure in name resolution)\")': /simple/uv/\n#6 3.339 WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError(\"HTTPSConnection(host='pypi.org', port=443): Failed to resolve 'pypi.org' ([Errno -3] Temporary failure in name resolution)\")': /simple/uv/\n#6 5.340 WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError(\"HTTPSConnection(host='pypi.org', port=443): Failed to resolve 'pypi.org' ([Errno -3] Temporary failure in name resolution)\")': /simple/uv/\n#6 9.341 WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError(\"HTTPSConnection(host='pypi.org', port=443): Failed to resolve 'pypi.org' ([Errno -3] Temporary failure in name resolution)\")': /simple/uv/\n#6 9.347 ERROR: Could not find a version that satisfies the requirement uv==0.13.7 (from versions: none)\n#6 9.347 ERROR: No matching distribution found for uv==0.13.7\n#6 ERROR: executor failed running [/bin/sh -c pip install --no-cache-dir uv==0.13.7]: exit code: 1\n------\n > [base 3/7] RUN pip install --no-cache-dir uv==0.13.7:\n------\nexecutor failed running [/bin/sh -c pip install --no-cache-dir uv==0.13.7]: exit code: 1\n"
+    },
+    {
+      "command": [
+        "docker",
+        "start",
+        "fcp-p2-test-backend_browser-1"
+      ],
+      "exit_code": 0,
+      "stdout": "fcp-p2-test-backend_browser-1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "start",
+        "fcp-p2-test-phase2_worker-1"
+      ],
+      "exit_code": 0,
+      "stdout": "fcp-p2-test-phase2_worker-1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "start",
+        "fcp-p2-test-frontend_browser-1"
+      ],
+      "exit_code": 0,
+      "stdout": "fcp-p2-test-frontend_browser-1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "start",
+        "fcp-p1001-phone-demo-backend-1"
+      ],
+      "exit_code": 0,
+      "stdout": "fcp-p1001-phone-demo-backend-1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "start",
+        "fcp-p1001-phone-demo-frontend-1"
+      ],
+      "exit_code": 0,
+      "stdout": "fcp-p1001-phone-demo-frontend-1\n",
+      "stderr": ""
+    }
+  ],
+  "owned_stateless_paused": [
+    "fcp-p2-test-backend_browser-1",
+    "fcp-p2-test-phase2_worker-1",
+    "fcp-p2-test-frontend_browser-1",
+    "fcp-p1001-phone-demo-backend-1",
+    "fcp-p1001-phone-demo-frontend-1"
+  ],
+  "restore_results": [
+    {
+      "name": "fcp-p2-test-backend_browser-1",
+      "exit_code": 0
+    },
+    {
+      "name": "fcp-p2-test-phase2_worker-1",
+      "exit_code": 0
+    },
+    {
+      "name": "fcp-p2-test-frontend_browser-1",
+      "exit_code": 0
+    },
+    {
+      "name": "fcp-p1001-phone-demo-backend-1",
+      "exit_code": 0
+    },
+    {
+      "name": "fcp-p1001-phone-demo-frontend-1",
+      "exit_code": 0
+    }
+  ],
+  "data_services_stopped": false,
+  "volumes_deleted": false
+}
