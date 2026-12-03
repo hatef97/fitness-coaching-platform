@@ -1,0 +1,977 @@
+{
+  "config": {
+    "argv": [
+      "C:\\nvm4w\\nodejs\\node.exe",
+      "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "any-demo-phone.spec.ts|auth-navigation.spec.ts|public-session-coordination.spec.ts|phone-demo-surfaces.spec.ts",
+      "--workers=1"
+    ],
+    "configFile": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\playwright.config.ts",
+    "rootDir": "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e",
+        "snapshotDir": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:8087",
+          "trace": "off",
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../docs/verification/p2-023/cumulative-phase1-browser.report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "any-demo-phone.spec.ts",
+      "file": "any-demo-phone.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "any valid out-of-sample demo number requires manual OTP for ATHLETE registration and login",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7333,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T13:52:11.374Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "302abb10684a5e8179d9-30559ea1bad1768f6110",
+          "file": "private-phone-test.ts",
+          "line": 23,
+          "column": 3
+        },
+        {
+          "title": "any valid out-of-sample demo number requires manual OTP for COACH registration and login",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4390,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T13:52:18.847Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "302abb10684a5e8179d9-a3367be7023692cc8bc7",
+          "file": "private-phone-test.ts",
+          "line": 23,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "auth-navigation.spec.ts",
+      "file": "auth-navigation.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "athlete profile logo returns to its dashboard without replacing the session",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5970,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T13:52:23.261Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1138252f0945470f4d3-ffe91a6d1fa0f51b3c07",
+          "file": "private-phone-test.ts",
+          "line": 23,
+          "column": 3
+        },
+        {
+          "title": "coach profile logo returns to its dashboard without replacing the session",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5407,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T13:52:29.248Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1138252f0945470f4d3-ada03c9710bb164867bc",
+          "file": "private-phone-test.ts",
+          "line": 23,
+          "column": 3
+        },
+        {
+          "title": "guest waits for restoration, then logo navigates to public home",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 739,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T13:52:34.673Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1138252f0945470f4d3-3d0f1d46305305203edf",
+          "file": "private-phone-test.ts",
+          "line": 23,
+          "column": 3
+        },
+        {
+          "title": "expired-cookie cannot restore private or public authenticated routes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2021,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T13:52:35.432Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1138252f0945470f4d3-4f342967a320bf4edec5",
+          "file": "private-phone-test.ts",
+          "line": 23,
+          "column": 3
+        },
+        {
+          "title": "revoked-session cannot restore private or public authenticated routes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2015,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T13:52:37.469Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1138252f0945470f4d3-4a023f13f87104ac485f",
+          "file": "private-phone-test.ts",
+          "line": 23,
+          "column": 3
+        },
+        {
+          "title": "restoration outage presents retry without assuming guest identity",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 708,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T13:52:39.502Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1138252f0945470f4d3-1bb5cff749ba0abb0bf1",
+          "file": "private-phone-test.ts",
+          "line": 23,
+          "column": 3
+        },
+        {
+          "title": "obsolete profile restoration cannot overwrite a newer dashboard",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1672,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Safe obsolete-response diagnostic: dashboard identity visible=true\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T13:52:40.227Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1138252f0945470f4d3-723c45b220339d6d1fbc",
+          "file": "private-phone-test.ts",
+          "line": 23,
+          "column": 3
+        },
+        {
+          "title": "a guest public tab rechecks after real authentication in a peer tab",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1874,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T13:52:41.917Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1138252f0945470f4d3-a2111cf4a7c7ac4911c0",
+          "file": "private-phone-test.ts",
+          "line": 23,
+          "column": 3
+        },
+        {
+          "title": "unmounted profile save cannot replace a later saved name",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2612,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T13:52:43.807Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1138252f0945470f4d3-10160dd0512730f9ee58",
+          "file": "private-phone-test.ts",
+          "line": 23,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "phone-demo-surfaces.spec.ts",
+      "file": "phone-demo-surfaces.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "redesigned entry pages are responsive, keyboard usable and contrast-readable without a disclosed code",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2383,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T13:52:46.443Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0213fbae91121e296369-747ddaf532d958da7e52",
+          "file": "private-phone-test.ts",
+          "line": 23,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "public-session-coordination.spec.ts",
+      "file": "public-session-coordination.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "an unresponsive OTP request becomes retryable without an automatic resend loop",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16243,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T13:52:48.851Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "21963709b8497362f7ff-4044f29660d85dfe0b15",
+          "file": "private-phone-test.ts",
+          "line": 23,
+          "column": 3
+        },
+        {
+          "title": "an unresponsive OTP verification releases its pending form without retrying the mutation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16545,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T13:53:05.113Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "21963709b8497362f7ff-2d4d85385480651f0964",
+          "file": "private-phone-test.ts",
+          "line": 23,
+          "column": 3
+        },
+        {
+          "title": "fresh peer identity restoration does not join a held refresh from an older generation",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 60023,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts",
+                        "column": 11,
+                        "line": 18
+                      },
+                      "message": "Error: Private phone browser regression failed; action details omitted\n\n  16 |     // Playwright strict locator diagnostics can embed matching DOM, even with\n  17 |     // automatic page snapshots disabled. Never propagate the original error.\n> 18 |     throw new Error(\"Private phone browser regression failed; action details omitted\");\n     |           ^\n  19 |   }\n  20 | }\n  21 |\n    at runPrivatePhoneFlow (C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts:18:11)\n    at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts:24:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T13:53:21.683Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\test-results\\public-session-coordinatio-b2455-sh-from-an-older-generation-chromium\\error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "21963709b8497362f7ff-b47e4a611100bd4b2645",
+          "file": "private-phone-test.ts",
+          "line": 23,
+          "column": 3
+        },
+        {
+          "title": "a stalled profile CSRF bootstrap releases the form without sending a mutation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16775,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T13:54:22.349Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "21963709b8497362f7ff-84576c05d462413752bd",
+          "file": "private-phone-test.ts",
+          "line": 23,
+          "column": 3
+        },
+        {
+          "title": "peer logout clears private state through non-secret notifications while an independent session survives",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3285,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T13:54:39.260Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "21963709b8497362f7ff-142ba7d6af5de0c0e617",
+          "file": "private-phone-test.ts",
+          "line": 23,
+          "column": 3
+        },
+        {
+          "title": "an authorized read response held before logout cannot restore the private view",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2938,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T13:54:42.567Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "21963709b8497362f7ff-675458efc5d298677574",
+          "file": "private-phone-test.ts",
+          "line": 23,
+          "column": 3
+        },
+        {
+          "title": "an authorized write response held before logout cannot restore the private view",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2555,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T13:54:45.522Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "21963709b8497362f7ff-339c0bc14aa4b9d0e8dd",
+          "file": "private-phone-test.ts",
+          "line": 23,
+          "column": 3
+        },
+        {
+          "title": "a completed login response arriving after a peer logout intent cannot adopt a stale identity",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 60020,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts",
+                        "column": 11,
+                        "line": 18
+                      },
+                      "message": "Error: Private phone browser regression failed; action details omitted\n\n  16 |     // Playwright strict locator diagnostics can embed matching DOM, even with\n  17 |     // automatic page snapshots disabled. Never propagate the original error.\n> 18 |     throw new Error(\"Private phone browser regression failed; action details omitted\");\n     |           ^\n  19 |   }\n  20 | }\n  21 |\n    at runPrivatePhoneFlow (C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts:18:11)\n    at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts:24:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T13:54:48.092Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\test-results\\public-session-coordinatio-a399d-nnot-adopt-a-stale-identity-chromium\\error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "21963709b8497362f7ff-3ff5fe44d99995f42ffd",
+          "file": "private-phone-test.ts",
+          "line": 23,
+          "column": 3
+        },
+        {
+          "title": "an unconfirmed login transport result clears peer private state without claiming server logout",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 60030,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts",
+                        "column": 11,
+                        "line": 18
+                      },
+                      "message": "Error: Private phone browser regression failed; action details omitted\n\n  16 |     // Playwright strict locator diagnostics can embed matching DOM, even with\n  17 |     // automatic page snapshots disabled. Never propagate the original error.\n> 18 |     throw new Error(\"Private phone browser regression failed; action details omitted\");\n     |           ^\n  19 |   }\n  20 | }\n  21 |\n    at runPrivatePhoneFlow (C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts:18:11)\n    at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts:24:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T13:55:48.733Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\test-results\\public-session-coordinatio-393e0-hout-claiming-server-logout-chromium\\error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "21963709b8497362f7ff-88f138ed782f957fcd78",
+          "file": "private-phone-test.ts",
+          "line": 23,
+          "column": 3
+        },
+        {
+          "title": "a known rejected OTP preserves the existing peer session and private view",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 60028,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts",
+                        "column": 11,
+                        "line": 18
+                      },
+                      "message": "Error: Private phone browser regression failed; action details omitted\n\n  16 |     // Playwright strict locator diagnostics can embed matching DOM, even with\n  17 |     // automatic page snapshots disabled. Never propagate the original error.\n> 18 |     throw new Error(\"Private phone browser regression failed; action details omitted\");\n     |           ^\n  19 |   }\n  20 | }\n  21 |\n    at runPrivatePhoneFlow (C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts:18:11)\n    at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\private-phone-test.ts:24:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T13:56:49.487Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\frontend\\test-results\\public-session-coordinatio-e6208-er-session-and-private-view-chromium\\error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "21963709b8497362f7ff-70d30b705cff739c65cb",
+          "file": "private-phone-test.ts",
+          "line": 23,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-03T13:52:10.410Z",
+    "duration": 339301.864,
+    "expected": 18,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

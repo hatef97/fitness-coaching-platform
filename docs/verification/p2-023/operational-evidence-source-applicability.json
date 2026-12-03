@@ -1,0 +1,49 @@
+{
+  "p2-021": {
+    "checked_paths": [
+      "backend/apps/assessments/backups.py",
+      "backend/apps/assessments/backup_files.py",
+      "backend/apps/assessments/backup_capture.py",
+      "backend/apps/assessments/privacy_manifests.py",
+      "backend/apps/assessments/privacy.py",
+      "backend/apps/assessments/management/commands/phase2_checkpoint_observation.py",
+      "backend/apps/assessments/tests/test_backups.py",
+      "backend/apps/assessments/tests/test_backup_capture.py",
+      "backend/apps/assessments/tests/test_privacy_manifests.py",
+      "backend/tests/test_phase2_backup_cli.py",
+      "backend/apps/engagements/models.py",
+      "backend/apps/engagements/policy.py",
+      "backend/apps/engagements/services.py",
+      "scripts/phase2-backups.py",
+      "scripts/register-phase2-backup-schedule.ps1",
+      "scripts/run-phase2-backup-task.ps1",
+      "infra/compose.phase2-backup.yaml"
+    ],
+    "changed_paths": [
+      "backend/apps/assessments/backup_files.py"
+    ],
+    "interpretation": "Unchanged code supports scoped reuse; individual failed/partial receipts keep their original limitations. Documentation changes alone do not invalidate unchanged runtime seams."
+  },
+  "p2-022": {
+    "checked_paths": [
+      "backend/apps/assessments/restore_closure.py",
+      "backend/apps/assessments/restore_replay.py",
+      "backend/apps/assessments/restore_readiness.py",
+      "backend/apps/assessments/backup_files.py",
+      "backend/apps/assessments/management/commands/phase2_restore.py",
+      "backend/apps/assessments/tests/test_restore.py",
+      "backend/shared/middleware.py",
+      "backend/apps/security_audit/services.py",
+      "backend/config/settings/base.py",
+      "backend/config/settings/phase2_restore.py",
+      "backend/config/settings/phase2_restore_operator.py",
+      "infra/compose.phase2-restore.yaml",
+      "scripts/phase2-restore.py",
+      "scripts/phase2-restore-fixture.py",
+      "scripts/verify-phase2-restore.py",
+      "scripts/verify-phase2-restore-lifecycle.py"
+    ],
+    "changed_paths": [],
+    "interpretation": "Unchanged code supports scoped reuse; individual failed/partial receipts keep their original limitations. Documentation changes alone do not invalidate unchanged runtime seams."
+  }
+}

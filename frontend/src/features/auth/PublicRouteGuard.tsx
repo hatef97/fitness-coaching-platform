@@ -31,6 +31,14 @@ export function PublicRouteGuard({ children }: { children: React.ReactNode }) {
     const resumed = (event: PageTransitionEvent) => { if (event.persisted) void check(); };
     window.addEventListener("pageshow", resumed);
     const unsubscribe = onIdentityChange(source => {
+      // A peer's logout intent is a revocation signal, not permission to adopt
+      // a cookie from an overlapping authentication response. Explicit new
+      // navigation/retry can restore later; obsolete checks cannot do so.
+      if (source === "peer-logout") {
+        sequence++;
+        setCheckedPath(pathname);
+        return;
+      }
       // A local 401 is this check's terminal guest result, never a retry signal.
       if (source !== "peer") return;
       setCheckedPath(null);

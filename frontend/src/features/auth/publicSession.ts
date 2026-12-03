@@ -20,7 +20,7 @@ let pendingLogoutBinding: SessionBinding | null = null;
 let refreshPromise: Promise<OwnAccount> | null = null;
 let generation = 0;
 let channel: BroadcastChannel | null = null;
-type IdentityChangeSource = "local" | "peer";
+type IdentityChangeSource = "local" | "peer" | "peer-logout";
 const listeners = new Set<(source: IdentityChangeSource) => void>();
 
 function identityChanged(source: IdentityChangeSource = "local") {
@@ -38,7 +38,8 @@ function identityChannel() {
   if (!channel && typeof window !== "undefined" && "BroadcastChannel" in window) {
     channel = new BroadcastChannel("fcp-public-identity");
     channel.onmessage = event => {
-      if (event.data === "identity-changed" || event.data === "signed-out") identityChanged("peer");
+      if (event.data === "identity-changed") identityChanged("peer");
+      if (event.data === "logout-intent" || event.data === "signed-out") identityChanged("peer-logout");
     };
   }
   return channel;
@@ -301,7 +302,7 @@ async function endBrowserSession(binding: SessionBinding | null, cookieOnly: boo
   // This notification claims only a local identity change, not server revocation.
   identityChanged();
   const expected = generation;
-  identityChannel()?.postMessage("identity-changed");
+  identityChannel()?.postMessage("logout-intent");
   return withNetworkBudget(async signal => {
     const end = async () => {
       requireGeneration(expected);

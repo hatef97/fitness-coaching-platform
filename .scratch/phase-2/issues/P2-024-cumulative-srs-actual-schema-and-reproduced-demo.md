@@ -7,7 +7,7 @@
 **ID:** P2-024
 **Publication:** owner-approved breakdown, published locally2026-11-26.
 **Execution authorization:** Owner final approval2026-11-26: CP2-01 v0.2.1 including C01-C07 and both C07 corrections is APPROVED. Consolidated implementation authorization RESUMED for eligible independent tickets. Storage qualification/adoption remains separately blocked; do not resume specialized SILO investigation. Stop at P2-026 or when no eligible independent work remains. Final release/tag/merge/push/deployment require separate authority.
-**Implementation evidence:** None; implementation not started.
+**Implementation evidence:** Started2026-12-03 after reviewed023closure. Consolidate delivered SRS/architecture/API/physicalschema and reproduce guarded synthetic professor setup/demo, including clean pinned SILO installation proof. No024completion yet.
 **Verification evidence:** Not executed; no acceptance set passed.
 
 **CP2-01 v0.2 contract:** approved in principle with owner conditions; synchronized for final review, not implementation. [Exact conditions](../../../docs/specifications/phase-2-amendment-01-academic-simplification.md), [ADR0009](../../../docs/adr/0009-cp2-01-academic-operational-boundaries.md). Every new file request reauthorizes; already-authorized response may finish. Restore application+ALL-Mock checkpoint together, discard later synthetic activity; CURRENT privacy manifest must have verified integrity/environment/checkpoint and established current deletion/consent-revocation state, otherwise private access stays disabled.30day retention/7day expiry remain.
@@ -45,7 +45,7 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 **Priority:** medium
 **Vertical slice:** S06
 **Execution classification:** autonomous integrated capability/delivery after authorization
-**Implementation status:** not-started
+**Implementation status:** in-progress
 **Dependency eligibility:** Actual predecessor outcomes remain required under resumed implementation authority. Storage-dependent work additionally requires separate storage qualification/adoption; triage is not proof of prerequisite completion.
 
 **Scope and integration:** Consolidate current SRS/API/architecture/actual schema/ERD and reproducible professor demo with real screenshots. Document CP2-01 limitations, normal installation, local keys/single worker/backup schedule, matched synthetic rollback and verified current privacy manifest. Storage fork is not called official MinIO.

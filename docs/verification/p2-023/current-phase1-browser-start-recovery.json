@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-03T13:51:46.672464+00:00",
+  "reason": "Legacy Compose multi-service --no-deps reported no such service postgres after partial recreation; exact already-created owned containers validated and started individually",
+  "records": [
+    {
+      "command": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{json .Config.Labels}}",
+        "fcp-p1001-phone-demo-backend-1"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"com.docker.compose.config-hash\":\"71c92f88617cee1347186c96775893d03d8e2d22b33a27c7e3f6743aa10641ce\",\"com.docker.compose.container-number\":\"1\",\"com.docker.compose.depends_on\":\"postgres:service_healthy,redis:service_healthy\",\"com.docker.compose.image\":\"sha256:61090cd19300982394f023d64d17f50e235e5ac7abfb0a2c6c4e3b0e537f65b6\",\"com.docker.compose.oneoff\":\"False\",\"com.docker.compose.project\":\"fcp-p1001-phone-demo\",\"com.docker.compose.project.config_files\":\"C:\\\\Users\\\\Asus\\\\Desktop\\\\my projects\\\\fitness-coaching-platform\\\\infra\\\\compose.yaml,C:\\\\Users\\\\Asus\\\\Desktop\\\\my projects\\\\fitness-coaching-platform\\\\infra\\\\compose.phone-demo.yaml,C:\\\\Users\\\\Asus\\\\Desktop\\\\my projects\\\\fitness-coaching-platform\\\\infra\\\\compose.admin.yaml,C:\\\\Users\\\\Asus\\\\Desktop\\\\my projects\\\\fitness-coaching-platform\\\\infra\\\\compose.phone-admin.yaml,C:\\\\Users\\\\Asus\\\\Desktop\\\\my projects\\\\fitness-coaching-platform\\\\.local\\\\phase2-test\\\\compose.p2023-phone.yaml\",\"com.docker.compose.project.environment_file\":\"C:\\\\Users\\\\Asus\\\\Desktop\\\\my projects\\\\fitness-coaching-platform\\\\.local\\\\phone-demo\\\\compose.env\",\"com.docker.compose.project.working_dir\":\"C:\\\\Users\\\\Asus\\\\Desktop\\\\my projects\\\\fitness-coaching-platform\\\\infra\",\"com.docker.compose.service\":\"backend\",\"com.docker.compose.version\":\"2.7.0\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "start",
+        "fcp-p1001-phone-demo-backend-1"
+      ],
+      "exit_code": 0,
+      "stdout": "fcp-p1001-phone-demo-backend-1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{json .Config.Labels}}",
+        "fcp-p1001-phone-demo-gateway-1"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"com.docker.compose.config-hash\":\"268e7909cc8f4001b4d1e634efc93e4957d721d3786dccc5f1730aff76b463a2\",\"com.docker.compose.container-number\":\"1\",\"com.docker.compose.depends_on\":\"backend:service_healthy,frontend:service_healthy,mailpit:service_healthy\",\"com.docker.compose.image\":\"sha256:5813f7eb9b94fac4970f9f576695fe1ed1d53d41586fd3eaa350caf7c4627d9c\",\"com.docker.compose.oneoff\":\"False\",\"com.docker.compose.project\":\"fcp-p1001-phone-demo\",\"com.docker.compose.project.config_files\":\"C:\\\\Users\\\\Asus\\\\Desktop\\\\my projects\\\\fitness-coaching-platform\\\\infra\\\\compose.yaml,C:\\\\Users\\\\Asus\\\\Desktop\\\\my projects\\\\fitness-coaching-platform\\\\infra\\\\compose.phone-demo.yaml,C:\\\\Users\\\\Asus\\\\Desktop\\\\my projects\\\\fitness-coaching-platform\\\\infra\\\\compose.admin.yaml,C:\\\\Users\\\\Asus\\\\Desktop\\\\my projects\\\\fitness-coaching-platform\\\\infra\\\\compose.phone-admin.yaml\",\"com.docker.compose.project.environment_file\":\"C:\\\\Users\\\\Asus\\\\Desktop\\\\my projects\\\\fitness-coaching-platform\\\\.local\\\\phone-demo\\\\compose.env\",\"com.docker.compose.project.working_dir\":\"C:\\\\Users\\\\Asus\\\\Desktop\\\\my projects\\\\fitness-coaching-platform\\\\infra\",\"com.docker.compose.service\":\"gateway\",\"com.docker.compose.version\":\"2.7.0\",\"org.opencontainers.image.description\":\"a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go\",\"org.opencontainers.image.documentation\":\"https://caddyserver.com/docs\",\"org.opencontainers.image.licenses\":\"Apache-2.0\",\"org.opencontainers.image.source\":\"https://github.com/caddyserver/caddy-docker\",\"org.opencontainers.image.title\":\"Caddy\",\"org.opencontainers.image.url\":\"https://caddyserver.com\",\"org.opencontainers.image.vendor\":\"Light Code Labs\",\"org.opencontainers.image.version\":\"v2.11.9\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "start",
+        "fcp-p1001-phone-demo-gateway-1"
+      ],
+      "exit_code": 0,
+      "stdout": "fcp-p1001-phone-demo-gateway-1\n",
+      "stderr": ""
+    }
+  ],
+  "healthy": true,
+  "data_removed": false
+}

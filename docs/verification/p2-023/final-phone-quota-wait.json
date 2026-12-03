@@ -1,0 +1,62 @@
+{
+  "policy": "Wait for natural empty30/15min verification bucket; no reset or namespace/peer/limit change",
+  "observations": [
+    {
+      "server_time_ms": 1796320818347,
+      "active_verification_attempts": 30
+    },
+    {
+      "server_time_ms": 1796320851630,
+      "active_verification_attempts": 29
+    },
+    {
+      "server_time_ms": 1796320884817,
+      "active_verification_attempts": 29
+    },
+    {
+      "server_time_ms": 1796320918775,
+      "active_verification_attempts": 26
+    },
+    {
+      "server_time_ms": 1796320952225,
+      "active_verification_attempts": 26
+    },
+    {
+      "server_time_ms": 1796320985541,
+      "active_verification_attempts": 21
+    },
+    {
+      "server_time_ms": 1796321019057,
+      "active_verification_attempts": 20
+    },
+    {
+      "server_time_ms": 1796321052348,
+      "active_verification_attempts": 18
+    },
+    {
+      "server_time_ms": 1796321085688,
+      "active_verification_attempts": 18
+    },
+    {
+      "server_time_ms": 1796321119313,
+      "active_verification_attempts": 16
+    },
+    {
+      "server_time_ms": 1796321152606,
+      "active_verification_attempts": 12
+    },
+    {
+      "server_time_ms": 1796321186080,
+      "active_verification_attempts": 12
+    },
+    {
+      "server_time_ms": 1796321219446,
+      "active_verification_attempts": 2
+    },
+    {
+      "server_time_ms": 1796321252804,
+      "active_verification_attempts": 0
+    }
+  ],
+  "ready": true
+}

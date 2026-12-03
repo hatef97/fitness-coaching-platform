@@ -8,6 +8,8 @@ Date2026-11-26. **Owner-approved coverage for28 published local tickets, not pas
 
 Primary owns implementation of the required behavior; contributors implement named cross-cutting/adjacent parts. Every referenced AC retains its complete original observable positive/negative/boundary/concurrency cases, not merely the focus label. The final verifier owns complete case reconciliation: P2-023 for AC001-091 except085/089/090, and094; P2-024 for085/089/090/092/093/095; P2-026 for096 exact human-reviewed report pair; P2-027 for097; P2-028 for098 actual authorized stable checkpoint. No partial contributor or isolated test can mark the whole set passed. All published tickets carry their primary **and contributing** requirement/AC/story references from this map. The corrected introductory summary matches already-approved row-level owners; publication changed no mapping. [Publication checks](../../docs/verification/phase-2-ticket-publication.md).
 
+Current executed acceptance status is the [P2-023 reconciliation](../../docs/verification/p2-023/acceptance-reconciliation.md):89technicalsets passed,9laterdelivery/human/release gates pending. The original Initial verification column below remains the approved publication snapshot, not current status.
+
 ## All98 requirement-to-ticket and acceptance-to-ticket pairs
 
 | Requirement | AC | Original focus | Primary | Contributors | Final verification owner | Required categories | Approved provenance | Initial verification |

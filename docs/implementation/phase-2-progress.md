@@ -4,13 +4,25 @@ Updated2026-12-03. [README](../../README.md#current-project-status) is the sole 
 
 | Field | Observed state |
 | --- | --- |
-| Branch/source | phase-2; reviewed022milestone based on021commit31780a708f258a04caf4b0fd2b3b301f39e8fef0; inspect actual Git. Preserve two historical untracked evaluation files outside commits. |
+| Branch/source | phase-2; current022milestone5e8122fd24a3f8f27282d4d0df48d76aab70f390; inspect actual Git. Preserve two historical untracked evaluation files outside commits. |
 | Stable release | v0.1.3 at ae1e38f4ba46230f8f7dccc39582d675681db106, all Phase1 release artifacts/tags preserved. Intendedv0.2.0 is not released. |
 | Authority | Q01-Q17/specification/acceptance/technical plan/tickets approved; CP2-01v0.2.1 C01-C07 and both C07 corrections finally approved; consolidated independent implementation resumed. Ordinary reviewed local milestone commits authorized. No tag/merge/push/deploy. |
-| Completed | 001-022:22complete;0blocked;0in-progress;6not-started. All98final acceptance sets remain unverified. |
-| Next frontier | P2-022 reviewed complete; next023, then024-025 under approved dependencies. No routine approval required; stop026. |
+| Completed | 001-023:23complete;0blocked;1in-progress024;4not-started.89technicalACspassed;9laterdelivery/human/releaseACspending. |
+| Next frontier | P2-023 reviewed complete on baseline5e8122fd24a3f8f27282d4d0df48d76aab70f390;024in progress, then025 under approved dependencies. No routine approval required; stop026. |
 | Storage | ADR0010 accepted: exact SILO manifest pinned, new separate volume only, SDK7.2.20 retained. P2-004 complete:804app/45final/2browser passes, independent Standards0/Spec0. EXT-03 professor confirmation and P2-024 clean-install/offline/source-delivery proof outstanding. Preserve historical evaluation files outside commits; never execute specialized probes. |
 | Human gates | STOP026 for owner review of exact academic HTML/PDF artifacts;027onlyafterapproval;028separate final Git release authorization. EXT01/02owner-controlled academic qualifications, not technical blockers. |
+
+## Active P2-024 checkpoint / reviewed023
+
+P2-023 reviewed complete2026-12-03. [Actual evidence](../verification/p2-023/README.md), [98set reconciliation](../verification/p2-023/acceptance-reconciliation.md), [source hashes](../verification/p2-023/final-source-manifest.json).899currentbackend applications/158Windowshost/89frontendunits/currenttypecheck/currentLinuxbuild/20Phase2browser/23finalPhase1browser passed. Counts separate/overlapping, notsummed. RealPG/Redis/SILO. Original021/022 operational receipts source-qualified, including explicit failed intermediate scopes.89assignedtechnicalsetspassed; six024andthree026/027/028pending; phaseincomplete.
+
+023found genuine PublicRouteGuard automatic peer restoration could adopt a late login cookie after logoutintent. Existing memory/session generation now distinguishes logout-intent/peer-logout and preventsautomaticredirectrestoration; explicitsubsequentnavigation remains. No backend/schema/dependency change. Four pre-v013 guest-form test prerequisites now explicitly use a failed-refresh fixture; actualOTP/backend remainreal. Ordinaryauthenticatedentryhasseparate realregression. Initial18pass/4timeout, focused corrections, correctedbroad6pass/17verification-quota failures retained. Boundedreadonlywaitobservedactual30/15minbucket naturallyempty; final23passed,0failed/0skipped, sourceunchanged. Noreset/clock/peer/namespace/limitoverride. Bothownedfrontends paused/restored forcorrectedLinuxbuild. Noactiveverificationprocess remains.
+
+Independent six-file sessionStandards0/Spec0; cumulativeStandards1Mediumwrongbuildlinkcorrectedandreviewerreread/0outstanding, cumulativeSpec0. Neitherreviewerexecutedtests. Subsequentparentfinalphonereceiptverificationisexplicit, notanewindependentreview. Sourcehygiene419privatevalues/0hits,28tickets31acyclicedges,0brokenlinks,Phase1history/locks unchanged; rerunfinalhygieneaftercheckpointchanges beforemilestonecommit. Historical2untrackedSILOevaluationfiles NEVERstage/read/run.
+
+Next024: readcompleteapprovedticket (alreadyread), updatecumulativeSRS/actualarchitecture/API/schemaERD, reproducefullguardedphone-demo productsetup withprivateSILO/worker andsafescreenshots, provecleanpinnedSILOinstall(orverifiedAGPLofflinepath). Preserveexactmanifest/platformdistinction, nofreshpull/signature/attestationclaim. Currentphone-demoexistingkey/data retained; testoverlay .local/phase2-test/compose.p2023-phone.yaml usescachedmatchingbackenddeps/currentreadonlysrc andNextsrc, NOT a finalpublishedsetup. ExistingphoneDB additive32migrations applied safely; newsyntheticaccounts/counterscreatednormally, neverclaimthistestprofile'scountersunchanged. DedicatedPhase2testprofileandallotherdata preserved. Physicalread-onlymetadata32tables/305columns/206constraints/150indexes/30triggers is p2-023/current-physical-schema-readonly.json (noapprows).
+
+Runtimehelpers .local/phase2-test/run-p2023-host.py / run-p2023-check.py / run-p2023-corrected-browser.py / run-p2023-corrected-build.py / verify-p2023-hygiene.py remainignored. No pendingrun/session. No023commit yet; reviewedcoherentlocalcommit permitted afterfinalhygiene. Thencontinue024/025autonomously, STOP026exactHTML/PDFpair. No tag/merge/push/deploy orprofessorapproval.
 
 ## Latest reviewed P2-022 / next023
 

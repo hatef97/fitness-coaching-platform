@@ -1,0 +1,162 @@
+{
+  "date": "2026-12-03T13:51:04.547298+00:00",
+  "records": [
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        ".local/phase2-test/compose.env",
+        "-f",
+        "infra/compose.phase2-test.yaml",
+        "-f",
+        "infra/compose.phase2-storage.yaml",
+        "-f",
+        "infra/compose.phase2-browser.yaml",
+        "stop",
+        "frontend_browser",
+        "backend_browser"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Container fcp-p2-test-frontend_browser-1  Stopping\nContainer fcp-p2-test-backend_browser-1  Stopping\nContainer fcp-p2-test-frontend_browser-1  Stopped\nContainer fcp-p2-test-backend_browser-1  Stopped\n"
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        ".local/phone-demo/compose.env",
+        "-f",
+        "infra/compose.yaml",
+        "-f",
+        "infra/compose.phone-demo.yaml",
+        "-f",
+        "infra/compose.admin.yaml",
+        "-f",
+        "infra/compose.phone-admin.yaml",
+        "-f",
+        ".local/phase2-test/compose.p2023-phone.yaml",
+        "config",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        ".local/phone-demo/compose.env",
+        "-f",
+        "infra/compose.yaml",
+        "-f",
+        "infra/compose.phone-demo.yaml",
+        "-f",
+        "infra/compose.admin.yaml",
+        "-f",
+        "infra/compose.phone-admin.yaml",
+        "-f",
+        ".local/phase2-test/compose.p2023-phone.yaml",
+        "up",
+        "-d",
+        "--no-deps",
+        "postgres",
+        "redis",
+        "mailpit"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Container fcp-p1001-phone-demo-mailpit-1  Recreate\nContainer fcp-p1001-phone-demo-postgres-1  Recreate\nContainer fcp-p1001-phone-demo-redis-1  Recreate\nContainer fcp-p1001-phone-demo-redis-1  Recreated\nContainer fcp-p1001-phone-demo-mailpit-1  Recreated\nContainer fcp-p1001-phone-demo-postgres-1  Recreated\nContainer fcp-p1001-phone-demo-redis-1  Starting\nContainer fcp-p1001-phone-demo-mailpit-1  Starting\nContainer fcp-p1001-phone-demo-postgres-1  Starting\nContainer fcp-p1001-phone-demo-mailpit-1  Started\nContainer fcp-p1001-phone-demo-redis-1  Started\nContainer fcp-p1001-phone-demo-postgres-1  Started\n"
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        ".local/phone-demo/compose.env",
+        "-f",
+        "infra/compose.yaml",
+        "-f",
+        "infra/compose.phone-demo.yaml",
+        "-f",
+        "infra/compose.admin.yaml",
+        "-f",
+        "infra/compose.phone-admin.yaml",
+        "-f",
+        ".local/phase2-test/compose.p2023-phone.yaml",
+        "run",
+        "--rm",
+        "--no-deps",
+        "-e",
+        "DJANGO_SETTINGS_MODULE=config.settings.migration",
+        "-e",
+        "MIGRATION_DATABASE_PASSWORD_FILE=/run/secrets/migration_password",
+        "--volume",
+        "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/.local/phone-demo/secrets/migration_password:/run/secrets/migration_password:ro",
+        "backend",
+        "python",
+        "manage.py",
+        "migrate",
+        "--noinput"
+      ],
+      "exit_code": 0,
+      "stdout": "Operations to perform:\n  Apply all migrations: accounts, admin, admin_security, assessments, auth, coaching, contenttypes, engagements, finance, public_auth, security_audit, sessions\nRunning migrations:\n  Applying accounts.0006_athleteprofile_participation_epoch_and_more... OK\n  Applying engagements.0001_initial... OK\n  Applying engagements.0002_receipt_integrity... OK\n  Applying coaching.0001_initial... OK\n  Applying coaching.0002_servicepackage... OK\n  Applying coaching.0003_package_identity_guard... OK\n  Applying engagements.0003_engagement... OK\n  Applying engagements.0004_state_capacity_guards... OK\n  Applying engagements.0005_lifecycle_history_guard... OK\n  Applying finance.0001_initial... OK\n  Applying finance.0002_invoice_integrity... OK\n  Applying finance.0003_accepted_invoice_constraint... OK\n  Applying finance.0004_mocktransaction... OK\n  Applying finance.0005_mock_fact_integrity... OK\n  Applying finance.0006_paymentattempt_providerevent_ledgerposting_and_more... OK\n  Applying finance.0007_verified_financial_integrity... OK\n  Applying finance.0008_refundobligation... OK\n  Applying finance.0009_refund_obligation_integrity... OK\n  Applying finance.0010_closed_engagement_refund... OK\n  Applying security_audit.0003_event_actor_user_event_metadata_event_resource_kind_and_more... OK\n  Applying security_audit.0004_phase2_business_append_only... OK\n  Applying security_audit.0005_capacity_audit_metadata... OK\n  Applying assessments.0001_initial... OK\n  Applying assessments.0002_content_and_consent_guards... OK\n  Applying assessments.0003_unpaid_eligibility_closure... OK\n  Applying coaching.0004_nested_eligibility_capacity_guard... OK\n  Applying assessments.0004_paid_eligibility_closure... OK\n  Applying assessments.0005_paid_closure_lock_order... OK\n  Applying assessments.0006_private_attachments... OK\n  Applying assessments.0007_attachment_integrity... OK\n  Applying engagements.0006_commercial_view_permission... OK\n  Applying engagements.0007_readonly_operational_projection... OK\n  Applying engagements.0008_deletion_work_integrity... OK\n  Applying finance.0011_paymentattempt_mock_scenario... OK\n  Applying finance.0012_mock_choice_integrity... OK\n  Applying finance.0013_close_pending_payment_work... OK\n  Applying finance.0014_financial_view_permission... OK\n  Applying security_audit.0006_readonly_operational_projection... OK\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        ".local/phone-demo/compose.env",
+        "-f",
+        "infra/compose.yaml",
+        "-f",
+        "infra/compose.phone-demo.yaml",
+        "-f",
+        "infra/compose.admin.yaml",
+        "-f",
+        "infra/compose.phone-admin.yaml",
+        "-f",
+        ".local/phase2-test/compose.p2023-phone.yaml",
+        "up",
+        "-d",
+        "--no-deps",
+        "backend",
+        "frontend"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Container fcp-p1001-phone-demo-backend-1  Recreate\nContainer fcp-p1001-phone-demo-frontend-1  Recreate\nContainer fcp-p1001-phone-demo-frontend-1  Recreated\nContainer fcp-p1001-phone-demo-backend-1  Recreated\nContainer fcp-p1001-phone-demo-frontend-1  Starting\nContainer fcp-p1001-phone-demo-frontend-1  Started\nno such service: postgres\n"
+    },
+    {
+      "error": "Recorded command failed"
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        ".local/phase2-test/compose.env",
+        "-f",
+        "infra/compose.phase2-test.yaml",
+        "-f",
+        "infra/compose.phase2-storage.yaml",
+        "-f",
+        "infra/compose.phase2-browser.yaml",
+        "start",
+        "backend_browser",
+        "frontend_browser"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Container fcp-p2-test-backend_browser-1  Starting\nContainer fcp-p2-test-frontend_browser-1  Starting\nContainer fcp-p2-test-frontend_browser-1  Started\nContainer fcp-p2-test-backend_browser-1  Started\n"
+    }
+  ],
+  "existing_volumes_removed": false,
+  "keys_regenerated": false,
+  "test_only_source_overlay": true
+}

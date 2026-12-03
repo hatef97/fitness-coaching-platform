@@ -1,0 +1,14 @@
+{
+  "role": "athlete",
+  "incompletePublicRoutes": true,
+  "completePublicRoutes": true,
+  "logo": true,
+  "hardRefresh": true,
+  "backForward": true,
+  "noGuestFlash": true,
+  "sameSessionCookie": true,
+  "noAuthenticationMutationsDuringNavigation": true,
+  "logoutBackDenied": true,
+  "boundedRefreshes": 8,
+  "observedUTC": "2026-12-03T13:52:29.228Z"
+}

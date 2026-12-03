@@ -63,7 +63,7 @@ for (const role of ["athlete", "coach"] as const) {
     expect(authMutations).toBe(0);
     expect(refreshes).toBeLessThan(12); // Finite restoration, no redirect/refresh loop.
     expect(original === (await page.context().cookies()).find(c => c.name === "fcp_refresh")?.value).toBe(true);
-    const output = resolve("../docs/verification/v0.1.3/screenshots");
+    const output = resolve(process.env.FCP_PHONE_SCREENSHOT_DIRECTORY || "../docs/verification/v0.1.3/screenshots");
     mkdirSync(output, { recursive: true });
     await page.screenshot({ path: resolve(output, `${role}-profile.png`), fullPage: true });
     await page.getByRole("button", { name: "خروج", exact: true }).click();

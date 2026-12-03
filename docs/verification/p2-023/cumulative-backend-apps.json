@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-03T13:45:20.090088+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "-f",
+    "infra/compose.phase2-storage-tests.yaml",
+    "-f",
+    "infra/compose.phase2-maintenance-tests.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/cumulative-backend-apps.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "........................................................................ [  8%]\n........................................................................ [ 16%]\n........................................................................ [ 24%]\n........................................................................ [ 32%]\n........................................................................ [ 40%]\n........................................................................ [ 48%]\n........................................................................ [ 56%]\n........................................................................ [ 64%]\n........................................................................ [ 72%]\n........................................................................ [ 80%]\n........................................................................ [ 88%]\n........................................................................ [ 96%]\n...................................                                      [100%]\n=============================== warnings summary ===============================\napps/public_auth/tests/test_phone_acceptance_timing.py: 12 warnings\n  apps/public_auth/tests/test_phone_acceptance_timing.py:18: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')\n    @pytest.mark.django_db\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n899 passed, 12 warnings in 526.97s (0:08:46)\n",
+  "stderr": ""
+}

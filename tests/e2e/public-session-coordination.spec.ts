@@ -5,6 +5,22 @@ import { clearPrivateCodeDOM, freshSyntheticPhone } from "./phone-fixture";
 
 test.afterEach(async ({ context }) => { await clearPrivateCodeDOM(context); });
 
+// The v0.1.3 public-entry guard redirects an already-restored account. These
+// transport/generation tests instead arrange an existing guest form using an
+// explicit failed-refresh fixture. Only restoration is controlled; OTP issuance,
+// verification, cookies, revocation and protected API responses remain real.
+async function withUnrestoredGuestForm<T>(page: import("@playwright/test").Page, action: () => Promise<T>): Promise<T> {
+  const pattern = "**/api/v1/auth/session/refresh/";
+  const handler = async (route: import("@playwright/test").Route) => {
+    await route.fulfill({ status: 401, contentType: "application/json",
+      body: JSON.stringify({ code: "SESSION_INVALID", message: "Synthetic expired restoration" }) });
+  };
+  await page.route(pattern, handler);
+  try { return await action(); }
+  finally { await page.unroute(pattern, handler); }
+}
+
+
 const localTlsBrowser = process.env.FCP_LOCAL_TLS_TEST === "1" && process.env.FCP_BASE_URL === "https://localhost:8085";
 test.use({ ignoreHTTPSErrors: localTlsBrowser });
 
@@ -77,10 +93,10 @@ phoneTest("fresh peer identity restoration does not join a held refresh from an 
   try {
     await page.reload();
     await requested;
-    const currentPhone = await registerPublic(peer, request, "coach");
+    const currentPhone = await withUnrestoredGuestForm(peer, () => registerPublic(peer, request, "coach"));
     await expect(page.getByRole("main").getByRole("alert")).toContainText("هویت نشست تغییر کرده است");
     await page.getByRole("main").getByRole("link", { name: "رفتن به صفحهٔ ورود", exact: true }).click();
-    await page.getByRole("link", { name: "مشاهدهٔ حساب با نشست فعلی", exact: true }).click();
+    // v0.1.3 restores the current identity automatically on public entry.
     // No release yet: this valid generation must use the current cookie instead
     // of waiting for or adopting the older generation's held capability.
     await expect(page.getByTestId("own-phone")).toHaveText(currentPhone);
@@ -123,7 +139,7 @@ phoneTest("peer logout clears private state through non-secret notifications whi
       const observer = new BroadcastChannel("fcp-public-identity");
       observer.onmessage = event => {
         summary.count++;
-        summary.safe = summary.safe && typeof event.data === "string" && ["identity-changed", "signed-out"].includes(event.data);
+        summary.safe = summary.safe && typeof event.data === "string" && ["identity-changed", "logout-intent", "signed-out"].includes(event.data);
       };
       window.addEventListener("pagehide", () => observer.close(), { once: true });
     });
@@ -187,7 +203,7 @@ phoneTest("a completed login response arriving after a peer logout intent cannot
   await peer.goto("/account/profile");
   await expect(peer.getByTestId("own-phone")).toHaveText(phone);
   const originalAccess = (await (await peerRefresh)!.json()).access_token;
-  await preparePublicLogin(page, request, phone);
+  await withUnrestoredGuestForm(page, () => preparePublicLogin(page, request, phone));
   // Keep live OTP values out of any private failure snapshot; credential and
   // authentication behavior are unchanged, only its input display is masked.
   await page.getByLabel("کد تأیید", { exact: true }).evaluate(input => input.setAttribute("type", "password"));
@@ -219,7 +235,9 @@ phoneTest("a completed login response arriving after a peer logout intent cannot
     await page.getByRole("button", { name: "خروج از نشست قبلی", exact: true }).click();
     await expect.poll(async () => (await page.context().cookies()).some(c => c.name === (localTlsBrowser ? "__Secure-fcp_refresh" : "fcp_refresh"))).toBe(false);
     expect((await page.request.get("/api/v1/me/", { headers: { Authorization: `Bearer ${completedAccess}` } })).status()).toBe(401);
-  } finally { release(); await peer.close(); }
+  } finally {
+    release(); await peer.close();
+  }
 });
 
 phoneTest("an unconfirmed login transport result clears peer private state without claiming server logout", async ({ page, request }) => {
@@ -229,7 +247,7 @@ phoneTest("an unconfirmed login transport result clears peer private state witho
   try {
     await peer.goto("/account/profile");
     await expect(peer.getByTestId("own-phone")).toHaveText(phone);
-    await preparePublicLogin(page, request, phone);
+    await withUnrestoredGuestForm(page, () => preparePublicLogin(page, request, phone));
     await page.getByLabel("کد تأیید", { exact: true }).evaluate(input => input.setAttribute("type", "password"));
     await page.route("**/api/v1/auth/session/login/verify/", async route => {
       // The actual server authentication completes; transport confirmation is
@@ -255,7 +273,7 @@ phoneTest("a known rejected OTP preserves the existing peer session and private 
     await peer.goto("/account/profile");
     await expect(peer.getByTestId("own-phone")).toHaveText(phone);
     const existingAccess = (await (await refreshed)!.json()).access_token;
-    await preparePublicLogin(page, request, phone);
+    await withUnrestoredGuestForm(page, () => preparePublicLogin(page, request, phone));
     const actualCode = await page.getByLabel("کد تأیید", { exact: true }).inputValue();
     await page.getByLabel("کد تأیید", { exact: true }).fill(actualCode === "00000000" ? "11111111" : "00000000");
     await page.getByRole("button", { name: "تأیید و ورود", exact: true }).click();

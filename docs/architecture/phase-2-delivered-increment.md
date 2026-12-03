@@ -2,6 +2,12 @@
 
 2026-11-26. This document distinguishes actual increments from the [approved proposed design](../specifications/phase-2-technical-plan.md). [README](../../README.md) remains the sole current-status entry point. No Phase2 academic release is complete.
 
+## P2-023 session continuity correction (cumulative gate in progress)
+
+The existing memory-only `publicSession` module now distinguishes nonsecret peer authentication changes from `logout-intent`/`signed-out` notifications. Both invalidate generation and cached capability. A public route may restore after peer authentication; peer logout instead invalidates its pending redirect sequence without automatically adopting a cookie from an overlapping late login response. Explicit subsequent navigation still uses the existing backend-authoritative restoration path. No alternate authentication store, persistent token, API, schema, dependency or infrastructure was introduced.
+
+The regression was observed during the cumulative phone-browser checks. The bounded correction and test harness received independent Standards0/Spec0 reviews; corrected Phase2 browser20, frontend89unit/typecheck and Linux build passed. Full applicable phone verification and final98-set reconciliation remain pending; this paragraph does not close023 or the phase. [Actual results, failures, source identities and limitations](../verification/p2-023/README.md).
+
 ## P2-020 operational increment (reviewed complete)
 
 The existing singleton dispatches CLEAN_ORPHAN to the owning assessment recovery service and performs bounded missing storage/lifecycle/retention-work scans. Blocked work stays blocked until a typed operator action; no leases, fencing or generic workflow service is introduced. Read-only phase2_status reports finite non-sensitive work/file groups and stored-capacity mismatches; it is not a financial audit or restore-ready override.
