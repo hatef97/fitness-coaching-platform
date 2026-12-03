@@ -1,0 +1,43 @@
+{
+  "candidate_version": "v0.2.0-candidate",
+  "baseline_commit": "aed861c5eaf8274f4521dde43c5604a0d6deb956",
+  "phase_complete": false,
+  "ticket025_preparation_complete": true,
+  "owner026_approval": false,
+  "professor_acceptance": false,
+  "stable_release098": false,
+  "acceptance_passed": 95,
+  "acceptance_pending": [
+    "P2-AC-096",
+    "P2-AC-097",
+    "P2-AC-098"
+  ],
+  "pdf_pages": 35,
+  "artifacts": [
+    {
+      "path": "docs/reports/phase-2-professor-report.html",
+      "bytes": 2755601,
+      "sha256": "dbac36def41d1994664f59dc995f472ad928819783c1af329e70eed00a16b49e"
+    },
+    {
+      "path": "docs/reports/phase-2-professor-report-print.pdf",
+      "bytes": 2140177,
+      "sha256": "819333e1be839c37e7191cbe866d142d4b90e8511b40f6f4a7e0190888569427"
+    },
+    {
+      "path": "docs/reports/phase-2-report-inputs.json",
+      "bytes": 6621,
+      "sha256": "4eef5897ce02fb68b874a32eca849e38f4969438ad83776be520b4f91d84af64"
+    },
+    {
+      "path": "scripts/build-phase2-report.py",
+      "bytes": 57757,
+      "sha256": "cf2adae22be6e509f37adc5031c9a3f177b9499781bfa271c45fe18f18f78a36"
+    },
+    {
+      "path": "scripts/verify-phase2-report.mjs",
+      "bytes": 6185,
+      "sha256": "e6ce081ec255433c5df2cc3ffae0354726c969400789f994f5a5f2d53f8f4d89"
+    }
+  ]
+}

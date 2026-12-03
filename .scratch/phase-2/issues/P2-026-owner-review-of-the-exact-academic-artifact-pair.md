@@ -7,8 +7,8 @@
 **ID:** P2-026
 **Publication:** owner-approved breakdown, published locally2026-11-26.
 **Execution authorization:** Owner final approval2026-11-26: CP2-01 v0.2.1 including C01-C07 and both C07 corrections is APPROVED. Consolidated implementation authorization RESUMED for eligible independent tickets. Storage qualification/adoption remains separately blocked; do not resume specialized SILO investigation. Stop at P2-026 or when no eligible independent work remains. Final release/tag/merge/push/deployment require separate authority.
-**Implementation evidence:** None; implementation not started.
-**Verification evidence:** Not executed; no acceptance set passed.
+**Implementation evidence:** Exact pair prepared; [owner review request](../../../docs/verification/p2-025/owner-review-request.md), [artifact hashes](../../../docs/reports/phase-2-artifact-manifest.json). Await explicit owner judgment; this gate is NOT complete.
+**Verification evidence:**025technical artifact checks exist;026ownerjudgment not received, AC096pending.
 
 **CP2-01 v0.2 contract:** approved in principle with owner conditions; synchronized for final review, not implementation. [Exact conditions](../../../docs/specifications/phase-2-amendment-01-academic-simplification.md), [ADR0009](../../../docs/adr/0009-cp2-01-academic-operational-boundaries.md). Every new file request reauthorizes; already-authorized response may finish. Restore application+ALL-Mock checkpoint together, discard later synthetic activity; CURRENT privacy manifest must have verified integrity/environment/checkpoint and established current deletion/consent-revocation state, otherwise private access stays disabled.30day retention/7day expiry remain.
 
@@ -45,7 +45,7 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 **Priority:** medium
 **Vertical slice:** S06
 **Execution classification:** human-interaction gate; agent preparation/corrections only within existing authority
-**Implementation status:** not-started
+**Implementation status:** in-progress
 **Dependency eligibility:** Actual predecessor outcomes remain required under resumed implementation authority. Storage-dependent work additionally requires separate storage qualification/adoption; triage is not proof of prerequisite completion.
 
 **Scope and integration:** Present concrete HTML/PDF hashes and remaining manual checks; record real owner approval/rejection/corrections. Agent resolves ordinary authorized corrections with affected render checks and re-review of changed pair.
@@ -76,3 +76,5 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 - 2026-11-26 final CP2-01 approval/resumption: C01-C07 and both C07 corrections approved; eligible implementation resumed. Existing historical comments remain scoped to their date/state. Storage qualification/adoption and mandatory026/028 gates remain separate.
 
 - 2026-12-02: owner approved exact SILO adoption/manifest identity, retained MinIO SDK and authorized autonomous implementation through025. EXT-03 professor confirmation and clean-install/offline final delivery evidence remain explicit. No completed acceptance is inferred.
+
+- 2026-12-04:025prerequisitecomplete; dependencyeligible026reviewrequestedforfrozenartifactpair. Autonomous executionSTOPPED. Owner judgment pending;027/028noteligible.

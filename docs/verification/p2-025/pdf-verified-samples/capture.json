@@ -1,0 +1,78 @@
+{
+  "capturedUTC": "2026-12-03T23:06:07.059Z",
+  "renderer": "existing full Chromium PDF plugin, actual page-selector interaction",
+  "pdfSha256": "ce0d38b49949b697772a07758adca253d8375d12539abee7607502a6e95e5a24",
+  "observations": [
+    {
+      "requestedPage": 1,
+      "actualPageSelector": "1",
+      "sha256": "49d1cd7321375833b38a7e65a0941a4636d0c7d36df55aad12628b7d48bc9c70"
+    },
+    {
+      "requestedPage": 5,
+      "actualPageSelector": "5",
+      "sha256": "d38b743e3cc6c0a5cf66281680d2fa8f05dccda6b3450011631e75e9064ce599"
+    },
+    {
+      "requestedPage": 6,
+      "actualPageSelector": "6",
+      "sha256": "be5a9d7af4a0d5c75f299596c5717f208a47f5eaf65356708929ab8abc7e33a3"
+    },
+    {
+      "requestedPage": 7,
+      "actualPageSelector": "7",
+      "sha256": "812237147e2b6f88dfa9a9ac49b47fbd6ec87f78163f159343a3734f75f43f26"
+    },
+    {
+      "requestedPage": 8,
+      "actualPageSelector": "8",
+      "sha256": "b255d300972c9ab359dc9707c91e4af7d205dd0371eaecb6ace687b6ccc7f6e7"
+    },
+    {
+      "requestedPage": 9,
+      "actualPageSelector": "9",
+      "sha256": "2ca214fb0de183db302af35dc655034b07a7a35f1e5ed13070a5c5c7940dc0d8"
+    },
+    {
+      "requestedPage": 10,
+      "actualPageSelector": "10",
+      "sha256": "fcf5eacd5ef7cf8abc4888c941e0625954969837d70191f032e034c3e491eef5"
+    },
+    {
+      "requestedPage": 11,
+      "actualPageSelector": "11",
+      "sha256": "c8b42633537425ca382c2132a8ed9618aea991ec8b11a96b3cda38f847b4e557"
+    },
+    {
+      "requestedPage": 16,
+      "actualPageSelector": "16",
+      "sha256": "0e3fe9d8055be5a66666d370a9a8b0d153eb17e6b729cce6de2dc6a7fae2cf6e"
+    },
+    {
+      "requestedPage": 20,
+      "actualPageSelector": "20",
+      "sha256": "c4ca32b79818bf1d7fb17d51c75dad97409ee6dc381710d357c1d90ed5ab9050"
+    },
+    {
+      "requestedPage": 25,
+      "actualPageSelector": "25",
+      "sha256": "b2eb57e548ea38211c2fb6d734543c2b98fc98b8489e493f49afff72f0001096"
+    },
+    {
+      "requestedPage": 28,
+      "actualPageSelector": "28",
+      "sha256": "c98b9cb4748033045473ae3ca8cd64971aa2ffcc7061c462a12bc74b98230983"
+    },
+    {
+      "requestedPage": 31,
+      "actualPageSelector": "31",
+      "sha256": "696cb2a53fce82d47d9143863e5bb346b8358fffc7f963fe513afaee02282107"
+    },
+    {
+      "requestedPage": 35,
+      "actualPageSelector": "35",
+      "sha256": "f307f6f9d898905e43a1cbaaaf59af18144a25f7cbc38e7f49c71f9543b8eeb2"
+    }
+  ],
+  "allPagesVisuallyReviewed": false
+}

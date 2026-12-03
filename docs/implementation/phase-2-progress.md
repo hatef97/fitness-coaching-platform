@@ -4,14 +4,20 @@ Updated2026-12-04. [README](../../README.md#current-project-status) is the sole 
 
 | Field | Observed state |
 | --- | --- |
-| Branch/source | phase-2;023milestone3de1347bd3cb4456346102cbce83d85496ccc3a2; reviewed024uncommitted pending sanitized milestone. Verify actual Git. Preserve two historical untracked evaluation probes outside commits. |
+| Branch/source | phase-2;024milestoneaed861c5eaf8274f4521dde43c5604a0d6deb956;025exactpair source identities in artifact manifest, local reviewed025commit follows. Verify actual Git. Preserve two historical untracked evaluation probes outside commits. |
 | Stable | v0.1.3 at ae1e38f4ba46230f8f7dccc39582d675681db106; no stablev0.2.0/tag/merge/push/deploy. |
 | Authority | Q01-Q17/spec/technical/tickets/CP2-01v0.2.1+C07corrections/D24/ADR0010 approved; autonomous through025 plus reviewed local milestone commits. STOP026 exact HTML/PDF. |
-| Completed | 001-024 complete:24tickets;95technical/deliveryACs passed,3human/final/Git sets pending.025next;026/027/028notstarted. Phaseincomplete. |
+| Completed | 001-025 complete:25tickets;95technical/deliveryACs passed,3human/final/Git sets pending.026inprogress-awaitingownerjudgment;027/028notstarted. Phaseincomplete. |
 | Storage | Exact approved SILO manifest/private storage/SDK7.2.20;004complete.024actualcleanpinnedcachedartifactinstall/newvolumes passed. No freshregistry/signature/attestation/offlinebinarycompliance claim; EXT03professorconfirmation open. |
 | Human |026 exact report artifact judgment,027onlyafterownerapproval,028separateGitrelease authority. EXT01/02/03 remain academic qualifications. |
 
-## Reviewed024 and next025
+## Mandatory STOP026 / exact025artifacts
+
+[Ownerreviewrequest](../verification/p2-025/owner-review-request.md), [HTML](../reports/phase-2-professor-report.html), [35pageA4PDF](../reports/phase-2-professor-report-print.pdf), [artifactmanifest](../reports/phase-2-artifact-manifest.json), [actual025evidence](../verification/p2-025/README.md). HTMLsha256dbac36def41d1994664f59dc995f472ad928819783c1af329e70eed00a16b49e; PDFsha256819333e1be839c37e7191cbe866d142d4b90e8511b40f6f4a7e0190888569427.36publicinputhashes,15sections/98AC+98requirementIDs/8embeddedoriginalimages,0externalassets/requests/scripts/pageerrors,360/768/1440nooverflow,all35A4pageswithcontent/fonts-or-Type3glyphs/ToUnicode verified. Actual14PDFviewerpage-inputcapturesdistinct; parentvisuallyinspected6content-identicalpages+cover, notallpagehumanapproval.
+
+Independent025Standards0;Spec2Mediumreportcontentgaps(API/evaluationreproduction) correctedparentwithobservablecontentassertions/offline/printaffectedrerun. No freshindependentcorrectionreview claimed; originalreviewsretained. Initialmobilehashoverflowcorrected; initialPDFhashnavigationdidnotleavepage1 andisexplicitlyNOTdistinctpageproof; correctednativeviewerinputworks. Noapp/runtime/dependency/migrationchangein025. Candidatev0.2.0notstable.026MUSTremainincompleteuntilownerexplicitlyapprovestheseexacthashes. DoNOTexecute027/028,tag,merge,pushordeploy. Resumeonlyownercorrections/approvalwithincoveringauthorization.
+
+## Reviewed024 history
 
 [Actual024evidence](../verification/p2-024/README.md), [current95passed/3pendingledger](../verification/p2-024/acceptance-reconciliation.md), [complete98caseindex](../verification/p2-024/acceptance-case-index.json). Actualprimary8087 enteredOTP/fullCoach-package/request/consent/accept/Mockactivation/privateSILOfile/revocation/physicaldelete/cancel/providerconfirmedrefund1passed.12finalhostguards/3metadatacontract/typecheck/serializedruntimebuilds/cleanpinnedfreshvolumes/worker/secondrefusal/matchedbackup9objects passed. Earlier failed setup/capture/testarrangement receipts preserved. New public loaded-state screenshots supplement retained original loading screenshot.
 
@@ -19,7 +25,7 @@ Independent Standards1Medium missingrestoredfrontendhealthcheck corrected/reread
 
 Current primary guardedphone-demo uses additive4keys/privateIAM/bucket/namespace onapprovedinternalSILO plusproductionruntimebackend/frontend; original11statickeys/env/data preserved. WorkerexplicitbaseComposeinheritancecorrected. Secondary8089 is isolatedlegacyfixtureoperationalproof, neverphoneauth; backup/restoretools deliberatelyrefusephoneDB. Keys/privatearchives/fixturematerial stayignored. DockerVM2GiB: serializeheavyjobs, preserveallvolumes/unrelatedservices. Existing ownedservicesrestoredhealthy. Noactivechecks remain.
 
-Next025: generate professional selfcontainedPersianRTL HTML and printPDF fromactualsafe screenshots/test/schema/acceptance inputs; embedfont/diagrams/assets, verifyofflinenetworkblocked/360-768-1440/print/pages/hashes, independentStandards+Specreview/corrections. P2-AC096 MUSTremainpending until026ownerjudgment; do notexecute027/028. Preserveexactpair+sourcehashes andSTOP026. Noimplementationrequirements/academicapprovalinvented.
+025technicalpreparationnowcompleteandfrozenasabove. AutonomousexecutionSTOPPEDat026; noactiveagent/test/renderprocess. Preservealloriginaldata/keys/volumes, stableP1history andtwohistoricaluntrackedprobe files (neverstage/read/run).
 
 ## Latest reviewed P2-022 / next023
 

@@ -1,0 +1,77 @@
+{
+  "capturedUTC": "2026-12-03T23:01:00.087Z",
+  "renderer": "existing full Chromium channel, actual PDF plugin",
+  "observations": [
+    {
+      "requestedPage": 1,
+      "actualPdfUrl": "file:///C:/Users/Asus/Desktop/my%20projects/fitness-coaching-platform/docs/reports/phase-2-professor-report-print.pdf#page=1&zoom=90&navpanes=0",
+      "frames": 3
+    },
+    {
+      "requestedPage": 5,
+      "actualPdfUrl": "file:///C:/Users/Asus/Desktop/my%20projects/fitness-coaching-platform/docs/reports/phase-2-professor-report-print.pdf#page=5&zoom=90&navpanes=0",
+      "frames": 3
+    },
+    {
+      "requestedPage": 6,
+      "actualPdfUrl": "file:///C:/Users/Asus/Desktop/my%20projects/fitness-coaching-platform/docs/reports/phase-2-professor-report-print.pdf#page=6&zoom=90&navpanes=0",
+      "frames": 3
+    },
+    {
+      "requestedPage": 7,
+      "actualPdfUrl": "file:///C:/Users/Asus/Desktop/my%20projects/fitness-coaching-platform/docs/reports/phase-2-professor-report-print.pdf#page=7&zoom=90&navpanes=0",
+      "frames": 3
+    },
+    {
+      "requestedPage": 8,
+      "actualPdfUrl": "file:///C:/Users/Asus/Desktop/my%20projects/fitness-coaching-platform/docs/reports/phase-2-professor-report-print.pdf#page=8&zoom=90&navpanes=0",
+      "frames": 3
+    },
+    {
+      "requestedPage": 9,
+      "actualPdfUrl": "file:///C:/Users/Asus/Desktop/my%20projects/fitness-coaching-platform/docs/reports/phase-2-professor-report-print.pdf#page=9&zoom=90&navpanes=0",
+      "frames": 3
+    },
+    {
+      "requestedPage": 10,
+      "actualPdfUrl": "file:///C:/Users/Asus/Desktop/my%20projects/fitness-coaching-platform/docs/reports/phase-2-professor-report-print.pdf#page=10&zoom=90&navpanes=0",
+      "frames": 3
+    },
+    {
+      "requestedPage": 11,
+      "actualPdfUrl": "file:///C:/Users/Asus/Desktop/my%20projects/fitness-coaching-platform/docs/reports/phase-2-professor-report-print.pdf#page=11&zoom=90&navpanes=0",
+      "frames": 3
+    },
+    {
+      "requestedPage": 16,
+      "actualPdfUrl": "file:///C:/Users/Asus/Desktop/my%20projects/fitness-coaching-platform/docs/reports/phase-2-professor-report-print.pdf#page=16&zoom=90&navpanes=0",
+      "frames": 3
+    },
+    {
+      "requestedPage": 20,
+      "actualPdfUrl": "file:///C:/Users/Asus/Desktop/my%20projects/fitness-coaching-platform/docs/reports/phase-2-professor-report-print.pdf#page=20&zoom=90&navpanes=0",
+      "frames": 3
+    },
+    {
+      "requestedPage": 25,
+      "actualPdfUrl": "file:///C:/Users/Asus/Desktop/my%20projects/fitness-coaching-platform/docs/reports/phase-2-professor-report-print.pdf#page=25&zoom=90&navpanes=0",
+      "frames": 3
+    },
+    {
+      "requestedPage": 28,
+      "actualPdfUrl": "file:///C:/Users/Asus/Desktop/my%20projects/fitness-coaching-platform/docs/reports/phase-2-professor-report-print.pdf#page=28&zoom=90&navpanes=0",
+      "frames": 3
+    },
+    {
+      "requestedPage": 31,
+      "actualPdfUrl": "file:///C:/Users/Asus/Desktop/my%20projects/fitness-coaching-platform/docs/reports/phase-2-professor-report-print.pdf#page=31&zoom=90&navpanes=0",
+      "frames": 3
+    },
+    {
+      "requestedPage": 33,
+      "actualPdfUrl": "file:///C:/Users/Asus/Desktop/my%20projects/fitness-coaching-platform/docs/reports/phase-2-professor-report-print.pdf#page=33&zoom=90&navpanes=0",
+      "frames": 3
+    }
+  ],
+  "all33PagesVisuallyReviewed": false
+}

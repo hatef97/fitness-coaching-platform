@@ -1,0 +1,10 @@
+{
+  "pdf_sha256": "819333e1be839c37e7191cbe866d142d4b90e8511b40f6f4a7e0190888569427",
+  "pages": 35,
+  "all_a4": true,
+  "all_fonts_embedded_or_Type3_glyphs_with_ToUnicode": true,
+  "current_pdf_same_canonical_content_as_structurally_verified_prior35page_pdf": true,
+  "old_and_new_differ_only_dates_or_ID": true,
+  "full_page_human_approval": false,
+  "prior_structural_evidence": "docs/verification/p2-025/pdf-structure.json"
+}

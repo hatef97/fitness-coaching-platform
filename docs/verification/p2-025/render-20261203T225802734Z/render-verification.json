@@ -1,0 +1,46 @@
+{
+  "started": "2026-12-03T22:58:02.735Z",
+  "reportSha256": "00804a3c8752c9d8bcda2dc14f91b48d7c91b9eb7455d5009989c63b870de9ac",
+  "inputFilesVerified": 36,
+  "requiredExternalRequests": [],
+  "consoleErrors": [],
+  "observations": [
+    {
+      "viewport": 360,
+      "documentWidth": 360,
+      "navLinks": 14,
+      "title": "پلتفرم مربیگری\nتناسب اندام",
+      "fontReady": true
+    },
+    {
+      "viewport": 768,
+      "documentWidth": 768,
+      "navLinks": 14,
+      "title": "پلتفرم مربیگری\nتناسب اندام",
+      "fontReady": true
+    },
+    {
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "navLinks": 14,
+      "title": "پلتفرم مربیگری\nتناسب اندام",
+      "fontReady": true
+    }
+  ],
+  "ownerApproval": false,
+  "phaseComplete": false,
+  "structure": {
+    "lang": "fa",
+    "dir": "rtl",
+    "scripts": 0,
+    "sections": 14,
+    "embeddedImages": 8,
+    "dataFont": true,
+    "externalAssets": 0,
+    "uniqueAcceptanceIds": 98,
+    "uniqueRequirementIds": 98
+  },
+  "pdfSha256": "935c86b175107c956f7bef7f864771fde31b5e4bbee3aab7455e2fefcf45725f",
+  "result": "Passed offline/structure/responsive/print generation; PDF content inspection and owner judgment are separate",
+  "finished": "2026-12-03T22:58:05.382Z"
+}

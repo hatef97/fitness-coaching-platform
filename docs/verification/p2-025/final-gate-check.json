@@ -1,0 +1,146 @@
+{
+  "baseline": "aed861c5eaf8274f4521dde43c5604a0d6deb956",
+  "artifact_hashes_match": true,
+  "public_input_hashes_match": true,
+  "ticket_states": [
+    {
+      "id": "P2-001",
+      "state": "complete"
+    },
+    {
+      "id": "P2-002",
+      "state": "complete"
+    },
+    {
+      "id": "P2-003",
+      "state": "complete"
+    },
+    {
+      "id": "P2-004",
+      "state": "complete"
+    },
+    {
+      "id": "P2-005",
+      "state": "complete"
+    },
+    {
+      "id": "P2-006",
+      "state": "complete"
+    },
+    {
+      "id": "P2-007",
+      "state": "complete"
+    },
+    {
+      "id": "P2-008",
+      "state": "complete"
+    },
+    {
+      "id": "P2-009",
+      "state": "complete"
+    },
+    {
+      "id": "P2-010",
+      "state": "complete"
+    },
+    {
+      "id": "P2-011",
+      "state": "complete"
+    },
+    {
+      "id": "P2-012",
+      "state": "complete"
+    },
+    {
+      "id": "P2-013",
+      "state": "complete"
+    },
+    {
+      "id": "P2-014",
+      "state": "complete"
+    },
+    {
+      "id": "P2-015",
+      "state": "complete"
+    },
+    {
+      "id": "P2-016",
+      "state": "complete"
+    },
+    {
+      "id": "P2-017",
+      "state": "complete"
+    },
+    {
+      "id": "P2-018",
+      "state": "complete"
+    },
+    {
+      "id": "P2-019",
+      "state": "complete"
+    },
+    {
+      "id": "P2-020",
+      "state": "complete"
+    },
+    {
+      "id": "P2-021",
+      "state": "complete"
+    },
+    {
+      "id": "P2-022",
+      "state": "complete"
+    },
+    {
+      "id": "P2-023",
+      "state": "complete"
+    },
+    {
+      "id": "P2-024",
+      "state": "complete"
+    },
+    {
+      "id": "P2-025",
+      "state": "complete"
+    },
+    {
+      "id": "P2-026",
+      "state": "in-progress"
+    },
+    {
+      "id": "P2-027",
+      "state": "not-started"
+    },
+    {
+      "id": "P2-028",
+      "state": "not-started"
+    }
+  ],
+  "complete_tickets": 25,
+  "acceptance_passed": 95,
+  "acceptance_pending": [
+    96,
+    97,
+    98
+  ],
+  "phase_complete": false,
+  "owner026_approval": false,
+  "application_configuration_test_or_migration_delta_since024": [],
+  "owned_running_services": [
+    "fcp-p1001-phone-demo-phone_phase2_worker-1 Up 4 hours",
+    "fcp-p1001-phone-demo-backend-1 Up 4 hours (healthy)",
+    "fcp-p1001-phone-demo-frontend-1 Up 24 minutes (healthy)",
+    "fcp-p2-test-phase2_worker-1 Up 4 hours",
+    "fcp-p1001-phone-demo-postgres-1 Up 9 hours (healthy)",
+    "fcp-p1001-phone-demo-mailpit-1 Up 9 hours (healthy)",
+    "fcp-p1001-phone-demo-redis-1 Up 9 hours (healthy)",
+    "fcp-p2-test-backend_browser-1 Up 4 hours (healthy)",
+    "fcp-p2-test-gateway_browser-1 Up 25 hours",
+    "fcp-p2-test-silo-1 Up 30 hours (healthy)",
+    "fcp-p2-test-frontend_browser-1 Up 4 hours",
+    "fcp-p2-test-redis_test-1 Up 2 days (healthy)",
+    "fcp-p2-test-postgres_test-1 Up 2 days (healthy)",
+    "fcp-p1001-phone-demo-gateway-1 Up 9 hours (healthy)"
+  ],
+  "next": "STOP026; exact owner artifact judgment required;027/028 not executed"
+}

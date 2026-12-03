@@ -1,0 +1,155 @@
+{
+  "baseline_commit": "aed861c5eaf8274f4521dde43c5604a0d6deb956",
+  "generated_utc": "2026-12-03T23:05:27.998961+00:00",
+  "phase_complete": false,
+  "owner_report_approval": false,
+  "acceptance_passed": 95,
+  "acceptance_pending": 3,
+  "files": [
+    {
+      "path": ".scratch/phase-2/coverage.md",
+      "sha256": "f2368347c906ba2ded5721e65ce482da6d42c7630d40b6c29a0b498d8aafdeb2"
+    },
+    {
+      "path": "docs/adr/0009-cp2-01-academic-operational-boundaries.md",
+      "sha256": "fb85f044b6fa6a2ccb797438b40a1e8de43c97f0c813d3dcf44dbd2030c618a0"
+    },
+    {
+      "path": "docs/adr/0010-proposed-silo-academic-storage.md",
+      "sha256": "e5eabbce92dce2045d532b2ae34d092506fca1e721e43065891d9f476eab6857"
+    },
+    {
+      "path": "docs/api/phase-2-delivered-contract.md",
+      "sha256": "5ac714e798cddcb4e0df0bf6585aa8c43106cdf93d60a2d592dff1487c080cec"
+    },
+    {
+      "path": "docs/api/phase-2-openapi.json",
+      "sha256": "eb631bc3fc9ab8dabb418f9d3d8483909149e2566526508998ce14691de3cd57"
+    },
+    {
+      "path": "docs/architecture/phase-2-delivered-architecture.md",
+      "sha256": "c93c01284f777e44ba48a9293177ce5c23845235d3161bed502aac7ecbd303f0"
+    },
+    {
+      "path": "docs/database/phase-2-physical-erd.md",
+      "sha256": "df2cb602dc65683b66f03ecb4071d2f93fb068997d08613109e634b136018c34"
+    },
+    {
+      "path": "docs/demo/phase-2-professor-demonstration.md",
+      "sha256": "c628c756dac85d845e790aa5eab4f4e1e88382f958588134d6b19ab5dae75129"
+    },
+    {
+      "path": "docs/setup/phase-2-backup-operations.md",
+      "sha256": "ffc259ce05d4d717941c7007bb2e2272b8785addea05c462a8006dd37dce3d30"
+    },
+    {
+      "path": "docs/setup/phase-2-restore-operations.md",
+      "sha256": "593812010073bcf877dadc232898f1951ab373700c9d822a8c7f86d0f8ad37aa"
+    },
+    {
+      "path": "docs/specifications/phase-2-srs-delivered.md",
+      "sha256": "047b1bc80d8505cbf4c80e9632d480d9a81fbdfeecd6607078fee27ceb6b0ce1"
+    },
+    {
+      "path": "docs/verification/p2-022/README.md",
+      "sha256": "474e9ea1d1df8b2fcdb7354c0ca7c47f579f9ee8e3ce6a44a1dc8fcb9252a25a"
+    },
+    {
+      "path": "docs/verification/p2-023/../p2-024/primary-cumulative-phone-journey-green.report.json",
+      "sha256": "e954a8c2f06b9fddefb0a86ff66407ded474006c471d696109c09e1629fe9ae5"
+    },
+    {
+      "path": "docs/verification/p2-023/README.md",
+      "sha256": "d4058c93fbabb0c2c39c4a9f818b3625abc0201b80120611494169f618a4004c"
+    },
+    {
+      "path": "docs/verification/p2-023/corrected-phase2-browser.report.json",
+      "sha256": "4f9f551887ce48f4c9a11853177f957f9f00f3b660228f72377ce142fc709d6f"
+    },
+    {
+      "path": "docs/verification/p2-023/cumulative-backend-apps.xml",
+      "sha256": "8b472485ce80e140b310e8ea4bf684e3ab5bc626de4ece6973e7b44c449b9bac"
+    },
+    {
+      "path": "docs/verification/p2-023/cumulative-host.xml",
+      "sha256": "cb03a4aadf5006671aeef53378e5bd1b880b2df4afb2c61519b018309318af51"
+    },
+    {
+      "path": "docs/verification/p2-023/final-phase1-browser.report.json",
+      "sha256": "85760a6501735aca58ef2496ad2dae49d97cf51e612a51a1c3b9eb39103269a9"
+    },
+    {
+      "path": "docs/verification/p2-024/README.md",
+      "sha256": "b98e67fedcbb4a7bf97842388d008804de91290d2f81fad7ddc2ed8c2ab0fb38"
+    },
+    {
+      "path": "docs/verification/p2-024/acceptance-case-index.json",
+      "sha256": "7609c6394bb5708f18f7c9ab9f99eecfc6ad86a3cf9f839af33f85f41a0a800e"
+    },
+    {
+      "path": "docs/verification/p2-024/current-runtime-and-openapi.json",
+      "sha256": "c18ce0ec4a247ab26399443f991324797fc684b851d5fca12a7fdeaa926cc500"
+    },
+    {
+      "path": "docs/verification/p2-024/current-schema-catalog.json",
+      "sha256": "58c2662917445266415c436865def3dd47398bbaa07906cd7f2b3df6a271fc67"
+    },
+    {
+      "path": "docs/verification/p2-024/final-delivery-host-tests.json",
+      "sha256": "32dfa87acc4a0c6d3d7acb57f95a0e259af29983497af0a1dbb26fb67c47902f"
+    },
+    {
+      "path": "docs/verification/p2-024/final-frontend-typecheck.json",
+      "sha256": "a4817b00ab788e3a71544019e23416ff12bd41d02dfda29275a5f4d3ffdb79a4"
+    },
+    {
+      "path": "docs/verification/p2-024/primary-cumulative-phone-journey-green.json",
+      "sha256": "c7a2051418ae46f53bab6f4e01eabd32bb7c024a308e0f43335288cbeef70de0"
+    },
+    {
+      "path": "docs/verification/p2-024/screenshots/primary-1796325810050/coach-current-consented-assessment.png",
+      "sha256": "84a4bb5576a9f7710460137384f400328a6c08d8d54be939f88d5772d9476cd1"
+    },
+    {
+      "path": "docs/verification/p2-024/screenshots/primary-1796325810050/coach-real-initial-review-and-invoice.png",
+      "sha256": "a0747b070015035130e56a4c78dd84be7acf2ee9a45333fb56d6f3bcf9a1da54"
+    },
+    {
+      "path": "docs/verification/p2-024/screenshots/primary-1796325810050/coach-real-package-management.png",
+      "sha256": "1843e4344750e620bfb7a7e8c6d40a5ef5b4d69c9f911953a5cb8fa061b62f2c"
+    },
+    {
+      "path": "docs/verification/p2-024/screenshots/primary-1796325810050/initial-commercial-consent-mobile.png",
+      "sha256": "79b37879f67a8a336514df13d6e807d76c4b6c1e5069a35e853618bd125b2f8e"
+    },
+    {
+      "path": "docs/verification/p2-024/screenshots/primary-1796325810050/real-encrypted-private-file-and-consent-mobile.png",
+      "sha256": "5e5946340ad25b3544ac11a2ed8fa711f2a41172b626570b9e3a60f94c764ccb"
+    },
+    {
+      "path": "docs/verification/p2-024/screenshots/primary-1796325810050/real-terminal-history-and-confirmed-refund-mobile.png",
+      "sha256": "11c7cfddd71402ecd53b044a0bf862adfddba5a31f4303230b3c80b675b279ee"
+    },
+    {
+      "path": "docs/verification/p2-024/screenshots/public-current/profile-and-package.png",
+      "sha256": "2493ed827aa0fd89f2af462364ffc3d0a4bc503b3418dd1073f1c2d1be4a67ab"
+    },
+    {
+      "path": "docs/verification/p2-024/spec-review.md",
+      "sha256": "21b89b38c4686d83d24cf9789b120dc4f50a2dac7f4efc5a8fd01fb77d0b8e1c"
+    },
+    {
+      "path": "docs/verification/p2-024/standards-review.md",
+      "sha256": "ba39f964e901d912e081997f5db9fd23fd3531285c6d1afc2f44dbd74be83715"
+    },
+    {
+      "path": "frontend/public/fonts/OFL.txt",
+      "sha256": "17e355067c8284f47743a1ee3b1ef7ff684ff0601eda357f9353b10b3016ab31"
+    },
+    {
+      "path": "frontend/public/fonts/Vazirmatn.woff2",
+      "sha256": "4e3fa217d38fdafc1fea4414ceb58ca5e662cf0ab5fa735a8c8c20e8b42cad92"
+    }
+  ],
+  "report_sha256": "dbac36def41d1994664f59dc995f472ad928819783c1af329e70eed00a16b49e"
+}

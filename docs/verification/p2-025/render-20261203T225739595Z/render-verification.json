@@ -1,0 +1,22 @@
+{
+  "started": "2026-12-03T22:57:39.596Z",
+  "reportSha256": "60e8e575321236303f2f0769a03a843ddea845ae477513dba4824adb5478ed2b",
+  "inputFilesVerified": 36,
+  "requiredExternalRequests": [],
+  "consoleErrors": [],
+  "observations": [],
+  "ownerApproval": false,
+  "phaseComplete": false,
+  "structure": {
+    "lang": "fa",
+    "dir": "rtl",
+    "scripts": 0,
+    "sections": 14,
+    "embeddedImages": 8,
+    "dataFont": true,
+    "externalAssets": 0,
+    "uniqueAcceptanceIds": 98,
+    "uniqueRequirementIds": 98
+  },
+  "finished": "2026-12-03T22:57:40.258Z"
+}
