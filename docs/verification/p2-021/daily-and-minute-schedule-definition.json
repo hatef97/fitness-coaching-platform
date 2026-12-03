@@ -1,0 +1,31 @@
+{
+  "registration_exit_code": 0,
+  "registration_stderr": "",
+  "definition_exit_code": 0,
+  "definition": {
+    "count": 2,
+    "tasks": [
+      {
+        "name": "Hamghadam-P2-2f5528b44854-age-out",
+        "trigger_type": "MSFT_TaskTimeTrigger",
+        "repetition_interval": "PT1M",
+        "hidden": true,
+        "start_when_available": true,
+        "limited": true,
+        "interactive": true
+      },
+      {
+        "name": "Hamghadam-P2-2f5528b44854-backup",
+        "trigger_type": "MSFT_TaskDailyTrigger",
+        "repetition_interval": null,
+        "hidden": true,
+        "start_when_available": true,
+        "limited": true,
+        "interactive": true
+      }
+    ],
+    "only_owned_verification_tasks_removed": true
+  },
+  "definition_stderr": "",
+  "persistent_test_schedule_left": false
+}

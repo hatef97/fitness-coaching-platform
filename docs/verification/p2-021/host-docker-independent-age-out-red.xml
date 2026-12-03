@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="1.944" timestamp="2026-12-03T12:20:29.005083+03:30" hostname="DESKTOP-JBQ0NM0"><testcase classname="tests.test_phase2_backup_cli" name="test_host_expiry_removes_actual_archive_with_unavailable_docker_and_only_backup_key" time="1.725"><failure message="AssertionError: Traceback (most recent call last):&#10;    File &quot;C:\Users\Asus\Desktop\my projects\fitness-coaching-platform\scripts\phase2-backups.py&quot;, line 145, in &lt;module&gt;&#10;      if __name__=='__main__':raise SystemExit(main())&#10;                                               ~~~~^^&#10;    File &quot;C:\Users\Asus\Desktop\my projects\fitness-coaching-platform\scripts\phase2-backups.py&quot;, line 130, in main&#10;      _,key=load_local_keys();manifest_key()&#10;            ~~~~~~~~~~~~~~~^^&#10;[+8 more lines; full report in element text]">backend\tests\test_phase2_backup_cli.py:40: in test_host_expiry_removes_actual_archive_with_unavailable_docker_and_only_backup_key
+    assert expired.returncode==0,expired.stderr
+E   AssertionError: Traceback (most recent call last):
+E       File "C:\Users\Asus\Desktop\my projects\fitness-coaching-platform\scripts\phase2-backups.py", line 145, in &lt;module&gt;
+E         if __name__=='__main__':raise SystemExit(main())
+E                                                  ~~~~^^
+E       File "C:\Users\Asus\Desktop\my projects\fitness-coaching-platform\scripts\phase2-backups.py", line 130, in main
+E         _,key=load_local_keys();manifest_key()
+E               ~~~~~~~~~~~~~~~^^
+E       File "C:\Users\Asus\Desktop\my projects\fitness-coaching-platform\backend\.venv\Lib\site-packages\django\views\decorators\debug.py", line 75, in sensitive_variables_wrapper
+E         return func(*func_args, **func_kwargs)
+E       File "C:\Users\Asus\Desktop\my projects\fitness-coaching-platform\backend\apps\assessments\encryption.py", line 143, in load_local_keys
+E         raise ContentEncryptionError() from None
+E     apps.assessments.encryption.ContentEncryptionError: PRIVATE_CONTENT_UNAVAILABLE
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\\.venv\\Scripts\\pyt...ContentEncryptionError() from None\napps.assessments.encryption.ContentEncryptionError: PRIVATE_CONTENT_UNAVAILABLE\n').returncode</failure></testcase></testsuite></testsuites>

@@ -3,6 +3,7 @@ import uuid
 from django.conf import settings
 from django.db import models
 from django.db.models.functions import Now
+from .policy import OPEN_STATES
 
 
 class CommandOperation(models.TextChoices):
@@ -108,7 +109,6 @@ class EngagementState(models.TextChoices):
     UNFULFILLED = "UNFULFILLED"
 
 
-OPEN_STATES = ("REQUESTED", "ACCEPTED", "ACTIVE")
 OCCUPIED_STATES = ("ACCEPTED", "ACTIVE")
 TERMINAL_STATES = ("REJECTED", "RESPONSE_EXPIRED", "PAYMENT_EXPIRED", "CANCELLED", "UNFULFILLED")
 

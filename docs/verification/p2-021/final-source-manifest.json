@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-03T09:15:49.521295+00:00",
+  "base": "66dd545440322c48354f449e72e93a14927d7b9a",
+  "files": {
+    "backend/apps/assessments/backups.py": "9e8d107d29e53028d15d46be9190f8da71e10b41afe8fa0517f885ab29eff28c",
+    "backend/apps/assessments/backup_files.py": "4b60f432243fa22a819027e646b6855c18b16e4ac236b4fd9727e5676d885d44",
+    "backend/apps/assessments/backup_capture.py": "85148051cde1c18e6a20b88fa61ee091f65960cb37144bab0f3bb704a950456b",
+    "backend/apps/assessments/privacy_manifests.py": "d2501fba871aab15943a6bf3fa797c6250815085ad610d751aa9cc383719e145",
+    "backend/apps/assessments/privacy.py": "bad2b6ea6d21ced69929a3397f41b7e3a2a6e51066038b275765fc784013bd31",
+    "backend/apps/assessments/management/commands/phase2_checkpoint_observation.py": "93da075814fe8194c6ca2ed28cef33de05b2f1d01bfb942aeaf9e80d52188660",
+    "backend/apps/assessments/tests/test_backups.py": "9a205e2e049213a888e58662ee1c4e9b3a6c8d9fa4e58ca2051139362574f67f",
+    "backend/apps/assessments/tests/test_backup_capture.py": "646781702eed4e7993e2e0c14e9eed91b0f81af377ef884355930d388a2e11ae",
+    "backend/apps/assessments/tests/test_privacy_manifests.py": "abed43d9d7c275141c811cb6e4501791adf62d59ac7ee6c47ce2374cb0364ba8",
+    "backend/tests/test_phase2_backup_cli.py": "cf48374402399547767d146ab6f98cf15317d7b9db9c5ba04129c6b0effa8526",
+    "backend/apps/engagements/models.py": "8728c67bc769d7ed31ca101a17cc27221da6a56c871481e861f47f7669e0f837",
+    "backend/apps/engagements/policy.py": "5e0d79bcd8a62763656cb1170c49b21ab03165e61e9572d6291b8f2469afe634",
+    "backend/apps/engagements/services.py": "69a82e1cdab6f84fca650eb44c3518574082278be91f5075939f83b0eac07e08",
+    "scripts/phase2-backups.py": "d1cba56f248f5bc04f29171a109ba6628f8e3b4024db03acbe28e27b93ce5220",
+    "scripts/register-phase2-backup-schedule.ps1": "4be1572f28a92744bdb6f74589e132250c59cf39b8e28fb2be4e29410173f60f",
+    "scripts/run-phase2-backup-task.ps1": "19bc8c780b4a0d54660f783834294a0dd248cd4f71fd6baacd5f4019583b5ebb",
+    "infra/compose.phase2-backup.yaml": "1d566ac2f15d7d40da69d9c24e9997d6f686b722fa8abee5f2da388dab388780"
+  },
+  "post_fresh_review_delta": {
+    "scripts/phase2-backups.py": "Single OSError catch added to independent per-target restoration",
+    "backend/tests/test_phase2_backup_cli.py": "Additional first-restart-os-error parameter and boundary case"
+  },
+  "current_targeted_backend": 34,
+  "current_windows_host": 6,
+  "broad_prior_to_final_small_corrections": 365,
+  "final_acceptance_sets_passed": 0
+}

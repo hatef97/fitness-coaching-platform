@@ -1,0 +1,9 @@
+# One-shot operator only; original manifest-key filename predates CP2-01.
+# This does NOT create a privacy journal or expose keys to web/worker.
+services:
+  storage_maintenance:
+    environment:
+      FCP_PRIVACY_MANIFEST_KEY_FILE: /run/secrets/privacy_manifest_key
+    secrets: [privacy_manifest_key]
+secrets:
+  privacy_manifest_key: {file: "${FCP_STATE_DIR:?}/secrets/privacy_journal_key"}

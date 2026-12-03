@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="5" time="4.782" timestamp="2026-12-03T12:35:28.704111+03:30" hostname="DESKTOP-JBQ0NM0"><testcase classname="tests.test_phase2_backup_cli" name="test_host_expiry_removes_actual_archive_with_unavailable_docker_and_only_backup_key" time="3.091" /><testcase classname="tests.test_phase2_backup_cli" name="test_backup_maintenance_refuses_a_directory_whose_acl_has_become_public" time="1.193" /><testcase classname="tests.test_phase2_backup_cli" name="test_operator_restores_all_original_services_after_ambiguous_or_partial_docker_failure[ambiguous-stop]" time="0.162" /><testcase classname="tests.test_phase2_backup_cli" name="test_operator_restores_all_original_services_after_ambiguous_or_partial_docker_failure[first-restart]" time="0.008" /><testcase classname="tests.test_phase2_backup_cli" name="test_only_one_operator_can_hold_source_maintenance_even_with_different_backup_directories" time="0.009"><failure message="PermissionError: [Errno 13] Permission denied">backend\tests\test_phase2_backup_cli.py:112: in test_only_one_operator_can_hold_source_maintenance_even_with_different_backup_directories
+    with second.quiescent():pytest.fail('Overlapping source maintenance was allowed')
+         ^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.14.10-windows-x86_64-none\Lib\contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+scripts\phase2-backups.py:62: in quiescent
+    with exclusive_file_lock(self.state/'.checkpoint-maintenance-lock'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.14.10-windows-x86_64-none\Lib\contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+backend\apps\assessments\backup_files.py:69: in exclusive_file_lock
+    if not stream.read(1):stream.write(b'0');stream.flush()
+           ^^^^^^^^^^^^^^
+E   PermissionError: [Errno 13] Permission denied</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.295" timestamp="2026-12-03T08:32:02.003641+00:00" hostname="b8dab9e06399"><testcase classname="apps.assessments.tests.test_backups" name="test_age_out_can_authenticate_expired_metadata_without_returning_private_payload" time="0.010"><failure message="AttributeError: 'CheckpointCipher' object has no attribute 'inspect'">apps/assessments/tests/test_backups.py:63: in test_age_out_can_authenticate_expired_metadata_without_returning_private_payload
+    metadata=cipher.inspect(archive,environment='fcp-p2-test')
+             ^^^^^^^^^^^^^^
+E   AttributeError: 'CheckpointCipher' object has no attribute 'inspect'</failure></testcase></testsuite></testsuites>

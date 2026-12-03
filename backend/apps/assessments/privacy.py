@@ -6,6 +6,7 @@ own checkpoint identity, integrity/freshness checks and fail-closed restoration.
 import json
 import os
 import re
+from datetime import datetime
 
 from django.core.serializers.json import DjangoJSONEncoder
 
@@ -14,6 +15,14 @@ from apps.coaching.models import CoachOffering
 from apps.engagements.models import Engagement,WorkItem
 from apps.engagements.commands import domain_transaction,database_now
 from .models import AssessmentSection,ConsentGrant,Attachment
+
+
+class PrivacyMetadataEncoder(DjangoJSONEncoder):
+    def default(self,value):
+        # Recovery deadlines/effective times retain PostgreSQL microseconds;
+        # DjangoJSONEncoder otherwise truncates them to milliseconds.
+        if isinstance(value,datetime):return value.isoformat(timespec='microseconds')
+        return super().default(value)
 
 
 def current_privacy_metadata():
@@ -34,4 +43,4 @@ def current_privacy_metadata():
                 'state','io_state','access_epoch','deleted_at','physical_verified_at','object_key','object_generation')),
             'deletion_work':list(WorkItem.objects.filter(kind='DELETE_SCOPE').order_by('pk').values('id','resource_type','resource_id',
                 'scope','state','created_at','completed_at'))}
-    return json.loads(json.dumps(value,cls=DjangoJSONEncoder))
+    return json.loads(json.dumps(value,cls=PrivacyMetadataEncoder))

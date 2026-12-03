@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="6" time="7.887" timestamp="2026-12-03T08:12:40.937773+00:00" hostname="e74ca76a2922"><testcase classname="apps.assessments.tests.test_privacy_manifests" name="test_manifest_observes_response_deadline_even_before_background_materialization[-1]" time="3.954" /><testcase classname="apps.assessments.tests.test_privacy_manifests" name="test_manifest_observes_response_deadline_even_before_background_materialization[0]" time="0.568"><failure message="apps.assessments.backups.BackupUnavailable: BACKUP_UNAVAILABLE">apps/assessments/tests/test_privacy_manifests.py:161: in test_manifest_observes_response_deadline_even_before_background_materialization
+    document=export_current_manifest(checkpoint_id=str(uuid4()),checkpoint_digest='f'*64,target_environment='restore-synthetic')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/views/decorators/debug.py:75: in sensitive_variables_wrapper
+    return func(*func_args, **func_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/assessments/privacy_manifests.py:121: in export_current_manifest
+    deletions,revocations=privacy_records(state)
+                          ^^^^^^^^^^^^^^^^^^^^^^
+apps/assessments/privacy_manifests.py:75: in privacy_records
+    if deadline and row[deadline] and datetime.fromisoformat(row[deadline])&lt;=observed:raise BackupUnavailable()
+                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   apps.assessments.backups.BackupUnavailable: BACKUP_UNAVAILABLE</failure></testcase><testcase classname="apps.assessments.tests.test_privacy_manifests" name="test_manifest_observes_response_deadline_even_before_background_materialization[1]" time="0.609"><failure message="apps.assessments.backups.BackupUnavailable: BACKUP_UNAVAILABLE">apps/assessments/tests/test_privacy_manifests.py:161: in test_manifest_observes_response_deadline_even_before_background_materialization
+    document=export_current_manifest(checkpoint_id=str(uuid4()),checkpoint_digest='f'*64,target_environment='restore-synthetic')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/views/decorators/debug.py:75: in sensitive_variables_wrapper
+    return func(*func_args, **func_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/assessments/privacy_manifests.py:121: in export_current_manifest
+    deletions,revocations=privacy_records(state)
+                          ^^^^^^^^^^^^^^^^^^^^^^
+apps/assessments/privacy_manifests.py:75: in privacy_records
+    if deadline and row[deadline] and datetime.fromisoformat(row[deadline])&lt;=observed:raise BackupUnavailable()
+                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   apps.assessments.backups.BackupUnavailable: BACKUP_UNAVAILABLE</failure></testcase><testcase classname="apps.assessments.tests.test_privacy_manifests" name="test_manifest_observes_retention_cutoff_without_claiming_delayed_cleanup_already_finished[-1]" time="0.655" /><testcase classname="apps.assessments.tests.test_privacy_manifests" name="test_manifest_observes_retention_cutoff_without_claiming_delayed_cleanup_already_finished[0]" time="0.630"><failure message="assert 0 == 2&#10; +  where 0 = len([])">apps/assessments/tests/test_privacy_manifests.py:185: in test_manifest_observes_retention_cutoff_without_claiming_delayed_cleanup_already_finished
+    assert len(deletions)==(0 if offset&lt;0 else 2)
+E   assert 0 == 2
+E    +  where 0 = len([])</failure></testcase><testcase classname="apps.assessments.tests.test_privacy_manifests" name="test_manifest_observes_retention_cutoff_without_claiming_delayed_cleanup_already_finished[1]" time="0.669"><failure message="assert 0 == 2&#10; +  where 0 = len([])">apps/assessments/tests/test_privacy_manifests.py:185: in test_manifest_observes_retention_cutoff_without_claiming_delayed_cleanup_already_finished
+    assert len(deletions)==(0 if offset&lt;0 else 2)
+E   assert 0 == 2
+E    +  where 0 = len([])</failure></testcase></testsuite></testsuites>

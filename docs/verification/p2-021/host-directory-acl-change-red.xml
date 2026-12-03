@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="2.424" timestamp="2026-12-03T12:24:28.922037+03:30" hostname="DESKTOP-JBQ0NM0"><testcase classname="tests.test_phase2_backup_cli" name="test_host_expiry_removes_actual_archive_with_unavailable_docker_and_only_backup_key" time="1.726" /><testcase classname="tests.test_phase2_backup_cli" name="test_backup_maintenance_refuses_a_directory_whose_acl_has_become_public" time="0.480"><failure message="Failed: DID NOT RAISE BackupUnavailable">backend\tests\test_phase2_backup_cli.py:59: in test_backup_maintenance_refuses_a_directory_whose_acl_has_become_public
+    with pytest.raises(BackupUnavailable):store.age_out()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE BackupUnavailable</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-03T09:15:49.408244+00:00",
+  "command": [
+    "docker",
+    "exec",
+    "fcp-p2-test-backend_browser-1",
+    "python",
+    "manage.py",
+    "makemigrations",
+    "--check",
+    "--dry-run"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "CommandError: P1-002: makemigrations requires the isolated-test environment.\n",
+  "live_web_has_no_operator_manifest_or_root_storage_variables": true
+}

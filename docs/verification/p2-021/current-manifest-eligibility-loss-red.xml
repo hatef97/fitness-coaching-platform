@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="4" time="6.517" timestamp="2026-12-03T07:54:33.425891+00:00" hostname="8a3b740b51cf"><testcase classname="apps.assessments.tests.test_privacy_manifests" name="test_current_manifest_identifies_participation_loss_without_reopening_or_medical_values[ATHLETE_INACTIVE]" time="3.854"><failure message="assert (0 == 1)&#10; +  where 0 = len([])">apps/assessments/tests/test_privacy_manifests.py:78: in test_current_manifest_identifies_participation_loss_without_reopening_or_medical_values
+    assert len(losses)==1 and losses[0]['reason_code']==loss
+E   assert (0 == 1)
+E    +  where 0 = len([])</failure></testcase><testcase classname="apps.assessments.tests.test_privacy_manifests" name="test_current_manifest_identifies_participation_loss_without_reopening_or_medical_values[COACH_INACTIVE]" time="0.604"><failure message="assert (0 == 1)&#10; +  where 0 = len([])">apps/assessments/tests/test_privacy_manifests.py:78: in test_current_manifest_identifies_participation_loss_without_reopening_or_medical_values
+    assert len(losses)==1 and losses[0]['reason_code']==loss
+E   assert (0 == 1)
+E    +  where 0 = len([])</failure></testcase><testcase classname="apps.assessments.tests.test_privacy_manifests" name="test_current_manifest_identifies_participation_loss_without_reopening_or_medical_values[COACH_ELIGIBILITY_REVOKED]" time="0.568"><failure message="assert (0 == 1)&#10; +  where 0 = len([])">apps/assessments/tests/test_privacy_manifests.py:78: in test_current_manifest_identifies_participation_loss_without_reopening_or_medical_values
+    assert len(losses)==1 and losses[0]['reason_code']==loss
+E   assert (0 == 1)
+E    +  where 0 = len([])</failure></testcase><testcase classname="apps.assessments.tests.test_privacy_manifests" name="test_current_manifest_identifies_participation_loss_without_reopening_or_medical_values[UNDERAGE_DISCOVERED]" time="0.718"><failure message="assert (0 == 1)&#10; +  where 0 = len([])">apps/assessments/tests/test_privacy_manifests.py:78: in test_current_manifest_identifies_participation_loss_without_reopening_or_medical_values
+    assert len(losses)==1 and losses[0]['reason_code']==loss
+E   assert (0 == 1)
+E    +  where 0 = len([])</failure></testcase></testsuite></testsuites>

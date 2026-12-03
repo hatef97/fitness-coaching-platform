@@ -4,13 +4,21 @@ Updated2026-12-03. [README](../../README.md#current-project-status) is the sole 
 
 | Field | Observed state |
 | --- | --- |
-| Branch/source | phase-2, reviewed020 work based on019 milestoneb5e44b40de906f71707cdfa7f2708061c0610020; P2-020 complete; inspect actual Git. Preserve two historical untracked evaluation files outside commits. |
+| Branch/source | phase-2; reviewed021 milestone based on02066dd545440322c48354f449e72e93a14927d7b9a; inspect actual Git. Preserve two historical untracked evaluation files outside commits. |
 | Stable release | v0.1.3 at ae1e38f4ba46230f8f7dccc39582d675681db106, all Phase1 release artifacts/tags preserved. Intendedv0.2.0 is not released. |
 | Authority | Q01-Q17/specification/acceptance/technical plan/tickets approved; CP2-01v0.2.1 C01-C07 and both C07 corrections finally approved; consolidated independent implementation resumed. Ordinary reviewed local milestone commits authorized. No tag/merge/push/deploy. |
-| Completed | 001-020:20complete;0blocked;0in-progress;8not-started. All98final acceptance sets remain unverified. |
-| Next frontier | P2-021 dependency-eligible,020 reviewed complete, then022-025 under approved dependencies. No routine approval required; stop026. |
+| Completed | 001-021:21complete;0blocked;0in-progress;7not-started. All98final acceptance sets remain unverified. |
+| Next frontier | P2-021 reviewed complete; next022, then023-025 under approved dependencies. No routine approval required; stop026. |
 | Storage | ADR0010 accepted: exact SILO manifest pinned, new separate volume only, SDK7.2.20 retained. P2-004 complete:804app/45final/2browser passes, independent Standards0/Spec0. EXT-03 professor confirmation and P2-024 clean-install/offline/source-delivery proof outstanding. Preserve historical evaluation files outside commits; never execute specialized probes. |
 | Human gates | STOP026 for owner review of exact academic HTML/PDF artifacts;027onlyafterapproval;028separate final Git release authorization. EXT01/02owner-controlled academic qualifications, not technical blockers. |
+
+## Latest reviewed P2-021 / next022
+
+[Actual021evidence](../verification/p2-021/README.md) and [operator runbook](../setup/phase-2-backup-operations.md). Delivered real matched application+ALL-Mock32table/5encrypted-object checkpoints, authenticated encrypted host publication, exact C07 effective-deletion expiry, complete current HMACprivacy metadata/live-source comparison and Docker-independent scheduled physical age-out. No new table/migration/dependency/frontend; pure shared lifecycle policy preserves existing behavior. Original keys/data/Phase1 artifacts remain.
+
+34current targeted and6Windows host passes;365broader passes before qualified later deltas. Independent initial Standards2P2/Spec1P2 corrected; fresh Standards1P2/Spec0 followed by one narrow OSError catch/test red/green correction, explicitly source-qualified. Actual daily/minute task definitions and disposable scheduled file deletion verified; test tasks removed. Matched backup readback/TOC and public UI/API200/backendhealthy observed. All98finalACs remain unverified;021is not restore/phase/release acceptance.
+
+Next022: read full ticket and implement restore ONLY into a new explicitly synthetic isolated database/storage target; preserve original source/keys/volumes. Obtain fresh source-backed current manifest bound to selected checkpoint/target; replay all5private revocation causes/retention/deletions before private readiness. Source-unavailable/missing/invalid/stale state fails closed. Restore application and ALLMock checkpoint together, discard later synthetic financial activity; no production DR. Existing latest private backup receipt is .local/phase2-test/latest-backup-result.json; never publish its archive/manifest/keys. Use final021helper/evidence for recovery; continue023-025 autonomously, STOP026.
 
 ## Latest reviewed P2-020 / next021
 

@@ -202,3 +202,7 @@ Maintenance: `python manage.py retry_phase2_payment --attempt-id <existing-UUID>
 ## P2-004 storage foundation note
 
 2026-12-02: approved SILO integration adds no production API route. The existing16KiB API-body contract remains, with a bounded multipart exception for the exact future017 upload path only on the opt-in tmpfs ASGI profile. Signed application tickets alone never authorize a file; current actor/session/ownership/state/consent/version/deletion checks remain necessary on every new request. The actual gateway in004 evidence is a test-only fixture;017/018 own the product routes. [Setup](../setup/phase-2-private-storage.md), [actual evidence](../verification/p2-004/README.md). Existing authentication, security and product API behavior below remains cumulative.
+
+## P2-021 operator-only backup boundary
+
+No public API route/Administrator operation is added. scripts/phase2-backups.py uses the explicit one-shot operator Compose profile and an internal stdout pipe for authenticated capture/current metadata; raw captured dump/object contents are never console/evidence. Each live protected API/file request retains the existing current authorization. The historical privacy export never authorizes a restored API; P2-022 separately owns fail-closed readiness/replay. [Runbook](../setup/phase-2-backup-operations.md), [actual verification/review](../verification/p2-021/README.md).

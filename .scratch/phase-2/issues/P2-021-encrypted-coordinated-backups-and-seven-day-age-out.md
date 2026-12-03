@@ -7,8 +7,8 @@
 **ID:** P2-021
 **Publication:** owner-approved breakdown, published locally2026-11-26.
 **Execution authorization:** Owner final approval2026-11-26: CP2-01 v0.2.1 including C01-C07 and both C07 corrections is APPROVED. Consolidated implementation authorization RESUMED for eligible independent tickets. Storage qualification/adoption remains separately blocked; do not resume specialized SILO investigation. Stop at P2-026 or when no eligible independent work remains. Final release/tag/merge/push/deployment require separate authority.
-**Implementation evidence:** None; implementation not started.
-**Verification evidence:** Not executed; no acceptance set passed.
+**Implementation evidence:** Completed2026-12-03 against reviewed020 milestone66dd545440322c48354f449e72e93a14927d7b9a; [actual operator/expiry/current-manifest evidence](../../../docs/verification/p2-021/README.md). No final acceptance passed.
+**Verification evidence:**34current targeted and6Windows host passes;365broader affected passes before the qualified final small corrections; real matched32table/all-Mock/5object backup, actual scheduled physical expiry and independent review/corrections. [Evidence/limits](../../../docs/verification/p2-021/README.md); all98final acceptance sets remain unverified.
 
 **CP2-01 contract:** C01-C06 approved as documented; two narrow C07 corrections v0.2.1 await final approval, not implementation. [Exact conditions](../../../docs/specifications/phase-2-amendment-01-academic-simplification.md), [ADR0009](../../../docs/adr/0009-cp2-01-academic-operational-boundaries.md). Every new file request reauthorizes; already-authorized response may finish. Restore application+ALL-Mock checkpoint together, discard later synthetic activity; CURRENT privacy manifest must have verified integrity/environment/checkpoint and established current state covering engagement closure, participation eligibility loss, superseded shared versions, consent withdrawal and explicit deletion, otherwise private access stays disabled.30day retention/7day expiry remain.
 
@@ -45,7 +45,7 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 **Priority:** high
 **Vertical slice:** S05
 **Execution classification:** autonomous technical prerequisite after authorization
-**Implementation status:** not-started
+**Implementation status:** complete
 **Dependency eligibility:** Actual predecessor outcomes remain required under resumed implementation authority. Storage-dependent work additionally requires separate storage qualification/adoption; triage is not proof of prerequisite completion.
 
 **Scope and integration:** Daily encrypted matched application+ALL-Mock backup; enforce existing Q14 expiry from EFFECTIVE DELETION, including backups created while physical deletion remains pending. Export the small CURRENT operator manifest with complete private-access revocation coverage and authenticated environment/checkpoint identity; no independent journal or enterprise recovery.
@@ -58,15 +58,15 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 
 **Acceptance criteria:**
 
-- [ ] Backup quiesces relevant writes, verifies DB/Mock/object checkpoint and protected bundle contents, then records success. No mismatched backup or plaintext secret/data evidence.
-- [ ] Each recoverable bundle expires at the earliest of created_at+7days and effective_deletion_at+7days for ANY logically deleted content present or possibly present in DB/object/version/derivative contents, including pending/uncertain cleanup. Unknown timestamps/coverage never extend expiry. At/past the applicable deadline no such bundle is finalized as recoverable; exclusion is valid only when proved for BOTH DB export and all controlled object copies. Host scheduling verifies actual archive removal;30day retention and unrelated artifact exclusions remain.
-- [ ] While physical deletion is pending, create a backup at d+6days after effective logical deletion d; verify its deadline is d+7days, not creation+7days. Cover before/exact/after deadlines, delayed retention cleanup, multiple included deletion timestamps (earliest wins), verified exclusion and unknown-coverage refusal. Copy/repack must not reset the deletion deadline. These are required future operational tests, not completed evidence.
-- [ ] CURRENT manifest identifies source/target environment and checkpoint/digest, generation/currentness evidence, deletion scopes/effective_deletion_at and all relevant private-access revocations: engagement closure, participation eligibility loss, superseded shared assessment versions, consent withdrawal and explicit deletion. Include affected actor/grant/resource/version/epoch/effective-time scope without medical content. Canonical authenticated integrity uses a separate local key; signature alone is not currentness/completeness.
-- [ ] Applicable preserved role/ownership/state/consent/CSRF/deadline checks, actual targeted verification, independent review/corrections, incremental documentation and durable status evidence satisfy the common completion contract. No final multi-ticket AC is marked passed prematurely.
+- [x] Backup quiesces relevant writes, verifies DB/Mock/object checkpoint and protected bundle contents, then records success. No mismatched backup or plaintext secret/data evidence.
+- [x] Each recoverable bundle expires at the earliest of created_at+7days and effective_deletion_at+7days for ANY logically deleted content present or possibly present in DB/object/version/derivative contents, including pending/uncertain cleanup. Unknown timestamps/coverage never extend expiry. At/past the applicable deadline no such bundle is finalized as recoverable; exclusion is valid only when proved for BOTH DB export and all controlled object copies. Host scheduling verifies actual archive removal;30day retention and unrelated artifact exclusions remain.
+- [x] While physical deletion is pending, create a backup at d+6days after effective logical deletion d; verify its deadline is d+7days, not creation+7days. Cover before/exact/after deadlines, delayed retention cleanup, multiple included deletion timestamps (earliest wins), verified exclusion and unknown-coverage refusal. Copy/repack must not reset the deletion deadline. These are required future operational tests, not completed evidence.
+- [x] CURRENT manifest identifies source/target environment and checkpoint/digest, generation/currentness evidence, deletion scopes/effective_deletion_at and all relevant private-access revocations: engagement closure, participation eligibility loss, superseded shared assessment versions, consent withdrawal and explicit deletion. Include affected actor/grant/resource/version/epoch/effective-time scope without medical content. Canonical authenticated integrity uses a separate local key; signature alone is not currentness/completeness.
+- [x] Applicable preserved role/ownership/state/consent/CSRF/deadline checks, actual targeted verification, independent review/corrections, incremental documentation and durable status evidence satisfy the common completion contract. No final multi-ticket AC is marked passed prematurely.
 
 **Verification:** Targeted tests at the actual changed application seam; ordinary role/ownership/IDOR/CSRF and relevant financial/concurrency/error/retry checks. Real isolated PG/Redis and separately qualified storage where required; new-request file access and operator-controlled matched-checkpoint/current-manifest restore cases as applicable. No vulnerability reproduction/exploit generation or specialized third-party research. Cumulative formal verification remains P2-023, with026/028 human gates.
 
-**Completion evidence:** actual implemented behavior; executed applicable tests and outcomes; independent review and corrected findings/affected reruns; incremental documentation; updated durable progress/next frontier. None exists yet. P2-026 additionally needs actual owner artifact judgment; P2-028 additionally needs separate covering Git authority and real object/checkpoint verification. No other routine ticket needs inter-ticket owner approval.
+**Completion evidence:** actual implemented behavior; executed applicable tests and outcomes; independent review and corrected findings/affected reruns; incremental documentation; updated durable progress/next frontier. Actual evidence is indexed above; P2-022 restore and P2-023 final reconciliation remain outstanding. P2-026 additionally needs actual owner artifact judgment; P2-028 additionally needs separate covering Git authority and real object/checkpoint verification. No other routine ticket needs inter-ticket owner approval.
 
 ## Comments
 
@@ -79,3 +79,5 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 - 2026-11-26 final CP2-01 approval/resumption: C01-C07 and both C07 corrections approved; eligible implementation resumed. Existing historical comments remain scoped to their date/state. Storage qualification/adoption and mandatory026/028 gates remain separate.
 
 - 2026-12-02: owner approved exact SILO adoption/manifest identity, retained MinIO SDK and authorized autonomous implementation through025. EXT-03 professor confirmation and clean-install/offline final delivery evidence remain explicit. No completed acceptance is inferred.
+
+- 2026-12-03: reviewed021operator implementation complete; actual34targeted/6host/365broader (overlapping/source-qualified) checks and matched backup/scheduling evidence recorded. Next022; no final AC/release approval.

@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-03T08:40:09.713246+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "-f",
+    "infra/compose.phase2-storage-tests.yaml",
+    "-f",
+    "infra/compose.phase2-maintenance-tests.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_backup_capture.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/real-checkpoint-capture-pending-deletion-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_capture_keeps_pending_deleted_object_and_proves_db_erasure_without_extending_effective_deadline _\napps/assessments/tests/test_backup_capture.py:13: in test_capture_keeps_pending_deleted_object_and_proves_db_erasure_without_extending_effective_deadline\n    from apps.assessments.backup_capture import capture_checkpoint_state\nE   ModuleNotFoundError: No module named 'apps.assessments.backup_capture'\n=========================== short test summary info ============================\nFAILED apps/assessments/tests/test_backup_capture.py::test_capture_keeps_pending_deleted_object_and_proves_db_erasure_without_extending_effective_deadline\n1 failed in 3.42s\n",
+  "stderr": ""
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="5.270" timestamp="2026-12-03T08:00:21.796424+00:00" hostname="f8fd4856ad7b"><testcase classname="apps.assessments.tests.test_privacy_manifests" name="test_manifest_keeps_exact_field_deletion_scope_and_revocation_without_erased_values" time="4.514"><failure message="apps.assessments.backups.BackupUnavailable: BACKUP_UNAVAILABLE">apps/assessments/tests/test_privacy_manifests.py:116: in test_manifest_keeps_exact_field_deletion_scope_and_revocation_without_erased_values
+    document=export_current_manifest(checkpoint_id=str(uuid4()),checkpoint_digest='d'*64,target_environment='restore-synthetic')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/assessments/privacy_manifests.py:86: in export_current_manifest
+    deletions,revocations=privacy_records(state)
+                          ^^^^^^^^^^^^^^^^^^^^^^
+apps/assessments/privacy_manifests.py:46: in privacy_records
+    raise BackupUnavailable()
+E   apps.assessments.backups.BackupUnavailable: BACKUP_UNAVAILABLE</failure></testcase></testsuite></testsuites>

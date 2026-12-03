@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-03T07:52:51.204809+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "-f",
+    "infra/compose.phase2-storage-tests.yaml",
+    "-f",
+    "infra/compose.phase2-maintenance-tests.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_privacy_manifests.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/exact-manifest-source-timestamp-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_manifest_binds_checkpoint_target_and_current_revocations_not_signature_alone _\napps/assessments/tests/test_privacy_manifests.py:43: in test_manifest_binds_checkpoint_target_and_current_revocations_not_signature_alone\n    assert datetime.fromisoformat(exported['granted_at'])==datetime.fromisoformat(section['consent']['granted_at'])\nE   AssertionError: assert datetime.datetime(2026, 12, 3, 7, 52, 50, 165000, tzinfo=datetime.timezone.utc) == datetime.datetime(2026, 12, 3, 7, 52, 50, 165658, tzinfo=datetime.timezone.utc)\nE    +  where datetime.datetime(2026, 12, 3, 7, 52, 50, 165000, tzinfo=datetime.timezone.utc) = <built-in method fromisoformat of type object at 0x7fa35dd06ee0>('2026-12-03T07:52:50.165Z')\nE    +    where <built-in method fromisoformat of type object at 0x7fa35dd06ee0> = datetime.fromisoformat\nE    +  and   datetime.datetime(2026, 12, 3, 7, 52, 50, 165658, tzinfo=datetime.timezone.utc) = <built-in method fromisoformat of type object at 0x7fa35dd06ee0>('2026-12-03T07:52:50.165658Z')\nE    +    where <built-in method fromisoformat of type object at 0x7fa35dd06ee0> = datetime.fromisoformat\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering e500ef87-a53c-412a-88d2-f80b415de668; eligibility updated, credentials remain unverified.\n=========================== short test summary info ============================\nFAILED apps/assessments/tests/test_privacy_manifests.py::test_manifest_binds_checkpoint_target_and_current_revocations_not_signature_alone\n1 failed in 4.74s\n",
+  "stderr": ""
+}

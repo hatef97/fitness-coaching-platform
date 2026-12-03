@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-03T07:42:50.849683+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "-f",
+    "infra/compose.phase2-storage-tests.yaml",
+    "-f",
+    "infra/compose.phase2-maintenance-tests.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_backups.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/effective-deletion-backup-expiry-red.xml"
+  ],
+  "exit_code": 2,
+  "stdout": "\n==================================== ERRORS ====================================\n___________ ERROR collecting apps/assessments/tests/test_backups.py ____________\nImportError while importing test module '/app/apps/assessments/tests/test_backups.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.14/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\napps/assessments/tests/test_backups.py:5: in <module>\n    from apps.assessments.backups import BackupUnavailable,checkpoint_expiry\nE   ModuleNotFoundError: No module named 'apps.assessments.backups'\n=========================== short test summary info ============================\nERROR apps/assessments/tests/test_backups.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.27s\n",
+  "stderr": ""
+}

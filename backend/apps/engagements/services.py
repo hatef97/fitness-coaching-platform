@@ -15,7 +15,7 @@ from apps.coaching.services import public_offerings
 from apps.security_audit.services import record_business_event
 from .commands import CommandError, CommandResult, database_now, execute_command, domain_transaction
 from .models import Engagement, EngagementState, OPEN_STATES, WorkItem
-from .policy import RESPONSE_HOURS, RETENTION_DAYS
+from .policy import RESPONSE_HOURS, RETENTION_DAYS, effective_lifecycle
 
 
 def require_athlete(user):
@@ -55,12 +55,6 @@ def filter_effective_state(queryset,state):
     return queryset.filter(condition)
 
 
-def effective_lifecycle(engagement, now):
-    due = {'REQUESTED': ('RESPONSE_EXPIRED',engagement.response_due_at,'RESPONSE_DEADLINE'),
-        'ACCEPTED': ('PAYMENT_EXPIRED',engagement.payment_due_at,'PAYMENT_DEADLINE'),
-        'ACTIVE': ('UNFULFILLED',engagement.ends_at,'TERM_UNFULFILLED')}.get(engagement.state)
-    if due and due[1] is not None and now >= due[1]:return due
-    return engagement.state,engagement.closed_at,engagement.closure_reason
 
 
 def engagement_projection(engagement, user, *, summary=False):

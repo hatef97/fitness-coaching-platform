@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-03T09:12:33.836089+00:00",
+  "shared_origin_status": {
+    "/": 200,
+    "/api/v1/coaches/": 200
+  },
+  "backend_health_exit_code": 0,
+  "backend_health": "healthy",
+  "no_authentication_quota_consumed": true
+}

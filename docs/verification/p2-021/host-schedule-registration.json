@@ -1,0 +1,10 @@
+{
+  "directory": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\.local\\phase2-test\\host-ageout-verification-b17b5879-9840-4ab3-aa71-d456d92325a9",
+  "archive": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\.local\\phase2-test\\host-ageout-verification-b17b5879-9840-4ab3-aa71-d456d92325a9\\checkpoint-3c3b19cc-6c0e-4ad0-a824-daa81f412070.fcpbackup",
+  "created_at": "2026-11-26T08:53:08.513837+00:00",
+  "expires_at": "2026-12-03T08:53:08.513837+00:00",
+  "sha256": "97b5d4441aba51c4317516ec2c79079bbb7d944d60b76001097d58a6dd59b6a0",
+  "schedule_exit_code": 0,
+  "schedule_stdout": "\nTaskName                          Operation Directory                                                                  \n--------                          --------- ---------                                                                  \nHamghadam-P2-de5d9872e88f-age-out age-out   C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\.local\\phase...\n\n\n",
+  "schedule_stderr": ""
+}
