@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-03T13:15:34.504434+00:00",
+  "exit_code": 1,
+  "stdout": "{\"cases\": [{\"case\": \"requested_payment_expired\", \"result\": \"FAIL\", \"error_type\": \"IntegrityError\", \"sqlstate\": \"23514\"}, {\"case\": \"requested_unfulfilled\", \"result\": \"FAIL\", \"error_type\": \"IntegrityError\", \"sqlstate\": \"23514\"}, {\"case\": \"requested_late_cancellation\", \"result\": \"FAIL\", \"error_type\": \"IntegrityError\", \"sqlstate\": \"23514\"}, {\"case\": \"accepted_late_cancellation\", \"result\": \"FAIL\", \"error_type\": \"IntegrityError\", \"sqlstate\": \"23514\"}], \"all_passed\": false, \"ordinary_guards_after\": [[\"engagement_guard\", \"O\"], [\"offering_capacity_guard\", \"O\"]], \"synthetic_rows_retained_only_in_owned_component_target\": true}\n",
+  "stderr": ""
+}

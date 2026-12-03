@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-03T09:33:00.412904+00:00",
+  "scope": "Only new uncommitted P2-022 failure receipts",
+  "reason": "pytest direct-call assertion exposed synthetic bearer-header repr; no real account or original-source credential involved",
+  "sanitized_files": [
+    "restore-checkpoint-and-missing-instance-binding-red.json",
+    "restore-checkpoint-and-missing-instance-binding-red.xml"
+  ],
+  "outcomes_unchanged": true,
+  "correction": "Store response before asserting; sanitize bearer/JWT in runner stdout and XML before durable evidence",
+  "raw_sensitive_copy_retained": false
+}

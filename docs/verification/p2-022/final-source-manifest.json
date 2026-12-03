@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-03T13:34:18.885469+00:00",
+  "base": "31780a708f258a04caf4b0fd2b3b301f39e8fef0",
+  "files": {
+    "backend/apps/assessments/restore_closure.py": "21217cee87c6781e70ccc0d979fcba50317eded479b801a21d39a704896e993d",
+    "backend/apps/assessments/restore_replay.py": "03d3c5be459de15e957025c5c42e7661ee869eac957ef2ba59f644157ec33429",
+    "backend/apps/assessments/restore_readiness.py": "d3619beb4b9d15a8fecaf157ec34b455fd1870f53be7221415393b8a92cb9445",
+    "backend/apps/assessments/backup_files.py": "aa9db6754dd22f6945fb4fa460d7cd7d401d20f006b5e56fae3d9ff52314b964",
+    "backend/apps/assessments/management/commands/phase2_restore.py": "d065f2fb1caca5c0e8c3d4eb2822e8ee7f7c8681449f605a7d2bc3dc0ff37827",
+    "backend/apps/assessments/tests/test_restore.py": "2adb7ae6fa608de0a163577634a8c90974bd1d20f1f09886612e1a9fc8a49c18",
+    "backend/shared/middleware.py": "c79f54b0c526d767c5ad14d41ddc0d060dc56ded842502fd7ee361c398a5a34b",
+    "backend/apps/security_audit/services.py": "505ea1e092f2cb893650c324335b9c8bfddbefe788206bb01488d144d4543396",
+    "backend/config/settings/base.py": "c2e5f1361d1d46f08784f9fa90c9d4e4b2255acf918918779ad64b5c5b580a80",
+    "backend/config/settings/phase2_restore.py": "8eb1f974df0a9e3578d1106d84115b2fb36c5c42d92a07832e71a4843cdede21",
+    "backend/config/settings/phase2_restore_operator.py": "f0e8cad52775a9eb22f706752fbb41b3eec361f29e4fc0439d99bb9990b925c2",
+    "infra/compose.phase2-restore.yaml": "7d1ed35a23885bd38855f54db7ef16cc895c50bd8171bb67dcd4bbabb70a7740",
+    "scripts/phase2-restore.py": "0f7dfb899d5fc61fda72a28a382455f8e6b249bc2f747d08f2bae80a6332d415",
+    "scripts/phase2-restore-fixture.py": "0a9cbfb7aae97ec0b3fa68842930b3455ba4c6a77bf763ce214ce04fd689e992",
+    "scripts/verify-phase2-restore.py": "f096bce18cf22c0b9292390be763ece6cd3bb1ca5c95ad9960d29f31e53b2904",
+    "scripts/verify-phase2-restore-lifecycle.py": "b9affd16e12644d3dd0a5a710b7f4c8d8eefa0b50df13ad8663bd8980697f57e"
+  },
+  "final_independent_review": {
+    "standards_findings": 0,
+    "spec_findings": 0,
+    "tests_independently_executed": false
+  },
+  "current_targeted_backend_passes": 196,
+  "current_host_passes": 6,
+  "current_lifecycle_component_cases": 7,
+  "overlapping_counts_not_summed": true,
+  "final_acceptance_sets_passed": 0
+}

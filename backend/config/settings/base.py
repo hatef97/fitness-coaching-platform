@@ -41,6 +41,7 @@ MIDDLEWARE = [
     "shared.middleware.PrivateResponseMiddleware",
     "shared.middleware.TrustedGatewayMiddleware",
     "shared.middleware.ApiRequestMiddleware",
+    "shared.middleware.RestoreReadinessMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",

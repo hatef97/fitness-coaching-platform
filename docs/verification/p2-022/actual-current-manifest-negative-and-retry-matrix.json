@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-03T12:45:50.207707+00:00",
+  "negative_cases": [
+    {
+      "case": "omitted-ENGAGEMENT_CLOSURE",
+      "rejected": true,
+      "database_unchanged": true,
+      "actual_api_statuses": [
+        503,
+        503
+      ]
+    },
+    {
+      "case": "omitted-PARTICIPATION_ELIGIBILITY_LOSS",
+      "rejected": true,
+      "database_unchanged": true,
+      "actual_api_statuses": [
+        503,
+        503
+      ]
+    },
+    {
+      "case": "omitted-SUPERSEDED_ASSESSMENT_VERSION",
+      "rejected": true,
+      "database_unchanged": true,
+      "actual_api_statuses": [
+        503,
+        503
+      ]
+    },
+    {
+      "case": "omitted-CONSENT_WITHDRAWAL",
+      "rejected": true,
+      "database_unchanged": true,
+      "actual_api_statuses": [
+        503,
+        503
+      ]
+    },
+    {
+      "case": "omitted-EXPLICIT_DELETION",
+      "rejected": true,
+      "database_unchanged": true,
+      "actual_api_statuses": [
+        503,
+        503
+      ]
+    },
+    {
+      "case": "wrong-source_environment_id",
+      "rejected": true,
+      "database_unchanged": true,
+      "actual_api_statuses": [
+        503,
+        503
+      ]
+    },
+    {
+      "case": "wrong-target_environment_id",
+      "rejected": true,
+      "database_unchanged": true,
+      "actual_api_statuses": [
+        503,
+        503
+      ]
+    },
+    {
+      "case": "wrong-checkpoint_id",
+      "rejected": true,
+      "database_unchanged": true,
+      "actual_api_statuses": [
+        503,
+        503
+      ]
+    },
+    {
+      "case": "wrong-checkpoint_digest",
+      "rejected": true,
+      "database_unchanged": true,
+      "actual_api_statuses": [
+        503,
+        503
+      ]
+    },
+    {
+      "case": "invalid-integrity",
+      "rejected": true,
+      "database_unchanged": true,
+      "actual_api_statuses": [
+        503,
+        503
+      ]
+    },
+    {
+      "case": "signed-old-state",
+      "rejected": true,
+      "database_unchanged": true,
+      "actual_api_statuses": [
+        503,
+        503
+      ]
+    }
+  ],
+  "source_checkpoint": "5ed8fcac-78e7-4e3c-a723-c48d78d8366e",
+  "result": "FAIL",
+  "error_type": "BackupUnavailable",
+  "stage": "api-probe-after",
+  "target_directory": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\.local\\phase2-restore-6ebd471ed701482ca52076e6e20b410f"
+}

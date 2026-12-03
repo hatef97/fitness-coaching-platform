@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-03T09:51:28.915731+00:00",
+  "command": [
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\\.venv\\Scripts\\python.exe",
+    "scripts/phase2-restore.py",
+    "--state",
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\.local\\phase2-test",
+    "--directory",
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\.local\\phase2-test\\backup-checkpoints-v1",
+    "--checkpoint-id",
+    "186940bf-4998-489c-ab5c-a630296be445"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"checkpoint_digest\": \"b00dddb2ed5e2f5d36f522830c9a9b389199f21479beebba5f71ad2ba2d22a46\", \"checkpoint_id\": \"186940bf-4998-489c-ab5c-a630296be445\", \"database\": \"fcp_p2_restore_f45e7d1f21914dd3b16c0082444e5017\", \"objects\": {\"objects_verified\": 5}, \"original_source_preserved\": true, \"post_checkpoint_synthetic_activity_discarded\": true, \"production_disaster_recovery\": false, \"readiness\": {\"checkpoint_id\": \"186940bf-4998-489c-ab5c-a630296be445\", \"privacy_revision\": \"622cd0b0a902960adc160294252ca67dfa3346ddd674fcb309a18c6e92bc30fc\", \"ready\": true, \"target\": \"fcp-p2-restore-f45e7d1f21914dd3b16c0082444e5017\"}, \"replay\": {\"checkpoint_digest\": \"b00dddb2ed5e2f5d36f522830c9a9b389199f21479beebba5f71ad2ba2d22a46\", \"checkpoint_id\": \"186940bf-4998-489c-ab5c-a630296be445\", \"closures_replayed\": 0, \"database_fingerprint\": \"663b94e0b5ac380cd715d6d1fd4846aef7aad2d2b9091003d1f6fe4736078e95\", \"matched_checkpoint_mock_state_retained\": true, \"physical_files_pending\": 0, \"physical_files_verified\": 65, \"post_checkpoint_synthetic_activity_discarded\": true, \"privacy_revision\": \"622cd0b0a902960adc160294252ca67dfa3346ddd674fcb309a18c6e92bc30fc\", \"provider_state_unchanged\": true, \"target\": \"fcp-p2-restore-f45e7d1f21914dd3b16c0082444e5017\"}, \"state_directory\": \"C:\\\\Users\\\\Asus\\\\Desktop\\\\my projects\\\\fitness-coaching-platform\\\\.local\\\\phase2-restore-f45e7d1f21914dd3b16c0082444e5017\", \"storage\": {\"dedicated_scoped_identity\": true, \"new_private_bucket\": true, \"original_bucket_modified\": false}, \"target\": \"fcp-p2-restore-f45e7d1f21914dd3b16c0082444e5017\"}\n",
+  "stderr": ""
+}

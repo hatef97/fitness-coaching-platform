@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-03T13:24:50.379216+00:00",
+  "command": [
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\backend\\.venv\\Scripts\\python.exe",
+    "scripts/phase2-restore.py",
+    "--state",
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\.local\\phase2-test",
+    "--directory",
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\.local\\phase2-test\\backup-checkpoints-v1",
+    "--checkpoint-id",
+    "5ed8fcac-78e7-4e3c-a723-c48d78d8366e",
+    "--verification-fixture",
+    "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\.local\\phase2-test\\restore-fixtures\\5052c36ce8f848d3b959b399be402aa5"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "{\"restore\": \"FAILED\", \"private_readiness_not_established\": true, \"original_source_overwritten\": false, \"new_target_for_diagnosis\": \"C:\\\\Users\\\\Asus\\\\Desktop\\\\my projects\\\\fitness-coaching-platform\\\\.local\\\\phase2-restore-7e0f386fb4734282abd2df0b29a3579b\", \"stage\": \"replay\", \"readiness_proof_was_created\": false, \"source_restoration\": {\"be9df0ca0c77\": \"HEALTHY_OR_RUNNING\"}}\n"
+}

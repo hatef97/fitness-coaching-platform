@@ -153,6 +153,18 @@ class BackupDirectory:
                     raise
         except (OSError,ValueError):raise BackupUnavailable() from None
 
+    @sensitive_variables()
+    def open_checkpoint(self,checkpoint_id):
+        try:
+            if str(UUID(checkpoint_id))!=checkpoint_id:raise BackupUnavailable()
+            with self._locked():
+                path=self.path/f'checkpoint-{checkpoint_id}.fcpbackup'
+                if path.is_symlink() or not path.is_file():raise BackupUnavailable()
+                result=self.cipher.open(path.read_bytes(),environment=self.environment,now=self.clock())
+                if result['metadata']['checkpoint_id']!=checkpoint_id:raise BackupUnavailable()
+                return result
+        except (OSError,ValueError,TypeError):raise BackupUnavailable() from None
+
     def age_out(self,*,early_seconds=0):
         try:
             if type(early_seconds) is not int or not 0<=early_seconds<=120:raise BackupUnavailable()

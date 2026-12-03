@@ -26,6 +26,16 @@ class ApiRequestMiddleware:
         return response
 
 
+class RestoreReadinessMiddleware:
+    def __init__(self,get_response):self.get_response=get_response
+
+    def __call__(self,request):
+        from apps.assessments.restore_readiness import private_restore_ready
+        if request.path.startswith('/api/') and not private_restore_ready():
+            return JsonResponse(error_body(request,'RESTORE_NOT_READY','بازیابی هنوز تأیید نشده است. لطفاً بعداً دوباره تلاش کنید.'),status=503)
+        return self.get_response(request)
+
+
 class TrustedGatewayMiddleware:
     def __init__(self, get_response):
         self.get_response = get_response

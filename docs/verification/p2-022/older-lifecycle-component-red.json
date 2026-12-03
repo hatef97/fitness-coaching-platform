@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-03T13:13:52.218091+00:00",
+  "scope": "Real PostgreSQL offline clone; signed golden current-state component fixtures; not live-source export",
+  "exit_code": 1,
+  "stdout": "{\"cases\": [{\"case\": \"requested_payment_expired\", \"result\": \"FAIL\", \"error_type\": \"RuntimeError\"}, {\"case\": \"requested_unfulfilled\", \"result\": \"FAIL\", \"error_type\": \"RuntimeError\"}, {\"case\": \"requested_late_cancellation\", \"result\": \"FAIL\", \"error_type\": \"RuntimeError\"}, {\"case\": \"accepted_late_cancellation\", \"result\": \"FAIL\", \"error_type\": \"RuntimeError\"}], \"all_passed\": false, \"ordinary_guards_after\": [[\"engagement_guard\", \"O\"], [\"offering_capacity_guard\", \"O\"]], \"fixture_transactions_rolled_back\": true}\n",
+  "stderr": ""
+}

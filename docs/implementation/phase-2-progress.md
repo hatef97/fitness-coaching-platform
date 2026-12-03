@@ -4,13 +4,23 @@ Updated2026-12-03. [README](../../README.md#current-project-status) is the sole 
 
 | Field | Observed state |
 | --- | --- |
-| Branch/source | phase-2; reviewed021 milestone based on02066dd545440322c48354f449e72e93a14927d7b9a; inspect actual Git. Preserve two historical untracked evaluation files outside commits. |
+| Branch/source | phase-2; reviewed022milestone based on021commit31780a708f258a04caf4b0fd2b3b301f39e8fef0; inspect actual Git. Preserve two historical untracked evaluation files outside commits. |
 | Stable release | v0.1.3 at ae1e38f4ba46230f8f7dccc39582d675681db106, all Phase1 release artifacts/tags preserved. Intendedv0.2.0 is not released. |
 | Authority | Q01-Q17/specification/acceptance/technical plan/tickets approved; CP2-01v0.2.1 C01-C07 and both C07 corrections finally approved; consolidated independent implementation resumed. Ordinary reviewed local milestone commits authorized. No tag/merge/push/deploy. |
-| Completed | 001-021:21complete;0blocked;0in-progress;7not-started. All98final acceptance sets remain unverified. |
-| Next frontier | P2-021 reviewed complete; next022, then023-025 under approved dependencies. No routine approval required; stop026. |
+| Completed | 001-022:22complete;0blocked;0in-progress;6not-started. All98final acceptance sets remain unverified. |
+| Next frontier | P2-022 reviewed complete; next023, then024-025 under approved dependencies. No routine approval required; stop026. |
 | Storage | ADR0010 accepted: exact SILO manifest pinned, new separate volume only, SDK7.2.20 retained. P2-004 complete:804app/45final/2browser passes, independent Standards0/Spec0. EXT-03 professor confirmation and P2-024 clean-install/offline/source-delivery proof outstanding. Preserve historical evaluation files outside commits; never execute specialized probes. |
 | Human gates | STOP026 for owner review of exact academic HTML/PDF artifacts;027onlyafterapproval;028separate final Git release authorization. EXT01/02owner-controlled academic qualifications, not technical blockers. |
+
+## Latest reviewed P2-022 / next023
+
+[Actual022evidence and final review](../verification/p2-022/README.md), [new-target-only operation](../setup/phase-2-restore-operations.md).196current backend/API/finance passes,6host backup passes,7source-hashed lifecycle/epoch/deadline/retry/rollback component cases. Real current-source funded restore10objects/2closures/5privacycauses/authorizedOwnerretention/samekeypaymentretry/providerunchanged/pre-ready503 passed. All confirmed findings corrected; fresh final Standards0/Spec0. The earlier11negative cases each rejected invalid/stale/omitted state without SQL mutation/API503; its later financial probe failure and actual subsequent correction green remain explicit.
+
+No original source/database/bucket/key/volume is overwritten. No new infrastructure/dependency/migration. OriginalDjangoSecret preserves durable receipts; freshJWT/sessionsrevoked/epochchanges enforceisolation. CurrentSourceclosure true time/reason drives30day retention. If checkpoint lacks later acceptance/activation, terminalCANCELLED+trueSourceReason and separate audit avoid fictional stages. Snapshot-own overdue deadlines materialize when source remains open. Offline clone-owner savepoint briefly suspends2namedguards; all constraints/history/finance remain, deferred finance ordering validated then unchanged guards restored beforecommit/rollback. Normal runtime permissions/functions unaffected. ActualpostmutationSQLfault provesidentical fullrows+guardsO+readinessabsent.
+
+Private recovery references: .local/phase2-test/current-matrix-backup.json (checkpoint5ed8fcac-78e7-4e3c-a723-c48d78d8366e/digest99316f3a39c5d54691faa4ef5d0a19d5d92e241da485dd408f718a19f95bce2b), latest-restore-fixture-location.json and latest-reviewed-restore-result.json (current successfulclone30173b96155c4fff98d34da0972c1972). Source remains fcp-p2-test logically for AEAD, physically distinct targets; no public restored server started. Fixture credentials/archives/manifests/keys remain PRIVATE. Failed testtargets stay private; never bulkdelete/prune. Helpers run-p2022-check.py / verify-p2022-hygiene.py are ignored; no activeverificationprocess remains.
+
+Next023: cumulative full frontend/backend/build/browser/operational/Phase1regression gate, explicit all98AC mapping with truthful remaining024-028academic/human ownership. Preserve original28tickets/31edges/72stories/17Qs and all98IDs. Continue024/025afteractualdependencies; STOP026 for exactHTML/PDFownerreview. All98final ACs currentlyunverified; no phasecomplete/release/tag/merge/push/deploy. EXT01/02/03 academic qualifications remain, professorconfirmation not invented.
 
 ## Latest reviewed P2-021 / next022
 

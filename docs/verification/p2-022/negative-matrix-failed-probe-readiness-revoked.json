@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-03T12:53:43.437392+00:00",
+  "target": "fcp-p2-restore-6ebd471ed701482ca52076e6e20b410f",
+  "owned_failed_test_readiness_removed": true,
+  "original_source_modified": false,
+  "eleven_negative_cases_passed_but_final_probe_failed": true
+}

@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-03T12:52:45.261910+00:00",
+  "scope": "Reviewed five-cause clone, newly added same-key financial retry assertion",
+  "exit_code": 1,
+  "stdout": "{\"probe\": \"FAILED\", \"error_type\": \"ValueError\", \"code\": \"RESTORE_IDEMPOTENCY_RETRY_FAILED\"}\n",
+  "stderr": ""
+}

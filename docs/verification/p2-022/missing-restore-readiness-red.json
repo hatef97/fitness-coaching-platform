@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-03T09:23:17.129494+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "-f",
+    "infra/compose.phase2-storage-tests.yaml",
+    "-f",
+    "infra/compose.phase2-maintenance-tests.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_restore.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/missing-restore-readiness-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_restored_instance_without_verified_private_readiness_rejects_new_protected_requests _\napps/assessments/tests/test_restore.py:20: in test_restored_instance_without_verified_private_readiness_rejects_new_protected_requests\n    assert denied.status_code==503 and denied.json()['error']['code']=='RESTORE_NOT_READY'\nE   assert (200 == 503)\nE    +  where 200 = <Response status_code=200, \"application/json\">.status_code\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering cbb9566a-a058-4be4-ba80-668f6f139366; eligibility updated, credentials remain unverified.\n=========================== short test summary info ============================\nFAILED apps/assessments/tests/test_restore.py::test_restored_instance_without_verified_private_readiness_rejects_new_protected_requests\n1 failed in 4.83s\n",
+  "stderr": ""
+}

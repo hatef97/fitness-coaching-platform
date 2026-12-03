@@ -1,0 +1,71 @@
+# New isolated physical target, same logical DataENV for existing AEAD identity.
+x-restore-environment: &restore-environment
+  FCP_ENVIRONMENT: test
+  FCP_PHASE2_PROFILE: phase2-restore
+  DATABASE_HOST: postgres_test
+  DATABASE_NAME: ${FCP_RESTORE_DATABASE:?}
+  DATABASE_USER: fcp_app
+  DATABASE_PASSWORD_FILE: /run/secrets/database_password
+  DJANGO_SECRET_KEY_FILE: /run/secrets/restore_django_secret
+  PUBLIC_JWT_KEY_FILE: /run/secrets/restore_jwt_key
+  LIMITER_PEPPER_FILE: /run/secrets/restore_limiter_pepper
+  REDIS_URL: redis://redis_test:6379/0
+  FCP_LIMITER_PREFIX: ${FCP_RESTORE_TARGET_ID:?}:limits
+  DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+  DJANGO_CSRF_TRUSTED_ORIGINS: http://localhost:8089
+  FCP_TRUSTED_PROXY_IPS: 172.29.196.2
+  FCP_PHONE_DEMO_ENABLED: "0"
+  FCP_DATA_ENVIRONMENT_ID: fcp-p2-test
+  FCP_ASSESSMENT_KEY_FILE: /run/secrets/assessment_key
+  FCP_BACKUP_KEY_FILE: /run/secrets/backup_key
+  ADMIN_MFA_KEY_FILE: /run/secrets/browser_admin_mfa_key
+  FCP_PRIVATE_UPLOADS_ENABLED: "1"
+  FCP_STORAGE_ENDPOINT: silo:9000
+  FCP_STORAGE_BUCKET: ${FCP_RESTORE_TARGET_ID:?}
+  FCP_STORAGE_TLS: "0"
+  FCP_STORAGE_ACCESS_KEY_FILE: /run/secrets/restore_storage_access
+  FCP_STORAGE_SECRET_KEY_FILE: /run/secrets/restore_storage_secret
+  FCP_RESTORE_TARGET_ID: ${FCP_RESTORE_TARGET_ID:?}
+  FCP_RESTORE_DATABASE: ${FCP_RESTORE_DATABASE:?}
+  FCP_RESTORE_CHECKPOINT_ID: ${FCP_RESTORE_CHECKPOINT_ID:?}
+  FCP_RESTORE_CHECKPOINT_DIGEST: ${FCP_RESTORE_CHECKPOINT_DIGEST:?}
+  FCP_RESTORE_READINESS_FILE: /restore/readiness.json
+services:
+  restore_operator:
+    profiles: [restore-operator]
+    image: fcp-phase2-backend-test
+    command: [python, manage.py, phase2_restore, --mode, status]
+    environment:
+      <<: *restore-environment
+      DJANGO_SETTINGS_MODULE: config.settings.phase2_restore_operator
+      MIGRATION_DATABASE_PASSWORD_FILE: /run/secrets/migration_password
+      FCP_PRIVACY_MANIFEST_KEY_FILE: /run/secrets/privacy_manifest_key
+      FCP_STORAGE_MAINTENANCE_ACCESS_KEY_FILE: /run/secrets/minio_root_user
+      FCP_STORAGE_MAINTENANCE_SECRET_KEY_FILE: /run/secrets/minio_root_password
+    secrets: [database_password, migration_password, assessment_key, backup_key, browser_admin_mfa_key, privacy_manifest_key, minio_root_user, minio_root_password, restore_django_secret, restore_jwt_key, restore_limiter_pepper, restore_storage_access, restore_storage_secret]
+    volumes: ["../backend:/app:ro", "../scripts:/probe:ro", "${FCP_RESTORE_STATE_DIR:?}:/restore"]
+    networks: [phase2_private]
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    mem_limit: 320m
+    security_opt: ["no-new-privileges:true"]
+  restore_probe:
+    profiles: [restore-probe]
+    image: fcp-phase2-backend-test
+    command: [python, /probe/verify-phase2-restore.py]
+    environment:
+      <<: *restore-environment
+      DJANGO_SETTINGS_MODULE: config.settings.phase2_restore
+    secrets: [database_password, assessment_key, backup_key, browser_admin_mfa_key, restore_django_secret, restore_jwt_key, restore_limiter_pepper, restore_storage_access, restore_storage_secret]
+    volumes: ["../backend:/app:ro", "../scripts:/probe:ro", "${FCP_RESTORE_STATE_DIR:?}:/restore:ro"]
+    networks: [phase2_private]
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    mem_limit: 256m
+    security_opt: ["no-new-privileges:true"]
+secrets:
+  # Preserve durable command/receipt HMAC identity. Fresh JWT keys, revoked
+  # public/Admin sessions and access epochs invalidate old authentication/links.
+  restore_django_secret: {file: "${FCP_STATE_DIR:?}/secrets/django_secret"}
+  restore_jwt_key: {file: "${FCP_RESTORE_STATE_DIR:?}/secrets/jwt_key"}
+  restore_limiter_pepper: {file: "${FCP_RESTORE_STATE_DIR:?}/secrets/limiter_pepper"}
+  restore_storage_access: {file: "${FCP_RESTORE_STATE_DIR:?}/secrets/storage_access"}
+  restore_storage_secret: {file: "${FCP_RESTORE_STATE_DIR:?}/secrets/storage_secret"}

@@ -206,3 +206,7 @@ Maintenance: `python manage.py retry_phase2_payment --attempt-id <existing-UUID>
 ## P2-021 operator-only backup boundary
 
 No public API route/Administrator operation is added. scripts/phase2-backups.py uses the explicit one-shot operator Compose profile and an internal stdout pipe for authenticated capture/current metadata; raw captured dump/object contents are never console/evidence. Each live protected API/file request retains the existing current authorization. The historical privacy export never authorizes a restored API; P2-022 separately owns fail-closed readiness/replay. [Runbook](../setup/phase-2-backup-operations.md), [actual verification/review](../verification/p2-021/README.md).
+
+## P2-022 restored API readiness
+
+No recovery/medical-bypass Administrator endpoint is added. Before verified new-target restoration, all API requests on that explicitly restored instance return503 RESTORE_NOT_READY. An absent/invalid/foreign checkpoint/instance readiness proof cannot grant access. Normal profiles have no restore flag and retain existing behavior. After readiness the same current session/role/ownership/state/consent/version/retention checks apply. Original secrets needed by durable receipts are preserved; old sessions/JWTs/filecontexts cannot authorize the clone. [Operational API proof and private-storage scope](../verification/p2-022/README.md), [operator recovery contract](../setup/phase-2-restore-operations.md). No real payment/payout/program-delivery capability is introduced.

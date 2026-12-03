@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-03T12:56:54.053744+00:00",
+  "result": "PASS",
+  "verification": {
+    "target": "fcp-p2-restore-20261145af3c4be9b6676afe8b1fc42b",
+    "ready": true,
+    "same_key_payment_attempt_replayed": true,
+    "cases": [
+      {
+        "cause": "closure",
+        "old_source_session": 401,
+        "old_link_fresh_session": 403,
+        "fresh_grant": 403,
+        "coach_assessment": 403,
+        "owner_assessment": 200,
+        "owner_file_grant": 200
+      },
+      {
+        "cause": "eligibility",
+        "old_source_session": 401,
+        "old_link_fresh_session": 403,
+        "fresh_grant": 403,
+        "coach_assessment": 403,
+        "owner_assessment": 401,
+        "owner_file_grant": 401
+      },
+      {
+        "cause": "superseded",
+        "old_source_session": 401,
+        "old_link_fresh_session": 403,
+        "fresh_grant": 403,
+        "coach_assessment": 200,
+        "owner_assessment": 200,
+        "owner_file_grant": 403
+      },
+      {
+        "cause": "withdrawal",
+        "old_source_session": 401,
+        "old_link_fresh_session": 403,
+        "fresh_grant": 403,
+        "coach_assessment": 200,
+        "owner_assessment": 200,
+        "owner_file_grant": 200
+      },
+      {
+        "cause": "deletion",
+        "old_source_session": 401,
+        "old_link_fresh_session": 403,
+        "fresh_grant": 403,
+        "coach_assessment": 200,
+        "owner_assessment": 200,
+        "owner_file_grant": 403
+      }
+    ],
+    "all_five_current_denials_verified": true,
+    "post_checkpoint_app_and_mock_discarded": true,
+    "old_link_clock_controlled": false,
+    "fresh_requests_verify_denial_independently_of_old_link_expiry": true,
+    "original_bucket_access_denied": true
+  },
+  "probe_sha256": "f096bce18cf22c0b9292390be763ece6cd3bb1ca5c95ad9960d29f31e53b2904"
+}

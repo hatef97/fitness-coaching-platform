@@ -7,8 +7,8 @@
 **ID:** P2-022
 **Publication:** owner-approved breakdown, published locally2026-11-26.
 **Execution authorization:** Owner final approval2026-11-26: CP2-01 v0.2.1 including C01-C07 and both C07 corrections is APPROVED. Consolidated implementation authorization RESUMED for eligible independent tickets. Storage qualification/adoption remains separately blocked; do not resume specialized SILO investigation. Stop at P2-026 or when no eligible independent work remains. Final release/tag/merge/push/deployment require separate authority.
-**Implementation evidence:** None; implementation not started.
-**Verification evidence:** Not executed; no acceptance set passed.
+**Implementation evidence:** Completed2026-12-03 against021commit31780a708f258a04caf4b0fd2b3b301f39e8fef0. [Reviewed actual restoration/evidence](../../../docs/verification/p2-022/README.md), [operation and limits](../../../docs/setup/phase-2-restore-operations.md). No final acceptance passed.
+**Verification evidence:** Current196backend/API/finance passes,6Windowshost passes,7PostgreSQL lifecycle/deadline/fault component cases, real funded5cause/10object restore with same-key payment retry, retainedOwner/currentprivacy/Mock consistency and final independent Standards0/Spec0. Earlier failed/intermediate records remain source-qualified. [Evidence](../../../docs/verification/p2-022/README.md); no final acceptance passed.
 
 **CP2-01 contract:** C01-C06 approved as documented; two narrow C07 corrections v0.2.1 await final approval, not implementation. [Exact conditions](../../../docs/specifications/phase-2-amendment-01-academic-simplification.md), [ADR0009](../../../docs/adr/0009-cp2-01-academic-operational-boundaries.md). Every new file request reauthorizes; already-authorized response may finish. Restore application+ALL-Mock checkpoint together, discard later synthetic activity; CURRENT privacy manifest must have verified integrity/environment/checkpoint and established current state covering engagement closure, participation eligibility loss, superseded shared versions, consent withdrawal and explicit deletion, otherwise private access stays disabled.30day retention/7day expiry remain.
 
@@ -45,7 +45,7 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 **Priority:** high
 **Vertical slice:** S05
 **Execution classification:** autonomous technical prerequisite after authorization
-**Implementation status:** not-started
+**Implementation status:** complete
 **Dependency eligibility:** Actual predecessor outcomes remain required under resumed implementation authority. Storage-dependent work additionally requires separate storage qualification/adoption; triage is not proof of prerequisite completion.
 
 **Scope and integration:** Restore only to a NEW isolated synthetic target in maintenance from the already-approved matched application+ALL-Mock checkpoint. Require authenticated CURRENT operator privacy-manifest coverage of engagement closure, participation eligibility loss, superseded shared assessment versions, consent withdrawal and explicit deletion. Apply affected actor/resource/revision denials before private readiness; preserve C06 synthetic rollback limits,30day/7day policies and simple maintenance architecture.
@@ -58,11 +58,11 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 
 **Acceptance criteria:**
 
-- [ ] Application/Mock/object checkpoint mismatch refuses restore; matched restore is internally financially consistent and explicitly discards post-checkpoint synthetic activity. No production financial disaster recovery or later-event preservation claim.
-- [ ] Missing/invalid integrity, wrong source/target environment or checkpoint/digest, incomplete records, or current privacy state not established keeps PRIVATE ACCESS DISABLED. A correctly signed old manifest alone is insufficient.
-- [ ] For EACH of the five causes (engagement closure, participation eligibility loss, superseded shared assessment versions, consent withdrawal, explicit deletion), restore a checkpoint preceding the current outcome. Old AND fresh protected requests/links must not regain revoked actor/resource/version access; retained legitimate owner access follows Q14. If replacement shared content is absent from the old checkpoint, never fall back to its superseded predecessor.
-- [ ] Omit each required cause/scope or leave currentness/completeness unestablished, even with valid integrity: private access remains disabled. Apply complete verified current outcomes before private readiness; pending physical cleanup remains truthful,30day/7day policies and unrelated Phase1/Git/evidence artifacts remain intact. Reject expired backups using C07 effective-deletion deadlines; privacy metadata does not fabricate post-checkpoint financial history.
-- [ ] Applicable preserved role/ownership/state/consent/CSRF/deadline checks, actual targeted verification, independent review/corrections, incremental documentation and durable status evidence satisfy the common completion contract. No final multi-ticket AC is marked passed prematurely.
+- [x] Application/Mock/object checkpoint mismatch refuses restore; matched restore is internally financially consistent and explicitly discards post-checkpoint synthetic activity. No production financial disaster recovery or later-event preservation claim.
+- [x] Missing/invalid integrity, wrong source/target environment or checkpoint/digest, incomplete records, or current privacy state not established keeps PRIVATE ACCESS DISABLED. A correctly signed old manifest alone is insufficient.
+- [x] For EACH of the five causes (engagement closure, participation eligibility loss, superseded shared assessment versions, consent withdrawal, explicit deletion), restore a checkpoint preceding the current outcome. Old AND fresh protected requests/links must not regain revoked actor/resource/version access; retained legitimate owner access follows Q14. If replacement shared content is absent from the old checkpoint, never fall back to its superseded predecessor.
+- [x] Omit each required cause/scope or leave currentness/completeness unestablished, even with valid integrity: private access remains disabled. Apply complete verified current outcomes before private readiness; pending physical cleanup remains truthful,30day/7day policies and unrelated Phase1/Git/evidence artifacts remain intact. Reject expired backups using C07 effective-deletion deadlines; privacy metadata does not fabricate post-checkpoint financial history.
+- [x] Applicable preserved role/ownership/state/consent/CSRF/deadline checks, actual targeted verification, independent review/corrections, incremental documentation and durable status evidence satisfy the common completion contract. No final multi-ticket AC is marked passed prematurely.
 
 **Verification:** Targeted tests at the actual changed application seam; ordinary role/ownership/IDOR/CSRF and relevant financial/concurrency/error/retry checks. Real isolated PG/Redis and separately qualified storage where required; new-request file access and operator-controlled matched-checkpoint/current-manifest restore cases as applicable. No vulnerability reproduction/exploit generation or specialized third-party research. Cumulative formal verification remains P2-023, with026/028 human gates.
 
@@ -79,3 +79,5 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 - 2026-11-26 final CP2-01 approval/resumption: C01-C07 and both C07 corrections approved; eligible implementation resumed. Existing historical comments remain scoped to their date/state. Storage qualification/adoption and mandatory026/028 gates remain separate.
 
 - 2026-12-02: owner approved exact SILO adoption/manifest identity, retained MinIO SDK and authorized autonomous implementation through025. EXT-03 professor confirmation and clean-install/offline final delivery evidence remain explicit. No completed acceptance is inferred.
+
+- 2026-12-03: P2-022 complete: actual current196backend/6host/7lifecycle component passes plus funded live-source five-cause restore, same-key financial retry and final independent Standards0/Spec0. All findings corrected; failed/intermediate receipts preserved. Next023; all98final ACs remain unverified.

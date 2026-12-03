@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="4.838" timestamp="2026-12-03T09:23:11.606714+00:00" hostname="acdfda70862f"><testcase classname="apps.assessments.tests.test_restore" name="test_restored_instance_without_verified_private_readiness_rejects_new_protected_requests" time="4.037"><failure message="assert (200 == 503)&#10; +  where 200 = &lt;Response status_code=200, &quot;application/json&quot;&gt;.status_code">apps/assessments/tests/test_restore.py:20: in test_restored_instance_without_verified_private_readiness_rejects_new_protected_requests
+    assert denied.status_code==503 and denied.json()['error']['code']=='RESTORE_NOT_READY'
+E   assert (200 == 503)
+E    +  where 200 = &lt;Response status_code=200, "application/json"&gt;.status_code</failure></testcase></testsuite></testsuites>
