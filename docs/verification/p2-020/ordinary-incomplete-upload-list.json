@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-03T07:03:04.858210+00:00",
+  "command_boundary": "guarded owned test backend; read-only random synthetic prefix multipart list, pinned SDK low-level API",
+  "exit_code": 0,
+  "stdout": "29 objects imported automatically (use -v 2 for details).\n\n{\"ordinary_runtime_multipart_list\": false, \"s3_code\": \"AccessDenied\"}\n",
+  "stderr": ""
+}

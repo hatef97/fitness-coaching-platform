@@ -2,6 +2,11 @@
 
 This is executed schema evidence, distinct from the [approved design](phase-2-proposed-schema.md). P2-017 forward/no-op migration on the guarded synthetic target observed **32 physical tables** and preserved8existing identity/security tables and the private fixture. [Rehearsal](../verification/p2-017/populated-migration-preservation.json), [read-only runtime introspection/privileges](../verification/p2-017/actual-schema-and-runtime-privileges.json). This does not establish final academic acceptance or resolve EXT-01.
 
+## P2-020 operational metadata (reviewed complete)
+
+No model/table/migration change from019; the existing32-table inventory is preserved. WorkItem reuses existing finite kinds/states, singleton scheduling and immutable deletion scope. Orphan DELETE_SCOPE uses resource_type engagement, its UUID as resource_id, and finite scope file_id/effective_deletion_at/time_basis; this is opaque resource metadata, not a new FK or medical snapshot. Interrupted multipart clearance remains BLOCKED with a safe finite code and is explicitly reverified by the operator. Existing status/retry fields remain mutable; identity/effective time cannot be postponed. Current privacy metadata export already includes these deletion records for future021/022. [Actual020 evidence](../verification/p2-020/README.md).
+
+
 ## P2-019 deletion-time integrity
 
 Forward `engagements.0008_deletion_work_integrity` adds a PostgreSQL trigger, not a table or clinical-history payload. Existing WorkItem DELETE_SCOPE scope carries finite resource/field/revision/epoch identifiers plus `effective_deletion_at` and `time_basis`. New operations use EXACT; legacy section/file marker timestamps are retained exactly. Legacy optional-field history lacking a recoverable exact time uses the earlier engagement requested_at as CONSERVATIVE_LOWER_BOUND, explicitly not a reconstructed exact event time.

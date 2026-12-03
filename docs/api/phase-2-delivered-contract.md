@@ -2,6 +2,11 @@
 
 2026-11-26. This is actual incremental behavior, not a claim that the complete [approved API design](phase-2-proposed-contract.md) is delivered. Root README and the execution checkpoint establish current completion. Preserve all Phase1 authentication/session/API guarantees and the original `/api/v1/` boundary.
 
+## P2-020 operational boundary (reviewed complete)
+
+No HTTP or Administrator mutation endpoint is added. Existing public role/session/CSRF/ownership/state/consent/file guards remain. Operator-only phase2_status is a read-only management projection of environment/time, finite grouped WorkItem/Attachment counts/budgets and capacity mismatches; it exposes no medical body, credential, live link, key or arbitrary exception. maintain_phase2_storage accepts typed existing cleanup retries or explicitly scoped quiescent file/orphan maintenance. It cannot retry finance, bypass MULTIPART_UNVERIFIED, delete live registered files, reset product deadlines or mark pending work physically complete without actual verification. [Operator contract and setup](../setup/phase-2-storage-maintenance.md), [evidence/review](../verification/p2-020/README.md). Later backup/restore and final acceptance remain unclaimed.
+
+
 ## P2-019 owner retention and deletion
 
 All operations use existing public JWT/current session, Athlete ownership and backend retention guards. Mutations additionally require CSRF and UUID Idempotency-Key; no Admin/Coach bypass exists.

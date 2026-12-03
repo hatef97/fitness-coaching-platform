@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="5.868" timestamp="2026-12-03T06:53:18.074478+00:00" hostname="dd1252af1428"><testcase classname="apps.assessments.tests.test_recovery" name="test_operator_status_reports_non_sensitive_pending_work_and_capacity_without_mutating_it" time="4.979"><failure message="django.core.management.base.CommandError: Unknown command: 'phase2_status'">/opt/venv/lib/python3.14/site-packages/django/core/management/__init__.py:110: in call_command
+    app_name = get_commands()[command_name]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'phase2_status'
+
+During handling of the above exception, another exception occurred:
+apps/assessments/tests/test_recovery.py:130: in test_operator_status_reports_non_sensitive_pending_work_and_capacity_without_mutating_it
+    output=StringIO();call_command('phase2_status',environment='fcp-p2-test',stdout=output)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/management/__init__.py:112: in call_command
+    raise CommandError("Unknown command: %r" % command_name)
+E   django.core.management.base.CommandError: Unknown command: 'phase2_status'</failure></testcase></testsuite></testsuites>

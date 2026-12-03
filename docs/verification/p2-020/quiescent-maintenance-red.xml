@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="6.411" timestamp="2026-12-03T06:44:29.644834+00:00" hostname="9a5dca285ee2"><testcase classname="apps.assessments.tests.test_recovery" name="test_uncertain_upload_keeps_quota_until_explicit_quiescent_operator_cleanup_verifies_absence" time="5.232"><failure message="KeyError: 'retained_bytes'">apps/assessments/tests/test_recovery.py:41: in test_uncertain_upload_keeps_quota_until_explicit_quiescent_operator_cleanup_verifies_absence
+    assert pending['physical_verified_at'] is None and pending['retained_bytes']&gt;0
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'retained_bytes'</failure></testcase></testsuite></testsuites>

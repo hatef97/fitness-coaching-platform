@@ -2,6 +2,15 @@
 
 2026-11-26. This document distinguishes actual increments from the [approved proposed design](../specifications/phase-2-technical-plan.md). [README](../../README.md) remains the sole current-status entry point. No Phase2 academic release is complete.
 
+## P2-020 operational increment (reviewed complete)
+
+The existing singleton dispatches CLEAN_ORPHAN to the owning assessment recovery service and performs bounded missing storage/lifecycle/retention-work scans. Blocked work stays blocked until a typed operator action; no leases, fencing or generic workflow service is introduced. Read-only phase2_status reports finite non-sensitive work/file groups and stored-capacity mismatches; it is not a financial audit or restore-ready override.
+
+An explicit one-shot operator Compose process holds elevated S3 credentials for actual incomplete multipart listing/abort. Those keys are absent from web/worker. Current app credentials remain least-privilege and fail multipart listing; no permission widening was applied. Operator commands require exact environment and engagement/file scope, explicit established writer quiescence for destructive cleanup, bounded inventories, registered-file preservation and actual all-version/part absence. Private data still flows through the existing authenticated Django gateway, never the operator process or direct storage URLs.
+
+Orphan obligations retain immutable effective deletion metadata. BLOCKED/MULTIPART_UNVERIFIED prevents interruption before clearance from becoming fake physical success. Bounded recorded scopes allow replay after their storage inventory entry has gone; version-aware discovery includes delete markers. Actual state/results and initial review corrections are indexed in [020 evidence](../verification/p2-020/README.md); [operator procedure](../setup/phase-2-storage-maintenance.md). No table/model/migration/dependency/frontend change; final completion is established only by README/checkpoint, not this increment description. Backup/current-manifest/restore remains021/022.
+
+
 ## P2-019 retention/deletion increment
 
 `assessments.deletion` owns full-section and optional-field erasure, using the existing ordered domain gate/actor/aggregate locks and canonical engagement closure owner. No new domain table, auth layer, storage URL, dependency or privacy journal is introduced. Owner CAS includes private draft, shared and access revisions; current session/ownership/retention are backend requirements. Whole INITIAL erasure is an acknowledged closure operation; optional erasure never independently cancels. D24 preserves the fixed pre-activation INITIAL review.

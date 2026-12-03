@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-03T06:45:17.318524+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "-f",
+    "infra/compose.phase2-storage-tests.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_recovery.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/quiescent-command-confirmed-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_uncertain_upload_keeps_quota_until_explicit_quiescent_operator_cleanup_verifies_absence _\n/opt/venv/lib/python3.14/site-packages/django/core/management/__init__.py:110: in call_command\n    app_name = get_commands()[command_name]\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   KeyError: 'maintain_phase2_storage'\n\nDuring handling of the above exception, another exception occurred:\napps/assessments/tests/test_recovery.py:47: in test_uncertain_upload_keeps_quota_until_explicit_quiescent_operator_cleanup_verifies_absence\n    call_command('maintain_phase2_storage',environment='fcp-p2-test',settle_upload=file_id,\n/opt/venv/lib/python3.14/site-packages/django/core/management/__init__.py:112: in call_command\n    raise CommandError(\"Unknown command: %r\" % command_name)\nE   django.core.management.base.CommandError: Unknown command: 'maintain_phase2_storage'\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 96e51fda-d8e9-4357-b9cc-c86a32204ba8; eligibility updated, credentials remain unverified.\n=========================== short test summary info ============================\nFAILED apps/assessments/tests/test_recovery.py::test_uncertain_upload_keeps_quota_until_explicit_quiescent_operator_cleanup_verifies_absence\n1 failed in 5.58s\n",
+  "stderr": ""
+}

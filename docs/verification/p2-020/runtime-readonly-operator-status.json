@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-03T07:13:14.561084+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phase2-test/compose.env",
+    "-f",
+    "infra/compose.phase2-test.yaml",
+    "-f",
+    "infra/compose.phase2-storage.yaml",
+    "-f",
+    "infra/compose.phase2-browser.yaml",
+    "-f",
+    "infra/compose.phase2-maintenance.yaml",
+    "--profile",
+    "maintenance",
+    "run",
+    "--rm",
+    "--no-deps",
+    "storage_maintenance"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"environment\": \"fcp-p2-test\", \"observed_at\": \"2026-12-03T07:13:14.127Z\", \"capacity_mismatches\": 0, \"work\": [{\"kind\": \"CLEAN_ORPHAN\", \"state\": \"DONE\", \"count\": 70, \"oldest_due_at\": \"2026-12-02T20:48:35.142Z\"}, {\"kind\": \"DELETE_SCOPE\", \"state\": \"DONE\", \"count\": 74, \"oldest_due_at\": \"2026-12-02T20:33:35.704Z\"}, {\"kind\": \"EXPIRE_ENGAGEMENT\", \"state\": \"DONE\", \"count\": 1, \"oldest_due_at\": \"2026-12-02T02:35:50.407Z\"}, {\"kind\": \"EXPIRE_ENGAGEMENT\", \"state\": \"PENDING\", \"count\": 337, \"oldest_due_at\": \"2026-12-03T14:59:29.721Z\"}, {\"kind\": \"EXPIRE_RETENTION\", \"state\": \"PENDING\", \"count\": 110, \"oldest_due_at\": \"2026-12-29T16:49:19.617Z\"}, {\"kind\": \"REFUND\", \"state\": \"DONE\", \"count\": 226, \"oldest_due_at\": \"2026-12-02T02:39:31.240Z\"}, {\"kind\": \"REFUND\", \"state\": \"PENDING\", \"count\": 1, \"oldest_due_at\": \"2026-12-03T06:40:54.656Z\"}, {\"kind\": \"VERIFY_PAYMENT\", \"state\": \"DONE\", \"count\": 104, \"oldest_due_at\": \"2026-12-01T22:50:06.668Z\"}], \"attachments\": [{\"state\": \"DELETED\", \"io_state\": \"SETTLED\", \"count\": 65, \"reserved_bytes\": 0}, {\"state\": \"READY\", \"io_state\": \"SETTLED\", \"count\": 4, \"reserved_bytes\": 328}, {\"state\": \"SHARED\", \"io_state\": \"SETTLED\", \"count\": 1, \"reserved_bytes\": 82}]}\n",
+  "stderr": "",
+  "read_only_operation": true,
+  "web_worker_credentials_changed": false,
+  "existing_data_deleted": false
+}

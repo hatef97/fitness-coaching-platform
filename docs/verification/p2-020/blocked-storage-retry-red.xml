@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="6.004" timestamp="2026-12-03T07:08:13.764438+00:00" hostname="605d2e490e48"><testcase classname="apps.assessments.tests.test_recovery" name="test_operator_retry_only_requeues_blocked_storage_work_and_keeps_physical_status_pending" time="5.058"><failure message="django.core.management.base.CommandError: Error: one of the arguments --settle-upload --clean-orphans is required">/usr/local/lib/python3.14/argparse.py:2047: in _parse_known_args2
+    namespace, args = self._parse_known_args(args, namespace, intermixed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/argparse.py:2360: in _parse_known_args
+    raise ArgumentError(None, msg % ' '.join(names))
+E   argparse.ArgumentError: one of the arguments --settle-upload --clean-orphans is required
+
+During handling of the above exception, another exception occurred:
+apps/assessments/tests/test_recovery.py:187: in test_operator_retry_only_requeues_blocked_storage_work_and_keeps_physical_status_pending
+    output=StringIO();call_command('maintain_phase2_storage',environment='fcp-p2-test',retry_work=work_id,stdout=output)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/management/__init__.py:172: in call_command
+    defaults = parser.parse_args(args=parse_args)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/management/base.py:72: in parse_args
+    return super().parse_args(args, namespace)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/argparse.py:2008: in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/argparse.py:2018: in parse_known_args
+    return self._parse_known_args2(args, namespace, intermixed=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/argparse.py:2049: in _parse_known_args2
+    self.error(str(err))
+/opt/venv/lib/python3.14/site-packages/django/core/management/base.py:78: in error
+    raise CommandError("Error: %s" % message)
+E   django.core.management.base.CommandError: Error: one of the arguments --settle-upload --clean-orphans is required</failure></testcase></testsuite></testsuites>

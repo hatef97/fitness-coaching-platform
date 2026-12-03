@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-03T06:54:36.175849+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "-f",
+    "infra/compose.phase2-storage-tests.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_recovery.py",
+    "-k",
+    "recreates_missing",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/missing-lifecycle-work-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_worker_recreates_missing_lifecycle_and_retention_work_without_reopening_service _\napps/assessments/tests/test_recovery.py:150: in test_worker_recreates_missing_lifecycle_and_retention_work_without_reopening_service\n    assert WorkItem.objects.filter(dedupe_key='term:'+engagement_id).count()==1\nE   AssertionError: assert 0 == 1\nE    +  where 0 = count()\nE    +    where count = <QuerySet []>.count\nE    +      where <QuerySet []> = filter(dedupe_key=('term:' + '38c00c8b-6de2-476d-ab84-c86d77673082'))\nE    +        where filter = <django.db.models.manager.Manager object at 0x7f24e9a7a450>.filter\nE    +          where <django.db.models.manager.Manager object at 0x7f24e9a7a450> = <class 'apps.engagements.models.WorkItem'>.objects\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 5b370336-64fe-4acf-a309-9de522128305; eligibility updated, credentials remain unverified.\n=========================== short test summary info ============================\nFAILED apps/assessments/tests/test_recovery.py::test_worker_recreates_missing_lifecycle_and_retention_work_without_reopening_service\n1 failed, 5 deselected in 5.90s\n",
+  "stderr": ""
+}

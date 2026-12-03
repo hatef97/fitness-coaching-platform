@@ -7,8 +7,8 @@
 **ID:** P2-020
 **Publication:** owner-approved breakdown, published locally2026-11-26.
 **Execution authorization:** Owner final approval2026-11-26: CP2-01 v0.2.1 including C01-C07 and both C07 corrections is APPROVED. Consolidated implementation authorization RESUMED for eligible independent tickets. Storage qualification/adoption remains separately blocked; do not resume specialized SILO investigation. Stop at P2-026 or when no eligible independent work remains. Final release/tag/merge/push/deployment require separate authority.
-**Implementation evidence:** None; implementation not started.
-**Verification evidence:** Not executed; no acceptance set passed.
+**Implementation evidence:** Started2026-12-03 from reviewed019 milestone b5e44b40de906f71707cdfa7f2708061c0610020; actual tests/review pending.
+**Verification evidence:** [Actual020 evidence/review](../../../docs/verification/p2-020/README.md):370initial-snapshot broad passes,177corrected affected passes,19final targeted passes with stated applicability/overlap; actual isolated PG/Redis/SILO and one-shot fcp_app operator status; independent findings corrected, no final acceptance passed.
 
 **CP2-01 v0.2 contract:** approved in principle with owner conditions; synchronized for final review, not implementation. [Exact conditions](../../../docs/specifications/phase-2-amendment-01-academic-simplification.md), [ADR0009](../../../docs/adr/0009-cp2-01-academic-operational-boundaries.md). Every new file request reauthorizes; already-authorized response may finish. Restore application+ALL-Mock checkpoint together, discard later synthetic activity; CURRENT privacy manifest must have verified integrity/environment/checkpoint and established current deletion/consent-revocation state, otherwise private access stays disabled.30day retention/7day expiry remain.
 
@@ -45,7 +45,7 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 **Priority:** high
 **Vertical slice:** S05
 **Execution classification:** autonomous integrated capability/delivery after authorization
-**Implementation status:** not-started
+**Implementation status:** complete
 **Dependency eligibility:** Actual predecessor outcomes remain required under resumed implementation authority. Storage-dependent work additionally requires separate storage qualification/adoption; triage is not proof of prerequisite completion.
 
 **Scope and integration:** Implement bounded environment-scoped orphan recovery, uncertain-writer settlement checks, ordinary singleton-worker retries and safe consistency/status commands. Keep operator-manifest export/recovery integration narrow and non-sensitive.
@@ -58,13 +58,13 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 
 **Acceptance criteria:**
 
-- [ ] Interrupted/uncertain IO cannot become falsely deleted or free quota early; safe cleanup never touches unrelated buckets/Phase1 data or history.
-- [ ] Singleton restart/dedupe/pending visibility and documented maintenance work; no lease/fencing/parallel-worker campaign.
-- [ ] Applicable preserved role/ownership/state/consent/CSRF/deadline checks, actual targeted verification, independent review/corrections, incremental documentation and durable status evidence satisfy the common completion contract. No final multi-ticket AC is marked passed prematurely.
+- [x] Interrupted/uncertain IO cannot become falsely deleted or free quota early; safe cleanup never touches unrelated buckets/Phase1 data or history.
+- [x] Singleton restart/dedupe/pending visibility and documented maintenance work; no lease/fencing/parallel-worker campaign.
+- [x] Applicable preserved role/ownership/state/consent/CSRF/deadline checks, actual targeted verification, independent review/corrections, incremental documentation and durable status evidence satisfy the common completion contract. No final multi-ticket AC is marked passed prematurely.
 
 **Verification:** Targeted tests at the actual changed application seam; ordinary role/ownership/IDOR/CSRF and relevant financial/concurrency/error/retry checks. Real isolated PG/Redis and separately qualified storage where required; new-request file access and operator-controlled matched-checkpoint/current-manifest restore cases as applicable. No vulnerability reproduction/exploit generation or specialized third-party research. Cumulative formal verification remains P2-023, with026/028 human gates.
 
-**Completion evidence:** actual implemented behavior; executed applicable tests and outcomes; independent review and corrected findings/affected reruns; incremental documentation; updated durable progress/next frontier. None exists yet. P2-026 additionally needs actual owner artifact judgment; P2-028 additionally needs separate covering Git authority and real object/checkpoint verification. No other routine ticket needs inter-ticket owner approval.
+**Completion evidence:** [Reviewed020 closure](../../../docs/verification/p2-020/README.md#final-reviewed-closure). Actual implemented behavior; executed applicable tests and outcomes; independent review and corrected findings/affected reruns; incremental documentation; updated durable progress/next frontier. Final phase acceptance remains unverified. P2-026 additionally needs actual owner artifact judgment; P2-028 additionally needs separate covering Git authority and real object/checkpoint verification. No other routine ticket needs inter-ticket owner approval.
 
 ## Comments
 
@@ -75,3 +75,5 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 - 2026-11-26 final CP2-01 approval/resumption: C01-C07 and both C07 corrections approved; eligible implementation resumed. Existing historical comments remain scoped to their date/state. Storage qualification/adoption and mandatory026/028 gates remain separate.
 
 - 2026-12-02: owner approved exact SILO adoption/manifest identity, retained MinIO SDK and authorized autonomous implementation through025. EXT-03 professor confirmation and clean-install/offline final delivery evidence remain explicit. No completed acceptance is inferred.
+
+- 2026-12-03: reviewed operational recovery complete. Two Spec Medium and one final Low status finding corrected with real red/green verification; source applicability documented. Next021, mandatory026/028 gates preserved.

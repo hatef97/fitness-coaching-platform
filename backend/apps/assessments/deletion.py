@@ -123,6 +123,9 @@ def purge_section(section_id):
 def process_deletion(item):
     if item.resource_type=='attachment':return purge_attachment(item.resource_id)
     if item.resource_type=='assessment_section':return purge_section(item.resource_id)
+    if item.resource_type=='engagement':
+        from .recovery import recover_orphan_scope
+        return recover_orphan_scope(item)
     return False
 
 

@@ -1,0 +1,9 @@
+{
+  "base": "b5e44b40de906f71707cdfa7f2708061c0610020",
+  "files": {
+    "backend/apps/assessments/object_store.py": "92b72c4a587e1a85af355fe62b67cc39bb4318f4f0cd0a7cd22a250c329294f6",
+    "backend/apps/assessments/recovery.py": "af9e43f9c65c9d785b1cf4200aa0e429d8432c48079196da47b5461787734613",
+    "backend/apps/assessments/tests/test_recovery.py": "2a9902ac332e38769def29d89fe67c66c5862221c945cb7a08975c57185aea8d",
+    "docs/setup/phase-2-storage-maintenance.md": "aa63fdde01417ad1b3bdacc823082c4bcdce9d90de8c61326fdf34f76f76cf8f"
+  }
+}

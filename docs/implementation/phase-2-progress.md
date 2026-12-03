@@ -4,15 +4,23 @@ Updated2026-12-03. [README](../../README.md#current-project-status) is the sole 
 
 | Field | Observed state |
 | --- | --- |
-| Branch/source | phase-2, reviewed018 milestone3b2797943567485b3a9f32224b42461d2d23c140; P2-019 complete; inspect actual Git. Preserve two historical untracked evaluation files outside commits. |
+| Branch/source | phase-2, reviewed020 work based on019 milestoneb5e44b40de906f71707cdfa7f2708061c0610020; P2-020 complete; inspect actual Git. Preserve two historical untracked evaluation files outside commits. |
 | Stable release | v0.1.3 at ae1e38f4ba46230f8f7dccc39582d675681db106, all Phase1 release artifacts/tags preserved. Intendedv0.2.0 is not released. |
 | Authority | Q01-Q17/specification/acceptance/technical plan/tickets approved; CP2-01v0.2.1 C01-C07 and both C07 corrections finally approved; consolidated independent implementation resumed. Ordinary reviewed local milestone commits authorized. No tag/merge/push/deploy. |
-| Completed | 001-019:19complete;0blocked;0in-progress;9not-started. All98final acceptance sets remain unverified. |
-| Next frontier | P2-020 dependency-eligible,019 reviewed complete, then021-025 under approved dependencies. No routine approval required; stop026. |
+| Completed | 001-020:20complete;0blocked;0in-progress;8not-started. All98final acceptance sets remain unverified. |
+| Next frontier | P2-021 dependency-eligible,020 reviewed complete, then022-025 under approved dependencies. No routine approval required; stop026. |
 | Storage | ADR0010 accepted: exact SILO manifest pinned, new separate volume only, SDK7.2.20 retained. P2-004 complete:804app/45final/2browser passes, independent Standards0/Spec0. EXT-03 professor confirmation and P2-024 clean-install/offline/source-delivery proof outstanding. Preserve historical evaluation files outside commits; never execute specialized probes. |
 | Human gates | STOP026 for owner review of exact academic HTML/PDF artifacts;027onlyafterapproval;028separate final Git release authorization. EXT01/02owner-controlled academic qualifications, not technical blockers. |
 
-## Latest reviewed P2-019 increment / next020
+## Latest reviewed P2-020 / next021
+
+[Evidence/review](../verification/p2-020/README.md). Existing singleton now repairs bounded missing lifecycle/storage/retention jobs and recovers confirmed settled cleanup. Operator-only status/retry/quiescent file/orphan commands preserve pending truth, quota, exact immutable deletion time, current authorization and all-version/part absence. Root S3 credentials stay in explicit one-shot/test overlays, never web/worker. No new table/migration/dependency/frontend change;32tables unchanged.
+
+370initial-snapshot broad passes,177corrected affected passes,19final targeted passes (counts overlap; source applicability explicit). Actual incomplete parts, interruption after abort, recorded-obligation recovery, new disposable versioned bucket/hidden markers and limit-one cursor verified. Runtime operator Compose/status and live web credential separation verified. Initial Standards0 with hash-only test limitation; Spec2Medium corrected, fresh correction Standards0 (tests read), Spec1Low continuation flag subsequently red/green fixed. Final source manifest identifies the small post-review flag/test delta. All98final ACs remain unverified; no phase/academic completion claimed.
+
+Next021: exact effective-deletion-derived encrypted backup expiry, matched application/ALL-Mock checkpoint, operator current privacy manifest/integrity and host age-out; read complete ticket/TP10/CP2-01+C07 before work. Preserve existing data and use only new isolated synthetic backup/restore targets. Continue through025 without routine approval; STOP026, no release/tag/merge/push/deploy.
+
+## Latest reviewed P2-019 increment / next021
 
 [Reviewed019 evidence](../verification/p2-019/README.md). D24 owner-approved Q12 preservation is recorded in requirements/spec/AC/API/TP7: INITIAL optional field DELETE409 before activation, after activation/closure allowed; whole acknowledged deletion remains available. Full/optional erasure, exact30day retention, durable purge/pending truth, live status and RTL owner controls are implemented. Engagements0008 preserves immutable effective-deletion metadata without a new table;32tables remain.
 

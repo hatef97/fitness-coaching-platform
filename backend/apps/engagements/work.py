@@ -71,11 +71,13 @@ def singleton_worker():
 
 
 def check_application(item):
-    """Current model configuration check; later domain consistency extends here."""
+    """Model configuration and stored capacity; no automatic financial repair."""
     errors = checks.run_checks(tags=[checks.Tags.models])
     if any(error.level >= checks.ERROR for error in errors):
         raise RuntimeError("Application model checks failed")
-    return True
+    from .maintenance import capacity_mismatch_count
+    from .commands import domain_transaction
+    with domain_transaction():return capacity_mismatch_count()==0
 
 
 # Extend only with concrete approved owning-domain handlers as tickets ship.
@@ -108,7 +110,13 @@ def expire_assessment_retention(item):
     return expire_retention(item)
 
 
+def recover_private_file(item):
+    from apps.assessments.recovery import recover_attachment
+    return recover_attachment(item)
+
+
 HANDLERS = {WorkKind.CHECK_CONSISTENCY: check_application,WorkKind.DELETE_SCOPE:delete_scope,
+    WorkKind.CLEAN_ORPHAN:recover_private_file,
     WorkKind.EXPIRE_RETENTION:expire_assessment_retention,
     WorkKind.EXPIRE_ENGAGEMENT: expire_engagement,WorkKind.REFUND:refund_charge,
     WorkKind.VERIFY_PAYMENT:verify_payment}
@@ -127,6 +135,10 @@ def process_due_work(worker, *, max_items=50):
     scan_payment_work(limit=max_items)
     from apps.finance.reconciliation import scan_independent_charge_work
     scan_independent_charge_work(limit=max_items)
+    from apps.assessments.recovery import scan_storage_work
+    scan_storage_work(limit=max_items)
+    from .maintenance import scan_lifecycle_work
+    scan_lifecycle_work(limit=max_items)
     processed = 0
     for _ in range(max_items):
         # A lost lock connection aborts; never silently reconnect and proceed

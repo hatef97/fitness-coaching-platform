@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="4.933" timestamp="2026-12-03T07:22:39.161892+00:00" hostname="03acb4e5486b"><testcase classname="apps.assessments.tests.test_recovery" name="test_operator_resumes_recorded_multipart_only_orphan_after_process_interrupts_following_abort" time="3.236"><failure message="AssertionError: assert ('BLOCKED' == 'DONE'&#10;  &#10;  - DONE&#10;  + BLOCKED)">apps/assessments/tests/test_recovery.py:252: in test_operator_resumes_recorded_multipart_only_orphan_after_process_interrupts_following_abort
+    work.refresh_from_db();assert work.state=='DONE' and work.completed_at
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: assert ('BLOCKED' == 'DONE'
+E     
+E     - DONE
+E     + BLOCKED)</failure></testcase><testcase classname="apps.assessments.tests.test_recovery" name="test_operator_discovers_and_removes_version_only_orphan_in_new_isolated_bucket" time="0.317"><failure message="AssertionError: assert [Object(bucke...is_dir=False)] == []&#10;  &#10;  Left contains 2 more items, first extra item: Object(bucket_name='fcp-p2020-9c3852503cca4aafade43f725cf2908f', object_name='fcp-p2-test/0bb66652-a870-4598-91ba-424a...4445fe8cf1b6ce98d8855f66bdbf4', owner_name='minio', content_type=None, is_delete_marker=False, tags=None, is_dir=False)&#10;  Use -v to get more diff">apps/assessments/tests/test_recovery.py:282: in test_operator_discovers_and_removes_version_only_orphan_in_new_isolated_bucket
+    assert list(operator.client.list_objects(bucket,prefix=key,recursive=True,include_version=True))==[]
+E   AssertionError: assert [Object(bucke...is_dir=False)] == []
+E     
+E     Left contains 2 more items, first extra item: Object(bucket_name='fcp-p2020-9c3852503cca4aafade43f725cf2908f', object_name='fcp-p2-test/0bb66652-a870-4598-91ba-424a...4445fe8cf1b6ce98d8855f66bdbf4', owner_name='minio', content_type=None, is_delete_marker=False, tags=None, is_dir=False)
+E     Use -v to get more diff</failure></testcase></testsuite></testsuites>

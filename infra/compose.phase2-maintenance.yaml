@@ -1,0 +1,13 @@
+# Explicit one-shot operator process. Web and worker receive no root S3 keys.
+# Read with the phase2-test, storage and browser overlays.
+services:
+  storage_maintenance:
+    profiles: [maintenance]
+    extends: {file: compose.phase2-browser.yaml, service: backend_browser}
+    command: ["python", "manage.py", "phase2_status", "--environment", "fcp-p2-test"]
+    environment:
+      FCP_STORAGE_MAINTENANCE_ACCESS_KEY_FILE: /run/secrets/minio_root_user
+      FCP_STORAGE_MAINTENANCE_SECRET_KEY_FILE: /run/secrets/minio_root_password
+    secrets: [minio_root_user, minio_root_password]
+    healthcheck: {disable: true}
+    mem_limit: 256m

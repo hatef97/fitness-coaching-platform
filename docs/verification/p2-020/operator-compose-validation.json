@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-03T07:12:53.169924+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phase2-test/compose.env",
+    "-f",
+    "infra/compose.phase2-test.yaml",
+    "-f",
+    "infra/compose.phase2-storage.yaml",
+    "-f",
+    "infra/compose.phase2-browser.yaml",
+    "-f",
+    "infra/compose.phase2-maintenance.yaml",
+    "--profile",
+    "maintenance",
+    "config",
+    "--quiet"
+  ],
+  "exit_code": 15,
+  "stdout": "",
+  "stderr": "cannot extend service \"backend_browser\" in C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\infra\\compose.phase2-maintenance.yaml: service not found\n"
+}

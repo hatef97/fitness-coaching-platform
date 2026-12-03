@@ -1,0 +1,10 @@
+# Operator-only integration seam. Never merge this into web/worker profiles.
+services:
+  test_runner:
+    environment:
+      FCP_STORAGE_MAINTENANCE_ACCESS_KEY_FILE: /run/secrets/storage_operator_access
+      FCP_STORAGE_MAINTENANCE_SECRET_KEY_FILE: /run/secrets/storage_operator_secret
+    secrets: [storage_operator_access, storage_operator_secret]
+secrets:
+  storage_operator_access: {file: "${FCP_STORAGE_STATE_DIR:?}/secrets/minio_root_user"}
+  storage_operator_secret: {file: "${FCP_STORAGE_STATE_DIR:?}/secrets/minio_root_password"}

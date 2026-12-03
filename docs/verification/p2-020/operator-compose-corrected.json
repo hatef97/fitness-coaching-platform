@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-03T07:13:08.950859+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phase2-test/compose.env",
+    "-f",
+    "infra/compose.phase2-test.yaml",
+    "-f",
+    "infra/compose.phase2-storage.yaml",
+    "-f",
+    "infra/compose.phase2-browser.yaml",
+    "-f",
+    "infra/compose.phase2-maintenance.yaml",
+    "--profile",
+    "maintenance",
+    "config",
+    "--quiet"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "read_only_operation": true,
+  "web_worker_credentials_changed": false,
+  "existing_data_deleted": false
+}

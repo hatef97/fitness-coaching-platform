@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="5.702" timestamp="2026-12-03T06:48:28.317909+00:00" hostname="227c1f83dbb5"><testcase classname="apps.assessments.tests.test_recovery" name="test_bounded_namespace_orphan_cleanup_preserves_registered_objects_and_refuses_other_environments" time="4.905"><failure message="django.core.management.base.CommandError: Error: the following arguments are required: --settle-upload">/usr/local/lib/python3.14/argparse.py:2047: in _parse_known_args2
+    namespace, args = self._parse_known_args(args, namespace, intermixed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/argparse.py:2344: in _parse_known_args
+    raise ArgumentError(None, _('the following arguments are required: %s') %
+E   argparse.ArgumentError: the following arguments are required: --settle-upload
+
+During handling of the above exception, another exception occurred:
+apps/assessments/tests/test_recovery.py:110: in test_bounded_namespace_orphan_cleanup_preserves_registered_objects_and_refuses_other_environments
+    call_command('maintain_phase2_storage',environment='fcp-p2-test',clean_orphans=True,limit=100,
+/opt/venv/lib/python3.14/site-packages/django/core/management/__init__.py:172: in call_command
+    defaults = parser.parse_args(args=parse_args)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.14/site-packages/django/core/management/base.py:72: in parse_args
+    return super().parse_args(args, namespace)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/argparse.py:2008: in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/argparse.py:2018: in parse_known_args
+    return self._parse_known_args2(args, namespace, intermixed=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.14/argparse.py:2049: in _parse_known_args2
+    self.error(str(err))
+/opt/venv/lib/python3.14/site-packages/django/core/management/base.py:78: in error
+    raise CommandError("Error: %s" % message)
+E   django.core.management.base.CommandError: Error: the following arguments are required: --settle-upload</failure></testcase></testsuite></testsuites>

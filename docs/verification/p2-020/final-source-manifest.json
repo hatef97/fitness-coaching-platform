@@ -1,0 +1,23 @@
+{
+  "base": "b5e44b40de906f71707cdfa7f2708061c0610020",
+  "files": {
+    "backend/apps/assessments/deletion.py": "6cb8af7a12d6f1c8fcde053230b6efaecd67d1dc040f3fa91963d50bab6136d9",
+    "backend/apps/assessments/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/assessments/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/assessments/management/commands/maintain_phase2_storage.py": "3902234ed138e3704722ac2df4e0d8df3f230c5001794249c556902902d36f7e",
+    "backend/apps/assessments/object_store.py": "92b72c4a587e1a85af355fe62b67cc39bb4318f4f0cd0a7cd22a250c329294f6",
+    "backend/apps/assessments/recovery.py": "ddbc0f69acd619600ffd7ded5031915d08c4e3ef4b427514529a6117b07fbee4",
+    "backend/apps/assessments/tests/test_recovery.py": "915788f4f07b50bc65702249d368640811f865db3e5d59e3ac911d237142ca4e",
+    "backend/apps/engagements/maintenance.py": "da0f9258be6515ebcbf07679d40e426239b44fec67c78b2a088c3c1f2e83ea06",
+    "backend/apps/engagements/management/commands/phase2_status.py": "7ee68a820f3de4b743a5debc75cbf993c5edf0b77225c3e289c1231b033b00d9",
+    "backend/apps/engagements/work.py": "b2691afef632dfb7d03576a5f613afd9099c16e2a2c899fca19acd5d8061df27",
+    "docs/setup/phase-2-storage-maintenance.md": "aa63fdde01417ad1b3bdacc823082c4bcdce9d90de8c61326fdf34f76f76cf8f",
+    "infra/compose.phase2-maintenance-tests.yaml": "6b540b883cb1266b6e9b302b18eedc9b0738cdd5a72b779f52a9c98dfb8e850e",
+    "infra/compose.phase2-maintenance.yaml": "4a799527fcf405ce627929dda27fc1f350b03429d3b68ef941d57b9de4919875"
+  },
+  "differences_from_latest_reviewed_source": {
+    "backend/apps/assessments/recovery.py": "ddbc0f69acd619600ffd7ded5031915d08c4e3ef4b427514529a6117b07fbee4",
+    "backend/apps/assessments/tests/test_recovery.py": "915788f4f07b50bc65702249d368640811f865db3e5d59e3ac911d237142ca4e"
+  },
+  "delta_explanation": "Small recorded-query-saturation flag and its actual two-obligation command regression after correction review; no other post-review code change."
+}

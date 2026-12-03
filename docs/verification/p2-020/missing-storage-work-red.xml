@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="7.293" timestamp="2026-12-03T06:51:35.381450+00:00" hostname="9be1f1ef5bd0"><testcase classname="apps.assessments.tests.test_recovery" name="test_worker_recovers_settled_upload_after_concurrent_closure_without_deleting_other_live_files[True]" time="6.312"><failure message="AssertionError: assert ('DELETE_PENDING' == 'DELETED'&#10;  &#10;  - DELETED&#10;  + DELETE_PENDING)">apps/assessments/tests/test_recovery.py:90: in test_worker_recovers_settled_upload_after_concurrent_closure_without_deleting_other_live_files
+    assert result['state']=='DELETED' and result['physical_verified_at']
+E   AssertionError: assert ('DELETE_PENDING' == 'DELETED'
+E     
+E     - DELETED
+E     + DELETE_PENDING)</failure></testcase></testsuite></testsuites>

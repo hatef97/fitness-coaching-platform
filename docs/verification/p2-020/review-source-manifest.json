@@ -1,0 +1,18 @@
+{
+  "base": "b5e44b40de906f71707cdfa7f2708061c0610020",
+  "files": {
+    "backend/apps/assessments/deletion.py": "6cb8af7a12d6f1c8fcde053230b6efaecd67d1dc040f3fa91963d50bab6136d9",
+    "backend/apps/assessments/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/assessments/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/assessments/management/commands/maintain_phase2_storage.py": "3902234ed138e3704722ac2df4e0d8df3f230c5001794249c556902902d36f7e",
+    "backend/apps/assessments/object_store.py": "77bf0c91c49dcd2692d71794d613e92d5fa42bef6578815069b999cb3fee8183",
+    "backend/apps/assessments/recovery.py": "bcce091645e436eb71e7ed5f806f997a16f2acbf40af50202e2ded3a35a2400a",
+    "backend/apps/assessments/tests/test_recovery.py": "ca61721f4aeacee6ba70a523a4a8bd8189a7eca655f9a86cc9d831381380a164",
+    "backend/apps/engagements/maintenance.py": "da0f9258be6515ebcbf07679d40e426239b44fec67c78b2a088c3c1f2e83ea06",
+    "backend/apps/engagements/management/commands/phase2_status.py": "7ee68a820f3de4b743a5debc75cbf993c5edf0b77225c3e289c1231b033b00d9",
+    "backend/apps/engagements/work.py": "b2691afef632dfb7d03576a5f613afd9099c16e2a2c899fca19acd5d8061df27",
+    "docs/setup/phase-2-storage-maintenance.md": "ff63d016284c09e19213732a2f83d19504affab86937605db0172d035f55bea5",
+    "infra/compose.phase2-maintenance-tests.yaml": "6b540b883cb1266b6e9b302b18eedc9b0738cdd5a72b779f52a9c98dfb8e850e",
+    "infra/compose.phase2-maintenance.yaml": "4a799527fcf405ce627929dda27fc1f350b03429d3b68ef941d57b9de4919875"
+  }
+}

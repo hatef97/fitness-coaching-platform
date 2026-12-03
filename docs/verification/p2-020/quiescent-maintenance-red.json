@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-03T06:44:36.731101+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "-f",
+    "infra/compose.phase2-storage-tests.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_recovery.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/quiescent-maintenance-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_uncertain_upload_keeps_quota_until_explicit_quiescent_operator_cleanup_verifies_absence _\napps/assessments/tests/test_recovery.py:41: in test_uncertain_upload_keeps_quota_until_explicit_quiescent_operator_cleanup_verifies_absence\n    assert pending['physical_verified_at'] is None and pending['retained_bytes']>0\n                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^\nE   KeyError: 'retained_bytes'\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering da1e11df-fbef-4a0f-9765-6a345cdbbbe5; eligibility updated, credentials remain unverified.\n=========================== short test summary info ============================\nFAILED apps/assessments/tests/test_recovery.py::test_uncertain_upload_keeps_quota_until_explicit_quiescent_operator_cleanup_verifies_absence\n1 failed in 6.40s\n",
+  "stderr": ""
+}

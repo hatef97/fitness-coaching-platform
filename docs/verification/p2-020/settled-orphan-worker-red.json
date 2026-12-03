@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-03T06:47:11.740096+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "-f",
+    "infra/compose.phase2-storage-tests.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_recovery.py",
+    "-k",
+    "worker_recovers",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/settled-orphan-worker-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_worker_recovers_settled_upload_after_concurrent_closure_without_deleting_other_live_files _\napps/assessments/tests/test_recovery.py:88: in test_worker_recovers_settled_upload_after_concurrent_closure_without_deleting_other_live_files\n    assert result['state']=='DELETED' and result['physical_verified_at']\nE   AssertionError: assert ('DELETE_PENDING' == 'DELETED'\nE     \nE     - DELETED\nE     + DELETE_PENDING)\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering f236a7f8-b9bd-4762-89af-50e8dac6f050; eligibility updated, credentials remain unverified.\nSynthetic Coach offering 120a1c4f-d9e0-467b-bfef-fce88cf87919; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Conflict: /api/v1/engagements/2443b162-bd06-48ac-b70c-e92372829896/assessment-files/\n=========================== short test summary info ============================\nFAILED apps/assessments/tests/test_recovery.py::test_worker_recovers_settled_upload_after_concurrent_closure_without_deleting_other_live_files\n1 failed, 1 deselected in 7.03s\n",
+  "stderr": ""
+}

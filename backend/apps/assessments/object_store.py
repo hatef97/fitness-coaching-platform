@@ -75,10 +75,12 @@ class PrivateObjectStore:
                 response.close()
                 response.release_conn()
 
-    def list_keys(self, engagement_id):
+    def list_keys(self, engagement_id, *, after_key=None, include_versions=False):
         prefix = f'{self.environment}/{UUID(str(engagement_id))}/'
+        if after_key is not None and not self._checked_key(after_key).startswith(prefix):
+            raise PrivateStorageUnavailable()
         try:
-            for item in self.client.list_objects(self.bucket, prefix=prefix, recursive=True):
+            for item in self.client.list_objects(self.bucket, prefix=prefix, recursive=True,start_after=after_key,include_version=include_versions):
                 yield self._checked_key(item.object_name)
         except Exception:
             raise PrivateStorageUnavailable() from None
@@ -97,6 +99,47 @@ class PrivateObjectStore:
             return not any(item.object_name == key for item in remaining) and self.get(key) is None
         except Exception:
             raise PrivateStorageUnavailable() from None
+
+
+class MaintenanceObjectStore(PrivateObjectStore):
+    """Operator only: pinned minio7.2.20 low-level S3 multipart methods.
+
+    The SDK exposes no public incomplete-upload listing. Keep this small pinned
+    compatibility seam separate from the unprivileged application adapter.
+    """
+    def incomplete_keys(self,engagement_id,*,limit=100):
+        prefix=f'{self.environment}/{UUID(str(engagement_id))}/'
+        if type(limit) is not int or not 1<=limit<=500:raise PrivateStorageUnavailable()
+        try:
+            # This pinned SILO returns uploads for an exact object prefix, but
+            # not a directory prefix. A bounded operator-only bucket listing is
+            # filtered before returning identifiers or attempting any deletion.
+            result=self.client._list_multipart_uploads(self.bucket,max_uploads=limit)
+            return [self._checked_key(upload.object_name) for upload in result.uploads
+                if upload.object_name.startswith(prefix)],result.is_truncated
+        except Exception:raise PrivateStorageUnavailable() from None
+
+    def abort_incomplete(self,key):
+        key=self._checked_key(key)
+        try:
+            # Bounded one page. More uploads remain pending, never inferred gone.
+            result=self.client._list_multipart_uploads(self.bucket,prefix=key,max_uploads=100)
+            for upload in result.uploads:
+                if upload.object_name==key:
+                    self.client._abort_multipart_upload(self.bucket,key,upload.upload_id)
+            result=self.client._list_multipart_uploads(self.bucket,prefix=key,max_uploads=1)
+            return not result.is_truncated and not any(upload.object_name==key for upload in result.uploads)
+        except Exception:raise PrivateStorageUnavailable() from None
+
+
+def configured_maintenance_store(environment=None):
+    environment=dict(os.environ if environment is None else environment)
+    try:
+        environment['FCP_STORAGE_ACCESS_KEY_FILE']=environment['FCP_STORAGE_MAINTENANCE_ACCESS_KEY_FILE']
+        environment['FCP_STORAGE_SECRET_KEY_FILE']=environment['FCP_STORAGE_MAINTENANCE_SECRET_KEY_FILE']
+        base=configured_object_store(environment)
+        return MaintenanceObjectStore(base.client,bucket=base.bucket,environment=base.environment)
+    except Exception:raise PrivateStorageUnavailable() from None
 
 
 @sensitive_variables()
