@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-03T06:40:56.997769+00:00",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "phase2-deletion.spec.ts",
+    "--workers=1"
+  ],
+  "cwd": "frontend",
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test phase2-deletion.spec.ts --workers=1\n\n\nRunning 1 test using 1 worker\n\n  ok 1 [chromium] \u203a ..\\tests\\e2e\\phase2-deletion.spec.ts:25:1 \u203a owner erases an optional field, then the whole sensitive section with truthful worker-confirmed cleanup (15.7s)\n\n  1 passed (16.5s)\n",
+  "stderr": "(node:14312) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "synthetic_fixture": "fixture-cb071e0b4efc49c7a9403272b3a2fe3d.json"
+}

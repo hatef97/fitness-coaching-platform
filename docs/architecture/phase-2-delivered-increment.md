@@ -2,6 +2,15 @@
 
 2026-11-26. This document distinguishes actual increments from the [approved proposed design](../specifications/phase-2-technical-plan.md). [README](../../README.md) remains the sole current-status entry point. No Phase2 academic release is complete.
 
+## P2-019 retention/deletion increment
+
+`assessments.deletion` owns full-section and optional-field erasure, using the existing ordered domain gate/actor/aggregate locks and canonical engagement closure owner. No new domain table, auth layer, storage URL, dependency or privacy journal is introduced. Owner CAS includes private draft, shared and access revisions; current session/ownership/retention are backend requirements. Whole INITIAL erasure is an acknowledged closure operation; optional erasure never independently cancels. D24 preserves the fixed pre-activation INITIAL review.
+
+Logical erasure clears both controlled body versions/revokes sharing and file grants transactionally. The existing WorkItem schedules actual all-version file deletion outside business transactions; only settled writers and observed absence permit physical success and quota release. Uncertain writers stay pending for020 recovery. Concrete DELETE_SCOPE and EXPIRE_RETENTION handlers share this path; the latter uses closure+30days as effective deletion even when delayed. Owner APIs/UI distinguish pending from verified, clear retained content at the actual cutoff and pause status polling while hidden.
+
+Forward engagements0008 preserves immutable non-medical deletion-work identity/effective time and denies runtime DELETE/TRUNCATE; exact new timestamps and explicitly conservative legacy lower bounds support C07 without later-creation-time drift. Current metadata export feeds future021/022 operator manifests, not a chained journal. [Actual schema](../database/phase-2-delivered-schema.md), [API](../api/phase-2-delivered-contract.md), [evidence/review](../verification/p2-019/README.md).32tables remain; backup/restore and final acceptance remain subsequent work.
+
+
 ## P2-018 current file gateway (reviewed complete)
 
 The existing assessments app owns application-only signed grants and bounded private content GETs; no extra auth system, table, migration, dependency or service is introduced. Current actor/session/association/retention or ACTIVE+eligibility+version-consent+file state are checked under the same PostgreSQL gate before and after encrypted SDK IO. `assessment_reader` factors the already delivered read-only session guard: gate/sorted User locks, current nonlocking session validation; mutation commands retain session-first ordering. File/section/engagement epochs and effective lifecycle invalidate old links even at unmaterialized expiry. No response chunk polling is introduced; an authorized response may finish after later revocation.

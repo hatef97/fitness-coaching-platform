@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-03T01:51:12.069530+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "-f",
+    "infra/compose.phase2-storage-tests.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_deletion.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/optional-section-deletion-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_optional_section_deletion_denies_immediately_and_worker_verifies_actual_absence_without_closing _\napps/assessments/tests/test_deletion.py:27: in test_optional_section_deletion_denies_immediately_and_worker_verifies_actual_absence_without_closing\n    result=remove();assert result.status_code==202\n           ^^^^^^^^\napps/assessments/tests/test_deletion.py:25: in remove\n    return athlete.delete(base+'assessment/SENSITIVE/',{'current_revision':section['current_revision']},\n                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   KeyError: 'current_revision'\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 96b36115-8aff-4b80-9c56-bc2b456273df; eligibility updated, credentials remain unverified.\n=========================== short test summary info ============================\nFAILED apps/assessments/tests/test_deletion.py::test_optional_section_deletion_denies_immediately_and_worker_verifies_actual_absence_without_closing\n1 failed in 6.22s\n",
+  "stderr": ""
+}

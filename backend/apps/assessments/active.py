@@ -120,7 +120,8 @@ def share_draft(*,user,session_id,request_key,engagement_id,kind,draft_revision,
                 file.state='SUPERSEDED';file.access_epoch+=1;file.deleted_at=file.deleted_at or now;file.updated_at=now
                 file.save(update_fields=['state','access_epoch','deleted_at','updated_at'])
                 enqueue_work(kind='DELETE_SCOPE',dedupe_key='file:'+str(file.pk),resource_type='attachment',resource_id=file.pk,
-                    scope={'section_id':str(section.pk),'file_id':str(file.pk)},due_at=now)
+                    scope={'section_id':str(section.pk),'file_id':str(file.pk),
+                        'effective_deletion_at':file.deleted_at.isoformat(),'time_basis':'EXACT'},due_at=now)
         ConsentGrant.objects.create(section=section,shared_revision=section.shared_revision,recipient_offering_id=engagement.offering_id,
             purpose='INITIAL_REVIEW_THROUGH_ACTIVE' if kind=='INITIAL' else 'ACTIVE_COACHING',granted_at=now)
         record_business_event('ASSESSMENT_SHARED',actor=context.actor,resource_kind='assessment_section',resource_id=section.pk,

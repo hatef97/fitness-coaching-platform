@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-03T06:39:09.114354+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "-f",
+    "infra/compose.phase2-storage-tests.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_deletion.py",
+    "-k",
+    "preserves_an_existing",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/immutable-file-marker-retention-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_retention_preserves_an_existing_file_deletion_marker_while_recording_the_earlier_section_cutoff _\napps/assessments/tests/test_deletion.py:263: in test_retention_preserves_an_existing_file_deletion_marker_while_recording_the_earlier_section_cutoff\n    assert AssessmentSection.objects.get(pk=current.section_id).deletion_effective_at==cutoff\nE   AssertionError: assert None == datetime.datetime(2026, 12, 3, 6, 39, 6, 135777, tzinfo=datetime.timezone.utc)\nE    +  where None = <AssessmentSection: AssessmentSection object (0a244e1a-ce10-4d83-8832-219a697a7d7e)>.deletion_effective_at\nE    +    where <AssessmentSection: AssessmentSection object (0a244e1a-ce10-4d83-8832-219a697a7d7e)> = get(pk=UUID('0a244e1a-ce10-4d83-8832-219a697a7d7e'))\nE    +      where get = <django.db.models.manager.Manager object at 0x7f678e777b50>.get\nE    +        where <django.db.models.manager.Manager object at 0x7f678e777b50> = <class 'apps.assessments.models.AssessmentSection'>.objects\nE    +      and   UUID('0a244e1a-ce10-4d83-8832-219a697a7d7e') = <Attachment: Attachment object (19577d69-9ddf-4d26-9fce-9026037b9a35)>.section_id\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering e8eed35b-4677-4718-a027-992cbf772eba; eligibility updated, credentials remain unverified.\n{\"processed\": 3}\n=========================== short test summary info ============================\nFAILED apps/assessments/tests/test_deletion.py::test_retention_preserves_an_existing_file_deletion_marker_while_recording_the_earlier_section_cutoff\n1 failed, 15 deselected in 8.14s\n",
+  "stderr": ""
+}

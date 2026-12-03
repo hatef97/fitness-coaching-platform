@@ -120,6 +120,7 @@ class ConsentViewSerializer(serializers.Serializer):
 
 
 class SectionViewSerializer(serializers.Serializer):
+    current_revision=serializers.CharField(required=False)
     id=serializers.UUIDField()
     kind=serializers.ChoiceField(choices=['INITIAL','SENSITIVE'])
     schema_version=serializers.IntegerField()
@@ -146,6 +147,7 @@ class EngagementAPIView(APIView):
             messages={'UNDERAGE_PARTICIPATION':'همکاری مربیگری فقط برای سن اعلامی ۱۸ سال یا بیشتر است. حساب قبلی شما باقی می‌ماند.',
                 'INVALID_ASSESSMENT':'اطلاعات ارزیابی اولیه را کامل و معتبر وارد کنید.',
                 'CONSENT_REQUIRED':'رضایت آگاهانهٔ اشتراک ارزیابی اولیه لازم است.',
+                'INITIAL_ASSESSMENT_FIXED':'ارزیابی اولیه پیش از فعال‌شدن ثابت است. برای تغییر فیلد، درخواست را آگاهانه پس بگیرید یا لغو کنید و درخواست جدید بسازید. حذف کامل ارزیابی با تأیید پیامدها همچنان مجاز است.',
                 'OFFER_CHANGED':'شرایط خدمت تغییر کرده است. شرایط تازه را پیش از ارسال دوباره بررسی کنید.',
                 'OPEN_ENGAGEMENT_EXISTS':'برای این مربی و نوع خدمت، یک همکاری باز دارید.',
                 'CAPACITY_EXHAUSTED':'ظرفیت فعلی مربی تکمیل است.',

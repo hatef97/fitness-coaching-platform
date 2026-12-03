@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-03T06:30:53.041593+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phase2-test/compose.env",
+    "-f",
+    "infra/compose.phase2-test.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "-v",
+    "C:/Users/Asus/Desktop/my projects/fitness-coaching-platform/.local/phase2-test/check-p2019-runtime.py:/check.py:ro",
+    "migration_rehearsal",
+    "python",
+    "/check.py"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"runtime_role\": \"fcp_app\", \"known_deletion_work\": 59, \"missing_effective_times\": 0, \"conservative_legacy_lower_bounds\": 6, \"delete_truncate_denied\": true, \"scope_mutation_denied\": true, \"changes_rolled_back\": true}\n",
+  "stderr": "time=\"2026-12-03T10:00:51+03:30\" level=warning msg=\"Found orphan containers ([fcp-p2-test-backend_browser-1 fcp-p2-test-gateway_browser-1 fcp-p2-test-silo-1 fcp-p2-test-frontend_browser-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"\n"
+}

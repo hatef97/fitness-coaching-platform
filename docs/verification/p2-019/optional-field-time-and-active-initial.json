@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-03T02:09:13.161837+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "-f",
+    "infra/compose.phase2-storage-tests.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_deletion.py",
+    "-k",
+    "active_optional_field or active_initial_optional",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/optional-field-time-and-active-initial.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F.                                                                       [100%]\n=================================== FAILURES ===================================\n_ test_active_optional_field_deletion_preserves_other_draft_values_and_requires_fresh_consent _\napps/assessments/tests/test_deletion.py:161: in test_active_optional_field_deletion_preserves_other_draft_values_and_requires_fresh_consent\n    assert datetime.fromisoformat(scope['physical_verified_at'])>=datetime.fromisoformat(scope['requested_at'])\nE   AssertionError: assert datetime.datetime(2026, 12, 3, 2, 9, 10, 440814, tzinfo=datetime.timezone.utc) >= datetime.datetime(2026, 12, 3, 2, 9, 10, 448794, tzinfo=datetime.timezone.utc)\nE    +  where datetime.datetime(2026, 12, 3, 2, 9, 10, 440814, tzinfo=datetime.timezone.utc) = <built-in method fromisoformat of type object at 0x7f5235545ee0>('2026-12-03T02:09:10.440814Z')\nE    +    where <built-in method fromisoformat of type object at 0x7f5235545ee0> = <class 'datetime.datetime'>.fromisoformat\nE    +  and   datetime.datetime(2026, 12, 3, 2, 9, 10, 448794, tzinfo=datetime.timezone.utc) = <built-in method fromisoformat of type object at 0x7f5235545ee0>('2026-12-03T02:09:10.448794Z')\nE    +    where <built-in method fromisoformat of type object at 0x7f5235545ee0> = <class 'datetime.datetime'>.fromisoformat\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 85b69b97-9584-49fc-a79e-da594e48e7ad; eligibility updated, credentials remain unverified.\n=========================== short test summary info ============================\nFAILED apps/assessments/tests/test_deletion.py::test_active_optional_field_deletion_preserves_other_draft_values_and_requires_fresh_consent\n1 failed, 1 passed, 4 deselected in 7.41s\n",
+  "stderr": ""
+}

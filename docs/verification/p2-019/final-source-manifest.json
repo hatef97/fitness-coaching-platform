@@ -1,0 +1,30 @@
+{
+  "base": "3b2797943567485b3a9f32224b42461d2d23c140",
+  "files": {
+    "backend/apps/assessments/active.py": "e89eb7f14e8cca1462a9ef8104f894cdf45d3eabc93b1af4b4c89db8a04aacb6",
+    "backend/apps/assessments/api.py": "fb1a76573b14ea3a6dbf8b269a253c49e751811858b7bd3724691613fc4613f4",
+    "backend/apps/assessments/deletion.py": "1142a31f8e97b31d53c2b08063b59466c6959ca542ae158d68f9534a7ebcc334",
+    "backend/apps/assessments/files.py": "2ae24fb3796baf705ab1dadbe3ac67ad9399c421b5c7cc468f0ecf706e5f251c",
+    "backend/apps/assessments/privacy.py": "b4cd748b90b7dacfebfcb8313e5c5c2d50579a3fecf32f7cc1b83684cffeb9ba",
+    "backend/apps/assessments/services.py": "bae1db3ce8264438ba7d08bbb2eb36698d375b5ffe0fa32897a4fd60785b0608",
+    "backend/apps/assessments/tests/test_deletion.py": "8c29edd54080995c3e0931b4aae20e394b21babb9912060736b05368ae68770d",
+    "backend/apps/engagements/api.py": "7a0e4bfb1d975db0a0cffff123bdcf1eb24b3129e557cc66fac1ad9442ed50a3",
+    "backend/apps/engagements/migrations/0008_deletion_work_integrity.py": "8cf3f03808b4288a973c02d73d03227e715b7d3e6bbba5ebbf93442f21e5638c",
+    "backend/apps/engagements/tests/test_work.py": "83431a0746180ed6e96c9861b0a681ba475e80567dc94f39a0b7a10c7eace9ad",
+    "backend/apps/engagements/work.py": "8ed3cd2347a66cf8da42029640a617af8f90bb091fd062c325bb26b4a1a8464d",
+    "backend/config/urls.py": "8214cfca225e29b2d880a5d091f83ebb545aa297335e9da33ca334a69d6ec7b3",
+    "frontend/src/features/engagements/AssessmentPrivacy.tsx": "5a4527cf6b1eb1c25f88164b57577cf04082799facac894a0831dfd9ef950272",
+    "frontend/src/features/engagements/EngagementPages.tsx": "48df3544dfec623d23e6ac7945e7726344ec209af0e9377c62c95e396e566dee",
+    "frontend/src/features/engagements/api.ts": "0327aa5f044012fbe04127d49e830572e7268c126b6d84cdc74c8c2ff40339ac",
+    "tests/e2e/phase2-consent.spec.ts": "756eb10e98d80912f72a0a3c68a396653ff1ec7d9bdfdb8ec4b595469811a139",
+    "tests/e2e/phase2-deletion.spec.ts": "3b02e92926f3836e8ae70a8f53316c473ff467ac6771151827f8bdc7306c2a01",
+    "tests/e2e/phase2Synthetic.ts": "5694301520e1b6769615ad402edfbe14d111289c67b63bb7ab0fa27a5c8df0ac"
+  },
+  "differences_from_independent_snapshot": [
+    "backend/apps/assessments/deletion.py",
+    "backend/apps/assessments/tests/test_deletion.py",
+    "frontend/src/features/engagements/AssessmentPrivacy.tsx",
+    "tests/e2e/phase2-consent.spec.ts"
+  ],
+  "delta_explanation": "One presentation sentence for already-closed INITIAL; scoped existing consent-test locator; immutable-file-time preservation plus its red/green test. Original reviews retain their exact source snapshot."
+}

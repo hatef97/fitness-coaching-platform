@@ -4,13 +4,21 @@ Updated2026-12-03. [README](../../README.md#current-project-status) is the sole 
 
 | Field | Observed state |
 | --- | --- |
-| Branch/source | phase-2, reviewed018 increment from baseline0c2fbe981d04d48510093686bf500a3e5aa486d3; inspect current HEAD; inspect actual Git. Preserve two historical untracked evaluation files outside commits. |
+| Branch/source | phase-2, reviewed018 milestone3b2797943567485b3a9f32224b42461d2d23c140; P2-019 complete; inspect actual Git. Preserve two historical untracked evaluation files outside commits. |
 | Stable release | v0.1.3 at ae1e38f4ba46230f8f7dccc39582d675681db106, all Phase1 release artifacts/tags preserved. Intendedv0.2.0 is not released. |
 | Authority | Q01-Q17/specification/acceptance/technical plan/tickets approved; CP2-01v0.2.1 C01-C07 and both C07 corrections finally approved; consolidated independent implementation resumed. Ordinary reviewed local milestone commits authorized. No tag/merge/push/deploy. |
-| Completed | 001-018:18complete;0blocked;0in-progress;10not-started. All98final acceptance sets remain unverified. |
-| Next frontier | P2-019 dependency-eligible, actual prerequisite018 complete, then020-025 under approved dependencies. No routine approval required; stop026. |
+| Completed | 001-019:19complete;0blocked;0in-progress;9not-started. All98final acceptance sets remain unverified. |
+| Next frontier | P2-020 dependency-eligible,019 reviewed complete, then021-025 under approved dependencies. No routine approval required; stop026. |
 | Storage | ADR0010 accepted: exact SILO manifest pinned, new separate volume only, SDK7.2.20 retained. P2-004 complete:804app/45final/2browser passes, independent Standards0/Spec0. EXT-03 professor confirmation and P2-024 clean-install/offline/source-delivery proof outstanding. Preserve historical evaluation files outside commits; never execute specialized probes. |
 | Human gates | STOP026 for owner review of exact academic HTML/PDF artifacts;027onlyafterapproval;028separate final Git release authorization. EXT01/02owner-controlled academic qualifications, not technical blockers. |
+
+## Latest reviewed P2-019 increment / next020
+
+[Reviewed019 evidence](../verification/p2-019/README.md). D24 owner-approved Q12 preservation is recorded in requirements/spec/AC/API/TP7: INITIAL optional field DELETE409 before activation, after activation/closure allowed; whole acknowledged deletion remains available. Full/optional erasure, exact30day retention, durable purge/pending truth, live status and RTL owner controls are implemented. Engagements0008 preserves immutable effective-deletion metadata without a new table;32tables remain.
+
+21current focused deletion/work passes cover the final one-line immutable-file-marker correction.166broader affected backend passes and10integrated browser passes cover their recorded unchanged paths; final backend reloaded and focused current browser1pass.89frontend units/typecheck/Linux build passed. Independent Standards1Medium and Spec2Medium+1Low corrected, fresh correction reviews0/0 with17verified source hashes. Final source manifest explicitly records later small presentation/test/time-marker deltas. Hygiene/links/dependencies/Phase1 preservation checked; no final98AC passed. Source and individual failures/limitations are linked, never summed as an imaginary suite.
+
+Next: read complete020 ticket and implement bounded environment-scoped orphan/uncertain-writer recovery and safe operational status/retry commands using the approved singleton; never free quota or claim physical deletion with an unsettled writer. Continue to025 autonomously, STOP026 exact artifacts. Preserve data and historical SILO evaluation files; no specialized probes/release/push.
 
 ## Latest reviewed increment: P2-018 / S04 integrated
 

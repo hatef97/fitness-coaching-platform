@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-03T01:56:41.967712+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "-f",
+    "infra/compose.phase2-storage-tests.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_deletion.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/essential-and-retention-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "..F                                                                      [100%]\n=================================== FAILURES ===================================\n_ test_due_retention_worker_erases_assessments_and_actual_objects_using_effective_cutoff _\napps/assessments/tests/test_deletion.py:101: in test_due_retention_worker_erases_assessments_and_actual_objects_using_effective_cutoff\n    assert all(s.deletion_effective_at==cutoff and s.draft_payload is None and s.shared_payload is None for s in sections)\nE   assert False\nE    +  where False = all(<generator object test_due_retention_worker_erases_assessments_and_actual_objects_using_effective_cutoff.<locals>.<genexpr> at 0x7f3235ec7920>)\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 63cb1a3b-7ad7-4603-9c71-a035413c55ea; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Gone: /api/v1/engagements/ebf5797e-9b96-459b-a58f-dd63c9730cbd/assessment/\n=========================== short test summary info ============================\nFAILED apps/assessments/tests/test_deletion.py::test_due_retention_worker_erases_assessments_and_actual_objects_using_effective_cutoff\n1 failed, 2 passed in 9.75s\n",
+  "stderr": ""
+}

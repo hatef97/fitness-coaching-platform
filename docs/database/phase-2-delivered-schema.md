@@ -2,6 +2,15 @@
 
 This is executed schema evidence, distinct from the [approved design](phase-2-proposed-schema.md). P2-017 forward/no-op migration on the guarded synthetic target observed **32 physical tables** and preserved8existing identity/security tables and the private fixture. [Rehearsal](../verification/p2-017/populated-migration-preservation.json), [read-only runtime introspection/privileges](../verification/p2-017/actual-schema-and-runtime-privileges.json). This does not establish final academic acceptance or resolve EXT-01.
 
+## P2-019 deletion-time integrity
+
+Forward `engagements.0008_deletion_work_integrity` adds a PostgreSQL trigger, not a table or clinical-history payload. Existing WorkItem DELETE_SCOPE scope carries finite resource/field/revision/epoch identifiers plus `effective_deletion_at` and `time_basis`. New operations use EXACT; legacy section/file marker timestamps are retained exactly. Legacy optional-field history lacking a recoverable exact time uses the earlier engagement requested_at as CONSERVATIVE_LOWER_BOUND, explicitly not a reconstructed exact event time.
+
+Deletion work identity/kind/dedupe/resource/scope/created_at cannot change or be deleted. Retry/due/state/completion metadata remain mutable for the singleton; no business gate is acquired inside the work trigger. Runtime fcp_app cannot DELETE/TRUNCATE this history. No erased medical text or private file content is stored in scope/audit. Existing section deletion marker and attachment state/quotas are reused.
+
+[Populated rehearsal](../verification/p2-019/populated-migration-preservation.json) applied0008, preserved8existing identity/security tables/private fixture, observed32tables and a repeat no-op/model-state match. [Runtime role check](../verification/p2-019/runtime-deletion-integrity.json) observed59known deletion work rows,0missing effective timestamps,6explicit conservative legacy bounds, and rejected scope mutation/DELETE/TRUNCATE under fcp_app with all attempted mutations rolled back. These counts describe that synthetic checkpoint, not an academic table target or completed backup/restore.
+
+
 ## Cumulative physical inventory
 
 The32names below come from PostgreSQL introspection, not Django model/proxy counts. Categories explain responsibility; they do not invent an academic count target.

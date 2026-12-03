@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-03T02:39:43.114725+00:00",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "phase2-deletion.spec.ts",
+    "--workers=1"
+  ],
+  "cwd": "frontend",
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test phase2-deletion.spec.ts --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [chromium] \u203a ..\\tests\\e2e\\phase2-deletion.spec.ts:25:1 \u203a owner erases an optional field, then the whole sensitive section with truthful worker-confirmed cleanup (7.1s)\n\n\n  1) [chromium] \u203a ..\\tests\\e2e\\phase2-deletion.spec.ts:25:1 \u203a owner erases an optional field, then the whole sensitive section with truthful worker-confirmed cleanup \n\n    Error: Assessment deletion browser failed during hidden-tab polling observed 1 requests; private credentials omitted\n\n      89 |     await page.getByRole('button',{name:'\u062a\u0623\u06cc\u06cc\u062f \u067e\u0633\u200c\u06af\u0631\u0641\u062a\u0646 \u0631\u0636\u0627\u06cc\u062a',exact:true}).click();\n      90 |     await expect(page.getByText('\u0647\u0645\u06a9\u0627\u0631\u06cc \u0644\u063a\u0648 \u0634\u062f\u0647',{exact:true})).toBeVisible();\n    > 91 |   }catch{throw new Error('Assessment deletion browser failed during '+stage+'; private credentials omitted');}\n         |                ^\n      92 |   finally{await coachContext.close();}\n      93 | });\n      94 |\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-deletion.spec.ts:91:16\n\n    Error Context: test-results\\phase2-deletion-owner-eras-f1c7f-ul-worker-confirmed-cleanup-chromium\\error-context.md\n\n  1 failed\n    [chromium] \u203a ..\\tests\\e2e\\phase2-deletion.spec.ts:25:1 \u203a owner erases an optional field, then the whole sensitive section with truthful worker-confirmed cleanup \n",
+  "stderr": "(node:16088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "synthetic_fixture": "fixture-9aa379e6106c4201b4de6e78744846c8.json"
+}

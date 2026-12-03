@@ -22,14 +22,16 @@ def test_worker_rejects_a_second_process_and_recovers_interrupted_work():
 
 
 @pytest.mark.django_db(transaction=True)
-def test_unimplemented_domain_work_is_truthfully_blocked_without_claiming_success():
+def test_unsupported_deletion_scope_is_not_claimed_successful():
     item = enqueue_work(kind=WorkKind.DELETE_SCOPE, dedupe_key="deletion:unimplemented",
         resource_type="deletion_scope", resource_id=uuid4())
     with singleton_worker() as worker:
         assert process_due_work(worker, max_items=1) == 1
     item.refresh_from_db()
-    assert item.state == WorkState.BLOCKED
-    assert item.completed_at is None and item.last_error_code == "HANDLER_UNAVAILABLE"
+    # DELETE_SCOPE now has a concrete handler. An unsupported scope still has
+    # no confirmed outcome and must stay pending, never simulated DONE.
+    assert item.state == WorkState.RETRY
+    assert item.completed_at is None and item.last_error_code == "OUTCOME_UNCONFIRMED"
 
 
 @pytest.mark.django_db(transaction=True)

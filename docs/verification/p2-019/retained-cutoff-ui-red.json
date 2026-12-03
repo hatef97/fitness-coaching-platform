@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-03T02:43:16.538210+00:00",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "phase2-deletion.spec.ts",
+    "--workers=1"
+  ],
+  "cwd": "frontend",
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test phase2-deletion.spec.ts --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [chromium] \u203a ..\\tests\\e2e\\phase2-deletion.spec.ts:25:1 \u203a owner erases an optional field, then the whole sensitive section with truthful worker-confirmed cleanup (18.5s)\n\n\n  1) [chromium] \u203a ..\\tests\\e2e\\phase2-deletion.spec.ts:25:1 \u203a owner erases an optional field, then the whole sensitive section with truthful worker-confirmed cleanup \n\n    Error: Assessment deletion browser failed during retained cutoff display and fresh-authorization timer; private credentials omitted\n\n      110 |     await expect(page.getByText('\u0647\u062f\u0641 \u0645\u0635\u0646\u0648\u0639\u06cc \u0622\u0632\u0645\u0648\u0646 \u062d\u0630\u0641',{exact:true})).toHaveCount(0);\n      111 |     releaseRetainedRead();\n    > 112 |   }catch{throw new Error('Assessment deletion browser failed during '+stage+'; private credentials omitted');}\n          |                ^\n      113 |   finally{releaseRetainedRead();await coachContext.close();}\n      114 | });\n      115 |\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-deletion.spec.ts:112:16\n\n    Error Context: test-results\\phase2-deletion-owner-eras-f1c7f-ul-worker-confirmed-cleanup-chromium\\error-context.md\n\n  1 failed\n    [chromium] \u203a ..\\tests\\e2e\\phase2-deletion.spec.ts:25:1 \u203a owner erases an optional field, then the whole sensitive section with truthful worker-confirmed cleanup \n",
+  "stderr": "(node:14756) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "synthetic_fixture": "fixture-03dacd51cff54cfeb7297383172fc6a9.json"
+}

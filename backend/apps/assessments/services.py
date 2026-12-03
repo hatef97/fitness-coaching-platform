@@ -24,6 +24,11 @@ def lock_assessment_rows(engagement_ids):
     return sections
 
 
+def section_revision(section):
+    """Opaque CAS of all current draft/shared/access changes, not clinical data."""
+    return f'{section.draft_revision}:{section.shared_revision}:{section.access_epoch}'
+
+
 @contextmanager
 def assessment_reader(*,user_id,session_id,related_user_ids):
     """Current read authority under the gate, without taking a session lock.
@@ -134,6 +139,6 @@ def read_assessment(*, user, session_id, engagement_id):
         if owner:
             draft=cipher.decrypt_json(section.draft_payload,schema=assessment_schema(section.kind,engagement.service_type,partial=True),
                 context=ContentContext(engagement.pk,section.pk,section.kind,section.draft_revision)) if section.draft_payload else None
-            value.update(draft_payload=draft,draft_revision=section.draft_revision)
+            value.update(draft_payload=draft,draft_revision=section.draft_revision,current_revision=section_revision(section))
         sections.append(value)
     return {'sections':sections,'retention_due_at':retention_due,'server_now':now}

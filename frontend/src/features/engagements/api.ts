@@ -44,6 +44,7 @@ export type TransitionBody={expected_revision:number;reason_code?:"USER_REASON";
 export const transitionEngagement=(accountId:string,id:string,action:TransitionAction,body:TransitionBody,requestKey:string)=>
   requestAccountResource<EngagementDetail>(`/api/v1/engagements/${encodeURIComponent(id)}/${action}/`,accountId,{body,requestKey,method:"POST"});
 export type Section = { id: string; kind: "INITIAL" | "SENSITIVE"; schema_version: number; shared_revision: number;
+  current_revision?:string;
   attachments?:import("./fileApi").PrivateFile[];
   draft_payload?:Record<string,unknown>|null;draft_revision?:number;
   payload: Record<string, unknown>; consent: { id: string; purpose: string; recipient_display_name: string;
@@ -60,7 +61,7 @@ export const readEngagements = (accountId: string, role: "ATHLETE" | "COACH", cu
   requestAccountResource<{ items: EngagementSummary[]; next_cursor: string | null }>(
     `/api/v1/${role === "ATHLETE" ? "athlete" : "coach"}/engagements/${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ""}`, accountId);
 export const readAssessment = (accountId: string, id: string) =>
-  requestAccountResource<{ sections: Section[]; retention_due_at: string | null }>(
+  requestAccountResource<{ sections: Section[]; retention_due_at: string | null; server_now:string }>(
     `/api/v1/engagements/${encodeURIComponent(id)}/assessment/`, accountId);
 export const saveAssessmentDraft=(accountId:string,id:string,kind:Section["kind"],payload:Record<string,unknown>,revision:number,requestKey:string)=>
   requestAccountResource<Section>(`/api/v1/engagements/${encodeURIComponent(id)}/assessment/${kind}/draft/`,accountId,
@@ -73,6 +74,20 @@ export const withdrawSensitiveConsent=(accountId:string,id:string,section:Sectio
   requestAccountResource<{engagement:EngagementDetail;consent_id:string;revoked:boolean}>(
     `/api/v1/engagements/${encodeURIComponent(id)}/assessment/SENSITIVE/withdraw-consent/`,accountId,
     {body:{consent_id:section.consent?.id,expected_revision:section.shared_revision},requestKey,method:"POST"});
+
+export type AssessmentDeletionScope={id:string;kind:Section['kind'];field_code:string|null;status:'PENDING'|'VERIFIED';
+  cleanup_state:'PENDING'|'RUNNING'|'RETRY'|'DONE'|'BLOCKED';requested_at:string;physical_verified_at:string|null;
+  effective_deletion_at:string|null;time_basis:'EXACT'|'CONSERVATIVE_LOWER_BOUND'|'UNKNOWN'};
+export type AssessmentDeletionStatus={scopes:AssessmentDeletionScope[];retention_due_at:string|null;server_now:string};
+export const readAssessmentDeletionStatus=(accountId:string,id:string)=>requestAccountResource<AssessmentDeletionStatus>(
+  `/api/v1/engagements/${encodeURIComponent(id)}/deletion-status/`,accountId);
+export function deleteAssessmentContent(accountId:string,id:string,section:Section,field:string|null,acknowledge:boolean,requestKey:string) {
+  if(!section.current_revision)throw new Error('Current owner assessment required');
+  const suffix=field?`fields/${encodeURIComponent(field)}/`:'';
+  return requestAccountResource<{deletion_status:'PENDING'|'VERIFIED';scope:string;status_url:string;engagement:EngagementDetail}>(
+    `/api/v1/engagements/${encodeURIComponent(id)}/assessment/${section.kind}/${suffix}`,accountId,
+    {body:field?{expected_revision:section.current_revision}:{current_revision:section.current_revision,acknowledge_closure:acknowledge},requestKey,method:'DELETE'});
+}
 export const stateLabel = (state: string) => ({ REQUESTED: "در انتظار پاسخ مربی", ACCEPTED: "پذیرفته‌شده؛ در انتظار پرداخت",
   ACTIVE: "همکاری فعال", REJECTED: "درخواست رد شده", RESPONSE_EXPIRED: "مهلت پاسخ پایان یافته", PAYMENT_EXPIRED: "مهلت پرداخت پایان یافته",
   CANCELLED: "همکاری لغو شده", UNFULFILLED: "پایان دوره بدون انجام تعهد" }[state] ?? "وضعیت نامشخص؛ دوباره دریافت کنید");

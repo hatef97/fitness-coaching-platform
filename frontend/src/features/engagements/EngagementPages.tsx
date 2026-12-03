@@ -14,6 +14,7 @@ import { FinancialHistory } from "./FinancialHistory";
 import { AssessmentEditor } from "./AssessmentEditor";
 import { PrivateFiles } from "./PrivateFiles";
 import { PrivateDownload } from "./PrivateDownload";
+import { AssessmentPrivacyActions,AssessmentDeletionProgress } from "./AssessmentPrivacy";
 
 type Role="ATHLETE"|"COACH";
 const home=(role:Role)=>role==="ATHLETE"?"/athlete/engagements":"/coach/engagements";
@@ -55,6 +56,7 @@ export function EngagementView({role,id}:{role:Role;id:string}) {
 function Detail({account,id}:{account:OwnAccount;id:string}) {
   const [value,setValue]=useState<EngagementDetail|null>(null);
   const [sections,setSections]=useState<Section[]>([]);
+  const [retention,setRetention]=useState<{dueAt:string;serverNow:string;measuredAt:number}|null>(null);
   const [loading,setLoading]=useState(true);
   const [error,setError]=useState("");
   const [assessmentError,setAssessmentError]=useState("");
@@ -76,7 +78,7 @@ function Detail({account,id}:{account:OwnAccount;id:string}) {
 
   function refresh() {
     loadEpoch.current+=1; // Fence pending private reads before React effect cleanup.
-    setValue(null);setSections([]);setConfirmCancel(false);setConfirmWithdrawal(false);setAcknowledgeWithdrawal(false);setLoading(true);setReload(n=>n+1);
+    setValue(null);setSections([]);setRetention(null);setConfirmCancel(false);setConfirmWithdrawal(false);setAcknowledgeWithdrawal(false);setLoading(true);setReload(n=>n+1);
   }
   useEffect(()=>{
     const onFocus=()=>refresh();
@@ -87,10 +89,13 @@ function Detail({account,id}:{account:OwnAccount;id:string}) {
   useEffect(()=>{
     let current=true;const epoch=++loadEpoch.current;loadStarted.current=performance.now();
     const live=()=>current&&loadEpoch.current===epoch;
-    setLoading(true);setError("");setAssessmentError("");setSections([]);
+    setLoading(true);setError("");setAssessmentError("");setSections([]);setRetention(null);
     readEngagement(account.id,id).then(async detail=>{
       if(!live())return;setValue(detail);
-      try{const assessment=await readAssessment(account.id,id);if(live())setSections(assessment.sections);}
+      try{const measuredAt=performance.now();const assessment=await readAssessment(account.id,id);if(live()){
+        setSections(assessment.sections);
+        if(assessment.retention_due_at)setRetention({dueAt:assessment.retention_due_at,serverNow:assessment.server_now,measuredAt});
+      }}
       catch(failure){if(live())setAssessmentError(failureText(failure));}
     }).catch(failure=>{if(live()){setValue(null);setError(failureText(failure));}})
       .finally(()=>{if(live())setLoading(false);});
@@ -105,6 +110,14 @@ function Detail({account,id}:{account:OwnAccount;id:string}) {
     const timer=window.setTimeout(()=>refresh(),Math.min(2147483647,Math.max(0,remaining)));
     return()=>window.clearTimeout(timer);
   },[value]);
+  useEffect(()=>{
+    if(!retention)return;
+    const remaining=()=>Date.parse(retention.dueAt)-Date.parse(retention.serverNow)-(performance.now()-retention.measuredAt);
+    const timer=window.setTimeout(()=>refresh(),Math.min(2147483647,Math.max(0,remaining())));
+    const visible=()=>{if(document.visibilityState==='visible'&&remaining()<=0)refresh();};
+    document.addEventListener('visibilitychange',visible);
+    return()=>{window.clearTimeout(timer);document.removeEventListener('visibilitychange',visible);};
+  },[retention]);
 
   async function act(action:TransitionAction) {
     if(!value||saving||loading)return;
@@ -182,8 +195,12 @@ function Detail({account,id}:{account:OwnAccount;id:string}) {
       <FinancialHistory accountId={account.id} engagementId={value.id} financial={value.financial} onChanged={refresh}/>
     </section>}
     <section className={styles.panel}><h2>ارزیابی مجاز همکاری</h2>
+      {account.role==='ATHLETE'&&retention&&<p>مهلت نگهداری ارزیابی: <bdi>{date(retention.dueAt)}</bdi>؛ پس از این زمان دسترسی به محتوا پایان می‌یابد و پاک‌سازی خودکار انجام می‌شود.</p>}
       {assessmentError?<p role="alert" className={styles.error}>{assessmentError}</p>:sections.length===0?<p>ارزیابی قابل‌نمایشی در دسترس نیست.</p>:
-        sections.map(section=><AssessmentSummary key={section.id} section={section} owner={account.role==="ATHLETE"} accountId={account.id}/>)}
+        sections.map(section=><div key={section.id}><AssessmentSummary section={section} owner={account.role==="ATHLETE"} accountId={account.id}/>
+          {account.role==='ATHLETE'&&<AssessmentPrivacyActions key={`${section.id}:${section.current_revision}`} accountId={account.id}
+            engagementId={value.id} section={section} open={['REQUESTED','ACCEPTED','ACTIVE'].includes(value.effective_state)}
+            beforeActivation={['REQUESTED','ACCEPTED'].includes(value.effective_state)} onChanged={refresh}/>}</div>)}
       {account.role==="ATHLETE"&&initial&&["REQUESTED","ACCEPTED","ACTIVE"].includes(value.effective_state)&&
         <fieldset disabled={saving} aria-busy={saving} className={`${styles.form} ${styles.controlGroup}`}>
           {!confirmWithdrawal?<button className={authStyles.quietButton} onClick={()=>setConfirmWithdrawal(true)}>پس‌گرفتن رضایت ارزیابی اولیه</button>:<div className={styles.confirmation} role="group" aria-label="تأیید پس‌گرفتن رضایت اولیه">
@@ -200,6 +217,8 @@ function Detail({account,id}:{account:OwnAccount;id:string}) {
       <AssessmentEditor key={`${account.id}:${section.id}:${section.draft_revision}:${section.shared_revision}:${section.consent?.id}`}
         accountId={account.id} engagement={value} section={section} onChanged={refresh}/>)}
     {account.role==="ATHLETE"&&value.effective_state!=="ACTIVE"&&<PrivateFiles key={`${account.id}:${value.id}`}
+      accountId={account.id} engagementId={value.id}/>}
+    {account.role==='ATHLETE'&&<AssessmentDeletionProgress key={`${account.id}:${value.id}:${sections.map(section=>section.current_revision).join(',')}`}
       accountId={account.id} engagementId={value.id}/>}
   </>;
 }

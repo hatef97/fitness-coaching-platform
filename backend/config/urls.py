@@ -6,7 +6,7 @@ from apps.admin_security.views import administration_unavailable
 from apps.public_auth.api import RegistrationRequestView, LoginRequestView
 from apps.public_auth.api import RegistrationVerifyView, LoginVerifyView, RefreshView, LogoutView, OwnAccountView, DashboardView
 from apps.accounts.api import OwnProfileView
-from apps.assessments.api import AssessmentDraftView,AssessmentShareView,SensitiveConsentWithdrawalView
+from apps.assessments.api import AssessmentDraftView,AssessmentShareView,SensitiveConsentWithdrawalView,AssessmentDeleteView,AssessmentDeletionStatusView,AssessmentFieldDeleteView
 from apps.assessments.file_api import AttachmentListView,AttachmentDeleteView,AttachmentStatusView,AttachmentGrantView,AttachmentContentView
 from apps.coaching.api import (CoachListView, CoachDetailView, OwnProfessionalProfileView,
     PublicPackageListView, OwnedPackageListView, OwnedPackageDetailView, OwnCapacityView)
@@ -37,6 +37,9 @@ urlpatterns = [
     path('api/v1/coach/engagements/',CoachEngagementListView.as_view(),name='coach-engagements'),
     path('api/v1/engagements/<uuid:engagement_id>/',EngagementDetailView.as_view(),name='engagement-detail'),
     path('api/v1/engagements/<uuid:engagement_id>/assessment/',AssessmentView.as_view(),name='engagement-assessment'),
+    path('api/v1/engagements/<uuid:engagement_id>/assessment/<str:kind>/',AssessmentDeleteView.as_view(),name='assessment-delete'),
+    path('api/v1/engagements/<uuid:engagement_id>/assessment/<str:kind>/fields/<str:field>/',AssessmentFieldDeleteView.as_view(),name='assessment-field-delete'),
+    path('api/v1/engagements/<uuid:engagement_id>/deletion-status/',AssessmentDeletionStatusView.as_view(),name='assessment-deletion-status'),
     path('api/v1/engagements/<uuid:engagement_id>/assessment/INITIAL/withdraw-consent/',InitialConsentWithdrawalView.as_view(),name='initial-consent-withdrawal'),
     path('api/v1/engagements/<uuid:engagement_id>/accept/',AcceptEngagementView.as_view(),name='engagement-accept'),
     path('api/v1/engagements/<uuid:engagement_id>/reject/',CloseEngagementView.as_view(action='reject'),name='engagement-reject'),

@@ -1,0 +1,20 @@
+{
+  "base": "3b2797943567485b3a9f32224b42461d2d23c140",
+  "files": {
+    "backend/apps/assessments/api.py": "f8237d1777c3ed97382350e3ab6a85697d5c7b47eef07fbce76ec7d9e0e4a1a8",
+    "backend/apps/assessments/deletion.py": "f47cd4d93c12d51c476d00ef703df5990c9ea0e2d6991ecdd9dda03f24e1422b",
+    "backend/apps/assessments/files.py": "2444c3ab681e75a7685e3143b72105f7891e498e7ce44d4f1bba0a8d19e0ec9b",
+    "backend/apps/assessments/privacy.py": "b4cd748b90b7dacfebfcb8313e5c5c2d50579a3fecf32f7cc1b83684cffeb9ba",
+    "backend/apps/assessments/services.py": "bae1db3ce8264438ba7d08bbb2eb36698d375b5ffe0fa32897a4fd60785b0608",
+    "backend/apps/assessments/tests/test_deletion.py": "2043084df7887f4dcd7d9f42e678ac298912491c012ad4c7031181a51c10052a",
+    "backend/apps/engagements/api.py": "469bcb6413b7e8bbae96e9f862b583945be51446dd1c4612001b81c752a28025",
+    "backend/apps/engagements/tests/test_work.py": "83431a0746180ed6e96c9861b0a681ba475e80567dc94f39a0b7a10c7eace9ad",
+    "backend/apps/engagements/work.py": "9ba25dcb22377b1a97f08d9c738dec6bfe7197e6de38a150cfc2cc51d4496708",
+    "backend/config/urls.py": "8214cfca225e29b2d880a5d091f83ebb545aa297335e9da33ca334a69d6ec7b3",
+    "frontend/src/features/engagements/AssessmentPrivacy.tsx": "31df87af9a51861228f508ca366f6f515277b609626d14bb11fa7d9079c245f4",
+    "frontend/src/features/engagements/EngagementPages.tsx": "d7a9410596598f88d1c90c1a9bd405b240eea9ec78400e4688af54fcd6bb8141",
+    "frontend/src/features/engagements/api.ts": "435803e0dd8d70d98965012e340b55a896a532b4aa81629ad824f33b95eaec48",
+    "tests/e2e/phase2-deletion.spec.ts": "a1d1b52903e4f0852e6a1cfe478ff3d30eefae3448f985254212ba1130823b9a",
+    "tests/e2e/phase2Synthetic.ts": "5694301520e1b6769615ad402edfbe14d111289c67b63bb7ab0fa27a5c8df0ac"
+  }
+}

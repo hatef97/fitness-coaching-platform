@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-03T02:48:25.103516+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "-f",
+    "infra/compose.phase2-storage-tests.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_deletion.py",
+    "-k",
+    "initial_optional_fields",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/owner-approved-initial-field-boundary.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "FF                                                                       [100%]\n=================================== FAILURES ===================================\n_ test_initial_optional_fields_remain_fixed_before_activation_but_acknowledged_whole_deletion_closes[False] _\napps/assessments/tests/test_deletion.py:40: in test_initial_optional_fields_remain_fixed_before_activation_but_acknowledged_whole_deletion_closes\n    assert denied.status_code==409\nE   assert 400 == 409\nE    +  where 400 = <Response status_code=400, \"application/json\">.status_code\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 3b8961dd-fa57-475e-9f34-f131b013eac4; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Conflict: /api/v1/engagements/f674ee63-8012-4895-a1a9-15af9d1cf42d/assessment/INITIAL/fields/gender/\nWARNING  django.request:log.py:293 Conflict: /api/v1/engagements/f674ee63-8012-4895-a1a9-15af9d1cf42d/assessment/INITIAL/fields/dietary_preferences/\nWARNING  django.request:log.py:293 Conflict: /api/v1/engagements/f674ee63-8012-4895-a1a9-15af9d1cf42d/assessment/INITIAL/fields/food_budget_toman/\nWARNING  django.request:log.py:293 Bad Request: /api/v1/engagements/f674ee63-8012-4895-a1a9-15af9d1cf42d/assessment/INITIAL/\n_ test_initial_optional_fields_remain_fixed_before_activation_but_acknowledged_whole_deletion_closes[True] _\napps/assessments/tests/test_deletion.py:36: in test_initial_optional_fields_remain_fixed_before_activation_but_acknowledged_whole_deletion_closes\n    assert after['financial']==before['financial']\nE   AssertionError: assert {'invoice_id'...'UNPAID', ...} == {'invoice_id'...'UNPAID', ...}\nE     \nE     Omitting 9 identical items, use -vv to show\nE     Differing items:\nE     {'server_now': '2026-12-03T02:48:24.175264Z'} != {'server_now': '2026-12-03T02:48:23.968859Z'}\nE     Use -v to get more diff\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering b7bf93c5-51ae-4279-aae9-f8158b0625aa; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Conflict: /api/v1/engagements/33a8c047-e208-4093-9994-f0a921c8873c/assessment/INITIAL/fields/gender/\nWARNING  django.request:log.py:293 Conflict: /api/v1/engagements/33a8c047-e208-4093-9994-f0a921c8873c/assessment/INITIAL/fields/dietary_preferences/\nWARNING  django.request:log.py:293 Conflict: /api/v1/engagements/33a8c047-e208-4093-9994-f0a921c8873c/assessment/INITIAL/fields/food_budget_toman/\n=========================== short test summary info ============================\nFAILED apps/assessments/tests/test_deletion.py::test_initial_optional_fields_remain_fixed_before_activation_but_acknowledged_whole_deletion_closes[False]\nFAILED apps/assessments/tests/test_deletion.py::test_initial_optional_fields_remain_fixed_before_activation_but_acknowledged_whole_deletion_closes[True]\n2 failed, 12 deselected in 6.30s\n",
+  "stderr": ""
+}

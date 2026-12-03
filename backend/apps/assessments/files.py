@@ -185,7 +185,8 @@ def delete_file(*,user,session_id,request_key,file_id,expected_revision):
             file.access_epoch+=1;file.updated_at=database_now()
             file.save(update_fields=['state','deleted_at','access_epoch','updated_at'])
             enqueue_work(kind='DELETE_SCOPE',dedupe_key='delete-file:'+str(file_id),resource_type='attachment',resource_id=file_id,
-                scope={'section_id':str(file.section_id),'file_id':str(file_id)})
+                scope={'section_id':str(file.section_id),'file_id':str(file_id),
+                    'effective_deletion_at':file.deleted_at.isoformat(),'time_basis':'EXACT'})
             record_business_event('FILE_DELETED',actor=context.actor,resource_kind='attachment',resource_id=file_id,
                 metadata={'section_id':file.section_id,'file_id':file_id,'revision':file.access_epoch})
         return CommandResult('attachment',file_id,202)
@@ -193,23 +194,39 @@ def delete_file(*,user,session_id,request_key,file_id,expected_revision):
     execute_party_transition(selected=engagement,actor_id=user.pk,session_id=session_id,related_user_ids=party_ids(engagement),
         operation='DELETE_ATTACHMENT',request_key=request_key,payload={'file_id':str(file_id),'expected_revision':expected_revision},
         apply=apply,authorize_replay=authorize)
-    file=Attachment.objects.get(pk=file_id)
-    # An unfinished/uncertain writer retains budget and an honest obligation.
-    if file.state!='DELETED' and file.io_state=='SETTLED':
-        try:absent=configured_object_store().remove_all_versions(file.object_key)
-        except PrivateStorageUnavailable:absent=False
-        if absent:
-            with domain_transaction(related_user_ids=party_ids(engagement)):
-                lock_file_parent(engagement)
-                file=Attachment.objects.select_for_update().get(pk=file_id)
-                if file.state=='DELETE_PENDING' and file.io_state=='SETTLED':
-                    file.state='DELETED';file.reserved_bytes=0;file.plaintext_bytes=None;file.shared_revision=None
-                    file.encryption_kid=None;file.nonce=None;file.ciphertext_sha256=None;file.upload_digest=None
-                    file.physical_verified_at=database_now();file.updated_at=database_now()
-                    file.save(update_fields=['state','reserved_bytes','plaintext_bytes','shared_revision','encryption_kid',
-                        'nonce','ciphertext_sha256','upload_digest','physical_verified_at','updated_at'])
-                    CommandReceipt.objects.filter(resource_type='attachment',resource_id=file_id,
-                        operation='UPLOAD_ATTACHMENT').update(request_hmac=None)
-                    WorkItem.objects.filter(resource_type='attachment',resource_id=file_id).exclude(state='DONE').update(
-                        state='DONE',completed_at=database_now(),updated_at=database_now(),last_error_code='')
-    return file_status(user=user,session_id=session_id,file_id=file_id),200 if file.state=='DELETED' else 202
+    complete=purge_attachment(file_id)
+    return file_status(user=user,session_id=session_id,file_id=file_id),200 if complete else 202
+
+
+def purge_attachment(file_id):
+    """Owning domain confirmation shared by owner DELETE and the simple worker.
+
+    An unfinished/uncertain writer retains budget. Never force it SETTLED merely
+    because an absent-object observation happens to succeed.
+    """
+    selected=Attachment.objects.select_related('section__engagement__athlete_profile',
+        'section__engagement__offering__coach_profile').get(pk=file_id)
+    engagement=selected.section.engagement
+    with domain_transaction(related_user_ids=party_ids(engagement)):
+        lock_file_parent(engagement);file=Attachment.objects.select_for_update().get(pk=file_id)
+        if file.state=='DELETED':return True
+        if file.deleted_at is None or file.state not in ('DELETE_PENDING','SUPERSEDED') or file.io_state!='SETTLED':return False
+        key=file.object_key;epoch=file.access_epoch
+    try:absent=configured_object_store().remove_all_versions(key)
+    except PrivateStorageUnavailable:return False
+    if not absent:return False
+    with domain_transaction(related_user_ids=party_ids(engagement)):
+        lock_file_parent(engagement);file=Attachment.objects.select_for_update().get(pk=file_id)
+        if file.state=='DELETED':return True
+        if file.io_state!='SETTLED' or file.deleted_at is None or file.access_epoch!=epoch:return False
+        file.state='DELETED';file.reserved_bytes=0;file.plaintext_bytes=None;file.shared_revision=None
+        file.encryption_kid=None;file.nonce=None;file.ciphertext_sha256=None;file.upload_digest=None
+        file.physical_verified_at=database_now();file.updated_at=database_now()
+        file.save(update_fields=['state','reserved_bytes','plaintext_bytes','shared_revision','encryption_kid',
+            'nonce','ciphertext_sha256','upload_digest','physical_verified_at','updated_at'])
+        CommandReceipt.objects.filter(resource_type='attachment',resource_id=file_id,
+            operation='UPLOAD_ATTACHMENT').update(request_hmac=None)
+        # A running worker completes its own row after this actual confirmation.
+        WorkItem.objects.filter(resource_type='attachment',resource_id=file_id).exclude(state__in=['DONE','RUNNING']).update(
+            state='DONE',completed_at=database_now(),updated_at=database_now(),last_error_code='')
+        return True

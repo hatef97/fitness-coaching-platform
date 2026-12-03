@@ -5,7 +5,7 @@ from rest_framework import serializers
 from rest_framework.response import Response
 
 from apps.coaching.api import WholeNumberField,StrictBooleanField,mutation_headers,MUTATION_HEADERS
-from apps.engagements.api import EngagementAPIView,SectionViewSerializer,ConsentWithdrawalResultSerializer
+from apps.engagements.api import EngagementAPIView,SectionViewSerializer,ConsentWithdrawalResultSerializer,EngagementDetailSerializer
 from apps.public_auth.serializers import StrictSerializer,ErrorSerializer
 from .active import save_draft,share_draft,withdraw_sensitive_consent
 
@@ -64,3 +64,69 @@ class SensitiveConsentWithdrawalView(EngagementAPIView):
         key,_=mutation_headers(request)
         return Response(withdraw_sensitive_consent(user=request.user,session_id=request.auth.pk,request_key=key,
             engagement_id=engagement_id,**serializer.validated_data))
+
+
+class DeleteSectionSerializer(StrictSerializer):
+    current_revision=serializers.RegexField(r'^\d{1,19}:\d{1,19}:\d{1,19}$',max_length=59)
+    acknowledge_closure=StrictBooleanField(required=False,default=False)
+
+
+class AssessmentDeletionResultSerializer(serializers.Serializer):
+    deletion_status=serializers.ChoiceField(choices=['PENDING','VERIFIED'])
+    scope=serializers.UUIDField()
+    status_url=serializers.CharField()
+    engagement=EngagementDetailSerializer()
+
+
+class AssessmentDeletionScopeSerializer(serializers.Serializer):
+    id=serializers.UUIDField()
+    kind=serializers.ChoiceField(choices=['INITIAL','SENSITIVE'])
+    field_code=serializers.CharField(allow_null=True,required=False)
+    status=serializers.ChoiceField(choices=['PENDING','VERIFIED'])
+    cleanup_state=serializers.ChoiceField(choices=['PENDING','RUNNING','RETRY','DONE','BLOCKED'])
+    requested_at=serializers.DateTimeField()
+    effective_deletion_at=serializers.DateTimeField(allow_null=True)
+    time_basis=serializers.ChoiceField(choices=['EXACT','CONSERVATIVE_LOWER_BOUND','UNKNOWN'])
+    physical_verified_at=serializers.DateTimeField(allow_null=True)
+
+
+class AssessmentDeletionStatusSerializer(serializers.Serializer):
+    scopes=AssessmentDeletionScopeSerializer(many=True)
+    retention_due_at=serializers.DateTimeField(allow_null=True)
+    server_now=serializers.DateTimeField()
+
+
+@method_decorator(csrf_protect,name='dispatch')
+class AssessmentDeleteView(EngagementAPIView):
+    @extend_schema(request=DeleteSectionSerializer,responses={200:AssessmentDeletionResultSerializer,202:AssessmentDeletionResultSerializer,
+        400:ErrorSerializer,401:ErrorSerializer,403:ErrorSerializer,404:ErrorSerializer,409:ErrorSerializer,410:ErrorSerializer},parameters=MUTATION_HEADERS)
+    def delete(self,request,engagement_id,kind):
+        from .deletion import delete_section
+        serializer=DeleteSectionSerializer(data=request.data);serializer.is_valid(raise_exception=True)
+        key,_=mutation_headers(request)
+        result,status=delete_section(user=request.user,session_id=request.auth.pk,request_key=key,
+            engagement_id=engagement_id,kind=kind,**serializer.validated_data)
+        return Response(result,status=status)
+
+
+class AssessmentDeletionStatusView(EngagementAPIView):
+    @extend_schema(responses={200:AssessmentDeletionStatusSerializer,401:ErrorSerializer,403:ErrorSerializer,404:ErrorSerializer})
+    def get(self,request,engagement_id):
+        from .deletion import deletion_status
+        return Response(deletion_status(user=request.user,session_id=request.auth.pk,engagement_id=engagement_id))
+
+
+class DeleteFieldSerializer(StrictSerializer):
+    expected_revision=serializers.RegexField(r'^\d{1,19}:\d{1,19}:\d{1,19}$',max_length=59)
+
+
+@method_decorator(csrf_protect,name='dispatch')
+class AssessmentFieldDeleteView(EngagementAPIView):
+    @extend_schema(request=DeleteFieldSerializer,responses={200:AssessmentDeletionResultSerializer,400:ErrorSerializer,
+        401:ErrorSerializer,403:ErrorSerializer,404:ErrorSerializer,409:ErrorSerializer,410:ErrorSerializer,503:ErrorSerializer},parameters=MUTATION_HEADERS)
+    def delete(self,request,engagement_id,kind,field):
+        from .deletion import delete_optional_field
+        serializer=DeleteFieldSerializer(data=request.data);serializer.is_valid(raise_exception=True)
+        key,_=mutation_headers(request)
+        return Response(delete_optional_field(user=request.user,session_id=request.auth.pk,request_key=key,
+            engagement_id=engagement_id,kind=kind,field=field,**serializer.validated_data))

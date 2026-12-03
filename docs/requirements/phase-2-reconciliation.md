@@ -173,3 +173,7 @@ EXT-01 (تفسیر دانشگاه از تعداد جدول) و EXT-02 (زمان�
 ## توقف برای تأیید نهایی
 
 همهٔ شاخه‌های تصمیم محصولی فاز۲ پاسخ دارند و مالک تأیید نهایی و پایان مصاحبه را اعلام کرده است. دستور بعدی او فقط تدوین و بازبینی بستهٔ `to-spec` را مجاز کرده؛ اکنون توقف برای بازبینی نهایی همان بسته لازم است. برنامهٔ فنی/تیکت، پیاده‌سازی، migration، نصب dependency، تغییر runtime، commit/tag/push یا deployment مجاز نشده‌اند. تأیید نیازمندی، اثبات پیاده‌سازی یا مجوز خودکار مرحلهٔ بعد نیست.
+
+## P2-019 optional INITIAL field clarification - approved2026-12-03
+
+The owner explicitly selected preserving Q12: per-field deletion of gender, dietary_preferences and food_budget_toman is available after activation or closure. While REQUESTED/ACCEPTED, the submitted INITIAL review remains fixed; the owner may voluntarily withdraw/cancel and submit a new request. Whole INITIAL deletion with explicit acknowledgment of canonical closure/refund consequences remains available, including before activation. Withdrawing alone does not claim physical data deletion. No new pre-activation redaction/consent/payment workflow or automatic cancellation for optional-field deletion is approved. This narrowly reconciles Q12/Q13, FR037/FR064, AC037/AC064 and the field DELETE route; stable IDs and all other policies remain unchanged. D24 is resolved.

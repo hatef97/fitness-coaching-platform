@@ -1,6 +1,6 @@
 """Finite durable jobs for one local management worker; no lease/fencing system."""
 from contextlib import contextmanager
-from datetime import timedelta
+from datetime import timedelta,datetime,timezone
 from uuid import UUID
 
 from django.core import checks
@@ -21,8 +21,21 @@ def enqueue_work(*, kind, dedupe_key, resource_type, resource_id, scope=None, du
             "assessment_section", "attachment", "deletion_scope"}:
         raise ValueError("Invalid work resource")
     scope = {} if scope is None else dict(scope)
-    if set(scope) - {"revision", "access_epoch", "section_id", "file_id"}:
+    if set(scope) - {"revision", "access_epoch", "section_id", "file_id", "field_code", "effective_deletion_at", "time_basis"}:
         raise ValueError("Work scope must contain only non-sensitive identifiers")
+    if 'field_code' in scope and scope['field_code'] not in {'gender','dietary_preferences','food_budget_toman',
+            'injuries','medical_limitations','food_allergies'}:
+        raise ValueError('Invalid optional field code')
+    if 'effective_deletion_at' in scope or 'time_basis' in scope:
+        try:
+            stamp=scope['effective_deletion_at']
+            if not isinstance(stamp,str) or len(stamp)>40:raise ValueError()
+            point=datetime.fromisoformat(stamp)
+            if point.utcoffset() is None:
+                raise ValueError()
+            if scope.get('time_basis') not in {'EXACT','CONSERVATIVE_LOWER_BOUND'}:raise ValueError()
+            scope['effective_deletion_at']=point.astimezone(timezone.utc).isoformat(timespec='microseconds')
+        except (KeyError,TypeError,ValueError):raise ValueError('Invalid effective deletion time') from None
     for key in {"revision", "access_epoch"} & set(scope):
         if type(scope[key]) is not int or scope[key] < 0:
             raise ValueError("Invalid work revision")
@@ -85,7 +98,18 @@ def verify_payment(item):
     return process_payment_attempt(item.resource_id)
 
 
-HANDLERS = {WorkKind.CHECK_CONSISTENCY: check_application,
+def delete_scope(item):
+    from apps.assessments.deletion import process_deletion
+    return process_deletion(item)
+
+
+def expire_assessment_retention(item):
+    from apps.assessments.deletion import expire_retention
+    return expire_retention(item)
+
+
+HANDLERS = {WorkKind.CHECK_CONSISTENCY: check_application,WorkKind.DELETE_SCOPE:delete_scope,
+    WorkKind.EXPIRE_RETENTION:expire_assessment_retention,
     WorkKind.EXPIRE_ENGAGEMENT: expire_engagement,WorkKind.REFUND:refund_charge,
     WorkKind.VERIFY_PAYMENT:verify_payment}
 

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="6.225" timestamp="2026-12-03T01:51:05.222648+00:00" hostname="c7ffada6331a"><testcase classname="apps.assessments.tests.test_deletion" name="test_optional_section_deletion_denies_immediately_and_worker_verifies_actual_absence_without_closing" time="5.058"><failure message="KeyError: 'current_revision'">apps/assessments/tests/test_deletion.py:27: in test_optional_section_deletion_denies_immediately_and_worker_verifies_actual_absence_without_closing
+    result=remove();assert result.status_code==202
+           ^^^^^^^^
+apps/assessments/tests/test_deletion.py:25: in remove
+    return athlete.delete(base+'assessment/SENSITIVE/',{'current_revision':section['current_revision']},
+                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'current_revision'</failure></testcase></testsuite></testsuites>

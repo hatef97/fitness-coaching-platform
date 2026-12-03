@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="6.309" timestamp="2026-12-03T02:48:18.095969+00:00" hostname="8ce351cb0b77"><testcase classname="apps.assessments.tests.test_deletion" name="test_initial_optional_fields_remain_fixed_before_activation_but_acknowledged_whole_deletion_closes[False]" time="4.489"><failure message="assert 400 == 409&#10; +  where 400 = &lt;Response status_code=400, &quot;application/json&quot;&gt;.status_code">apps/assessments/tests/test_deletion.py:40: in test_initial_optional_fields_remain_fixed_before_activation_but_acknowledged_whole_deletion_closes
+    assert denied.status_code==409
+E   assert 400 == 409
+E    +  where 400 = &lt;Response status_code=400, "application/json"&gt;.status_code</failure></testcase><testcase classname="apps.assessments.tests.test_deletion" name="test_initial_optional_fields_remain_fixed_before_activation_but_acknowledged_whole_deletion_closes[True]" time="0.886"><failure message="AssertionError: assert {'invoice_id'...'UNPAID', ...} == {'invoice_id'...'UNPAID', ...}&#10;  &#10;  Omitting 9 identical items, use -vv to show&#10;  Differing items:&#10;  {'server_now': '2026-12-03T02:48:24.175264Z'} != {'server_now': '2026-12-03T02:48:23.968859Z'}&#10;  Use -v to get more diff">apps/assessments/tests/test_deletion.py:36: in test_initial_optional_fields_remain_fixed_before_activation_but_acknowledged_whole_deletion_closes
+    assert after['financial']==before['financial']
+E   AssertionError: assert {'invoice_id'...'UNPAID', ...} == {'invoice_id'...'UNPAID', ...}
+E     
+E     Omitting 9 identical items, use -vv to show
+E     Differing items:
+E     {'server_now': '2026-12-03T02:48:24.175264Z'} != {'server_now': '2026-12-03T02:48:23.968859Z'}
+E     Use -v to get more diff</failure></testcase></testsuite></testsuites>

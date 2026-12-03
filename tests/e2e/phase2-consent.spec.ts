@@ -53,7 +53,7 @@ test("athlete knowingly withdraws initial consent; accepted cooperation closes a
     await page.getByRole("button",{name:"پس‌گرفتن رضایت ارزیابی اولیه",exact:true}).click();
     const confirm=page.getByRole("button",{name:"تأیید پس‌گرفتن رضایت",exact:true});
     await expect(confirm).toBeDisabled();
-    await expect(page.getByText(/نسخه‌های قبلاً دریافت‌شده/)).toBeVisible();
+    await expect(page.getByRole('group',{name:'تأیید پس‌گرفتن رضایت اولیه',exact:true}).getByText(/نسخه‌های قبلاً دریافت‌شده/)).toBeVisible();
     await page.getByLabel("پیامد بستن همکاری و بازپرداخت را می‌پذیرم",{exact:true}).check();
     const folder=resolve("../docs/verification/p2-012/screenshots",`run-${Date.now()}-${randomUUID()}`);mkdirSync(folder,{recursive:true});
     await page.screenshot({path:resolve(folder,"initial-consent-withdrawal-confirmation.png"),fullPage:true});

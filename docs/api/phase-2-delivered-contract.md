@@ -2,6 +2,19 @@
 
 2026-11-26. This is actual incremental behavior, not a claim that the complete [approved API design](phase-2-proposed-contract.md) is delivered. Root README and the execution checkpoint establish current completion. Preserve all Phase1 authentication/session/API guarantees and the original `/api/v1/` boundary.
 
+## P2-019 owner retention and deletion
+
+All operations use existing public JWT/current session, Athlete ownership and backend retention guards. Mutations additionally require CSRF and UUID Idempotency-Key; no Admin/Coach bypass exists.
+
+| Method / route under `/api/v1/` | Actual behavior |
+| --- | --- |
+| DELETE `engagements/{id}/assessment/{kind}/` | `{current_revision,acknowledge_closure?}`. Opaque current_revision is draft:shared:access epoch. Whole open INITIAL requires true acknowledgment or400; canonical closure releases capacity/revokes access and creates full confirmed-payment refund obligation without awaiting provider IO. SENSITIVE does not close.202 pending,200 verified replay; stale409, expired410. |
+| DELETE `engagements/{id}/assessment/{kind}/fields/{field}/` | `{expected_revision}` uses the same opaque owner CAS. Optional allowlist only; essential field400. D24: INITIAL REQUESTED/ACCEPTED409 INITIAL_ASSESSMENT_FIXED; ACTIVE/closed within retention allowed. Remaining body becomes private draft; old sharing/files lose Coach access; fresh consent is required. No independent cancellation or commercial change.200 verified body-slot rewrite. |
+| GET `engagements/{id}/deletion-status/` | Owner-only non-medical history remains after content cutoff. `{scopes,retention_due_at,server_now}`; scope has kind, optional field_code, actual PENDING/VERIFIED, cleanup_state, requested_at, effective_deletion_at, time_basis and nullable physical_verified_at. No clinical body, storage key or access grant. |
+
+Deletion result is `{deletion_status,scope,status_url,engagement}`. Effective deletion time and physical verification time are distinct; pending never means physical success. Full-section markers are irreversible; optional field work remains auditable without retaining erased values. GET assessment adds owner-only `current_revision` per section and existing backend retention_due_at/server_now drives the owner cutoff UI; Coach never receives private counters/drafts. At cutoff the frontend fences old private reads and clears displayed content before fresh authorization. Visible-only status polling backs off5-30seconds. See [executed evidence/review](../verification/p2-019/README.md). This is an implementation increment, not final multi-ticket acceptance.
+
+
 ## P2-018 current file access (reviewed complete)
 
 The018 increment extends the017/016 rows below. Existing PublicJWT/current session remains mandatory; POST grant also requires CSRF and an empty JSON body. It creates a short-lived read capability, not a financial/business command or a new authentication session; it does not require a command receipt/Idempotency-Key. All actual file reads are audited with non-sensitive actor/resource/revision metadata only.

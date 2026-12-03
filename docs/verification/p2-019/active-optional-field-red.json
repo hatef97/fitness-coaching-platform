@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-03T02:05:33.995904+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "-f",
+    "infra/compose.phase2-storage-tests.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_deletion.py",
+    "-k",
+    "active_optional_field",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/active-optional-field-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_active_optional_field_deletion_preserves_other_draft_values_and_requires_fresh_consent _\napps/assessments/tests/test_deletion.py:158: in test_active_optional_field_deletion_preserves_other_draft_values_and_requires_fresh_consent\n    result=remove();assert result.status_code==200 and result.json()['deletion_status']=='VERIFIED'\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   assert (404 == 200)\nE    +  where 404 = <HttpResponseNotFound status_code=404, \"text/html; charset=utf-8\">.status_code\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 819d1127-9c37-4d0e-a031-72a4bff288e4; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Not Found: /api/v1/engagements/8967e550-2c89-4f35-ab35-4d77c3e13e39/assessment/SENSITIVE/fields/injuries/\n=========================== short test summary info ============================\nFAILED apps/assessments/tests/test_deletion.py::test_active_optional_field_deletion_preserves_other_draft_values_and_requires_fresh_consent\n1 failed, 4 deselected in 5.65s\n",
+  "stderr": ""
+}
