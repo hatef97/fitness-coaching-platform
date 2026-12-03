@@ -91,7 +91,13 @@ def share_draft(*,user,session_id,request_key,engagement_id,kind,draft_revision,
         engagement,section=lock_active_section(selected,kind)
         if section.draft_revision!=draft_revision or section.shared_revision!=expected_revision:raise CommandError('STALE_REVISION')
         if section.draft_payload is None:raise CommandError('DRAFT_REQUIRED')
-        if attachment_ids:raise CommandError('ATTACHMENTS_UNAVAILABLE',400)  # Qualified storage ships017.
+        from .models import Attachment
+        files=list(Attachment.objects.select_for_update().filter(section=section).exclude(state='DELETED').order_by('pk'))
+        selected_ids={str(id) for id in attachment_ids}
+        candidates={str(file.pk):file for file in files if file.state in ('READY','SHARED') and
+            file.io_state=='SETTLED' and file.deleted_at is None and file.content_revision<=draft_revision}
+        if len(selected_ids)!=len(attachment_ids) or selected_ids-set(candidates) or (kind!='SENSITIVE' and selected_ids):
+            raise CommandError('INVALID_ATTACHMENT',400)
         if consent!={'confirmed':True,'notice_version':1,'scope':kind}:raise CommandError('CONSENT_REQUIRED',400)
         payload=cipher.decrypt_json(section.draft_payload,schema=assessment_schema(kind,engagement.service_type,partial=True),
             context=ContentContext(engagement.pk,section.pk,kind,section.draft_revision))
@@ -105,6 +111,16 @@ def share_draft(*,user,session_id,request_key,engagement_id,kind,draft_revision,
             context=ContentContext(engagement.pk,section.pk,kind,section.shared_revision))
         section.draft_payload=None
         section.save(update_fields=['shared_payload','shared_revision','draft_payload','access_epoch','updated_at'])
+        from apps.engagements.work import enqueue_work
+        for file in files:
+            if str(file.pk) in selected_ids:
+                file.state='SHARED';file.shared_revision=section.shared_revision;file.access_epoch+=1;file.updated_at=now
+                file.save(update_fields=['state','shared_revision','access_epoch','updated_at'])
+            elif file.state=='SHARED':
+                file.state='SUPERSEDED';file.access_epoch+=1;file.deleted_at=file.deleted_at or now;file.updated_at=now
+                file.save(update_fields=['state','access_epoch','deleted_at','updated_at'])
+                enqueue_work(kind='DELETE_SCOPE',dedupe_key='file:'+str(file.pk),resource_type='attachment',resource_id=file.pk,
+                    scope={'section_id':str(section.pk),'file_id':str(file.pk)},due_at=now)
         ConsentGrant.objects.create(section=section,shared_revision=section.shared_revision,recipient_offering_id=engagement.offering_id,
             purpose='INITIAL_REVIEW_THROUGH_ACTIVE' if kind=='INITIAL' else 'ACTIVE_COACHING',granted_at=now)
         record_business_event('ASSESSMENT_SHARED',actor=context.actor,resource_kind='assessment_section',resource_id=section.pk,

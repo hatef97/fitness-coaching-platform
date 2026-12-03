@@ -1,0 +1,9 @@
+{
+  "base": "0c2fbe981d04d48510093686bf500a3e5aa486d3",
+  "files": {
+    "backend/apps/assessments/access.py": "21521719a3fef4a221402646a99356dd1647786a7bcf00594c3b91a3d834c349",
+    "backend/apps/assessments/services.py": "9ab8079da789c4283ca0c3a8178c11e74cad6f16aab8003905d17efc27b39b83",
+    "backend/apps/assessments/files.py": "2c91566e8f16fed0039d220e847af9fbc3fc99593c3880551a67a6baacec83e1",
+    "backend/apps/assessments/tests/test_file_access.py": "8f67578f130f50660c5a00d2a9f7578ab70d074682b376f2301efda89a732f50"
+  }
+}

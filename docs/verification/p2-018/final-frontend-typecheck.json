@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-03T01:30:05.124628+00:00",
+  "command": [
+    "npm.cmd",
+    "run",
+    "typecheck"
+  ],
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 typecheck\n> next typegen && tsc --noEmit\n\nGenerating route types...\n\u2713 Types generated successfully\n",
+  "stderr": ""
+}

@@ -2,6 +2,20 @@
 
 2026-11-26. This is actual incremental behavior, not a claim that the complete [approved API design](phase-2-proposed-contract.md) is delivered. Root README and the execution checkpoint establish current completion. Preserve all Phase1 authentication/session/API guarantees and the original `/api/v1/` boundary.
 
+## P2-018 current file access (reviewed complete)
+
+The018 increment extends the017/016 rows below. Existing PublicJWT/current session remains mandatory; POST grant also requires CSRF and an empty JSON body. It creates a short-lived read capability, not a financial/business command or a new authentication session; it does not require a command receipt/Idempotency-Key. All actual file reads are audited with non-sensitive actor/resource/revision metadata only.
+
+| Method / route under `/api/v1/` | Actual current behavior |
+| --- | --- |
+| POST `assessment-files/{file}/access-grant/` | Owner within retention or current consenting associated eligible ACTIVE Coach.200 `{download_url,expires_at}`;60second signed application URI bound to actor/session/file/section/engagement/current lifecycle. No object-store URL or JWT in the URI. |
+| GET/HEAD `assessment-files/{file}/content/?grant=...` | Existing Bearer and all CURRENT predicates required, before and after bounded SDK IO.200 actual JPEG/PNG/PDF bytes, generated attachment filename, no-store/private, nosniff, sandbox/no-referrer. Every new request including Range reauthorizes; Range deliberately receives a whole authorized file (`Accept-Ranges:none`), never cached206/304 or redirect. Invalid/old/revoked grant403; unrelated ID404; unavailable/corrupt storage503. |
+| GET `engagements/{id}/assessment-files/` | Owner retained view unchanged. Current associated ACTIVE Coach receives only currently consented SHARED items; quota reflects only those authorized files, not private counts/IDs/bytes. Closure/ineligibility403. |
+| GET `assessment-files/{file}/status/` | Owner retained status unchanged; current consenting Coach sees safe shared metadata only while eligible. No pending/private/deleted-owner metadata leak. |
+| POST `engagements/{id}/assessment/SENSITIVE/share/` | Existing version-bound consent now accepts explicit selected attachment UUIDs (max10, unique, same section, READY/SHARED and settled). New shared revision binds selected files; omitted formerly shared files are superseded/inaccessible and queued for deletion. INITIAL attachments remain unavailable. Empty selection intentionally shares no files. |
+
+Each new file request rebuilds current authority; valid signatures alone are insufficient. Already-authorized in-flight responses may finish after revocation, and recipient downloads cannot be remotely erased. Short permission transactions validate current session without retaining its row lock; SDK IO/decryption/response emission remain outside. The owner UI obtains bytes through the existing guarded session client and transient Blob download, never direct storage navigation. [018 evidence](../verification/p2-018/README.md). Automatic cleanup/recovery019/020 and backups/restore021/022 remain subsequent work; no final98-set pass is claimed.
+
 ## P2-017 owner file operations (reviewed complete)
 
 All routes require the existing PublicJWT/current account/session; mutations require CSRF and UUID Idempotency-Key. No direct storage URL or filename is returned. `FileView.revision` is the current file access_epoch; DELETE expected_revision refers to it. MIME/input/output/quota checks are backend-authoritative.

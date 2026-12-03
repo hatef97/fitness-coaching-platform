@@ -1,0 +1,22 @@
+{
+  "base": "0c2fbe981d04d48510093686bf500a3e5aa486d3",
+  "files": {
+    "backend/apps/assessments/access.py": "21521719a3fef4a221402646a99356dd1647786a7bcf00594c3b91a3d834c349",
+    "backend/apps/assessments/active.py": "9ec3b583436811b9814a93ac6e39f902e934775b6e05ddb9e8bf1c9591018f45",
+    "backend/apps/assessments/file_api.py": "7f9a65d0b7ed6b540b691d2a8e8cfe47a6a13649925200fe0c948a1653d23d90",
+    "backend/apps/assessments/file_grants.py": "e3cba3f0d9ac5cb5484b01c698cfdf5bfb69e8ff550f089078dcec8d6bb0c1e7",
+    "backend/apps/assessments/files.py": "2c91566e8f16fed0039d220e847af9fbc3fc99593c3880551a67a6baacec83e1",
+    "backend/apps/assessments/services.py": "9ab8079da789c4283ca0c3a8178c11e74cad6f16aab8003905d17efc27b39b83",
+    "backend/apps/assessments/tests/test_file_access.py": "8f67578f130f50660c5a00d2a9f7578ab70d074682b376f2301efda89a732f50",
+    "backend/config/urls.py": "fc4556977b8e9aa879ee99876892fede31e2c2eb99c06803c83eefb953c66064",
+    "frontend/src/features/auth/publicSession.ts": "3eaf9012cba52d9c3a69daad719afc615f178261bb37d219114115c6d6196644",
+    "frontend/src/features/engagements/AssessmentEditor.tsx": "859164b56e9905252ffa634d936e7cda0e1bb0539f445661b99b57026a2256c0",
+    "frontend/src/features/engagements/EngagementPages.tsx": "ca4a1cef15238039eaaebc79119078c156c71022a8af24d437d6c8f901df69e3",
+    "frontend/src/features/engagements/PrivateDownload.tsx": "4277ad56307c638aa4bcdd513347b6f7efa9cf35ffea42c4d8a34ca6aa0a5b45",
+    "frontend/src/features/engagements/PrivateFiles.tsx": "90f6e66394ef4d3fab3ef9043174689849e4c1765229edc20b0b247927460310",
+    "frontend/src/features/engagements/api.ts": "692b2fa8497b45abe8f860771ff731fd6f4f9f966ff6ec2820f9567b799fc7be",
+    "frontend/src/features/engagements/fileApi.ts": "c46a01171af9f763f1c91873e02f9d98aa56fc46c92d28170c0d7ca4eb3e4d69",
+    "infra/Caddyfile.phase2-browser": "6f5045ab88f0333bdb5f73dd24333d245c0d19fe504e53419a754a286c6e6c38",
+    "tests/e2e/phase2-file-access.spec.ts": "86837d1189d0cfe7a68fcc0d83079e7ae4d8e0ac966b9ebfefabd976aab7ab04"
+  }
+}

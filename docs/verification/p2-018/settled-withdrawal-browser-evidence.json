@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-03T01:41:15.859400+00:00",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "phase2-file-access.spec.ts",
+    "--workers=1"
+  ],
+  "cwd": "frontend",
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test phase2-file-access.spec.ts --workers=1\n\n\nRunning 1 test using 1 worker\n\n  ok 1 [chromium] \u203a ..\\tests\\e2e\\phase2-file-access.spec.ts:12:1 \u203a owner explicitly shares a real private file; coach downloads only while current consent permits (7.4s)\n\n  1 passed (8.3s)\n",
+  "stderr": "(node:9084) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "synthetic_fixture": "fixture-6898852064ca4046a931601d1c1e3f54.json"
+}

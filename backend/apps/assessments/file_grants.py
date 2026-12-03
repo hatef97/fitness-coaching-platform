@@ -22,10 +22,14 @@ class FileGrantContext:
     attachment_id: UUID
     access_epoch: int
     shared_revision: int
+    section_epoch: int = 0
+    engagement_epoch: int = 0
+    lifecycle_state: str = ''
 
     def claims(self):
         return {'actor':str(UUID(str(self.actor_id))), 'session':str(UUID(str(self.session_id))),
-            'attachment':str(UUID(str(self.attachment_id))), 'epoch':self.access_epoch, 'revision':self.shared_revision}
+            'attachment':str(UUID(str(self.attachment_id))), 'epoch':self.access_epoch, 'revision':self.shared_revision,
+            'section_epoch':self.section_epoch,'engagement_epoch':self.engagement_epoch,'state':self.lifecycle_state}
 
 
 @sensitive_variables()

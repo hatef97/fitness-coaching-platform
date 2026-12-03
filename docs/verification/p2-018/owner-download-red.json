@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-02T22:02:44.236118+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "-f",
+    "infra/compose.phase2-storage-tests.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_file_access.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/owner-download-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_owner_private_download_requires_session_and_current_grant_and_deletion_revokes_old_link _\napps/assessments/tests/test_file_access.py:35: in test_owner_private_download_requires_session_and_current_grant_and_deletion_revokes_old_link\n    grant=REDACTED(athlete,csrf,headers,file['id']);assert grant.status_code==200\n                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   assert 404 == 200\nE    +  where 404 = <HttpResponseNotFound status_code=404, \"text/html; charset=utf-8\">.status_code\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 5e1a633b-e448-4487-968e-a61535b20928; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Not Found: /api/v1/assessment-files/00e5ee33-5791-4f3d-b47a-244d0e9b428e/access-grant/\n=========================== short test summary info ============================\nFAILED apps/assessments/tests/test_file_access.py::test_owner_private_download_requires_session_and_current_grant_and_deletion_revokes_old_link\n1 failed in 6.80s\n",
+  "stderr": ""
+}

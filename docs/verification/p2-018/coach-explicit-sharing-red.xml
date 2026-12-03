@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="5.361" timestamp="2026-12-02T22:05:08.972602+00:00" hostname="44a5e0581fd1"><testcase classname="apps.assessments.tests.test_file_access" name="test_coach_sees_only_explicitly_shared_files_and_withdrawal_and_supersession_revoke_old_links" time="4.644"><failure message="KeyError: 'csrftoken'">apps/assessments/tests/test_file_access.py:66: in test_coach_sees_only_explicitly_shared_files_and_withdrawal_and_supersession_revoke_old_links
+    coach_csrf=coach.cookies['csrftoken'].value
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'csrftoken'</failure></testcase></testsuite></testsuites>

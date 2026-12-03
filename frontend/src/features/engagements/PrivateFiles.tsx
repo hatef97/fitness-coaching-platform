@@ -5,6 +5,7 @@ import { RequestFailure } from "../auth/otpRequests";
 import { readPrivateFiles,uploadPrivateFile,deletePrivateFile,FileList,PrivateFile } from "./fileApi";
 import styles from "../coaching/coaching.module.css";
 import authStyles from "../auth/auth.module.css";
+import { PrivateDownload } from "./PrivateDownload";
 
 const fileStates:Record<PrivateFile["state"],string>={STAGED:"در حال تعیین وضعیت بارگذاری",READY:"آماده و خصوصی",SHARED:"نسخهٔ مشترک",
   SUPERSEDED:"نسخهٔ پیشین؛ دسترسی لغو شده",DELETE_PENDING:"در انتظار تأیید حذف فیزیکی",DELETED:"حذف فیزیکی تأییدشده",FAILED:"نیازمند بررسی پاک‌سازی"};
@@ -12,8 +13,8 @@ const sizes=(value:number)=>value<1024?`${value.toLocaleString("fa-IR")} بای�
   value<1024*1024?`${(value/1024).toLocaleString("fa-IR",{maximumFractionDigits:1})} KiB`:
   `${(value/1024/1024).toLocaleString("fa-IR",{maximumFractionDigits:2})} MiB`;
 
-export function PrivateFiles({accountId,engagementId,draftRevision,onChanged}:{accountId:string;engagementId:string;
-  draftRevision?:number;onChanged?:()=>void}) {
+export function PrivateFiles({accountId,engagementId,draftRevision,onChanged,sharedSelection=[],onSharedSelection}:{accountId:string;engagementId:string;
+  draftRevision?:number;onChanged?:()=>void;sharedSelection?:string[];onSharedSelection?:(ids:string[])=>void}) {
   const [value,setValue]=useState<FileList|null>(null);
   const [loading,setLoading]=useState(true),[pending,setPending]=useState(false);
   const [error,setError]=useState(""),[message,setMessage]=useState("");
@@ -74,12 +75,18 @@ export function PrivateFiles({accountId,engagementId,draftRevision,onChanged}:{a
     <p>فقط داده و فایل نمونهٔ مصنوعی مرتبط با همین خدمت وارد کنید. بارگذاری به‌معنای اشتراک با مربی نیست. حذف فایل اختیاری، همکاری را لغو نمی‌کند.</p>
     <p>JPEG، PNG و PDF؛ هر فایل تا ۱۰ MiB، حداکثر ۱۰ فایل نگهداری‌شده و مجموع ۵۰ MiB. سهمیهٔ فایل‌های در انتظار پاک‌سازی تا تأیید حذف آزاد نمی‌شود.</p>
     <p>تصویر باید ثابت و حداکثر ۱۲ مگاپیکسل باشد. PDF رمزدار یا دارای عمل تعاملی پذیرفته نمی‌شود.</p>
+    <p>هر دریافت تازه، مجوز فعلی را بررسی می‌کند؛ پاسخِ از قبل مجاز ممکن است پس از قطع اشتراک کامل شود. نسخهٔ قبلاً دریافت‌شده را نمی‌توان از دستگاه گیرنده پاک کرد.</p>
     {(error||loadError)&&<p role="alert" className={styles.error}>{[error,loadError].filter(Boolean).join(" ")}</p>}{message&&<p role="status">{message}</p>}
     {loading?<p role="status">در حال دریافت فایل‌های خصوصی…</p>:value&&<>
       <p>نگهداری‌شده: {value.quota.retained_count.toLocaleString("fa-IR")} از ۱۰؛ حجم: <bdi>{sizes(value.quota.retained_bytes)}</bdi></p>
       {value.items.length===0?<p>فایل خصوصی ندارید.</p>:<ul>{value.items.map((file,index)=><li key={file.id} className={styles.panel}>
         <p>فایل {Number(index+1).toLocaleString("fa-IR")}؛ <bdi>{file.media_type}</bdi>؛ {file.size_bytes!==null&&<bdi>{sizes(file.size_bytes)}</bdi>}</p>
         <p>{fileStates[file.state]}</p>
+        {['READY','SHARED'].includes(file.state)&&<PrivateDownload key={`${file.id}:${file.revision}`} accountId={accountId} fileId={file.id}/>}
+        {onSharedSelection&&['READY','SHARED'].includes(file.state)&&<label className={styles.choice}>
+          <input type="checkbox" disabled={!draftRevision||pending} checked={sharedSelection.includes(file.id)}
+            onChange={event=>onSharedSelection(event.target.checked?[...sharedSelection,file.id]:sharedSelection.filter(id=>id!==file.id))}/>
+          اشتراک فایل {Number(index+1).toLocaleString('fa-IR')} با مربی در نسخهٔ تازه</label>}
         {file.state!=="DELETE_PENDING"&&<div className={styles.actions}>{confirm!==file.id?
           <button className={authStyles.quietButton} disabled={pending} onClick={()=>setConfirm(file.id)}>حذف فایل خصوصی</button>:
           <><p>دسترسی به این فایل قطع و حذف آن از فضای خصوصی درخواست می‌شود. این عمل قابل بازگشت نیست.</p>

@@ -1,4 +1,5 @@
 from datetime import timedelta
+from contextlib import contextmanager
 
 from django.views.decorators.debug import sensitive_variables
 
@@ -6,7 +7,7 @@ from apps.accounts.models import User
 from apps.accounts.services import public_account_eligible
 from apps.public_auth.models import PublicSession
 from apps.coaching.services import public_offerings
-from apps.engagements.commands import CommandError, database_now, domain_transaction
+from apps.engagements.commands import CommandError, CommandContext, database_now, domain_transaction
 from apps.engagements.policy import RETENTION_DAYS
 from apps.engagements.services import own_engagement, effective_lifecycle
 from apps.security_audit.services import record_business_event
@@ -21,6 +22,21 @@ def lock_assessment_rows(engagement_ids):
     list(ConsentGrant.objects.select_for_update(of=('self',)).filter(
         section_id__in=[section.pk for section in sections],revoked_at__isnull=True).order_by('pk'))
     return sections
+
+
+@contextmanager
+def assessment_reader(*,user_id,session_id,related_user_ids):
+    """Current read authority under the gate, without taking a session lock.
+
+    Reuses the existing assessment-read ordering. Mutation commands still own
+    their session-first transaction; storage/response IO stays outside both.
+    """
+    with domain_transaction(related_user_ids=[user_id,*related_user_ids]):
+        actor=User.objects.get(pk=user_id);now=database_now()
+        if not public_account_eligible(actor) or not PublicSession.objects.filter(pk=session_id,user=actor,
+                revoked_at__isnull=True,expires_at__gt=now).exists():
+            raise CommandError('SESSION_INVALID',401)
+        yield CommandContext(actor,now)
 
 
 def withdraw_initial_consent(*,user,session_id,request_key,engagement_id,consent_id,
@@ -76,12 +92,9 @@ def withdraw_initial_consent(*,user,session_id,request_key,engagement_id,consent
 def read_assessment(*, user, session_id, engagement_id):
     selected=own_engagement(user,engagement_id)
     cipher=configured_cipher()  # Local file IO stays outside the short domain gate.
-    with domain_transaction(related_user_ids=[selected.athlete_profile.user_id,selected.offering.coach_profile.user_id]):
-        actor=User.objects.get(pk=user.pk)
-        now=database_now()
-        if not public_account_eligible(actor) or not PublicSession.objects.filter(pk=session_id,user=actor,
-                revoked_at__isnull=True,expires_at__gt=now).exists():
-            raise CommandError('SESSION_INVALID',401)
+    with assessment_reader(user_id=user.pk,session_id=session_id,
+            related_user_ids=[selected.athlete_profile.user_id,selected.offering.coach_profile.user_id]) as context:
+        actor=context.actor;now=context.now
         engagement=own_engagement(actor,engagement_id)
         state,closed_at,_=effective_lifecycle(engagement,now)
         owner=actor.account_category=='ATHLETE'
@@ -99,16 +112,20 @@ def read_assessment(*, user, session_id, engagement_id):
             consent=ConsentGrant.objects.filter(section=section,shared_revision=section.shared_revision,
                 recipient_offering=engagement.offering).order_by('-granted_at').first()
             if not owner and (not section.shared_payload or consent is None or consent.revoked_at is not None):continue
-            values.append((section,section.shared_payload,consent))
+            from .files import file_projection
+            attachments=[file_projection(file) for file in section.attachments.filter(state='SHARED',io_state='SETTLED',
+                shared_revision=section.shared_revision,deleted_at__isnull=True).order_by('created_at','id')]
+            if consent is None or consent.revoked_at is not None:attachments=[]
+            values.append((section,section.shared_payload,consent,attachments))
             record_business_event('ASSESSMENT_ACCESS_AUTHORIZED',actor=actor,resource_kind='assessment_section',resource_id=section.pk,
                 metadata={'revision':section.shared_revision})
     # The request was authorized under the gate; no streaming or file IO under it.
     sections=[]
-    for section,envelope,consent in values:
+    for section,envelope,consent,attachments in values:
         payload=cipher.decrypt_json(envelope,schema=assessment_schema(section.kind,engagement.service_type),
             context=ContentContext(engagement.pk,section.pk,section.kind,section.shared_revision)) if envelope else {}
         value={'id':str(section.pk),'kind':section.kind,'schema_version':section.schema_version,
-            'shared_revision':section.shared_revision,'payload':payload,'attachments':[],
+            'shared_revision':section.shared_revision,'payload':payload,'attachments':attachments,
             'consent':{'id':str(consent.pk),'purpose':consent.purpose,
                 'recipient_display_name':engagement.offering.coach_profile.user.display_name,
                 'notice_version':consent.notice_version,'granted_at':consent.granted_at,

@@ -45,7 +45,7 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 **Priority:** high
 **Vertical slice:** S04
 **Execution classification:** autonomous integrated capability/delivery after authorization
-**Implementation status:** not-started
+**Implementation status:** complete
 **Dependency eligibility:** Actual predecessor outcomes remain required under resumed implementation authority. Storage-dependent work additionally requires separate storage qualification/adoption; triage is not proof of prerequisite completion.
 
 **Scope and integration:** Implement signed same-origin application access with full current authorization for EVERY NEW file request, including retries/range requests and previously issued links. Remove per-chunk database polling; document that an already-authorized in-flight response may complete after revocation.
@@ -58,13 +58,13 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 
 **Acceptance criteria:**
 
-- [ ] For each supersession/withdrawal/deletion/closure/expiry/eligibility loss, new requests using old still-signed links deny. Current legitimate owner/Coach reads work and are audited.
-- [ ] An already-authorized response may complete; tests explicitly permit this but reject every subsequent request. No direct public/object-storage URL, storage redirect or secret in logs.
-- [ ] Applicable preserved role/ownership/state/consent/CSRF/deadline checks, actual targeted verification, independent review/corrections, incremental documentation and durable status evidence satisfy the common completion contract. No final multi-ticket AC is marked passed prematurely.
+- [x] For each supersession/withdrawal/deletion/closure/expiry/eligibility loss, new requests using old still-signed links deny. Current legitimate owner/Coach reads work and are audited.
+- [x] An already-authorized response may complete; tests explicitly permit this but reject every subsequent request. No direct public/object-storage URL, storage redirect or secret in logs.
+- [x] Applicable preserved role/ownership/state/consent/CSRF/deadline checks, actual targeted verification, independent review/corrections, incremental documentation and durable status evidence satisfy the common completion contract. No final multi-ticket AC is marked passed prematurely.
 
 **Verification:** Targeted tests at the actual changed application seam; ordinary role/ownership/IDOR/CSRF and relevant financial/concurrency/error/retry checks. Real isolated PG/Redis and separately qualified storage where required; new-request file access and operator-controlled matched-checkpoint/current-manifest restore cases as applicable. No vulnerability reproduction/exploit generation or specialized third-party research. Cumulative formal verification remains P2-023, with026/028 human gates.
 
-**Completion evidence:** actual implemented behavior; executed applicable tests and outcomes; independent review and corrected findings/affected reruns; incremental documentation; updated durable progress/next frontier. None exists yet. P2-026 additionally needs actual owner artifact judgment; P2-028 additionally needs separate covering Git authority and real object/checkpoint verification. No other routine ticket needs inter-ticket owner approval.
+**Completion evidence:** actual implemented behavior; executed applicable tests and outcomes; independent review and corrected findings/affected reruns; incremental documentation; updated durable progress/next frontier. [Actual evidence](../../../docs/verification/p2-018/README.md) records corrected131backend/separate1concurrency/89frontend/17browser passes, build/typecheck, independent Standards1Low corrected and focused0/Spec0, actual logging proof and incremental API/architecture documentation. P2-026 additionally needs actual owner artifact judgment; P2-028 additionally needs separate covering Git authority and real object/checkpoint verification. No other routine ticket needs inter-ticket owner approval.
 
 ## Comments
 
@@ -75,3 +75,7 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 - 2026-11-26 final CP2-01 approval/resumption: C01-C07 and both C07 corrections approved; eligible implementation resumed. Existing historical comments remain scoped to their date/state. Storage qualification/adoption and mandatory026/028 gates remain separate.
 
 - 2026-12-02: owner approved exact SILO adoption/manifest identity, retained MinIO SDK and authorized autonomous implementation through025. EXT-03 professor confirmation and clean-install/offline final delivery evidence remain explicit. No completed acceptance is inferred.
+
+- 2026-12-03: started after reviewed017 milestone0c2fbe981d04d48510093686bf500a3e5aa486d3. Current-authorized gateway/selected-file consent; all final ACs remain unverified.
+
+- 2026-12-03: completed current authorized gateway/file consent/download/revocation increment. S04 integration passed; no final98-set acceptance or future019-022 behavior inferred. Next019; no routine approval needed.

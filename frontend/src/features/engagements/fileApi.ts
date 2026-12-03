@@ -1,4 +1,4 @@
-import { requestAccountResource } from "../auth/publicSession";
+import { requestAccountResource,requestAccountFile } from "../auth/publicSession";
 
 export type PrivateFile={id:string;media_type:string;size_bytes:number|null;section_revision:number|null;
   state:"STAGED"|"READY"|"SHARED"|"SUPERSEDED"|"DELETE_PENDING"|"DELETED"|"FAILED";revision:number;created_at:string};
@@ -14,3 +14,10 @@ export function uploadPrivateFile(accountId:string,engagementId:string,draftRevi
 export const deletePrivateFile=(accountId:string,file:PrivateFile,requestKey:string)=>requestAccountResource<FileStatus>(
   `/api/v1/assessment-files/${encodeURIComponent(file.id)}/`,accountId,
   {body:{expected_revision:file.revision},requestKey,method:"DELETE"});
+
+export async function downloadPrivateFile(accountId:string,fileId:string) {
+  const grant=await requestAccountResource<{download_url:string;expires_at:string}>(
+    `/api/v1/assessment-files/${encodeURIComponent(fileId)}/access-grant/`,accountId,
+    {body:{},requestKey:crypto.randomUUID(),method:"POST"});
+  return requestAccountFile(grant.download_url,accountId);
+}

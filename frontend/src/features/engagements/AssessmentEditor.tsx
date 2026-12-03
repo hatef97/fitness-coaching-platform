@@ -21,6 +21,7 @@ export function AssessmentEditor({accountId,engagement,section,onChanged}:{accou
   const [draft,setDraft]=useState<Record<string,unknown>>(section.draft_payload??section.payload);
   const [saved,setSaved]=useState(section.draft_payload!=null);
   const [consent,setConsent]=useState(false);
+  const [attachmentIds,setAttachmentIds]=useState<string[]>([]);
   const [confirmWithdrawal,setConfirmWithdrawal]=useState(false);
   const [pending,setPending]=useState(false);
   const [message,setMessage]=useState("");
@@ -58,14 +59,14 @@ export function AssessmentEditor({accountId,engagement,section,onChanged}:{accou
     setPending(true);setError("");setMessage("");
     try {
       const payload=action==="save"?body():null;
-      const signature=JSON.stringify({action,payload,draft_revision:current.draft_revision,shared_revision:current.shared_revision,consent_id:current.consent?.id});
+      const signature=JSON.stringify({action,payload,draft_revision:current.draft_revision,shared_revision:current.shared_revision,consent_id:current.consent?.id,attachment_ids:attachmentIds});
       const command=retry.current?.signature===signature?retry.current:{signature,key:crypto.randomUUID()};retry.current=command;
       if(action==="save") {
         const result=await saveAssessmentDraft(accountId,engagement.id,kind,payload!,current.draft_revision??0,command.key);
         if(mounted.current){setCurrent(result);setDraft(result.draft_payload??result.payload);setSaved(result.draft_payload!=null);
           setConsent(false);setMessage("پیش‌نویس خصوصی ذخیره شد؛ هنوز با مربی به اشتراک گذاشته نشده است.");}
       }else if(action==="share") {
-        await shareAssessment(accountId,engagement.id,current,command.key);
+        await shareAssessment(accountId,engagement.id,current,command.key,attachmentIds);
         if(mounted.current)onChanged();
       }else {
         await withdrawSensitiveConsent(accountId,engagement.id,current,command.key);
@@ -96,10 +97,13 @@ export function AssessmentEditor({accountId,engagement,section,onChanged}:{accou
       <button className={authStyles.quietButton} type="submit">ذخیرهٔ پیش‌نویس خصوصی</button>
     </fieldset></form>
     {!initial&&<PrivateFiles key={`${accountId}:${engagement.id}`} accountId={accountId} engagementId={engagement.id}
-      draftRevision={saved?current.draft_revision:0} onChanged={()=>setConsent(false)}/>}
+      draftRevision={saved?current.draft_revision:0} sharedSelection={attachmentIds}
+      onSharedSelection={ids=>{setAttachmentIds(ids);setConsent(false);}}
+      onChanged={()=>{setConsent(false);setAttachmentIds([]);}}/>}
     <fieldset disabled={pending} className={`${styles.form} ${styles.controlGroup}`}><legend>رضایت اشتراک همین نسخه</legend>
       <p>گیرنده: <bdi>{engagement.other_party.display_name}</bdi>؛ هدف: ادامهٔ مربیگری همین همکاری. دسترسی تا پایان همکاری یا پس‌گرفتن رضایت معتبر است. اشتراک تازه جای نسخهٔ قبلی را می‌گیرد.</p>
       <p>نسخه‌های قبلاً دریافت‌شده را نمی‌توان از دستگاه گیرنده پس گرفت یا پاک کرد. پس‌گرفتن رضایت، حذف محتوا نیست.</p>
+      {!initial&&<p>فایل‌های انتخاب‌شده برای همین رضایت: {attachmentIds.length.toLocaleString('fa-IR')}؛ فایل انتخاب‌نشده در نسخهٔ تازه مشترک نمی‌شود.</p>}
       <label className={styles.choice}><input type="checkbox" checked={consent} disabled={!saved} onChange={event=>setConsent(event.target.checked)}/>با اشتراک همین نسخهٔ ذخیره‌شده با مربی مشخص‌شده موافقم</label>
       <button className={authStyles.primaryButton} disabled={!saved||!consent} onClick={()=>void act("share")}>اشتراک نسخهٔ تازه</button>
       {!initial&&current.consent&&!current.consent.revoked_at&&(!confirmWithdrawal?

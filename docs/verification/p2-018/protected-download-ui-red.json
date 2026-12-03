@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-02T22:11:10.268056+00:00",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "phase2-file-access.spec.ts",
+    "--workers=1"
+  ],
+  "cwd": "frontend",
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test phase2-file-access.spec.ts --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [chromium] \u203a ..\\tests\\e2e\\phase2-file-access.spec.ts:12:1 \u203a owner explicitly shares a real private file; coach downloads only while current consent permits (1.5m)\n\n\n  1) [chromium] \u203a ..\\tests\\e2e\\phase2-file-access.spec.ts:12:1 \u203a owner explicitly shares a real private file; coach downloads only while current consent permits \n\n    Test timeout of 90000ms exceeded.\n\n    Error: File-access browser failed during real synthetic sessions; credentials and grants omitted\n\n      73 |     await page.getByRole(\"button\",{name:\"\u062a\u0623\u06cc\u06cc\u062f \u067e\u0633\u200c\u06af\u0631\u0641\u062a\u0646 \u0631\u0636\u0627\u06cc\u062a\",exact:true}).click();\n      74 |     await expect(page.getByText(\"\u0647\u0645\u06a9\u0627\u0631\u06cc \u0644\u063a\u0648 \u0634\u062f\u0647\",{exact:true})).toBeVisible();\n    > 75 |   }catch{throw new Error(`File-access browser failed during ${stage}; credentials and grants omitted`);}\n         |                ^\n      76 |   finally{await coachContext.close();}\n      77 | });\n      78 |\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-file-access.spec.ts:75:16\n\n    Error Context: test-results\\phase2-file-access-owner-e-45dba-ile-current-consent-permits-chromium\\error-context.md\n\n  1 failed\n    [chromium] \u203a ..\\tests\\e2e\\phase2-file-access.spec.ts:12:1 \u203a owner explicitly shares a real private file; coach downloads only while current consent permits \n",
+  "stderr": "(node:11880) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "synthetic_fixture": "fixture-61161336a5d44b46b5ccf119cae9898b.json"
+}

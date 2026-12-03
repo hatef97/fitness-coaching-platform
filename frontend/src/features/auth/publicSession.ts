@@ -201,7 +201,7 @@ export async function readOwnAccount(): Promise<OwnAccount> {
   return authorizedRequest("/api/v1/me/");
 }
 
-async function authorizedRequest(path: string, init: RequestInit = {}, expectedAccountId?: string) {
+async function authorizedRequest(path: string, init: RequestInit = {}, expectedAccountId?: string, binary=false) {
   const expected = generation;
   const previousAccountId = expectedAccountId ?? accountId;
   if (!accessToken) await restoreSession();
@@ -212,10 +212,11 @@ async function authorizedRequest(path: string, init: RequestInit = {}, expectedA
         throw new RequestFailure(401, "هویت نشست تغییر کرده است. دوباره وارد شوید.", "IDENTITY_CHANGED");
       const usedToken = accessToken;
       try {
-        const result = await readResponse(await fetch(path, {
+        const response = await fetch(path, {
           ...init, credentials: "same-origin", cache: "no-store", signal,
-          headers: { ...init.headers, Authorization: `Bearer ${usedToken}`, Accept: "application/json" },
-        }));
+          headers: { ...init.headers, Authorization: `Bearer ${usedToken}`, Accept: binary?"*/*":"application/json" },
+        });
+        const result = binary&&response.ok?await response.blob():await readResponse(response);
         requireGeneration(expected);
         return result;
       } catch (failure) {
@@ -232,6 +233,16 @@ async function authorizedRequest(path: string, init: RequestInit = {}, expectedA
     }
     throw new Error("Access retry exhausted");
   });
+}
+
+/** Download bytes with the same account/generation/refresh guards as JSON. */
+export async function requestAccountFile(path:string,expectedAccountId:string):Promise<Blob> {
+  if(!/^\/api\/v1\/assessment-files\/[0-9a-f-]{36}\/content\/\?grant=[A-Za-z0-9_%:.+~-]+$/.test(path))
+    throw new Error("Same-origin signed application file path required");
+  const result:Blob=await authorizedRequest(path,{},expectedAccountId,true);
+  if(result.size>10*1024*1024||!["image/png","image/jpeg","application/pdf"].includes(result.type))
+    throw new Error("Invalid private file response");
+  return result;
 }
 
 export async function updateDisplayName(displayName: string, expectedAccountId: string): Promise<OwnAccount> {

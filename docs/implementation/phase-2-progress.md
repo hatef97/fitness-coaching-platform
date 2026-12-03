@@ -4,13 +4,21 @@ Updated2026-12-03. [README](../../README.md#current-project-status) is the sole 
 
 | Field | Observed state |
 | --- | --- |
-| Branch/source | phase-2, reviewed004 milestone4a96912a171df3a730ae4e5ab24a721b626e715f. P2-017 completed; next018; inspect actual Git. Preserve two historical untracked evaluation files outside commits. |
+| Branch/source | phase-2, reviewed018 increment from baseline0c2fbe981d04d48510093686bf500a3e5aa486d3; inspect current HEAD; inspect actual Git. Preserve two historical untracked evaluation files outside commits. |
 | Stable release | v0.1.3 at ae1e38f4ba46230f8f7dccc39582d675681db106, all Phase1 release artifacts/tags preserved. Intendedv0.2.0 is not released. |
 | Authority | Q01-Q17/specification/acceptance/technical plan/tickets approved; CP2-01v0.2.1 C01-C07 and both C07 corrections finally approved; consolidated independent implementation resumed. Ordinary reviewed local milestone commits authorized. No tag/merge/push/deploy. |
-| Completed | 001-017:17complete;0blocked;0in-progress;11not-started. All98final acceptance sets remain unverified. |
-| Next frontier | P2-018 dependency-eligible, actual prerequisite017 complete, then019-025 under approved dependencies. No routine approval required; stop026. |
+| Completed | 001-018:18complete;0blocked;0in-progress;10not-started. All98final acceptance sets remain unverified. |
+| Next frontier | P2-019 dependency-eligible, actual prerequisite018 complete, then020-025 under approved dependencies. No routine approval required; stop026. |
 | Storage | ADR0010 accepted: exact SILO manifest pinned, new separate volume only, SDK7.2.20 retained. P2-004 complete:804app/45final/2browser passes, independent Standards0/Spec0. EXT-03 professor confirmation and P2-024 clean-install/offline/source-delivery proof outstanding. Preserve historical evaluation files outside commits; never execute specialized probes. |
 | Human gates | STOP026 for owner review of exact academic HTML/PDF artifacts;027onlyafterapproval;028separate final Git release authorization. EXT01/02owner-controlled academic qualifications, not technical blockers. |
+
+## Latest reviewed increment: P2-018 / S04 integrated
+
+[Evidence](../verification/p2-018/README.md), [initial Standards](../verification/p2-018/standards-review.md), [Spec](../verification/p2-018/spec-review.md), [independent correction recheck](../verification/p2-018/correction-review.md). Actual current authorized signed application grants/content, explicit selected-file consent, owner/Coach download, old-link revocation across all terminal/consent/supersession/deletion outcomes, bounded SDK/decryption and safe no-store downloads. No direct storage URL or per-chunk/remote-erasure promise. Real gateway error logging removes URI/headers; owned backend restored healthy.
+
+Corrected131affected backend passes; separate actual session-lock concurrency1pass;89frontend units, typecheck/Linux build and17integrated browser passes. Test-only settled-withdrawal/screenshot refinement passed1additional focused browser case. Counts overlap, final98ACs unverified. Standards1Low (TP5 read session lock) corrected using the existing nonlocking assessment-reader guard, fresh independent correction Standards0/Spec0; initialSpec0.32tables unchanged, no migration/dependency change, Phase1 history/locks preserved.
+
+Next019:30day retention, explicit assessment deletion and verified all-version purge. Scope/work handlers already have durable metadata but unimplemented handlers must not be counted as success. Preserve effective deletion-derived7day backup policy for021, all five revocation scopes/current manifest for022. Existing helpers `.local/phase2-test/run-p2018-check.py` and `run-p2018-browser.py` remain ignored. Never print fixtures, run historical specialized probes, or modify existing data. Continue under existing authority; STOP026.
 
 ## Latest reviewed increment: P2-017
 

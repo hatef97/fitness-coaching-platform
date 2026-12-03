@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-02T22:13:18.388951+00:00",
+  "command": [
+    "docker",
+    "exec",
+    "fcp-p2-test-gateway_browser-1",
+    "caddy",
+    "validate",
+    "--config",
+    "/etc/caddy/Caddyfile",
+    "--adapter",
+    "caddyfile"
+  ],
+  "exit_code": 0,
+  "stdout": "Valid configuration\n",
+  "stderr": "{\"level\":\"info\",\"ts\":1796249598.3565412,\"msg\":\"using config from file\",\"file\":\"/etc/caddy/Caddyfile\"}\n{\"level\":\"warn\",\"ts\":1796249598.3578079,\"logger\":\"caddyfile\",\"msg\":\"Unnecessary header_up X-Forwarded-For: the reverse proxy's default behavior is to pass headers to the upstream\"}\n{\"level\":\"warn\",\"ts\":1796249598.3578367,\"logger\":\"caddyfile\",\"msg\":\"Unnecessary header_up X-Forwarded-Proto: the reverse proxy's default behavior is to pass headers to the upstream\"}\n{\"level\":\"warn\",\"ts\":1796249598.3580241,\"logger\":\"caddyfile\",\"msg\":\"Unnecessary header_up X-Forwarded-For: the reverse proxy's default behavior is to pass headers to the upstream\"}\n{\"level\":\"warn\",\"ts\":1796249598.358047,\"logger\":\"caddyfile\",\"msg\":\"Unnecessary header_up X-Forwarded-Proto: the reverse proxy's default behavior is to pass headers to the upstream\"}\n{\"level\":\"info\",\"ts\":1796249598.3588896,\"msg\":\"adapted config to JSON\",\"adapter\":\"caddyfile\"}\n{\"level\":\"warn\",\"ts\":1796249598.3589213,\"msg\":\"Caddyfile input is not formatted; run 'caddy fmt --overwrite' to fix inconsistencies\",\"adapter\":\"caddyfile\",\"file\":\"/etc/caddy/Caddyfile\",\"line\":2}\n{\"level\":\"info\",\"ts\":1796249598.3614836,\"logger\":\"http.auto_https\",\"msg\":\"automatic HTTPS is completely disabled for server\",\"server_name\":\"srv0\"}\n{\"level\":\"info\",\"ts\":1796249598.3613753,\"logger\":\"tls.cache.maintenance\",\"msg\":\"started background certificate maintenance\",\"cache\":\"0x1b24df9cb000\"}\n{\"level\":\"info\",\"ts\":1796249598.3671565,\"logger\":\"http\",\"msg\":\"servers shutting down with eternal grace period\"}\n{\"level\":\"info\",\"ts\":1796249598.3683448,\"logger\":\"tls.cache.maintenance\",\"msg\":\"stopped background certificate maintenance\",\"cache\":\"0x1b24df9cb000\"}\n"
+}

@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-02T22:10:43.112746+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "-f",
+    "infra/compose.phase2-storage-tests.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_file_access.py",
+    "-k",
+    "terminal",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/terminal-file-links-red.xml"
+  ],
+  "exit_code": 1,
+  "stdout": ".F.....                                                                  [100%]\n=================================== FAILURES ===================================\n_ test_all_terminal_outcomes_revoke_existing_links_without_erasing_owner_retention[EXPIRE] _\napps/assessments/tests/test_file_access.py:95: in test_all_terminal_outcomes_revoke_existing_links_without_erasing_owner_retention\n    owner_denied=athlete.get(old_owner,**headers);assert owner_denied.status_code in (401,403)\n                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   assert 200 in (401, 403)\nE    +  where 200 = <HttpResponse status_code=200, \"image/png\">.status_code\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering e5d8e3c7-16f9-4804-ac34-64a325056230; eligibility updated, credentials remain unverified.\n=========================== short test summary info ============================\nFAILED apps/assessments/tests/test_file_access.py::test_all_terminal_outcomes_revoke_existing_links_without_erasing_owner_retention[EXPIRE]\n1 failed, 6 passed, 2 deselected in 16.99s\n",
+  "stderr": ""
+}

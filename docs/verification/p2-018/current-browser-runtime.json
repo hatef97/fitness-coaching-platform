@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-02T22:13:59.889695+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".local/phase2-test/compose.env",
+    "-f",
+    "infra/compose.phase2-test.yaml",
+    "-f",
+    "infra/compose.phase2-storage.yaml",
+    "-f",
+    "infra/compose.phase2-browser.yaml",
+    "up",
+    "-d",
+    "--no-deps",
+    "--force-recreate",
+    "backend_browser",
+    "gateway_browser"
+  ],
+  "exit_code": 0,
+  "backend_healthy": true,
+  "stdout": "",
+  "stderr": "Container fcp-p2-test-backend_browser-1  Recreate\nContainer fcp-p2-test-backend_browser-1  Recreated\nContainer fcp-p2-test-gateway_browser-1  Recreate\nContainer fcp-p2-test-gateway_browser-1  Recreated\nContainer fcp-p2-test-backend_browser-1  Starting\nContainer fcp-p2-test-backend_browser-1  Started\nContainer fcp-p2-test-backend_browser-1  Waiting\nContainer fcp-p2-test-backend_browser-1  Healthy\nContainer fcp-p2-test-gateway_browser-1  Starting\nContainer fcp-p2-test-gateway_browser-1  Started\n",
+  "existing_volumes_removed": false,
+  "unrelated_services_changed": false
+}

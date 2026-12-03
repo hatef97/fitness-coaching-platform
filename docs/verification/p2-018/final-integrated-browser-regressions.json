@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-03T01:40:22.411573+00:00",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "phase2-coaches.spec.ts",
+    "phase2-packages.spec.ts",
+    "phase2-capacity.spec.ts",
+    "phase2-requests.spec.ts",
+    "phase2-payments.spec.ts",
+    "phase2-consent.spec.ts",
+    "phase2-assessments.spec.ts",
+    "phase2-files.spec.ts",
+    "phase2-file-access.spec.ts",
+    "--workers=1"
+  ],
+  "cwd": "frontend",
+  "exit_code": 0,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test phase2-coaches.spec.ts phase2-packages.spec.ts phase2-capacity.spec.ts phase2-requests.spec.ts phase2-payments.spec.ts phase2-consent.spec.ts phase2-assessments.spec.ts phase2-files.spec.ts phase2-file-access.spec.ts --workers=1\n\n\nRunning 17 tests using 1 worker\n\n  ok  1 [chromium] \u203a ..\\tests\\e2e\\phase2-assessments.spec.ts:13:1 \u203a active athlete privately edits, explicitly replaces and withdraws sensitive sharing without ending service (16.2s)\n  ok  2 [chromium] \u203a ..\\tests\\e2e\\phase2-capacity.spec.ts:20:1 \u203a coach edits shared capacity using real backend and current revision (1.4s)\n  ok  3 [chromium] \u203a ..\\tests\\e2e\\phase2-coaches.spec.ts:32:1 \u203a guest sees real eligible coach, honest provenance and responsive Persian profile (1.2s)\n  ok  4 [chromium] \u203a ..\\tests\\e2e\\phase2-coaches.spec.ts:46:1 \u203a coach edits owned profile through real session restoration and persisted backend (1.5s)\n  ok  5 [chromium] \u203a ..\\tests\\e2e\\phase2-coaches.spec.ts:65:1 \u203a athlete receives no coach editing controls (531ms)\n  ok  6 [chromium] \u203a ..\\tests\\e2e\\phase2-coaches.spec.ts:76:1 \u203a a retired StrictMode profile load cannot overwrite current unsaved input (672ms)\n  ok  7 [chromium] \u203a ..\\tests\\e2e\\phase2-coaches.spec.ts:100:1 \u203a catalog network failure has Persian feedback and retry returns real backend data (531ms)\n  ok  8 [chromium] \u203a ..\\tests\\e2e\\phase2-consent.spec.ts:15:1 \u203a athlete knowingly withdraws initial consent; accepted cooperation closes and coach loses assessment (3.5s)\n  ok  9 [chromium] \u203a ..\\tests\\e2e\\phase2-file-access.spec.ts:12:1 \u203a owner explicitly shares a real private file; coach downloads only while current consent permits (7.1s)\n  ok 10 [chromium] \u203a ..\\tests\\e2e\\phase2-files.spec.ts:59:1 \u203a active athlete uploads a real private image and deletes it without cancelling coaching (13.3s)\n  ok 11 [chromium] \u203a ..\\tests\\e2e\\phase2-packages.spec.ts:31:1 \u203a coach creates and edits exact-price package and public profile uses persisted terms (1.6s)\n  ok 12 [chromium] \u203a ..\\tests\\e2e\\phase2-packages.spec.ts:59:1 \u203a a failed package list is unavailable rather than empty and retry preserves the draft (737ms)\n  ok 13 [chromium] \u203a ..\\tests\\e2e\\phase2-payments.spec.ts:58:1 \u203a real Mock failure retry and pending reload lead to activation, then truthful full-refund cancellation (39.6s)\n  ok 14 [chromium] \u203a ..\\tests\\e2e\\phase2-payments.spec.ts:146:1 \u203a delayed genuine activation response cannot restore state after concurrent coach cancellation (4.5s)\n  ok 15 [chromium] \u203a ..\\tests\\e2e\\phase2-payments.spec.ts:177:1 \u203a first history read refreshes a pending header after actual refund while history was closed (7.4s)\n  ok 16 [chromium] \u203a ..\\tests\\e2e\\phase2-requests.spec.ts:15:1 \u203a athlete submits reviewed terms and initial consent; associated coach reads real initial assessment (4.6s)\n  ok 17 [chromium] \u203a ..\\tests\\e2e\\phase2-requests.spec.ts:113:1 \u203a nutrition requests use their own schema and remain independent of training (1.4s)\n\n  17 passed (1.8m)\n",
+  "stderr": "(node:14748) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "synthetic_fixture": "fixture-5f41f69edbd2438885f75dbacc4fc1f4.json"
+}

@@ -5,6 +5,7 @@ from rest_framework import serializers
 from rest_framework.parsers import MultiPartParser
 from rest_framework.parsers import JSONParser
 from rest_framework.response import Response
+from django.http import HttpResponse
 
 from apps.engagements.api import EngagementAPIView
 from apps.engagements.commands import CommandError
@@ -92,6 +93,9 @@ class AttachmentListView(EngagementAPIView):
 
     @extend_schema(responses={200:FileListSerializer,401:ErrorSerializer,403:ErrorSerializer,404:ErrorSerializer,410:ErrorSerializer})
     def get(self,request,engagement_id):
+        if request.user.account_category=='COACH':
+            from .access import coach_files
+            return Response(coach_files(user=request.user,session_id=request.auth.pk,engagement_id=engagement_id))
         return Response(owner_files(user=request.user,session_id=request.auth.pk,engagement_id=engagement_id))
 
 
@@ -115,4 +119,46 @@ class AttachmentDeleteView(EngagementAPIView):
 class AttachmentStatusView(EngagementAPIView):
     @extend_schema(responses={200:FileStatusSerializer,401:ErrorSerializer,403:ErrorSerializer,404:ErrorSerializer,410:ErrorSerializer})
     def get(self,request,file_id):
+        if request.user.account_category=='COACH':
+            from .access import coach_file_status
+            return Response(coach_file_status(user=request.user,session_id=request.auth.pk,file_id=file_id))
         return Response(file_status(user=request.user,session_id=request.auth.pk,file_id=file_id))
+
+
+class FileGrantSerializer(serializers.Serializer):
+    download_url=serializers.CharField()
+    expires_at=serializers.DateTimeField()
+
+
+@method_decorator(csrf_protect,name='dispatch')
+class AttachmentGrantView(EngagementAPIView):
+    @extend_schema(request=StrictSerializer,responses={200:FileGrantSerializer,401:ErrorSerializer,403:ErrorSerializer,404:ErrorSerializer})
+    def post(self,request,file_id):
+        from .access import create_file_grant
+        serializer=StrictSerializer(data=request.data);serializer.is_valid(raise_exception=True)
+        return Response(create_file_grant(user=request.user,session_id=request.auth.pk,file_id=file_id))
+
+
+class AttachmentContentView(EngagementAPIView):
+    def handle_exception(self,exc):
+        if isinstance(exc,PrivateStorageUnavailable):
+            return Response(error_body(self.request,'FILE_SERVICE_UNAVAILABLE','دریافت فایل موقتاً در دسترس نیست.'),status=503)
+        return super().handle_exception(exc)
+
+    @extend_schema(responses={200:bytes,401:ErrorSerializer,403:ErrorSerializer,404:ErrorSerializer,503:ErrorSerializer})
+    def get(self,request,file_id):
+        from .access import read_file
+        if set(request.query_params)!={'grant'} or len(request.query_params.getlist('grant'))!=1:
+            raise CommandError('FILE_ACCESS_ENDED',403)
+        content,media_type=read_file(user=request.user,session_id=request.auth.pk,file_id=file_id,ticket=request.query_params['grant'])
+        response=HttpResponse(content,content_type=media_type)
+        extension={'image/png':'png','image/jpeg':'jpg','application/pdf':'pdf'}[media_type]
+        response['Content-Disposition']=f'attachment; filename="assessment-{file_id}.{extension}"'
+        response['Cache-Control']='no-store'
+        response['X-Content-Type-Options']='nosniff'
+        response['Content-Security-Policy']="sandbox; default-src 'none'"
+        response['Referrer-Policy']='no-referrer'
+        # Range requests receive the whole small file only after the same fresh
+        # authorization; no cached partial-content path bypasses the gateway.
+        response['Accept-Ranges']='none'
+        return response

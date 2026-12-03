@@ -13,6 +13,7 @@ import { PaymentPanel, PaymentRetry } from "./PaymentPanel";
 import { FinancialHistory } from "./FinancialHistory";
 import { AssessmentEditor } from "./AssessmentEditor";
 import { PrivateFiles } from "./PrivateFiles";
+import { PrivateDownload } from "./PrivateDownload";
 
 type Role="ATHLETE"|"COACH";
 const home=(role:Role)=>role==="ATHLETE"?"/athlete/engagements":"/coach/engagements";
@@ -182,7 +183,7 @@ function Detail({account,id}:{account:OwnAccount;id:string}) {
     </section>}
     <section className={styles.panel}><h2>ارزیابی مجاز همکاری</h2>
       {assessmentError?<p role="alert" className={styles.error}>{assessmentError}</p>:sections.length===0?<p>ارزیابی قابل‌نمایشی در دسترس نیست.</p>:
-        sections.map(section=><AssessmentSummary key={section.id} section={section} owner={account.role==="ATHLETE"}/>)}
+        sections.map(section=><AssessmentSummary key={section.id} section={section} owner={account.role==="ATHLETE"} accountId={account.id}/>)}
       {account.role==="ATHLETE"&&initial&&["REQUESTED","ACCEPTED","ACTIVE"].includes(value.effective_state)&&
         <fieldset disabled={saving} aria-busy={saving} className={`${styles.form} ${styles.controlGroup}`}>
           {!confirmWithdrawal?<button className={authStyles.quietButton} onClick={()=>setConfirmWithdrawal(true)}>پس‌گرفتن رضایت ارزیابی اولیه</button>:<div className={styles.confirmation} role="group" aria-label="تأیید پس‌گرفتن رضایت اولیه">
@@ -219,9 +220,13 @@ function AssessmentValues({payload}:{payload:Record<string,unknown>}) {
   return <dl>{Object.entries(payload).filter(([field])=>field in labels).map(([field,value])=><div key={field}>
     <dt>{labels[field]}</dt><dd className={styles.prewrap}><bdi>{display(field,value)}</bdi></dd></div>)}</dl>;
 }
-function AssessmentSummary({section,owner}:{section:Section;owner:boolean}) {
+function AssessmentSummary({section,owner,accountId}:{section:Section;owner:boolean;accountId:string}) {
   return <><h3>{section.kind==="INITIAL"?"ارزیابی اولیه":"ارزیابی حساس"}</h3><AssessmentValues payload={section.payload}/>
     {owner&&section.draft_payload&&<><h4>پیش‌نویس خصوصی نگهداری‌شده؛ برای مربی قابل مشاهده نیست</h4><AssessmentValues payload={section.draft_payload}/></>}
     {section.consent&&<p>مخاطب رضایت: <bdi>{section.consent.recipient_display_name}</bdi>؛ ثبت رضایت: <bdi>{date(section.consent.granted_at)}</bdi></p>}
-    {section.consent?.revoked_at&&<p>این اشتراک پایان یافته است؛ نمایش محتوا به مالک به‌معنای دسترسی فعلی مربی نیست.</p>}</>;
+    {section.consent?.revoked_at&&<p>این اشتراک پایان یافته است؛ نمایش محتوا به مالک به‌معنای دسترسی فعلی مربی نیست.</p>}
+    {!owner&&section.attachments&&section.attachments.length>0&&<section aria-label="فایل‌های مشترک مجاز"><h4>فایل‌های مشترک همین نسخه</h4>
+      <p>هر دریافت تازه به مجوز فعلی نیاز دارد. پاسخِ از قبل مجاز ممکن است پس از قطع اشتراک کامل شود.</p>
+      <ul>{section.attachments.map((file,index)=><li key={`${file.id}:${file.revision}`}><p>فایل {Number(index+1).toLocaleString('fa-IR')}؛ <bdi>{file.media_type}</bdi></p>
+        <PrivateDownload accountId={accountId} fileId={file.id}/></li>)}</ul></section>}</>;
 }

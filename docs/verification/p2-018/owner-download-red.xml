@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="6.802" timestamp="2026-12-02T22:02:36.736620+00:00" hostname="f7b8c0075c68"><testcase classname="apps.assessments.tests.test_file_access" name="test_owner_private_download_requires_session_and_current_grant_and_deletion_revokes_old_link" time="5.451"><failure message="assert 404 == 200&#10; +  where 404 = &lt;HttpResponseNotFound status_code=404, &quot;text/html; charset=utf-8&quot;&gt;.status_code">apps/assessments/tests/test_file_access.py:35: in test_owner_private_download_requires_session_and_current_grant_and_deletion_revokes_old_link
+    grant=REDACTED(athlete,csrf,headers,file['id']);assert grant.status_code==200
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   assert 404 == 200
+E    +  where 404 = &lt;HttpResponseNotFound status_code=404, "text/html; charset=utf-8"&gt;.status_code</failure></testcase></testsuite></testsuites>

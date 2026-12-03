@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-03T01:28:48.922838+00:00",
+  "command": [
+    "npm.cmd",
+    "run",
+    "e2e",
+    "--",
+    "phase2-file-access.spec.ts",
+    "--workers=1"
+  ],
+  "cwd": "frontend",
+  "exit_code": 1,
+  "stdout": "\n> fitness-coaching-frontend@0.0.0 e2e\n> playwright test phase2-file-access.spec.ts --workers=1\n\n\nRunning 1 test using 1 worker\n\n  x  1 [chromium] \u203a ..\\tests\\e2e\\phase2-file-access.spec.ts:12:1 \u203a owner explicitly shares a real private file; coach downloads only while current consent permits (5.5s)\n\n\n  1) [chromium] \u203a ..\\tests\\e2e\\phase2-file-access.spec.ts:12:1 \u203a owner explicitly shares a real private file; coach downloads only while current consent permits \n\n    Error: File-access browser failed during owner protected download HTTP 406; credentials and grants omitted\n\n      77 |     await page.getByRole(\"button\",{name:\"\u062a\u0623\u06cc\u06cc\u062f \u067e\u0633\u200c\u06af\u0631\u0641\u062a\u0646 \u0631\u0636\u0627\u06cc\u062a\",exact:true}).click();\n      78 |     await expect(page.getByText(\"\u0647\u0645\u06a9\u0627\u0631\u06cc \u0644\u063a\u0648 \u0634\u062f\u0647\",{exact:true})).toBeVisible();\n    > 79 |   }catch{throw new Error(`File-access browser failed during ${stage}; credentials and grants omitted`);}\n         |                ^\n      80 |   finally{await coachContext.close();}\n      81 | });\n      82 |\n        at C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\tests\\e2e\\phase2-file-access.spec.ts:79:16\n\n    Error Context: test-results\\phase2-file-access-owner-e-45dba-ile-current-consent-permits-chromium\\error-context.md\n\n  1 failed\n    [chromium] \u203a ..\\tests\\e2e\\phase2-file-access.spec.ts:12:1 \u203a owner explicitly shares a real private file; coach downloads only while current consent permits \n",
+  "stderr": "(node:14208) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "synthetic_fixture": "fixture-f85be453e5564c749a9a94c20149dbcc.json"
+}

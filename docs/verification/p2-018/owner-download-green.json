@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-02T22:04:37.122693+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "-f",
+    "infra/compose.phase2-storage-tests.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_file_access.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/owner-download-green.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_owner_private_download_requires_session_and_current_grant_and_deletion_revokes_old_link _\napps/assessments/tests/test_file_access.py:40: in test_owner_private_download_requires_session_and_current_grant_and_deletion_revokes_old_link\n    assert response['Cache-Control']=='no-store' and response['X-Content-Type-Options']=='nosniff'\nE   AssertionError: assert ('no-store, private' == 'no-store'\nE     \nE     - no-store\nE     + no-store, private)\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering c30d3a4a-cd2b-4d42-904e-6ce6a439081a; eligibility updated, credentials remain unverified.\n=========================== short test summary info ============================\nFAILED apps/assessments/tests/test_file_access.py::test_owner_private_download_requires_session_and_current_grant_and_deletion_revokes_old_link\n1 failed in 6.06s\n",
+  "stderr": ""
+}

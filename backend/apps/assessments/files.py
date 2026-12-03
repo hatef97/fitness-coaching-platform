@@ -17,7 +17,7 @@ from apps.engagements.services import effective_lifecycle,require_athlete
 from apps.coaching.models import CoachOffering
 from apps.security_audit.services import record_business_event
 from .active import owned_section,lock_active_section
-from .services import lock_assessment_rows
+from .services import lock_assessment_rows,assessment_reader
 from .models import Attachment
 from .media import validate_file_bytes
 from .encryption import configured_cipher,ContentContext
@@ -40,7 +40,7 @@ def engagement_quota(engagement_id):
 
 def owner_files(*,user,session_id,engagement_id):
     selected=owned_section(user,engagement_id,'SENSITIVE')
-    with domain_transaction(actor_id=user.pk,session_id=session_id,related_user_ids=party_ids(selected)) as context:
+    with assessment_reader(user_id=user.pk,session_id=session_id,related_user_ids=party_ids(selected)) as context:
         owned_section(context.actor,engagement_id,'SENSITIVE')
         retained_owner_guard(selected)
         return {'items':[file_projection(file) for file in Attachment.objects.filter(
@@ -161,7 +161,7 @@ def owned_attachment(user,file_id):
 
 def file_status(*,user,session_id,file_id):
     selected=owned_attachment(user,file_id)
-    with domain_transaction(actor_id=user.pk,session_id=session_id,related_user_ids=party_ids(selected.section.engagement)) as context:
+    with assessment_reader(user_id=user.pk,session_id=session_id,related_user_ids=party_ids(selected.section.engagement)) as context:
         owned_attachment(context.actor,file_id)
         retained_owner_guard(selected.section.engagement)
         file=Attachment.objects.get(pk=file_id)

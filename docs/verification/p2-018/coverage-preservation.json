@@ -1,0 +1,10 @@
+{
+  "coverage_unchanged_from_reviewed017": true,
+  "requirements": 98,
+  "acceptance_sets": 98,
+  "user_stories": 72,
+  "decisions": 17,
+  "coverage_sha256": "8b42c4c0deb7c5ab7190ab4cc5fa29381dcd4d10bd7a8a6bfee8e6a6a53ecd50",
+  "final_acceptance_passes": 0,
+  "harness_note": "Explicit UTF8 and one/two-digit original story IDs; no product mapping changed"
+}

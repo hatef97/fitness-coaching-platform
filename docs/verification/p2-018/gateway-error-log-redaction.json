@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-03T01:31:16.914318+00:00",
+  "procedure": "Owned isolated backend unavailable, ordinary synthetic request returns502; inspect structured Caddy error and restore same backend",
+  "result": {
+    "status": 502,
+    "observed_error_records": 1,
+    "request_uri_and_headers_removed": true,
+    "synthetic_secret_markers_absent": true
+  },
+  "backend_restored_healthy": true,
+  "unrelated_services_changed": false,
+  "volumes_deleted": false,
+  "raw_logs_saved": false
+}

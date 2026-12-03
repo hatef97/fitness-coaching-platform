@@ -7,7 +7,7 @@ from apps.public_auth.api import RegistrationRequestView, LoginRequestView
 from apps.public_auth.api import RegistrationVerifyView, LoginVerifyView, RefreshView, LogoutView, OwnAccountView, DashboardView
 from apps.accounts.api import OwnProfileView
 from apps.assessments.api import AssessmentDraftView,AssessmentShareView,SensitiveConsentWithdrawalView
-from apps.assessments.file_api import AttachmentListView,AttachmentDeleteView,AttachmentStatusView
+from apps.assessments.file_api import AttachmentListView,AttachmentDeleteView,AttachmentStatusView,AttachmentGrantView,AttachmentContentView
 from apps.coaching.api import (CoachListView, CoachDetailView, OwnProfessionalProfileView,
     PublicPackageListView, OwnedPackageListView, OwnedPackageDetailView, OwnCapacityView)
 from apps.engagements.api import (AthleteEngagementListView, CoachEngagementListView, EngagementDetailView,
@@ -21,6 +21,8 @@ from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 urlpatterns = [
     path('api/v1/assessment-files/<uuid:file_id>/',AttachmentDeleteView.as_view(),name='assessment-file-delete'),
     path('api/v1/assessment-files/<uuid:file_id>/status/',AttachmentStatusView.as_view(),name='assessment-file-status'),
+    path('api/v1/assessment-files/<uuid:file_id>/access-grant/',AttachmentGrantView.as_view(),name='assessment-file-grant'),
+    path('api/v1/assessment-files/<uuid:file_id>/content/',AttachmentContentView.as_view(),name='assessment-file-content'),
     path('api/v1/engagements/<uuid:engagement_id>/assessment-files/',AttachmentListView.as_view(),name='assessment-files'),
     path('api/v1/engagements/<uuid:engagement_id>/assessment/<str:kind>/draft/',AssessmentDraftView.as_view(),name='assessment-draft'),
     path('api/v1/engagements/<uuid:engagement_id>/assessment/<str:kind>/share/',AssessmentShareView.as_view(),name='assessment-share'),

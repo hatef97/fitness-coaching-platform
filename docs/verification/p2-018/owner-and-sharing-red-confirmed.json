@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-02T22:05:55.656988+00:00",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "infra/compose.test.yaml",
+    "-f",
+    "infra/compose.p1003-test.yaml",
+    "-f",
+    "infra/compose.p1004-test.yaml",
+    "-f",
+    "infra/compose.phase2-core-test.yaml",
+    "-f",
+    "infra/compose.phase2-storage-tests.yaml",
+    "run",
+    "--rm",
+    "--no-deps",
+    "test_runner",
+    "pytest",
+    "apps/assessments/tests/test_file_access.py",
+    "--tb=short",
+    "-q",
+    "-o",
+    "cache_dir=/tmp/pytest-cache",
+    "--junitxml=/evidence/owner-and-sharing-red-confirmed.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "FF                                                                       [100%]\n=================================== FAILURES ===================================\n_ test_owner_private_download_requires_session_and_current_grant_and_deletion_revokes_old_link _\napps/assessments/tests/test_file_access.py:42: in test_owner_private_download_requires_session_and_current_grant_and_deletion_revokes_old_link\n    assert Client().get(link).status_code==401\nE   assert 400 == 401\nE    +  where 400 = <JsonResponse status_code=400, \"application/json\">.status_code\nE    +    where <JsonResponse status_code=400, \"application/json\"> = get('/api/v1/assessment-files/d463fc61-a4e3-4bc2-8b07-f7afc5655c6e/content/?grant=REDACTED')\nE    +      where get = <django.test.client.Client object at 0x7fc2e4c04e90>.get\nE    +        where <django.test.client.Client object at 0x7fc2e4c04e90> = <class 'django.test.client.Client'>()\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 15c8a7c8-440a-484b-92ff-11a119be6773; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Bad Request: /api/v1/assessment-files/d463fc61-a4e3-4bc2-8b07-f7afc5655c6e/content/\n_ test_coach_sees_only_explicitly_shared_files_and_withdrawal_and_supersession_revoke_old_links _\napps/assessments/tests/test_file_access.py:69: in test_coach_sees_only_explicitly_shared_files_and_withdrawal_and_supersession_revoke_old_links\n    before=coach.get(route,**coach_headers);assert before.status_code==200\n                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   assert 403 == 200\nE    +  where 403 = <Response status_code=403, \"application/json\">.status_code\n----------------------------- Captured stdout call -----------------------------\nSynthetic Coach offering 96e789d0-776f-4db9-97f4-183eca70d7b9; eligibility updated, credentials remain unverified.\n------------------------------ Captured log call -------------------------------\nWARNING  django.request:log.py:293 Forbidden: /api/v1/engagements/ff106e18-e8a1-473b-a0cf-aa1a983e08e2/assessment-files/\n=========================== short test summary info ============================\nFAILED apps/assessments/tests/test_file_access.py::test_owner_private_download_requires_session_and_current_grant_and_deletion_revokes_old_link\nFAILED apps/assessments/tests/test_file_access.py::test_coach_sees_only_explicitly_shared_files_and_withdrawal_and_supersession_revoke_old_links\n2 failed in 6.83s\n",
+  "stderr": ""
+}
