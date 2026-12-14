@@ -1,6 +1,6 @@
 # Approved academic development workflow
 
-Approved by the owner following the [Phase 1 retrospective](../retrospectives/phase-1-retrospective.md), 2026-11-25. This guide defines process, not new functional requirements or authorization to begin a phase. [README.md](../../README.md#current-project-status) is the sole current-project-status entry point; [PROJECT_RULES.md](../PROJECT_RULES.md) retains the mandatory delivery contract.
+Approved after the [Phase 1 retrospective](../retrospectives/phase-1-retrospective.md), 2026-11-25, and refined by the owner's approval of the five [Phase 2 improvement areas](../retrospectives/phase-2-retrospective.md), 2026-12-14. This guide governs execution methods; it changes no product guarantee, acceptance criterion or delivery obligation and grants no phase start or Git authority. [README.md](../../README.md#current-project-status) is the sole status entry; [PROJECT_RULES.md](../PROJECT_RULES.md) defines the delivery contract.
 
 ## Authority and focused clarification
 
@@ -15,7 +15,21 @@ Ask only consequential questions, grouping related decisions with recommendation
 | Significant architectural changes or security-boundary changes | Explain evidence/alternatives and obtain owner approval. Preserve the existing modular monolith and auth design absent such approval. |
 | Ordinary implementation, approved-scope refactoring, fixture/test corrections and confirmed in-scope review fixes | Agent resolves autonomously under the implementation authorization. |
 
-Specification, acceptance criteria, technical plan and ticket breakdown may be reviewed as one coherent packet once consequential decisions are clear. Keep their purposes distinct: behavior, proof, implementation/seams and bounded execution. Use links instead of copying common policy. Read actual installed skill instructions; if an invocation tool or required skill is unavailable, disclose the limitation and do not claim it ran. Do not modify installed/shared skills.
+Prepare specification, acceptance criteria, a concise technical plan and tickets as one coherent approval packet once consequential decisions are clear. Preserve their distinct purposes and traceability; link shared decisions instead of duplicating policy. Resolve ordinary technical details autonomously. Reopen only the affected decision when a real contradiction or material change appears; reviewing a packet does not skip any readiness or approval gate.
+
+Read actual installed skill instructions; if an invocation tool or required skill is unavailable, disclose the limitation and do not claim it ran. Do not modify installed/shared skills.
+
+## Simplicity and bounded dependency evaluation
+
+Use existing modules, ordinary services/transactions and the smallest mechanism that meets approved observable behavior. Prioritize a working Persian RTL journey with real data and reproducible setup. A new abstraction, distributed component or operational guarantee needs a concrete approved requirement; anticipated commercial scale alone is insufficient. CP2-01's approved limits remain specific to its contract, not permission to weaken another guarantee.
+
+Before making the critical path depend on a new external service:
+
+1. Record the required operations, supported local environment, artifact/license/source availability and a small evaluation scope with a stopping condition. Choose a bounded effort within the authorized task, not an invented academic deadline.
+2. Exercise the minimum representative supported API path and relevant isolation using existing tools. Record artifact identity, normal compatibility, installation/recovery prerequisites, known material advisories and license/provenance limits. Keep functional proof distinct from adoption approval, security certification and professor acceptance.
+3. Finish with either evidence that the stated criteria passed within explicit limits, or an exact blocker/decision/next action. At the stopping condition or repeated external failure, stop that evaluation and continue eligible independent work. Do not loop through new builds/probes or expand into specialized research/source builds without demonstrated need and covering authority.
+
+This boundary never permits an unsuitable dependency, missing mandatory test or unresolved material security finding to pass. Substituting a named required technology or changing an architectural/security boundary still follows the owner-decision rules above.
 
 ## Autonomous ticket loop
 
@@ -24,9 +38,9 @@ Start only after the phase's specifications, acceptance criteria, technical plan
 For each eligible ticket:
 
 1. Read its complete scope, requirements, dependencies, completion criteria and relevant approved seams. Inspect current implementation and confirm actual prerequisite outcomes, not just readiness labels.
-2. Mark implementation in progress. Implement the approved scope with the appropriate installed skills, using behavior-first TDD where applicable and real frontend/backend integration.
+2. Mark implementation in progress. Complete a small working user journey with the existing UI/backend before adding general abstractions; use the installed skills and behavior-first TDD at applicable seams.
 3. Execute affected verification and relevant security/authorization checks. Record actual failures, skips and limitations; fixture corrections do not waive product acceptance.
-4. Perform independent code review against Standards and Spec using the installed review guidance. Give reviewers a fixed baseline, actual changed/untracked files, relevant requirements and known findings; a source review is not an executed test.
+4. Perform independent Standards and Spec review using the installed guidance. A small related group of eligible tickets may share one fixed-baseline review that explicitly covers each ticket's scope, evidence and changes. Preserve ticket IDs/dependency eligibility and close each only after its required verification/review/corrections pass; grouping never waives predecessor checks or independent coverage. A source review is not an executed test.
 5. Fix confirmed in-scope findings autonomously and rerun affected checks. Obtain a fresh focused independent recheck for substantial security/state corrections. Routine small corrections need no new owner approval. If independent review is unavailable, record the limitation and use source-level review, but do not claim independence or silently waive a required independent-review completion gate.
 6. Update relevant documentation, ticket evidence/status and the execution checkpoint. Mark complete only after actual ticket criteria are satisfied and required findings resolved. Do not accept unresolved Critical/High findings or required verification failures.
 7. Continue automatically to the next eligible ticket in dependency order. At a vertical-slice boundary, record delivered features, actual integration results, review resolutions, documentation updates, risks and a short retrospective. Slice closure does not establish academic phase completion.
@@ -55,9 +69,13 @@ Record the active ticket, exact blocker, completed work, verification state, dec
 
 After a small change, rerun affected checks; broaden when changed risk, failures or uncertain applicability justify it. Keep comprehensive cumulative gates before formal delivery. Reuse earlier results only with explicit release/source identity and demonstrated applicability. Never add overlapping counts into a fictitious full-suite result.
 
+Serialize runners sharing a disposable PostgreSQL target. Plan OTP-consuming browser runs around actual quota/retry limits; fixture or environment failures require diagnosis, not another overlapping full run. Select meaningful behavior/security regressions at the changed seam; avoid tests that merely mirror implementation or add coverage without checking a required outcome.
+
 Preserve PostgreSQL test isolation, marked test targets/roles, constraints, ownership/IDOR, concurrency, backend authorization, CSRF, session expiry/revocation, memory-only access JWTs, Administrator safeguards and demo/production boundaries. Preserve OTP expiry, single use and verification attempts. Do not substitute SQLite, weaken security, consume arbitrary live quotas or manipulate clocks/Redis to make tests pass.
 
 Existing commands are defined in [frontend/package.json](../../frontend/package.json), [backend/pyproject.toml](../../backend/pyproject.toml) and the linked setup/evidence records. There is no newly added lint/CI command. Use existing test-target preparation and exact applicable Compose overlays from those records; do not guess a database target. Internal precommit verifiers may intentionally depend on a historical candidate HEAD and private operator context; distinguish them from content checks and public-clone reproducibility.
+
+Prefer a small deterministic check for repeated mechanical mistakes such as UTF-8 handling, command paths, broken evidence links or missing report content. Reuse existing commands before proposing new tooling. Installing a lightweight local guard/hook needs covering authorization; keep expensive PostgreSQL/browser suites at their verification tier rather than every commit. This process update installs no hook, linter, dependency or CI configuration.
 
 Evidence must identify command, date, environment, source/release, outcome and meaningful output. Prefer unused per-run paths and compact indexed summaries. Keep failed/partial runs explicit. Protect codes/tokens/MFA material from traces, DOM/error reports, screenshots and logs; use controlled nonsecret sentinels for reporter privacy tests. Never silently change immutable evidence. See the [documented diagnostic incident](../verification/cp1-01/cumulative/browser-privacy-incident.md).
 
@@ -75,7 +93,7 @@ These are operating rules, not changes to Compose/runtime configuration. No curr
 
 ## Current status, checkpoints and fresh-thread recovery
 
-Maintain the README's current-status section as the one top-level authority. It links the active approved contract and the phase execution checkpoint. The execution checkpoint is the detailed running record, not a second competing project-status page; label historical sections and preserve prior release evidence. Do not append another section called “current” after each resume.
+Maintain one active status block in README and one concise execution checkpoint linked to it. Link detailed evidence rather than copying history; a ticket/evidence index records command, source, outcome and limitations once. Label and preserve historical material; do not create competing “current” summaries or duplicate the full contract/acceptance ledger at every routine step.
 
 A current execution checkpoint should contain last completed/current ticket, current authorization/contract links, actual prerequisites, source/evidence identity, executed checks/results, review findings, blocker/dependency and next eligible action. Link older detail. Update on ticket/slice closure and before a context/runtime stop. Separate implementation completion, technical phase delivery, human report review and professor acceptance.
 
@@ -83,9 +101,9 @@ In a fresh thread, recover context in this order:
 
 1. Read [AGENTS.md](../../AGENTS.md), [README status](../../README.md#current-project-status), [PROJECT_RULES](../PROJECT_RULES.md) and this workflow; inspect actual Git status/branch/refs without assuming recorded identities are current. Identify the owner's latest authorization before acting.
 2. Read the relevant semester scope and approved architecture/decision links from the README. For the Phase 1 baseline, use its specification, acceptance, technical plan and later amendment links together; do not reopen Q27-A or obsolete email/allowlist choices.
-3. Consult the [Phase 1 release checkpoint](../releases/phase-1-v0.1.3-git-checkpoint.md), [retrospective](../retrospectives/phase-1-retrospective.md) and relevant current execution checkpoint. For this handoff, the [Phase 1 progress record](../implementation/phase-1-progress.md) is history; no Phase 2 checkpoint/tickets are established by this task.
+3. Follow README to the latest delivered release, approved amendments, relevant retrospective and active execution checkpoint. Consult older phase evidence only for a concrete prerequisite or regression; a dated phase-start hold is not a new decision.
 4. Read the next authorized ticket and only the source, review/evidence index and decisions needed for its prerequisites or risk. Inspect deeper logs/screenshots/history when a concrete question requires them. Do not preload every conversation, test artifact or old report.
-5. Summarize baseline, authorized action, unresolved consequential decisions, known limitations and next verification. If Phase 2 definition is separately authorized, begin focused clarification then; this process update authorizes no such work.
+5. Summarize baseline, authorized action, remaining consequential decisions and next verification. Resume within the existing grant without asking for routine permission again; if no phase/task start is authorized, stop at that boundary.
 
 Use focused searches, bounded UTF-8 reads and batched independent calls; keep dependencies and mutations sequential. A concise handoff plus primary-source links is preferable to repeated full history dumps.
 
@@ -95,7 +113,8 @@ Maintain evidence and documentation at the same time as implementation:
 
 - At ticket closure, map each affected acceptance clause to the delivered behavior, actual tests/reviews and source identity. Note required SRS/API/schema/migration/diagram/demo/report changes and any remaining manual check.
 - At slice integration, update those affected documents and diagrams, verify rendered meaning, record real important UI states and capture secret-free screenshots from the integrated application. Reuse the existing Hamghadam design system; preview major new journeys early without requiring approval of every ordinary visual detail.
-- Before the phase release, reconcile all clauses, regenerate the cumulative report from verified inputs, reproduce setup/demo, verify offline Persian RTL/mixed LTR and print, and obtain required human review. Freeze the exact reviewed pair; identify later derivatives/supplements explicitly. Do not reconstruct evidence from prose or treat old email tests as proof of phone behavior.
+- During an authorized delivery increment, inspect a representative report section, real screenshot/caption, actual architecture/ERD/lifecycle diagram and printed page early. Check Persian/LTR readability, natural pagination, copyable HTML commands and API/setup/test reproduction content before final assembly. A preview is not phase acceptance or an extra owner approval gate.
+- Before release, reconcile all clauses and assemble the cumulative report from verified inputs; reproduce setup/demo, verify offline/print and obtain required human review. Freeze the exact approved HTML/PDF pair. Subsequent changes require a newly identified pair and applicable renewed review; never regenerate a frozen pair merely to update status. Separate final release records explain historical candidate labels. Do not reconstruct evidence from prose or treat old email tests as proof of phone behavior.
 
 Every formal phase delivery retains runnable integrated frontend/backend; prior functionality; updated SRS/technical/API documentation; database documentation and diagrams; real test/review evidence; reproducible professor demonstration; actual screenshots; a professional self-contained Persian RTL HTML report; print-ready PDF where required; acceptance reconciliation; and a verified stable source/artifact checkpoint. The eight deliverables and all gates in PROJECT_RULES remain mandatory. Routine development commits do not require a full PDF release ceremony.
 
@@ -105,12 +124,12 @@ For each subsequent academic phase, use a dedicated development branch and prefe
 
 Preserve existing stable tags. Create annotated tags for cumulatively verified academic releases and verified external recovery checkpoints at important releases, once authorized. Allowlist intended branch/release refs in delivery bundles/publication; exclude T3 runtime refs, runtime secrets, databases and backups from repository uploads. Verify manifest hashes against the correct release snapshot and recover files into a new unused destination. A source bundle is not a private-data backup.
 
+Frozen report input hashes bind their identified release snapshot. Later authorized process-document changes may advance branch HEAD; verify old inputs against the original tag/commit, preserving the original manifests and artifacts rather than rewriting their hashes.
+
 Do not rewrite published history, replace stable tags, push, publish or deploy without explicit covering authorization. Publishing is separate from technical delivery; verify remote branch SHA and annotated tag object/peeled target independently when publication is authorized. Preserve technical-versus-professor acceptance distinctions.
 
 ## Deferred work and authorization boundary
 
 CI/GitHub Actions, new lint tools/dependencies, branch protection/settings, shared/global skill edits, enterprise infrastructure and architectural/auth/UI redesign are not implemented by this process task. Public publication, the incomplete historical privacy audit and licensing/metadata choices remain owner-managed follow-ups. They do not block authorized local technical work. EXT-01/02 remain academic qualifications, with no invented count/date or professor acceptance.
 
-This update implements retrospective R01–R11 process/documentation practices and the approved future R12 Git strategy. R13 CI, R14 tooling and R16 collaboration/settings/license work are deferred; R15 is documented as a separate owner publication responsibility, not executed. R17/R18 safeguards remain in force. The retrospective stays an unchanged historical proposal/evidence source; this owner-approved guide is the operational instruction.
-
-Current task-specific authority is recorded in the README and the owner's latest instruction. This guide alone authorizes neither Git mutations nor a new phase. The approved documentation checkpoint and local `phase-2` branch preparation do not authorize Phase 2 requirements, planning, tickets or implementation.
+The retrospective records explain the approved process changes; this guide is the execution reference. Historical grant/hold statements keep their dated scope. Current task authority comes from README and the owner's latest instruction. The Phase2 retrospective approval authorizes this documentation-only refinement and one local commit on phase-2; it does not authorize a phase-3 branch, planning or implementation. Any future work requires its own covering grant.

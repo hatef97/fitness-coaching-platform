@@ -13,24 +13,19 @@ Explicit user instructions establish the workflow and delivery contract recorded
 
 The [README](../README.md) is the sole current-project-status entry point. It links the active approved contracts, execution records and stable release evidence; historical candidate/progress records retain their assembly-time meaning. The [approved development workflow](agents/development-workflow.md) governs authorization, autonomous execution, verification tiers and fresh-thread recovery. Neither entry point changes functional requirements or authorizes starting a phase.
 
-## 2. Engineering workflow and readiness
+## 2. Proportionate engineering and readiness
 
-Use the environment, agent, and ordered AI Hero Skills workflow defined in [AGENTS.md](../AGENTS.md). Apply the following completion conditions to its stages:
+The owner approved the five workflow improvements from the [Phase 2 retrospective](retrospectives/phase-2-retrospective.md) on 2026-12-14. The objective is a functional, maintainable and reproducible university project: working product journeys, Persian RTL usability, meaningful tests and cumulative academic delivery. This process refinement changes no approved Phase 1/2 behavior, product guarantee, requirement/acceptance ID or mandatory delivery gate.
 
-| Stage | Required outcome before advancing |
-| --- | --- |
-| `grill-with-docs` | Inspect relevant reference pages, challenge assumptions, identify scope and dependencies, and record answered and unanswered questions. Resolve questions that block the work being planned. |
-| `to-spec` | Define the agreed behavior, scope exclusions, business rules, relevant security requirements, and verifiable acceptance criteria, with references to the source requirements and resolved decisions. |
-| `to-tickets` | Produce bounded tasks with dependencies, acceptance criteria, and verification expectations. Include the documentation and delivery work required for the phase. |
-| `implement` | Implement the defined scope and integrate frontend and backend. Execute appropriate verification and retain its real results. |
-| `code-review` | Review against the agreed specification and engineering rules. Resolve findings affecting correctness, security, or acceptance before claiming completion. |
-| `retro` | Record lessons, remaining work, and proposed process improvements after review. A retrospective does not itself authorize scope expansion or publication. |
+Use the simplest sufficient implementation within the delivered architecture. Every new abstraction, infrastructure component or operational guarantee must serve an approved requirement and observable acceptance criterion. Prefer existing modules and ordinary services/transactions. A simpler mechanism may replace unnecessary machinery only within approved scope; changing a product or security guarantee still needs explicit owner approval. CP2-01's particular approved trade-offs do not silently generalize to another phase.
 
-Implementation readiness applies to the affected work: its requirements, dependencies, and acceptance criteria must be sufficiently defined to distinguish correct behavior from incorrect behavior. Unrelated open questions may remain recorded, but a blocking ambiguity must be resolved before dependent implementation starts. When evidence changes a requirement, return to the relevant earlier stage and update the specification and tasks.
+Use the environment, Codex-only AI Hero Skills sequence and navigation in [AGENTS.md](../AGENTS.md). The [development workflow](agents/development-workflow.md) is the single execution reference for consolidated approval, autonomous work, bounded dependency evaluations, proportionate verification/independent review, escalation and academic report preparation. Link its shared rules rather than repeating them in each plan or ticket.
 
-Read recorded decisions before asking grouped consequential questions; resolve ordinary technical details autonomously. After the specification, acceptance criteria, technical plan and tickets are approved, one explicit implementation authorization covers eligible tickets and normal in-scope review/test corrections. Follow the workflow's independent review and escalation rules; approval is not required between routine tickets. Skill steps never override explicit authorization boundaries or required human delivery gates.
+Implementation is ready only when the affected behavior, real prerequisites and verifiable acceptance criteria are sufficiently defined and the required planning/implementation authorization is granted. Unrelated unresolved questions do not block eligible independent work. Conflicting requirements or material scope/architecture/security changes return to the affected decision before dependent implementation. Ordinary technical choices and in-scope corrections remain autonomous under the covering grant.
 
-Read applicable skill instructions when executing a stage. If a required skill cannot be found or used, report the limitation rather than silently substituting a different workflow. Installed skills remain unchanged unless the user explicitly authorizes their modification. Skill availability does not authorize using Spec Kit, Claude Code, or another AI development agent.
+All eight deliverables, cumulative regressions, actual independent review, report/manual gates, source/recovery verification and separately authorized Git operations remain mandatory as defined below. Grouped planning or review does not waive individual ticket criteria, predecessor verification, required findings/corrections or truthful completion. No phase starts merely because this workflow is approved.
+
+Read applicable installed skill instructions; report an unavailable skill/tool rather than claiming it ran. Installed/shared skills remain unchanged in ordinary project work. Do not use Spec Kit, Claude Code or another AI development agent.
 
 ## 3. Semester scope and architecture
 
@@ -147,6 +142,8 @@ Prepare the release contents and evidence for review before requesting any neces
 Record known defects and limitations alongside the checkpoint. Keep demo/staging credentials and synthetic sample data distinct from production credentials and real sensitive athlete data.
 
 ## 10. Decisions and scoped amendments
+
+The dated execution grants/holds below are historical Phase1/2 records, read with their later explicit approvals and final release evidence linked from README. They preserve the scope of each decision; they do not reopen closed gates, supersede the current workflow or authorize a new phase. Product decisions and unresolved academic qualifications remain authoritative within their recorded scope.
 
 **CP2-01 boundary (owner approval2026-11-26; storage update2026-12-02):** CP2-01 v0.2.1 including C01-C07 and both C07 corrections is APPROVED. Consolidated implementation authorization RESUMED for eligible tickets. Owner subsequently approved the exact SILO substitution in ADR0010; the earlier blocked/evaluation-only condition is historical. Do not resume specialized SILO investigation. Stop at P2-026 or when no eligible independent work remains. Final release/tag/merge/push/deployment require separate authority. The amendment and ADR0009 define the approved simplified mechanisms. Preserve30day retention, effective-deletion-derived7day backup deadline and current manifest coverage of all five revocation outcomes. EXT-03 professor confirmation remains separate; [current clean pinned installation evidence](verification/p2-024/clean-pinned-storage-install.json) does not claim a fresh registry pull, signature, attestation or verified offline binary redistribution package.
 
