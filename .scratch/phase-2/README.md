@@ -1,3 +1,5 @@
+**2026-12-13 owner authority:** Exact revised29page report formally approved; P2-026/AC096complete. P2-027 complete;001-027complete,028notstarted-awaitingseparatereleaseauthority;97passed/AC098pending; mandatory STOPP2-028. [Current reconciliation](../../docs/verification/p2-027/acceptance-reconciliation.md). The dated pre-approval frontier statements below are history; root README and ticket implementation fields govern current state. No Git/release/publication/deployment authority.
+
 # Phase2 published ticket index and implementation handoff
 
 **Storage adoption update2026-12-02:** Owner approved [ADR0010](../../docs/adr/0010-proposed-silo-academic-storage.md);004/017-025 implementation resumed. EXT-03 professor confirmation remains;024cleanpinnedcachedartifact/newvolumeinstall passed. Earlier external-blocker statements below are historical.25tickets complete including025; STOP026awaitingownerartifactreview.95technical/deliveryACspassed;3human/final/release sets pending.

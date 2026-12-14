@@ -1,6 +1,6 @@
 {
-  "baseline_commit": "aed861c5eaf8274f4521dde43c5604a0d6deb956",
-  "generated_utc": "2026-12-03T23:05:27.998961+00:00",
+  "baseline_commit": "dd9a96cf9e1458e7e60932f5e8bc2c72f71c1c1b",
+  "generated_utc": "2026-12-12T17:56:21.885344+00:00",
   "phase_complete": false,
   "owner_report_approval": false,
   "acceptance_passed": 95,
@@ -9,6 +9,30 @@
     {
       "path": ".scratch/phase-2/coverage.md",
       "sha256": "f2368347c906ba2ded5721e65ce482da6d42c7630d40b6c29a0b498d8aafdeb2"
+    },
+    {
+      "path": "GLOSSARY.md",
+      "sha256": "d07f4c2350e078944102cfcff0fbe4ed5172a55516254adb9cf5622e2626c2d0"
+    },
+    {
+      "path": "backend/apps/engagements/models.py",
+      "sha256": "8728c67bc769d7ed31ca101a17cc27221da6a56c871481e861f47f7669e0f837"
+    },
+    {
+      "path": "backend/apps/engagements/policy.py",
+      "sha256": "5e0d79bcd8a62763656cb1170c49b21ab03165e61e9572d6291b8f2469afe634"
+    },
+    {
+      "path": "backend/apps/engagements/services.py",
+      "sha256": "69a82e1cdab6f84fca650eb44c3518574082278be91f5075939f83b0eac07e08"
+    },
+    {
+      "path": "backend/apps/engagements/transitions.py",
+      "sha256": "d95d2b07f29c68e706cc1845c5fb54d21f206475ebab05b46f517fb3a5b13264"
+    },
+    {
+      "path": "docs/PROJECT_RULES.md",
+      "sha256": "a4959a7e7d953d62548d8476e1158db1d8184b24e829ec3a8864789ba1287c4e"
     },
     {
       "path": "docs/adr/0009-cp2-01-academic-operational-boundaries.md",
@@ -151,5 +175,5 @@
       "sha256": "4e3fa217d38fdafc1fea4414ceb58ca5e662cf0ab5fa735a8c8c20e8b42cad92"
     }
   ],
-  "report_sha256": "dbac36def41d1994664f59dc995f472ad928819783c1af329e70eed00a16b49e"
+  "report_sha256": "b61c160b6fa815d7ea07d0f7513f2b7ed30c06e225c32687ce9a9804553179df"
 }

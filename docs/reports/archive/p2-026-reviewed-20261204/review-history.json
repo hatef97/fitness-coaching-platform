@@ -1,0 +1,27 @@
+{
+  "review_received": "2026-12-12",
+  "owner_approval": false,
+  "result": "Approval withheld; narrow report-presentation revision requested",
+  "reviewed_manifest": "phase-2-artifact-manifest.json",
+  "owner_reported_checks": [
+    "Three supplied artifact hashes and byte sizes matched",
+    "Seven unique embedded screenshot hashes matched",
+    "All 35 PDF pages visually inspected",
+    "98 acceptance IDs in HTML and PDF",
+    "Offline 1440/390 rendering; no external requests or document overflow; font and RTL working"
+  ],
+  "required_corrections": [
+    "Natural print pagination and screenshot captions",
+    "Actual component architecture",
+    "Physical-schema-derived domain ERD and cardinalities",
+    "Implemented lifecycle branches; separate conditional finance reconciliation",
+    "Verified cover metadata or explicit missing fields",
+    "Mixed-direction readability, copyable HTML commands and print contents"
+  ],
+  "acceptance_passed": 95,
+  "pending": [
+    "P2-AC-096",
+    "P2-AC-097",
+    "P2-AC-098"
+  ]
+}

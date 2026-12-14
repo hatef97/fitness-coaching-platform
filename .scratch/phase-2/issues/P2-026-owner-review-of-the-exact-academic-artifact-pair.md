@@ -1,5 +1,7 @@
 # P2-026: Owner review of the exact academic artifact pair
 
+**Latest authority2026-12-13:** Owner formally approved exact revised report pair and authorized autonomous027reconciliation.026/AC096complete; mandatory STOP028; no final release/Git/publication/deployment authority. [Approval](../../../docs/verification/p2-026/owner-approval.json).
+
 **Current storage authority: owner approved2026-12-02:** [ADR0010](../../../docs/adr/0010-proposed-silo-academic-storage.md) selects PGSTY SILO RELEASE.2026-11-12T00-00-00Z-distroless at the exact published multi-platform manifest digest sha256:a72e17773bdeb151999f9bf9d3bd842fb03850a577b730ab8c63343bb1f468fd. SILO is a MinIO-derived S3-compatible fork, NOT official MinIO. Academic qualification EXT-03 requires professor confirmation, not yet obtained. Keep minio==7.2.20, CP2-01v0.2.1/current authorization/encryption/30-day retention/effective-deletion-derived7-day expiry and all acceptance IDs/outcomes. Earlier evaluation-only/adoption-pending statements retain their historical scope and no longer block implementation. P2-024 must prove clean pinned installation or verified license-compliant offline installation before final delivery; no fresh pull/signature/attestation verification is inferred.
 
 **What to build:** Obtain and record required owner review of the exact generated academic artifact pair.
@@ -7,8 +9,8 @@
 **ID:** P2-026
 **Publication:** owner-approved breakdown, published locally2026-11-26.
 **Execution authorization:** Owner final approval2026-11-26: CP2-01 v0.2.1 including C01-C07 and both C07 corrections is APPROVED. Consolidated implementation authorization RESUMED for eligible independent tickets. Storage qualification/adoption remains separately blocked; do not resume specialized SILO investigation. Stop at P2-026 or when no eligible independent work remains. Final release/tag/merge/push/deployment require separate authority.
-**Implementation evidence:** Exact pair prepared; [owner review request](../../../docs/verification/p2-025/owner-review-request.md), [artifact hashes](../../../docs/reports/phase-2-artifact-manifest.json). Await explicit owner judgment; this gate is NOT complete.
-**Verification evidence:**025technical artifact checks exist;026ownerjudgment not received, AC096pending.
+**Implementation evidence:** Owner formally approved exact revised29page pair2026-12-13; [approval](../../../docs/verification/p2-026/owner-approval.json). Earlier request history: [owner review request](../../../docs/verification/p2-025/owner-review-request.md), [artifact hashes](../../../docs/reports/phase-2-artifact-manifest.json). This exact-pair gate is complete; professor acceptance and release remain separate.
+**Verification evidence:** Exact approved identities rechecked locally; AC096 passed by actual owner judgment; [identity receipt](../../../docs/verification/p2-026/approved-artifact-check.json).
 
 **CP2-01 v0.2 contract:** approved in principle with owner conditions; synchronized for final review, not implementation. [Exact conditions](../../../docs/specifications/phase-2-amendment-01-academic-simplification.md), [ADR0009](../../../docs/adr/0009-cp2-01-academic-operational-boundaries.md). Every new file request reauthorizes; already-authorized response may finish. Restore application+ALL-Mock checkpoint together, discard later synthetic activity; CURRENT privacy manifest must have verified integrity/environment/checkpoint and established current deletion/consent-revocation state, otherwise private access stays disabled.30day retention/7day expiry remain.
 
@@ -45,7 +47,7 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 **Priority:** medium
 **Vertical slice:** S06
 **Execution classification:** human-interaction gate; agent preparation/corrections only within existing authority
-**Implementation status:** in-progress
+**Implementation status:** complete
 **Dependency eligibility:** Actual predecessor outcomes remain required under resumed implementation authority. Storage-dependent work additionally requires separate storage qualification/adoption; triage is not proof of prerequisite completion.
 
 **Scope and integration:** Present concrete HTML/PDF hashes and remaining manual checks; record real owner approval/rejection/corrections. Agent resolves ordinary authorized corrections with affected render checks and re-review of changed pair.
@@ -58,14 +60,14 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 
 **Acceptance criteria:**
 
-- [ ] Actual owner judgment identifies exact artifact/source pair; no invented approval date/result.
-- [ ] Required corrections and re-review are recorded, preserving earlier pair history.
-- [ ] Human report review, technical tests, professor acceptance and Git authorization remain separate.
-- [ ] Applicable current-actor/ownership/state/consent/deadline negatives, truthful failure/retry and shared completion/documentation contract above are satisfied with actual evidence.
+- [x] Actual owner judgment identifies exact artifact/source pair; no invented approval date/result.
+- [x] Required corrections and re-review are recorded, preserving earlier pair history.
+- [x] Human report review, technical tests, professor acceptance and Git authorization remain separate.
+- [x] Applicable current-actor/ownership/state/consent/deadline negatives, truthful failure/retry and shared completion/documentation contract above are satisfied with actual evidence.
 
 **Verification:** D/manual human judgment and affected correction/render checks; never auto-pass. Categories and original observable cases remain in the acceptance contract. Targeted during development; full cumulative verification is P2-023.
 
-**Completion evidence:** actual implemented behavior; executed applicable tests and outcomes; independent review and corrected findings/affected reruns; incremental documentation; updated durable progress/next frontier. None exists yet. P2-026 additionally needs actual owner artifact judgment; P2-028 additionally needs separate covering Git authority and real object/checkpoint verification. No other routine ticket needs inter-ticket owner approval.
+**Completion evidence:** actual implemented behavior; executed applicable tests and outcomes; independent review and corrected findings/affected reruns; incremental documentation; updated durable progress/next frontier. Current evidence is linked above and in the latest dated closure; the initial publication boilerplate is historical. P2-026 actual owner judgment is recorded; P2-028 still needs separate covering Git authority and real object/checkpoint verification. No other routine ticket needs inter-ticket owner approval.
 
 ## Comments
 
@@ -78,3 +80,5 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 - 2026-12-02: owner approved exact SILO adoption/manifest identity, retained MinIO SDK and authorized autonomous implementation through025. EXT-03 professor confirmation and clean-install/offline final delivery evidence remain explicit. No completed acceptance is inferred.
 
 - 2026-12-04:025prerequisitecomplete; dependencyeligible026reviewrequestedforfrozenartifactpair. Autonomous executionSTOPPED. Owner judgment pending;027/028noteligible.
+
+- 2026-12-13: Owner approved exact revised HTML/PDF/input hashes and authorized027; gate complete, AC096 passed. Earlier comments retain historical scope. No report regeneration, professor approval or release/Git authority.

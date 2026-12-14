@@ -1,0 +1,36 @@
+{
+  "baseline": "dd9a96cf9e1458e7e60932f5e8bc2c72f71c1c1b",
+  "review_scope": "P026ownerapproval/P027dossier,currentstatus,tickets,reconciliationchecker; prior approved report not reopened",
+  "standards": {
+    "initial_findings": [
+      {
+        "severity": "Low",
+        "finding": "Stale active026completion/027verification template contradicted actual receipts",
+        "standard": "docs/agents/issue-tracker.md actual evidence fields",
+        "resolution": "Current approval/verification links replaced stale active template text; datedhistory retained"
+      }
+    ],
+    "unresolved_breaches": 0,
+    "actionable_smells": 0,
+    "execution_limits": "Read-only source/documents; no reviewer hash/test/browser/runtime/network execution",
+    "correction_recheck": "Parent metadata correction; no separate fresh review run claimed"
+  },
+  "spec": {
+    "substantive_findings": 0,
+    "independent_read_only_checks": [
+      "Approved3artifacthashes/sizes",
+      "All95priorledgerrowsunchanged",
+      "All72storytexts/contributors/finalowners match coverage",
+      "All17decision-to-ACmappings match",
+      "All708sourcequalified product/test/toolhashes match"
+    ],
+    "execution_limits": "Read-only source/evidence checks, no application/browser/runtime/installation/producttests"
+  },
+  "parent_after_review": [
+    "Finalticket/status closure",
+    "Finalverifier rerun",
+    "Finalcandidatecontentmanifest assembly and hash/hygiene checks"
+  ],
+  "professor_acceptance": false,
+  "release_authorized": false
+}

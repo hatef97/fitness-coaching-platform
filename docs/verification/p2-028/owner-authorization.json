@@ -1,0 +1,51 @@
+{
+  "owner_authorization_date": "2026-12-14",
+  "source": "Explicit owner request: P2-028 Final Phase2 Release Authorization",
+  "allowed": [
+    "Necessary local release commits on phase-2",
+    "Create annotated v0.2.0 without overwriting tags",
+    "Create and verify recoverable source bundle",
+    "Actual isolated bundle restoration",
+    "Record final acceptance/release/recovery and complete028/AC098 only after actual checks"
+  ],
+  "excluded": [
+    "Merge main",
+    "Push/remote publication",
+    "Deployment",
+    "Phase3",
+    "Rewritinghistory/force/overwritingtags",
+    "Privateconfiguration/data/credentials/databases/userfiles inbundle"
+  ],
+  "frozen_approved_artifacts": [
+    {
+      "path": "docs/reports/phase-2-professor-report.html",
+      "bytes": 2800670,
+      "sha256": "b61c160b6fa815d7ea07d0f7513f2b7ed30c06e225c32687ce9a9804553179df"
+    },
+    {
+      "path": "docs/reports/phase-2-professor-report-print.pdf",
+      "bytes": 2393565,
+      "sha256": "7510e5a457faf8a4f035f7c9adbe233e7720aaf77585a093d1530d6db41debbc"
+    },
+    {
+      "path": "docs/reports/phase-2-report-inputs.json",
+      "bytes": 7325,
+      "sha256": "4ec611050da2759507609336dcec45a12cf955ae97f7fcb974a556c0306423ca"
+    }
+  ],
+  "preconditions": [
+    "Exact6009candidateidentities",
+    "97prioracceptancesvalid",
+    "No blocking discrepancy",
+    "No unrelated/private runtime files",
+    "Allmandatory releasechecks pass"
+  ],
+  "qualifications_preserved": [
+    "EXT01",
+    "EXT02",
+    "EXT03",
+    "Missingacademicmetadata",
+    "SILOprovenance/distributionlimits",
+    "No professor acceptance or unperformed runtime verification"
+  ]
+}

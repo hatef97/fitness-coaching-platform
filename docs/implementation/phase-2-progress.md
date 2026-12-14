@@ -1,21 +1,26 @@
 # Phase2 implementation recovery checkpoint
 
-Updated2026-12-04. [README](../../README.md#current-project-status) is the sole current-status authority. [Tracker](../../.scratch/phase-2/README.md) / [coverage](../../.scratch/phase-2/coverage.md):28IDs,31acyclicedges,98ACs,72stories,17Qdecisions unchanged.
+Updated2026-12-13. [README](../../README.md#current-project-status) is the sole status entry. Approved28tickets/31edges/98ACs/72stories/17Qs remain unchanged. The42 approved report inputs are frozen; current status is recorded in supplemental evidence.
 
 | Field | Observed state |
 | --- | --- |
-| Branch/source | phase-2;024milestoneaed861c5eaf8274f4521dde43c5604a0d6deb956;025exactpair source identities in artifact manifest, local reviewed025commit follows. Verify actual Git. Preserve two historical untracked evaluation probes outside commits. |
+| Branch/HEAD | phase-2; dd9a96cf9e1458e7e60932f5e8bc2c72f71c1c1b plus uncommitted approved report correction and026/027dossier. No final release commit exists. |
 | Stable | v0.1.3 at ae1e38f4ba46230f8f7dccc39582d675681db106; no stablev0.2.0/tag/merge/push/deploy. |
-| Authority | Q01-Q17/spec/technical/tickets/CP2-01v0.2.1+C07corrections/D24/ADR0010 approved; autonomous through025 plus reviewed local milestone commits. STOP026 exact HTML/PDF. |
-| Completed | 001-025 complete:25tickets;95technical/deliveryACs passed,3human/final/Git sets pending.026inprogress-awaitingownerjudgment;027/028notstarted. Phaseincomplete. |
-| Storage | Exact approved SILO manifest/private storage/SDK7.2.20;004complete.024actualcleanpinnedcachedartifactinstall/newvolumes passed. No freshregistry/signature/attestation/offlinebinarycompliance claim; EXT03professorconfirmation open. |
-| Human |026 exact report artifact judgment,027onlyafterownerapproval,028separateGitrelease authority. EXT01/02/03 remain academic qualifications. |
+| Authority | Owner2026-12-13 approved exact report pair and authorized027; STOP028. No release/Git mutation authorized. |
+| Completed/current | 001-027complete;27complete,028notstarted-awaitinghumanreleasegrant;97passed/AC098pending.027Standards1Low corrected/0unresolved,Spec0; [review](../verification/p2-027/independent-review.json). |
+| Frozen report | HTMLb61c160b6fa815d7ea07d0f7513f2b7ed30c06e225c32687ce9a9804553179df; PDF7510e5a457faf8a4f035f7c9adbe233e7720aaf77585a093d1530d6db41debbc,29pages; input4ec611050da2759507609336dcec45a12cf955ae97f7fcb974a556c0306423ca. [Approval](../verification/p2-026/owner-approval.json). |
+| Evidence | [027dossier](../verification/p2-027/README.md), [98rowledger](../verification/p2-027/acceptance-case-index.json), [verification](../verification/p2-027/verification.json), [releaseproposal](../releases/phase-2-v0.2.0-checkpoint-proposal.md). |
+| Storage | Approved exactSILO adoption and corrected024cleanpinnedcachedartifact/freshvolumeinstall proof retained. Freshpull/signature/attestation/source-to-binary/offlinebinarycompliance unverified. EXT03professorconfirmation open. |
+| Runtime | Dockerengine namedpipe absent on bounded readonly probes. No restart/rerun/newhealth claim.708product/test/toolhashes match final023/024; reused execution receipts are source-qualified. |
+| Remaining | AC098/P2-028 separate authority and actual commit/tag/sourcebundle/recovery verification; EXT01/02/03, covermetadata, publicprivacy/licensing choices remain explicit. Phaseincomplete. |
 
-## Mandatory STOP026 / exact025artifacts
+## Resume boundary
 
-[Ownerreviewrequest](../verification/p2-025/owner-review-request.md), [HTML](../reports/phase-2-professor-report.html), [35pageA4PDF](../reports/phase-2-professor-report-print.pdf), [artifactmanifest](../reports/phase-2-artifact-manifest.json), [actual025evidence](../verification/p2-025/README.md). HTMLsha256dbac36def41d1994664f59dc995f472ad928819783c1af329e70eed00a16b49e; PDFsha256819333e1be839c37e7191cbe866d142d4b90e8511b40f6f4a7e0190888569427.36publicinputhashes,15sections/98AC+98requirementIDs/8embeddedoriginalimages,0externalassets/requests/scripts/pageerrors,360/768/1440nooverflow,all35A4pageswithcontent/fonts-or-Type3glyphs/ToUnicode verified. Actual14PDFviewerpage-inputcapturesdistinct; parentvisuallyinspected6content-identicalpages+cover, notallpagehumanapproval.
+P2-027 is complete; STOP028 awaiting explicit covering release authorization. Do not regenerate approved HTML/PDF/inputs. Preserve all original evidence/data/keys/volumes/tags and the two historical untracked evaluation probes outside the candidate. No application/configuration/migration/dependency changes or product suite rerun in027. Sourcebundle recovery is proposed, not executed; private backup expiry remains distinct.
 
-Independent025Standards0;Spec2Mediumreportcontentgaps(API/evaluationreproduction) correctedparentwithobservablecontentassertions/offline/printaffectedrerun. No freshindependentcorrectionreview claimed; originalreviewsretained. Initialmobilehashoverflowcorrected; initialPDFhashnavigationdidnotleavepage1 andisexplicitlyNOTdistinctpageproof; correctednativeviewerinputworks. Noapp/runtime/dependency/migrationchangein025. Candidatev0.2.0notstable.026MUSTremainincompleteuntilownerexplicitlyapprovestheseexacthashes. DoNOTexecute027/028,tag,merge,pushordeploy. Resumeonlyownercorrections/approvalwithincoveringauthorization.
+## Historical025 report preparation
+
+The former35page candidate and withheld-review identities are preserved in [review history](../reports/archive/p2-026-reviewed-20261204/review-history.json). The presentation-only correction produced the exact29page pair subsequently approved by the owner. Earlier95/3 and STOP026 statements are assembly-time history, not current instructions. Neither frozen report status nor42hashed inputs is rewritten merely to record later acceptance.
 
 ## Reviewed024 history
 

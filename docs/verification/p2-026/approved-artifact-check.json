@@ -1,0 +1,29 @@
+{
+  "date_utc": "2026-12-13T09:15:41.663964+00:00",
+  "source_commit": "dd9a96cf9e1458e7e60932f5e8bc2c72f71c1c1b",
+  "observations": [
+    {
+      "path": "docs/reports/phase-2-professor-report.html",
+      "bytes": 2800670,
+      "sha256": "b61c160b6fa815d7ea07d0f7513f2b7ed30c06e225c32687ce9a9804553179df",
+      "actual_bytes": 2800670,
+      "actual_sha256": "b61c160b6fa815d7ea07d0f7513f2b7ed30c06e225c32687ce9a9804553179df"
+    },
+    {
+      "path": "docs/reports/phase-2-professor-report-print.pdf",
+      "bytes": 2393565,
+      "sha256": "7510e5a457faf8a4f035f7c9adbe233e7720aaf77585a093d1530d6db41debbc",
+      "actual_bytes": 2393565,
+      "actual_sha256": "7510e5a457faf8a4f035f7c9adbe233e7720aaf77585a093d1530d6db41debbc"
+    },
+    {
+      "path": "docs/reports/phase-2-report-inputs.json",
+      "bytes": 7325,
+      "sha256": "4ec611050da2759507609336dcec45a12cf955ae97f7fcb974a556c0306423ca",
+      "actual_bytes": 7325,
+      "actual_sha256": "4ec611050da2759507609336dcec45a12cf955ae97f7fcb974a556c0306423ca"
+    }
+  ],
+  "passed": true,
+  "regenerated": false
+}

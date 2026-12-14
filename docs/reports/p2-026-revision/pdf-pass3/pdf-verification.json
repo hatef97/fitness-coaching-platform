@@ -1,0 +1,2511 @@
+{
+  "verified_utc": "2026-12-12T17:51:59.878347+00:00",
+  "pages": 29,
+  "all_a4": true,
+  "all_98_acceptance_ids": true,
+  "all_page_fonts_verified": true,
+  "all_pages_rendered": true,
+  "automated_visual_approval": false,
+  "owner_approval": false,
+  "pdf_sha256": "6999736910bf0e8b44297367ce883648d63ce142d77bd54126617e5e3a4427cb",
+  "observations": [
+    {
+      "page": 1,
+      "text_words": 172,
+      "body_bottom_points": 567.3,
+      "fonts": [
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "GAAAAA+ArialMT",
+          "type": "Type0",
+          "embedded_or_type3": true
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "text_words": 293,
+      "body_bottom_points": 742.1,
+      "fonts": [
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "GAAAAA+ArialMT",
+          "type": "Type0",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "text_words": 313,
+      "body_bottom_points": 562.9,
+      "fonts": [
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "GAAAAA+ArialMT",
+          "type": "Type0",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "text_words": 40,
+      "body_bottom_points": 580.9,
+      "fonts": [
+        {
+          "name": "GAAAAA+ArialMT",
+          "type": "Type0",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "LAAAAA+Consolas",
+          "type": "Type0",
+          "embedded_or_type3": true
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "text_words": 65,
+      "body_bottom_points": 574.9,
+      "fonts": [
+        {
+          "name": "GAAAAA+ArialMT",
+          "type": "Type0",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "LAAAAA+Consolas",
+          "type": "Type0",
+          "embedded_or_type3": true
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "text_words": 40,
+      "body_bottom_points": 572.6,
+      "fonts": [
+        {
+          "name": "GAAAAA+ArialMT",
+          "type": "Type0",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "LAAAAA+Consolas",
+          "type": "Type0",
+          "embedded_or_type3": true
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "text_words": 74,
+      "body_bottom_points": 741.4,
+      "fonts": [
+        {
+          "name": "GAAAAA+ArialMT",
+          "type": "Type0",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "LAAAAA+Consolas",
+          "type": "Type0",
+          "embedded_or_type3": true
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "text_words": 73,
+      "body_bottom_points": 730.1,
+      "fonts": [
+        {
+          "name": "GAAAAA+ArialMT",
+          "type": "Type0",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "LAAAAA+Consolas",
+          "type": "Type0",
+          "embedded_or_type3": true
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "text_words": 280,
+      "body_bottom_points": 748.1,
+      "fonts": [
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "GAAAAA+ArialMT",
+          "type": "Type0",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "text_words": 360,
+      "body_bottom_points": 673.9,
+      "fonts": [
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "GAAAAA+ArialMT",
+          "type": "Type0",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "text_words": 230,
+      "body_bottom_points": 727.9,
+      "fonts": [
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "GAAAAA+ArialMT",
+          "type": "Type0",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "text_words": 224,
+      "body_bottom_points": 650.6,
+      "fonts": [
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "GAAAAA+ArialMT",
+          "type": "Type0",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "text_words": 278,
+      "body_bottom_points": 728.6,
+      "fonts": [
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "GAAAAA+ArialMT",
+          "type": "Type0",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        }
+      ]
+    },
+    {
+      "page": 14,
+      "text_words": 196,
+      "body_bottom_points": 728.6,
+      "fonts": [
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "GAAAAA+ArialMT",
+          "type": "Type0",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "OAAAAA+Tahoma",
+          "type": "Type0",
+          "embedded_or_type3": true
+        }
+      ]
+    },
+    {
+      "page": 15,
+      "text_words": 287,
+      "body_bottom_points": 748.9,
+      "fonts": [
+        {
+          "name": "GAAAAA+ArialMT",
+          "type": "Type0",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        }
+      ]
+    },
+    {
+      "page": 16,
+      "text_words": 547,
+      "body_bottom_points": 757.2,
+      "fonts": [
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "GAAAAA+ArialMT",
+          "type": "Type0",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        }
+      ]
+    },
+    {
+      "page": 17,
+      "text_words": 313,
+      "body_bottom_points": 742.9,
+      "fonts": [
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "GAAAAA+ArialMT",
+          "type": "Type0",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "LAAAAA+Consolas",
+          "type": "Type0",
+          "embedded_or_type3": true
+        }
+      ]
+    },
+    {
+      "page": 18,
+      "text_words": 570,
+      "body_bottom_points": 773.6,
+      "fonts": [
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "GAAAAA+ArialMT",
+          "type": "Type0",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "LAAAAA+Consolas",
+          "type": "Type0",
+          "embedded_or_type3": true
+        }
+      ]
+    },
+    {
+      "page": 19,
+      "text_words": 312,
+      "body_bottom_points": 782.0,
+      "fonts": [
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "GAAAAA+ArialMT",
+          "type": "Type0",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "LAAAAA+Consolas",
+          "type": "Type0",
+          "embedded_or_type3": true
+        }
+      ]
+    },
+    {
+      "page": 20,
+      "text_words": 400,
+      "body_bottom_points": 765.4,
+      "fonts": [
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "GAAAAA+ArialMT",
+          "type": "Type0",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "LAAAAA+Consolas",
+          "type": "Type0",
+          "embedded_or_type3": true
+        }
+      ]
+    },
+    {
+      "page": 21,
+      "text_words": 374,
+      "body_bottom_points": 784.9,
+      "fonts": [
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "GAAAAA+ArialMT",
+          "type": "Type0",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "LAAAAA+Consolas",
+          "type": "Type0",
+          "embedded_or_type3": true
+        }
+      ]
+    },
+    {
+      "page": 22,
+      "text_words": 391,
+      "body_bottom_points": 770.7,
+      "fonts": [
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "GAAAAA+ArialMT",
+          "type": "Type0",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        }
+      ]
+    },
+    {
+      "page": 23,
+      "text_words": 176,
+      "body_bottom_points": 778.2,
+      "fonts": [
+        {
+          "name": "GAAAAA+ArialMT",
+          "type": "Type0",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        }
+      ]
+    },
+    {
+      "page": 24,
+      "text_words": 176,
+      "body_bottom_points": 778.2,
+      "fonts": [
+        {
+          "name": "GAAAAA+ArialMT",
+          "type": "Type0",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        }
+      ]
+    },
+    {
+      "page": 25,
+      "text_words": 186,
+      "body_bottom_points": 778.2,
+      "fonts": [
+        {
+          "name": "GAAAAA+ArialMT",
+          "type": "Type0",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        }
+      ]
+    },
+    {
+      "page": 26,
+      "text_words": 283,
+      "body_bottom_points": 772.9,
+      "fonts": [
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "GAAAAA+ArialMT",
+          "type": "Type0",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        }
+      ]
+    },
+    {
+      "page": 27,
+      "text_words": 353,
+      "body_bottom_points": 783.5,
+      "fonts": [
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "GAAAAA+ArialMT",
+          "type": "Type0",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "LAAAAA+Consolas",
+          "type": "Type0",
+          "embedded_or_type3": true
+        }
+      ]
+    },
+    {
+      "page": 28,
+      "text_words": 393,
+      "body_bottom_points": 776.8,
+      "fonts": [
+        {
+          "name": "GAAAAA+ArialMT",
+          "type": "Type0",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "LAAAAA+Consolas",
+          "type": "Type0",
+          "embedded_or_type3": true
+        }
+      ]
+    },
+    {
+      "page": 29,
+      "text_words": 185,
+      "body_bottom_points": 413.7,
+      "fonts": [
+        {
+          "name": "GAAAAA+ArialMT",
+          "type": "Type0",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "",
+          "type": "Type3",
+          "embedded_or_type3": true
+        },
+        {
+          "name": "LAAAAA+Consolas",
+          "type": "Type0",
+          "embedded_or_type3": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "candidate_version": "v0.2.0-candidate",
+  "phase_complete": false,
+  "ticket025_preparation_complete": true,
+  "owner026_approval": false,
+  "professor_acceptance": false,
+  "stable_release098": false,
+  "acceptance_passed": 95,
+  "acceptance_pending": [
+    "P2-AC-096",
+    "P2-AC-097",
+    "P2-AC-098"
+  ],
+  "source_commit": "dd9a96cf9e1458e7e60932f5e8bc2c72f71c1c1b",
+  "revision": "P2-026 presentation correction; final owner judgment pending",
+  "prior_review_history": "docs/reports/archive/p2-026-reviewed-20261204/review-history.json",
+  "prior_reviewed_artifacts": [
+    {
+      "path": "docs/reports/phase-2-professor-report.html",
+      "bytes": 2755601,
+      "sha256": "dbac36def41d1994664f59dc995f472ad928819783c1af329e70eed00a16b49e"
+    },
+    {
+      "path": "docs/reports/phase-2-professor-report-print.pdf",
+      "bytes": 2140177,
+      "sha256": "819333e1be839c37e7191cbe866d142d4b90e8511b40f6f4a7e0190888569427"
+    },
+    {
+      "path": "docs/reports/phase-2-report-inputs.json",
+      "bytes": 6621,
+      "sha256": "4eef5897ce02fb68b874a32eca849e38f4969438ad83776be520b4f91d84af64"
+    }
+  ],
+  "pdf_pages": 29,
+  "artifacts": [
+    {
+      "path": "docs/reports/phase-2-professor-report.html",
+      "bytes": 2800670,
+      "sha256": "b61c160b6fa815d7ea07d0f7513f2b7ed30c06e225c32687ce9a9804553179df"
+    },
+    {
+      "path": "docs/reports/phase-2-professor-report-print.pdf",
+      "bytes": 2393565,
+      "sha256": "7510e5a457faf8a4f035f7c9adbe233e7720aaf77585a093d1530d6db41debbc"
+    },
+    {
+      "path": "docs/reports/phase-2-report-inputs.json",
+      "bytes": 7325,
+      "sha256": "4ec611050da2759507609336dcec45a12cf955ae97f7fcb974a556c0306423ca"
+    },
+    {
+      "path": "scripts/build-phase2-report.py",
+      "bytes": 58564,
+      "sha256": "64077a48a02043eae061c8990e937aac9f31f03a70e86bb9f7a60098f7ce86af"
+    },
+    {
+      "path": "scripts/phase2_report_diagrams.py",
+      "bytes": 11844,
+      "sha256": "58bbce5dad6740e91aacdbf0673dd3b6d247d048f620101043c8fdb9a2acce2a"
+    },
+    {
+      "path": "scripts/verify-phase2-report.mjs",
+      "bytes": 8073,
+      "sha256": "2009b842ea6639aa9ddd3478e71e59df9572178918a64240504881379435c20f"
+    },
+    {
+      "path": "scripts/verify-phase2-report-pdf.py",
+      "bytes": 5655,
+      "sha256": "c267ea5f8abc32c70ee618135452dee652fc2b998a30fbd32d7e939f457d984a"
+    }
+  ],
+  "pdf_verification": "docs/reports/p2-026-revision/pdf-final-verified/pdf-verification.json",
+  "revision_review": "docs/reports/p2-026-revision/revision-review.json"
+}

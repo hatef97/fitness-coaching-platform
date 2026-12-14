@@ -1,0 +1,15 @@
+{
+  "private_values_checked": 443,
+  "candidate_files_checked": 6009,
+  "prohibited_candidate_paths": [],
+  "candidate_private_value_hit_paths": [],
+  "candidate_jwt_pattern_paths": [],
+  "reachable_history_blob_count": 5531,
+  "reachable_history_bytes": 186316630,
+  "reachable_history_prohibited_paths": [],
+  "reachable_history_private_value_hits": [],
+  "reachable_history_jwt_pattern_hits": [],
+  "raw_values_never_printed": true,
+  "all_history_access_readonly": true,
+  "earlier_attempt": "Broad-regex scan stopped for matching performance; no partial result accepted"
+}

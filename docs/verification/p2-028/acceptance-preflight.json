@@ -1,0 +1,9 @@
+{
+  "passed_acceptance_sets_revalidated": 97,
+  "method": "All6009candidatebytes verified; prior97ledger and verification proof unchanged; original95rows exact;42frozeninputs unchanged",
+  "product_changes_since_verified_candidate": false,
+  "underlying_tests_rerun": false,
+  "owner_P2_028_release_authorized": true,
+  "prior_approval_and_reconciliation_preserved": true,
+  "phase_complete_yet": false
+}

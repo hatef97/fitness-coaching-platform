@@ -1,0 +1,40 @@
+{
+  "authority": "docs/adr/0010-proposed-silo-academic-storage.md",
+  "artifact": "docker.io/pgsty/silo@sha256:a72e17773bdeb151999f9bf9d3bd842fb03850a577b730ab8c63343bb1f468fd",
+  "source_commit": "44e848fedf8cec3d8c0da4b1aa8422390a2b7a8b",
+  "required_install_proof": "docs/verification/p2-024/clean-pinned-storage-install-20261203T224640325636Z.json",
+  "required_install_outcome": "Passed: new clean volumes, exact cached pinned artifact, ordinarySDKchecks and restoredfrontendhealth",
+  "provenance_limits": {
+    "fresh_registry_pull_verified": false,
+    "publisher_signature_or_attestation_verified": false,
+    "source_to_binary_reproduction_verified": false
+  },
+  "professor_EXT03_confirmation": false,
+  "owner_technical_adoption_approved": true,
+  "candidate_conveys_silo_image_binary_or_offline_archive": false,
+  "offline_binary_redistribution_compliance_verified": false,
+  "licensing_review": "Bounded source/attribution/package-boundary review, not comprehensive legal certification",
+  "source_material_accessible_20261213": [
+    {
+      "url": "https://github.com/pgsty/silo/releases/tag/RELEASE.2026-11-12T00-00-00Z",
+      "observed": "Published release identifies44e848fedf8cec3d8c0da4b1aa8422390a2b7a8b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pgsty/silo/44e848fedf8cec3d8c0da4b1aa8422390a2b7a8b/LICENSE",
+      "observed": "GNU AGPL Version3 license text accessible"
+    }
+  ],
+  "notice_obligations": "Existing MinIO/PGSTY/license/source offers retained; any future conveying of binaries needs applicable license/CorrespondingSource/build/install mechanism including applicable6/13; URLalone not offlinecompliance",
+  "gnu_web_mirror_attempt": "gnu.org/licenses/agpl-3.0.html inaccessible to web tool; exact pinned upstream license text accessible",
+  "current_runtime_probe": {
+    "commands": [
+      "docker version --format {{.Server.Version}}",
+      "docker image inspect --format publicidentityonly <pinned-artifact>"
+    ],
+    "both_exit_codes": 1,
+    "error_summary": "docker_engine named pipe missing; daemon not running",
+    "restart_pull_or_mutation": false,
+    "test_rerun_claimed": false
+  },
+  "phase_complete": false
+}

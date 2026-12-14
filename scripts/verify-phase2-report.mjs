@@ -18,7 +18,8 @@ for (const item of manifest.files) {
   if (digest(await readFile(path)) !== item.sha256) throw new Error("Public report input changed: " + item.path);
 }
 const stamp = new Date().toISOString().replaceAll(/[-:.]/g, "");
-const directory = resolve(root, "docs/verification/p2-025/render-" + stamp);
+const directory = resolve(root, "docs/reports/p2-026-revision/render-" + stamp);
+await mkdir(resolve(root, "docs/reports/p2-026-revision"), { recursive: true });
 await mkdir(directory, { recursive: false });
 const receipt = { started: new Date().toISOString(), reportSha256: digest(html), inputFilesVerified: manifest.files.length,
   requiredExternalRequests: [], consoleErrors: [], observations: [], ownerApproval: false, phaseComplete: false };
@@ -42,13 +43,25 @@ try {
     hasApiInstructions: ["/api/v1/", "/api/schema/?format=json", "Idempotency-Key", "CSRF"].every(text => document.body.innerText.includes(text)),
     hasReproductionCommands: ["prepare-database-tests.mjs", "pytest apps", "pytest backend/tests", "npm.cmd test", "npm.cmd run typecheck", "npm.cmd run build", "cumulative-backend-apps.json", "corrected-phase2-browser.json"].every(text => document.body.innerText.includes(text)),
     noEncodingPlaceholderRuns: !document.body.innerText.includes("????"),
+    cleanContentsSeparators: [...document.querySelectorAll('nav a')].every(node => node.textContent.includes(' · ') && !node.textContent.includes('?')),
+    actualDiagrams: ['component-architecture','domain-erd-core','domain-erd-finance','engagement-state-machine','financial-reconciliation'].every(id => document.getElementById(id)?.querySelector('svg')),
+    lifecycleBranches: ['REJECTED','ATHLETE_WITHDRAWAL','RESPONSE_EXPIRED','PAYMENT_EXPIRED','CANCELLED','UNFULFILLED','No refund obligation'].every(text => document.querySelector('#lifecycle').textContent.includes(text)),
+    missingCoverMetadataDisclosed: document.querySelector('.academic-meta').textContent.includes('نیمسال'),
+    copyableCommands: [...document.querySelectorAll('pre')].every(node => getComputedStyle(node).userSelect !== 'none'),
   }));
   receipt.structure = structure;
   if (structure.lang !== "fa" || structure.dir !== "rtl" || structure.scripts || structure.sections !== 15 ||
       structure.embeddedImages !== 8 || !structure.dataFont || structure.externalAssets ||
       structure.uniqueAcceptanceIds !== 98 || structure.uniqueRequirementIds !== 98 || !structure.hasApiInstructions ||
-      !structure.hasReproductionCommands || !structure.noEncodingPlaceholderRuns) throw new Error("Report structural contract failed");
-  for (const width of [360, 768, 1440]) {
+      !structure.hasReproductionCommands || !structure.noEncodingPlaceholderRuns || !structure.actualDiagrams ||
+      !structure.lifecycleBranches || !structure.missingCoverMetadataDisclosed || !structure.copyableCommands || !structure.cleanContentsSeparators) throw new Error("Report structural contract failed");
+  const screenshotInputs = new Set(manifest.files.filter(item => item.path.endsWith('.png')).map(item => item.sha256));
+  const embedded = await page.locator('image').evaluateAll(nodes => nodes.map(node => node.getAttribute('href')));
+  const embeddedHashes = embedded.map(value => digest(Buffer.from(value.split(',')[1], 'base64')));
+  if (embeddedHashes.some(hash => !screenshotInputs.has(hash)) || new Set(embeddedHashes).size !== screenshotInputs.size)
+    throw new Error('Original screenshot evidence mismatch');
+  receipt.originalScreenshots = { embeddedFrames: embedded.length, uniqueOriginals: screenshotInputs.size, allHashesMatched: true };
+  for (const width of [360, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
     const observation = await page.evaluate(() => ({ viewport: innerWidth,
       documentWidth: document.documentElement.scrollWidth, navLinks: document.querySelectorAll("nav a").length,
@@ -58,6 +71,9 @@ try {
     await page.screenshot({ path: resolve(directory, "offline-" + width + ".png"), fullPage: false });
   }
   await page.setViewportSize({ width: 1100, height: 1000 });
+  for (const id of ['component-architecture','domain-erd-core','domain-erd-finance','engagement-state-machine','financial-reconciliation']) {
+    await page.locator('#'+id).screenshot({path:resolve(directory,id+'.png')});
+  }
   await page.evaluate(() => document.querySelectorAll("details").forEach(node => { node.open = true; }));
   await page.emulateMedia({ media: "print" });
   const pdf = resolve(directory, "phase-2-professor-report-print.pdf");

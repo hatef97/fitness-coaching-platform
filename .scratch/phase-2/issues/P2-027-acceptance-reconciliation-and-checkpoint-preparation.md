@@ -1,5 +1,7 @@
 # P2-027: Acceptance reconciliation and checkpoint preparation
 
+**Latest authority2026-12-13:** Owner formally approved exact revised report pair and authorized autonomous027reconciliation.026/AC096complete; mandatory STOP028; no final release/Git/publication/deployment authority. [Approval](../../../docs/verification/p2-026/owner-approval.json).
+
 **Current storage authority: owner approved2026-12-02:** [ADR0010](../../../docs/adr/0010-proposed-silo-academic-storage.md) selects PGSTY SILO RELEASE.2026-11-12T00-00-00Z-distroless at the exact published multi-platform manifest digest sha256:a72e17773bdeb151999f9bf9d3bd842fb03850a577b730ab8c63343bb1f468fd. SILO is a MinIO-derived S3-compatible fork, NOT official MinIO. Academic qualification EXT-03 requires professor confirmation, not yet obtained. Keep minio==7.2.20, CP2-01v0.2.1/current authorization/encryption/30-day retention/effective-deletion-derived7-day expiry and all acceptance IDs/outcomes. Earlier evaluation-only/adoption-pending statements retain their historical scope and no longer block implementation. P2-024 must prove clean pinned installation or verified license-compliant offline installation before final delivery; no fresh pull/signature/attestation verification is inferred.
 
 **What to build:** Prepare a truthful release-candidate dossier and concrete v0.2.0 checkpoint request without Git mutation.
@@ -7,8 +9,8 @@
 **ID:** P2-027
 **Publication:** owner-approved breakdown, published locally2026-11-26.
 **Execution authorization:** Owner final approval2026-11-26: CP2-01 v0.2.1 including C01-C07 and both C07 corrections is APPROVED. Consolidated implementation authorization RESUMED for eligible independent tickets. Storage qualification/adoption remains separately blocked; do not resume specialized SILO investigation. Stop at P2-026 or when no eligible independent work remains. Final release/tag/merge/push/deployment require separate authority.
-**Implementation evidence:** None; implementation not started.
-**Verification evidence:** Not executed; no acceptance set passed.
+**Implementation evidence:** Complete2026-12-13: [final97passed/AC098pending reconciliation](../../../docs/verification/p2-027/acceptance-reconciliation.md), [98rowledger](../../../docs/verification/p2-027/acceptance-case-index.json), [source/artifact candidate](../../../docs/releases/phase-2-v0.2.0-candidate.json). Phase remains incomplete; STOP028; no Git mutation.
+**Verification evidence:** Reconciliation verifier executed successfully; [receipt](../../../docs/verification/p2-027/verification.json). [Independent Standards/Spec review](../../../docs/verification/p2-027/independent-review.json):0unresolved; no product-suite rerun or final release claim.
 
 **CP2-01 v0.2 contract:** approved in principle with owner conditions; synchronized for final review, not implementation. [Exact conditions](../../../docs/specifications/phase-2-amendment-01-academic-simplification.md), [ADR0009](../../../docs/adr/0009-cp2-01-academic-operational-boundaries.md). Every new file request reauthorizes; already-authorized response may finish. Restore application+ALL-Mock checkpoint together, discard later synthetic activity; CURRENT privacy manifest must have verified integrity/environment/checkpoint and established current deletion/consent-revocation state, otherwise private access stays disabled.30day retention/7day expiry remain.
 
@@ -45,7 +47,7 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 **Priority:** medium
 **Vertical slice:** S06
 **Execution classification:** autonomous integrated capability/delivery after authorization
-**Implementation status:** not-started
+**Implementation status:** complete
 **Dependency eligibility:** Actual predecessor outcomes remain required under resumed implementation authority. Storage-dependent work additionally requires separate storage qualification/adoption; triage is not proof of prerequisite completion.
 
 **Scope and integration:** Reconcile amended acceptance/coverage and verified delivery artifacts only after P2-026 actual approval; prepare a stable source/recovery checkpoint without performing separately gated release operations.
@@ -58,13 +60,13 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 
 **Acceptance criteria:**
 
-- [ ] All98 identifiers,72 stories,Q1-Q17 and eight delivery obligations reconcile to actual evidence and owner approvals under CP2-01.
-- [ ] Storage qualification/adoption and all retained mandatory checks are resolved or delivery remains incomplete. P2-028 separate Git authority is not inferred.
-- [ ] Applicable preserved role/ownership/state/consent/CSRF/deadline checks, actual targeted verification, independent review/corrections, incremental documentation and durable status evidence satisfy the common completion contract. No final multi-ticket AC is marked passed prematurely.
+- [x] All98 identifiers,72 stories,Q1-Q17 and eight delivery obligations reconcile to actual evidence and owner approvals under CP2-01.
+- [x] Storage qualification/adoption and all retained mandatory checks are resolved or delivery remains incomplete. P2-028 separate Git authority is not inferred.
+- [x] Applicable preserved role/ownership/state/consent/CSRF/deadline checks, actual targeted verification, independent review/corrections, incremental documentation and durable status evidence satisfy the common completion contract. No final multi-ticket AC is marked passed prematurely.
 
 **Verification:** Targeted tests at the actual changed application seam; ordinary role/ownership/IDOR/CSRF and relevant financial/concurrency/error/retry checks. Real isolated PG/Redis and separately qualified storage where required; new-request file access and operator-controlled matched-checkpoint/current-manifest restore cases as applicable. No vulnerability reproduction/exploit generation or specialized third-party research. Cumulative formal verification remains P2-023, with026/028 human gates.
 
-**Completion evidence:** actual implemented behavior; executed applicable tests and outcomes; independent review and corrected findings/affected reruns; incremental documentation; updated durable progress/next frontier. None exists yet. P2-026 additionally needs actual owner artifact judgment; P2-028 additionally needs separate covering Git authority and real object/checkpoint verification. No other routine ticket needs inter-ticket owner approval.
+**Completion evidence:** actual implemented behavior; executed applicable tests and outcomes; independent review and corrected findings/affected reruns; incremental documentation; updated durable progress/next frontier. Current evidence is linked above and in the latest dated closure; the initial publication boilerplate is historical. P2-026 actual owner judgment is recorded; P2-028 still needs separate covering Git authority and real object/checkpoint verification. No other routine ticket needs inter-ticket owner approval.
 
 ## Comments
 
@@ -75,3 +77,5 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 - 2026-11-26 final CP2-01 approval/resumption: C01-C07 and both C07 corrections approved; eligible implementation resumed. Existing historical comments remain scoped to their date/state. Storage qualification/adoption and mandatory026/028 gates remain separate.
 
 - 2026-12-02: owner approved exact SILO adoption/manifest identity, retained MinIO SDK and authorized autonomous implementation through025. EXT-03 professor confirmation and clean-install/offline final delivery evidence remain explicit. No completed acceptance is inferred.
+
+- 2026-12-13: Exact026ownerapproval obtained; final98row reconciliation and72story/17Q/eightobligations complete.97passed/AC098pending; required professor/storage/publication qualifications retained. Source-matched708files and actual historical results checked, no rerun claim. Independent Standards1Low stale-metadata finding corrected;0unresolved, Spec0. STOP028 awaiting separate covering release authority.

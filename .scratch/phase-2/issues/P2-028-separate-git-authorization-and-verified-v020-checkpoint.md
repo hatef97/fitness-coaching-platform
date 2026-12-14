@@ -1,5 +1,7 @@
 # P2-028: Separate Git authorization and verified v0.2.0 checkpoint
 
+**Latest owner authority2026-12-14:** Local release commits on phase-2, annotatedv0.2.0, sourcebundle and actual isolated recovery authorized subject to allmandatorychecks. No force/overwritingtags/merge/push/deploy/Phase3. [Authority](../../../docs/verification/p2-028/owner-authorization.json).
+
 **Current storage authority: owner approved2026-12-02:** [ADR0010](../../../docs/adr/0010-proposed-silo-academic-storage.md) selects PGSTY SILO RELEASE.2026-11-12T00-00-00Z-distroless at the exact published multi-platform manifest digest sha256:a72e17773bdeb151999f9bf9d3bd842fb03850a577b730ab8c63343bb1f468fd. SILO is a MinIO-derived S3-compatible fork, NOT official MinIO. Academic qualification EXT-03 requires professor confirmation, not yet obtained. Keep minio==7.2.20, CP2-01v0.2.1/current authorization/encryption/30-day retention/effective-deletion-derived7-day expiry and all acceptance IDs/outcomes. Earlier evaluation-only/adoption-pending statements retain their historical scope and no longer block implementation. P2-024 must prove clean pinned installation or verified license-compliant offline installation before final delivery; no fresh pull/signature/attestation verification is inferred.
 
 **What to build:** Record separate owner Git authorization and verify only checkpoint operations actually covered.
@@ -7,8 +9,8 @@
 **ID:** P2-028
 **Publication:** owner-approved breakdown, published locally2026-11-26.
 **Execution authorization:** Owner final approval2026-11-26: CP2-01 v0.2.1 including C01-C07 and both C07 corrections is APPROVED. Consolidated implementation authorization RESUMED for eligible independent tickets. Storage qualification/adoption remains separately blocked; do not resume specialized SILO investigation. Stop at P2-026 or when no eligible independent work remains. Final release/tag/merge/push/deployment require separate authority.
-**Implementation evidence:** None; implementation not started.
-**Verification evidence:** Not executed; no acceptance set passed.
+**Implementation evidence:** Release in progress under explicit2026-12-14grant; exact6009candidate and97passes verified; [preflight](../../../docs/verification/p2-028/preflight.json).
+**Verification evidence:** Preflight/known-secret/history hygiene passed; actual commit/tag/bundle/recovery pending. AC098 not passed until real success.
 
 **CP2-01 v0.2 contract:** approved in principle with owner conditions; synchronized for final review, not implementation. [Exact conditions](../../../docs/specifications/phase-2-amendment-01-academic-simplification.md), [ADR0009](../../../docs/adr/0009-cp2-01-academic-operational-boundaries.md). Every new file request reauthorizes; already-authorized response may finish. Restore application+ALL-Mock checkpoint together, discard later synthetic activity; CURRENT privacy manifest must have verified integrity/environment/checkpoint and established current deletion/consent-revocation state, otherwise private access stays disabled.30day retention/7day expiry remain.
 
@@ -45,7 +47,7 @@ The owner explicitly confirmed2026-11-26 that previous “authentication before 
 **Priority:** medium
 **Vertical slice:** S06
 **Execution classification:** human-interaction gate; agent preparation/corrections only within existing authority
-**Implementation status:** not-started
+**Implementation status:** in-progress
 **Dependency eligibility:** Actual predecessor outcomes remain required under resumed implementation authority. Storage-dependent work additionally requires separate storage qualification/adoption; triage is not proof of prerequisite completion.
 
 **Scope and integration:** Owner reviews concrete candidate/operations from P2-027. Only explicit covering authorization permits agent commit/annotated tag/checkpoint/recovery checks; push/publication/deployment excluded absent separate grant.

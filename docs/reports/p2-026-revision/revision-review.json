@@ -1,0 +1,113 @@
+{
+  "date_utc": "2026-12-12T17:55:12.902801+00:00",
+  "scope": "Report generator, verification tooling and generated academic artifacts only",
+  "source_commit": "dd9a96cf9e1458e7e60932f5e8bc2c72f71c1c1b",
+  "final_artifact_sha256": {
+    "docs/reports/phase-2-professor-report.html": "b61c160b6fa815d7ea07d0f7513f2b7ed30c06e225c32687ce9a9804553179df",
+    "docs/reports/phase-2-professor-report-print.pdf": "7510e5a457faf8a4f035f7c9adbe233e7720aaf77585a093d1530d6db41debbc",
+    "docs/reports/phase-2-report-inputs.json": "4ec611050da2759507609336dcec45a12cf955ae97f7fcb974a556c0306423ca",
+    "scripts/build-phase2-report.py": "64077a48a02043eae061c8990e937aac9f31f03a70e86bb9f7a60098f7ce86af",
+    "scripts/phase2_report_diagrams.py": "58bbce5dad6740e91aacdbf0673dd3b6d247d048f620101043c8fdb9a2acce2a",
+    "scripts/verify-phase2-report.mjs": "2009b842ea6639aa9ddd3478e71e59df9572178918a64240504881379435c20f",
+    "scripts/verify-phase2-report-pdf.py": "c267ea5f8abc32c70ee618135452dee652fc2b998a30fbd32d7e939f457d984a"
+  },
+  "render_receipt": "docs/reports/p2-026-revision/render-20261212T175622564Z/render-verification.json",
+  "pdf_receipt": "docs/reports/p2-026-revision/pdf-final-verified/pdf-verification.json",
+  "checks": {
+    "all_42_public_input_hashes_match": true,
+    "all_36_previous_public_inputs_unchanged": true,
+    "three_archived_reviewed_artifacts_match_previous_manifest": true,
+    "seven_original_PNGs_match": true,
+    "98_acceptance_and_98_requirement_ids_in_both_formats": true,
+    "32_table_inventory_preserved": true,
+    "offline_widths": [
+      360,
+      390,
+      768,
+      1440
+    ],
+    "external_requests": 0,
+    "document_horizontal_overflow": false,
+    "pdf_pages_rendered": 29,
+    "all_A4": true,
+    "fonts_verified_on_all_pages": true
+  },
+  "visual_review": {
+    "final_all_page_contact_sheets_inspected": true,
+    "detailed_prior29page_samples": [
+      7,
+      11,
+      14,
+      15
+    ],
+    "all_pages_individually_read_at_full_resolution": false,
+    "owner_judgment": false,
+    "limits": "Technical contact-sheet and detailed representative-page inspection; not owner approval",
+    "final_line_ending_normalization_28page_renders_identical": true,
+    "changed_generation_timestamp_page27_reinspected": true
+  },
+  "independent_source_review": {
+    "standards": {
+      "documented_breaches": 0,
+      "actionable_smells": 0
+    },
+    "spec": {
+      "findings": [
+        {
+          "severity": "P3",
+          "finding": "Literal question-mark separators in contents",
+          "resolution": "Replaced with middle dot; observable verifier assertion passes on regenerated final pair"
+        }
+      ],
+      "other_substantive_discrepancies": 0
+    },
+    "reviewer_execution": "Read-only source/artifact review, no independent test execution",
+    "later_parent_checked_deltas": [
+      "separator correction",
+      "Latin identifier bidi isolation",
+      "PDF full inventory/requirement assertions",
+      "mobile diagram internal horizontal scrolling"
+    ],
+    "fresh_independent_recheck_claimed": false
+  },
+  "metadata_missing": [
+    "student name",
+    "professor name",
+    "university",
+    "faculty/department",
+    "semester"
+  ],
+  "metadata_policy": "No invented identities; year1405 in source schedule does not establish semester",
+  "retained_limits": [
+    "EXT-01",
+    "EXT-02",
+    "EXT-03",
+    "candidate release",
+    "licensing notices",
+    "source-qualified overlapping test counts"
+  ],
+  "acceptance_passed": 95,
+  "pending": [
+    "P2-AC-096",
+    "P2-AC-097",
+    "P2-AC-098"
+  ],
+  "P2_026_approved": false,
+  "phase_complete": false,
+  "no_application_migration_dependency_runtime_requirement_or_ticket_changes": true,
+  "no_commit_tag_merge_push_deploy_release": true,
+  "reproduction": [
+    "backend/.venv/Scripts/python.exe scripts/build-phase2-report.py",
+    "node scripts/verify-phase2-report.mjs",
+    "backend/.venv/Scripts/python.exe scripts/verify-phase2-report-pdf.py --module-path <existing-PyMuPDF-tool-directory> --output docs/reports/p2-026-revision/<new-directory>"
+  ],
+  "pdf_tool": "Existing PyMuPDF1.27.2 and Pillow loaded from pre-existing tool cache; no installation/dependency changes",
+  "initial_attempts": [
+    "Generator import indentation error corrected before artifact generation",
+    "Catalog assertion rejected guessed attempt-event uniqueness; corrected to actual0..1:0..N",
+    "Offline verifier output-parent missing on first run; parent creation corrected",
+    "Diff hygiene flagged Windows CRLF as trailing whitespace; text normalized to LF and regenerated;28pagePNGs identical, timestamp-bearingpage27 reinspected"
+  ],
+  "next": "STOP: present revised pair and manifests for final owner judgment; do not mark026/AC096 passed",
+  "final_text_hygiene": "LF output; trailing space removed only from rendered license line, original OFL input unchanged, all notice words retained"
+}

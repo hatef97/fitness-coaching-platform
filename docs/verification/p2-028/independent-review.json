@@ -1,0 +1,19 @@
+{
+  "baseline": "dd9a96cf9e1458e7e60932f5e8bc2c72f71c1c1b",
+  "scope": "Release preparation protocol, source-bundle verifier, preflight/authority and028statusmetadata; ownerapproved report not reopened",
+  "standards": {
+    "documented_breaches": 0,
+    "actionable_smells": 0
+  },
+  "spec": {
+    "findings": 0,
+    "C1_tag_then_C2_documentary_closure_sequence_accepted": true,
+    "execution_requirements": [
+      "Externalfinalbundle/receipt retained outsideworkingrepo",
+      "FinalREADME ticketcounts current",
+      "Releasecommit anddocHEAD recordedseparately"
+    ]
+  },
+  "limits": "Independent read-only source/evidence review, no execution/hash/runtime/Git mutation/recovery claim",
+  "actual_execution_pending_at_review": true
+}

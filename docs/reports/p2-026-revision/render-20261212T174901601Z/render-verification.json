@@ -1,0 +1,65 @@
+{
+  "started": "2026-12-12T17:49:01.602Z",
+  "reportSha256": "f467565cad62818e5c89a5e60fa2bc43f677d1d34e39c2959c912130169889f9",
+  "inputFilesVerified": 42,
+  "requiredExternalRequests": [],
+  "consoleErrors": [],
+  "observations": [
+    {
+      "viewport": 360,
+      "documentWidth": 360,
+      "navLinks": 15,
+      "title": "پلتفرم مربیگری\nتناسب اندام",
+      "fontReady": true
+    },
+    {
+      "viewport": 390,
+      "documentWidth": 390,
+      "navLinks": 15,
+      "title": "پلتفرم مربیگری\nتناسب اندام",
+      "fontReady": true
+    },
+    {
+      "viewport": 768,
+      "documentWidth": 768,
+      "navLinks": 15,
+      "title": "پلتفرم مربیگری\nتناسب اندام",
+      "fontReady": true
+    },
+    {
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "navLinks": 15,
+      "title": "پلتفرم مربیگری\nتناسب اندام",
+      "fontReady": true
+    }
+  ],
+  "ownerApproval": false,
+  "phaseComplete": false,
+  "structure": {
+    "lang": "fa",
+    "dir": "rtl",
+    "scripts": 0,
+    "sections": 15,
+    "embeddedImages": 8,
+    "dataFont": true,
+    "externalAssets": 0,
+    "uniqueAcceptanceIds": 98,
+    "uniqueRequirementIds": 98,
+    "hasApiInstructions": true,
+    "hasReproductionCommands": true,
+    "noEncodingPlaceholderRuns": true,
+    "actualDiagrams": true,
+    "lifecycleBranches": true,
+    "missingCoverMetadataDisclosed": true,
+    "copyableCommands": true
+  },
+  "originalScreenshots": {
+    "embeddedFrames": 8,
+    "uniqueOriginals": 7,
+    "allHashesMatched": true
+  },
+  "pdfSha256": "b6a6a05ef6ea36ab4b3387fed1a08b56ac1b7187e24f2a1a30cdd487c01dd17c",
+  "result": "Passed offline/structure/responsive/print generation; PDF content inspection and owner judgment are separate",
+  "finished": "2026-12-12T17:49:05.700Z"
+}
