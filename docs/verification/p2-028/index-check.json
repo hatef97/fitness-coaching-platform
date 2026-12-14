@@ -1,0 +1,21 @@
+{
+  "index_files": 6018,
+  "all_raw_index_blobs_verified": true,
+  "no_product_delta": true,
+  "approved_artifacts_exact": true,
+  "staging_warning": "Ignored parent of already tracked public staticassets; exactindex set/bytes verified, noforce or removal",
+  "full_whitespace_check_exit": 2,
+  "whitespace_warning_files": [
+    "docs/reports/archive/p2-026-reviewed-20261204/phase-2-artifact-manifest.json",
+    "docs/reports/archive/p2-026-reviewed-20261204/phase-2-professor-report.html",
+    "docs/reports/archive/p2-026-reviewed-20261204/phase-2-report-inputs.json",
+    "docs/reports/archive/p2-026-reviewed-20261204/review-history.json",
+    "docs/reports/p2-026-revision/pdf-final/pdf-verification.json",
+    "docs/reports/p2-026-revision/pdf-pass1/pdf-verification.json",
+    "docs/reports/p2-026-revision/pdf-pass2/pdf-verification.json",
+    "docs/reports/p2-026-revision/pdf-pass3/pdf-verification.json"
+  ],
+  "whitespace_warnings_only_in_exact_frozen6009_candidate_history": true,
+  "new_source_and_release_metadata_whitespace_check_exit": 0,
+  "immutable_history_bytes_preserved_instead_of_formatting": true
+}

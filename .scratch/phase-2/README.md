@@ -1,3 +1,5 @@
+**2026-12-14 final local release:**001-028complete,28tickets/98acceptance sets passed after authorized tag/sourcebundle/actualrecovery. STOP after localrelease; noPhase3. [Finalrecord](../../docs/releases/phase-2-v0.2.0-acceptance.json). Earlier authority/frontier text is dated history; rootREADME and actual closure records govern.
+
 **2026-12-13 owner authority:** Exact revised29page report formally approved; P2-026/AC096complete. P2-027 complete;001-027complete,028notstarted-awaitingseparatereleaseauthority;97passed/AC098pending; mandatory STOPP2-028. [Current reconciliation](../../docs/verification/p2-027/acceptance-reconciliation.md). The dated pre-approval frontier statements below are history; root README and ticket implementation fields govern current state. No Git/release/publication/deployment authority.
 
 # Phase2 published ticket index and implementation handoff

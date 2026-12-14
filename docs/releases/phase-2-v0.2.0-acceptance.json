@@ -1,0 +1,92 @@
+{
+  "release": "v0.2.0",
+  "authority_date": "2026-12-14",
+  "release_commit": "d80f2214d9d8f1db62e3fb04800af34c55ea1f7d",
+  "annotated_tag_object": "22b640721ae7234e2f1e5a8dd2e292693045068f",
+  "peeled_tag_commit": "d80f2214d9d8f1db62e3fb04800af34c55ea1f7d",
+  "release_commit_is_not_later_documentation_HEAD": true,
+  "technical_release_verified": true,
+  "local_technical_phase_complete": true,
+  "tickets_complete": 28,
+  "acceptance_passed": 98,
+  "acceptance_pending": 0,
+  "professor_acceptance": false,
+  "production_readiness_claimed": false,
+  "approved_artifacts": [
+    {
+      "path": "docs/reports/phase-2-professor-report.html",
+      "bytes": 2800670,
+      "sha256": "b61c160b6fa815d7ea07d0f7513f2b7ed30c06e225c32687ce9a9804553179df"
+    },
+    {
+      "path": "docs/reports/phase-2-professor-report-print.pdf",
+      "bytes": 2393565,
+      "sha256": "7510e5a457faf8a4f035f7c9adbe233e7720aaf77585a093d1530d6db41debbc"
+    },
+    {
+      "path": "docs/reports/phase-2-report-inputs.json",
+      "bytes": 7325,
+      "sha256": "4ec611050da2759507609336dcec45a12cf955ae97f7fcb974a556c0306423ca"
+    }
+  ],
+  "original_candidate6009identities_verified": true,
+  "original97acceptances_valid": true,
+  "first_verified_recovery": {
+    "started_utc": "2026-12-14T17:07:34.239199+00:00",
+    "finished_utc": "2026-12-14T17:08:23.728200+00:00",
+    "result": "Passed actual isolated source-bundle restoration",
+    "bundle": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\.local\\releases\\v0.2.0\\payload-source.bundle",
+    "bundle_bytes": 129557070,
+    "bundle_sha256": "0d1bca57f0b0bf928ddbc772a8deb38de668994feb028511b7f07812520760fb",
+    "exported_refs": [
+      "d80f2214d9d8f1db62e3fb04800af34c55ea1f7d refs/heads/phase-2",
+      "22b640721ae7234e2f1e5a8dd2e292693045068f refs/tags/v0.2.0"
+    ],
+    "release_commit": "d80f2214d9d8f1db62e3fb04800af34c55ea1f7d",
+    "annotated_tag_object": "22b640721ae7234e2f1e5a8dd2e292693045068f",
+    "restored_branch_HEAD": "d80f2214d9d8f1db62e3fb04800af34c55ea1f7d",
+    "recovery_directory": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\.local\\releases\\v0.2.0\\payload-recovered",
+    "verified_checkout_files": 6018,
+    "verified_checkout_bytes": 284738643,
+    "all_checkout_blob_identities_match": true,
+    "entire_release_tree_matches": true,
+    "approved_three_artifacts_match": true,
+    "git_fsck_full_exit": 0,
+    "git_fsck_stdout": "",
+    "restored_working_tree_clean": true,
+    "restored_repository_has_remote": false,
+    "source_bundle_not_private_data_backup": true,
+    "no_runtime_execution": true,
+    "no_merge_push_deployment_or_phase3": true,
+    "bundle_verify_stdout": "The bundle contains these 2 refs:\nd80f2214d9d8f1db62e3fb04800af34c55ea1f7d refs/heads/phase-2\n22b640721ae7234e2f1e5a8dd2e292693045068f refs/tags/v0.2.0\nThe bundle records a complete history.\nThe bundle uses this hash algorithm: sha1"
+  },
+  "final_delivery_bundle": "External explicit-ref bundle of release tag plus documentary phase-2 tip; actual final hash/size/recovery in companion <bundle>.checkpoint.json generatedaftercommit to avoidself-reference",
+  "bundle_contains_silo_image_binary_or_private_data": false,
+  "main_or_remote_refs_modified": false,
+  "merge_push_deployment_or_phase3": false,
+  "fresh_runtime_or_product_test_rerun": false,
+  "qualifications": [
+    "EXT-01 academic table interpretation",
+    "EXT-02 academic schedule",
+    "EXT-03 required professor confirmation of MinIO-derivedSILO substitution",
+    "Missing student/professor/university/department/semester metadata",
+    "Freshregistrypull/signature/attestation/source-to-binary andofflinebinarycompliance notverified",
+    "Publicpublication/privacy/licensing decisions remainownercontrolled"
+  ],
+  "assembly_status_is_historical": [
+    "Approvedreport v0.2.0-candidate and95/3snapshot remainunchanged",
+    "Originalcandidate/P027pendingrelease snapshots supersededbyactualfinalrecords",
+    "Tagreleasecontains028inprogress preparation; source-bound documentaryclosure is separatelycommittedafterrealrecovery"
+  ],
+  "operational_limits": "Source recovery is not database/userfile recovery, productionDR or fresh runtime proof",
+  "verified_external_payload_checkpoint": {
+    "external_bundle": "C:\\Users\\Asus\\fitness-coaching-checkpoints\\hamghadam-phase2-v0.2.0-payload-20261214T171049Z.bundle",
+    "bytes": 129557070,
+    "sha256": "0d1bca57f0b0bf928ddbc772a8deb38de668994feb028511b7f07812520760fb",
+    "identical_to_actually_restored_bundle": true,
+    "actual_restoration_receipt": "docs/verification/p2-028/first-recovery.json",
+    "external_bundle_verify_exit": 0,
+    "existing_checkpoint_files_overwritten": false,
+    "date_utc": "2026-12-14T17:10:50.164467+00:00"
+  }
+}

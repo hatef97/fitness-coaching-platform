@@ -1,0 +1,29 @@
+{
+  "started_utc": "2026-12-14T17:07:34.239199+00:00",
+  "finished_utc": "2026-12-14T17:08:23.728200+00:00",
+  "result": "Passed actual isolated source-bundle restoration",
+  "bundle": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\.local\\releases\\v0.2.0\\payload-source.bundle",
+  "bundle_bytes": 129557070,
+  "bundle_sha256": "0d1bca57f0b0bf928ddbc772a8deb38de668994feb028511b7f07812520760fb",
+  "exported_refs": [
+    "d80f2214d9d8f1db62e3fb04800af34c55ea1f7d refs/heads/phase-2",
+    "22b640721ae7234e2f1e5a8dd2e292693045068f refs/tags/v0.2.0"
+  ],
+  "release_commit": "d80f2214d9d8f1db62e3fb04800af34c55ea1f7d",
+  "annotated_tag_object": "22b640721ae7234e2f1e5a8dd2e292693045068f",
+  "restored_branch_HEAD": "d80f2214d9d8f1db62e3fb04800af34c55ea1f7d",
+  "recovery_directory": "C:\\Users\\Asus\\Desktop\\my projects\\fitness-coaching-platform\\.local\\releases\\v0.2.0\\payload-recovered",
+  "verified_checkout_files": 6018,
+  "verified_checkout_bytes": 284738643,
+  "all_checkout_blob_identities_match": true,
+  "entire_release_tree_matches": true,
+  "approved_three_artifacts_match": true,
+  "git_fsck_full_exit": 0,
+  "git_fsck_stdout": "",
+  "restored_working_tree_clean": true,
+  "restored_repository_has_remote": false,
+  "source_bundle_not_private_data_backup": true,
+  "no_runtime_execution": true,
+  "no_merge_push_deployment_or_phase3": true,
+  "bundle_verify_stdout": "The bundle contains these 2 refs:\nd80f2214d9d8f1db62e3fb04800af34c55ea1f7d refs/heads/phase-2\n22b640721ae7234e2f1e5a8dd2e292693045068f refs/tags/v0.2.0\nThe bundle records a complete history.\nThe bundle uses this hash algorithm: sha1"
+}

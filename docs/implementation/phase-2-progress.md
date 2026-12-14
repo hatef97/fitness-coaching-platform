@@ -1,22 +1,20 @@
-# Phase2 implementation recovery checkpoint
+# Phase2 completed local release checkpoint
 
-Updated2026-12-13. [README](../../README.md#current-project-status) is the sole status entry. Approved28tickets/31edges/98ACs/72stories/17Qs remain unchanged. The42 approved report inputs are frozen; current status is recorded in supplemental evidence.
+Updated2026-12-14. [README](../../README.md#current-project-status) is the sole status authority.28tickets/98ACs/72stories/17Qs/31edges preserved. Local technical delivery is complete; professor/academic qualifications remain explicit.
 
-| Field | Observed state |
+| Field | Actual state |
 | --- | --- |
-| Branch/HEAD | phase-2; dd9a96cf9e1458e7e60932f5e8bc2c72f71c1c1b plus uncommitted approved report correction and026/027dossier. No final release commit exists. |
-| Stable | v0.1.3 at ae1e38f4ba46230f8f7dccc39582d675681db106; no stablev0.2.0/tag/merge/push/deploy. |
-| Authority | Owner2026-12-13 approved exact report pair and authorized027; STOP028. No release/Git mutation authorized. |
-| Completed/current | 001-027complete;27complete,028notstarted-awaitinghumanreleasegrant;97passed/AC098pending.027Standards1Low corrected/0unresolved,Spec0; [review](../verification/p2-027/independent-review.json). |
-| Frozen report | HTMLb61c160b6fa815d7ea07d0f7513f2b7ed30c06e225c32687ce9a9804553179df; PDF7510e5a457faf8a4f035f7c9adbe233e7720aaf77585a093d1530d6db41debbc,29pages; input4ec611050da2759507609336dcec45a12cf955ae97f7fcb974a556c0306423ca. [Approval](../verification/p2-026/owner-approval.json). |
-| Evidence | [027dossier](../verification/p2-027/README.md), [98rowledger](../verification/p2-027/acceptance-case-index.json), [verification](../verification/p2-027/verification.json), [releaseproposal](../releases/phase-2-v0.2.0-checkpoint-proposal.md). |
-| Storage | Approved exactSILO adoption and corrected024cleanpinnedcachedartifact/freshvolumeinstall proof retained. Freshpull/signature/attestation/source-to-binary/offlinebinarycompliance unverified. EXT03professorconfirmation open. |
-| Runtime | Dockerengine namedpipe absent on bounded readonly probes. No restart/rerun/newhealth claim.708product/test/toolhashes match final023/024; reused execution receipts are source-qualified. |
-| Remaining | AC098/P2-028 separate authority and actual commit/tag/sourcebundle/recovery verification; EXT01/02/03, covermetadata, publicprivacy/licensing choices remain explicit. Phaseincomplete. |
+| Release | v0.2.0; releasepayloadd80f2214d9d8f1db62e3fb04800af34c55ea1f7d; annotatedtagobject22b640721ae7234e2f1e5a8dd2e292693045068f. Later phase-2HEAD contains documentary closure only; tag never moved. |
+| Completion | 001-028complete;28tickets/98acceptance sets passed; no open technical/release set. [Finalledger](../verification/p2-028/final-acceptance-case-index.json). |
+| Approval | Owner2026-12-14localcommit/tag/sourcebundle/recovery grant executed after exact6009candidate/97passes/preflight. Frozen29page report/input unchanged. |
+| Recovery | Firstactualsourcebundle restored into newdirectory:6018files andfulltrees/objects/frozenartifacts verified. Finalexternalbundle additionally carries documentary branchtip; companion postcommitreceipt records actualbundlehash/size and secondrecovery. |
+| Evidence | [Finalrecord](../releases/phase-2-v0.2.0-acceptance.json), [protocol](../releases/phase-2-v0.2.0-git-checkpoint.md), [firstrecovery](../verification/p2-028/first-recovery.json), [authority](../verification/p2-028/owner-authorization.json). |
+| Safety | PreviousPhase1tags/main/remoterefs preserved; no merge,push,deploy,force or historyrewrite. Original keys/data/volumes and two excluded untracked probes preserved. |
+| Runtime/qualification | No fresh runtime tests; source-matched executed proof retained. EXT01/02/03, covermetadata and SILOprovenance/offlinebinarylimits remain; no professoracceptance or productionreadiness claimed. |
 
-## Resume boundary
+## Stop boundary
 
-P2-027 is complete; STOP028 awaiting explicit covering release authorization. Do not regenerate approved HTML/PDF/inputs. Preserve all original evidence/data/keys/volumes/tags and the two historical untracked evaluation probes outside the candidate. No application/configuration/migration/dependency changes or product suite rerun in027. Sourcebundle recovery is proposed, not executed; private backup expiry remains distinct.
+STOP after successful local release. Phase3 is not authorized or started. Do not regenerate approvedreport/inputs or overwrite/move release tags. A new task needs fresh authorization. The tagged028preparation and frozen candidate-era statements are historical; separate final release/recovery records establish observedclosure without fabricated self-referential hashes.
 
 ## Historical025 report preparation
 

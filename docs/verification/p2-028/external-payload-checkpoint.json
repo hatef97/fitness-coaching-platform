@@ -1,0 +1,10 @@
+{
+  "external_bundle": "C:\\Users\\Asus\\fitness-coaching-checkpoints\\hamghadam-phase2-v0.2.0-payload-20261214T171049Z.bundle",
+  "bytes": 129557070,
+  "sha256": "0d1bca57f0b0bf928ddbc772a8deb38de668994feb028511b7f07812520760fb",
+  "identical_to_actually_restored_bundle": true,
+  "actual_restoration_receipt": "docs/verification/p2-028/first-recovery.json",
+  "external_bundle_verify_exit": 0,
+  "existing_checkpoint_files_overwritten": false,
+  "date_utc": "2026-12-14T17:10:50.164467+00:00"
+}
